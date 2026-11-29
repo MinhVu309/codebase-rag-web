@@ -93,11 +93,11 @@ RAG_QUERY_RERANK=false                           # true chỉ hợp lệ khi mod
 
 ### D40: nhiều repository trong một hội thoại (đang làm)
 
-**D40 đang làm; luồng hỏi chưa đổi.** Đã có phía gọi RAG (`IRagClient.QueryMultiAsync` gọi `POST /v1/query/multi`, hợp đồng v0.3 trong [contracts/](contracts/README.md)), bảng Scope (repository của một hội thoại) và ba endpoint quản lý Scope (xem "Conversation Scope" ở phần dành cho frontend). Việc hỏi đáp vẫn dùng `POST /v1/query` trên repository đang active của project; Focus và bản chụp lịch sử (snapshot) làm ở bước tiếp theo. Các endpoint cũ không đổi; thay đổi duy nhất là `POST /api/projects/{id}/conversations` nhận thêm `initialRepositoryId` tuỳ chọn.
+**D40: hỏi nhiều repository chỉ bật khi `RAG_QUERY_API=multi`; mặc định (`single`) mọi thứ chạy như cũ.** Đã có: phía gọi RAG (`IRagClient.QueryMultiAsync` gọi `POST /v1/query/multi`, hợp đồng v0.3 trong [contracts/](contracts/README.md)), bảng Scope (repository của một hội thoại) cùng ba endpoint quản lý Scope, và luồng hỏi theo Scope kèm Focus và bản chụp lịch sử bất biến (snapshot). Ở `single`, việc hỏi đáp vẫn dùng `POST /v1/query` trên repository đang active của project, `focusRepositoryIds` bị bỏ qua và các trường D40 của tin nhắn đều `null`. Xem "Hỏi nhiều repository (D40)" ở phần dành cho frontend. Chưa chạy với RAG thật (kiểm thử đang dùng fake và stub).
 
 | Biến | Mặc định | Ý nghĩa |
 | --- | --- | --- |
-| `RAG_QUERY_API` | `single` | `single` = `POST /v1/query` (như hiện nay, cũng là đường lùi). `multi` = `POST /v1/query/multi`. Giá trị khác làm API không khởi động. Hiện chỉ có một tác dụng: ở `multi`, tạo hội thoại **bắt buộc** có `initialRepositoryId`. Luồng hỏi đáp chưa đọc biến này. |
+| `RAG_QUERY_API` | `single` | `single` = `POST /v1/query` (như hiện nay, cũng là đường lùi). `multi` = `POST /v1/query/multi`. Giá trị khác làm API không khởi động. Ở `multi`: tạo hội thoại **bắt buộc** có `initialRepositoryId`, và hỏi đáp đi qua Scope của hội thoại (`POST /v1/query/multi`) thay vì repository active. |
 | `CONVERSATION_SCOPE_MAX` | `5` | Số repository tối đa trong một hội thoại, từ 1 đến 5 (yaml v0.3 giới hạn `scope` tối đa 5 phần tử, nên lớn hơn 5 bị từ chối lúc khởi động). Dùng khi thêm repository vào hội thoại (409 `SCOPE_LIMIT_REACHED` khi đủ). |
 
 `/v1/query/multi` dùng chung `RAG_QUERY_MODE`, `RAG_QUERY_RERANK` và `RAG_QUERY_TIMEOUT_SECONDS` (65s) với `/v1/query`, không tự retry, luôn gửi `debug=false`, và không gửi `focus_repository_ids` khi Focus rỗng.
@@ -168,13 +168,13 @@ Tất cả cần đăng nhập, trừ `health`, `register`, `login`, `refresh`, 
 | POST | `/api/conversations/{id}/repositories` | Thêm một repository vào Scope (body: `repositoryId`). Trả 200 với Scope sau khi thêm |
 | DELETE | `/api/conversations/{id}/repositories/{repositoryId}` | Bỏ một repository khỏi Scope. Trả 204 |
 | GET | `/api/conversations/{id}/messages` | Lịch sử tin nhắn (`?limit=`, mặc định 200, tối đa 500) |
-| POST | `/api/conversations/{id}/messages` | Hỏi một câu (body: `question` tối đa 2000 ký tự, `topK` từ 1 đến 20 tuỳ chọn) |
+| POST | `/api/conversations/{id}/messages` | Hỏi một câu (body: `question` tối đa 2000 ký tự, `topK` từ 1 đến 20 tuỳ chọn, `focusRepositoryIds` tuỳ chọn và chỉ có tác dụng khi `RAG_QUERY_API=multi`, xem "Hỏi nhiều repository") |
 
 Cần gì thêm thì báo để thống nhất trước khi backend làm.
 
 `repoUrl` chỉ nhận đúng dạng `https://github.com/<owner>/<repo>`. Backend chấp nhận thêm đuôi `.git` hoặc một dấu `/` cuối và lưu về dạng chuẩn không có chúng (`.../flask.git` thành `.../flask`).
 
-**Repository đang hoạt động (active):** mỗi project chỉ hỏi được trên **một** repository, là repository **import sau cùng**; `isActive: true` đánh dấu nó. Import thêm repo thứ hai vào cùng project thì chat chuyển sang repo mới, repo cũ vẫn xem được nhưng chưa có API đổi lại. Xoá repo đang active thì repo mới nhất còn lại trở thành active. Muốn hỏi hai repo khác nhau thì tạo hai project.
+**Repository đang hoạt động (active)** (chỉ khi `RAG_QUERY_API=single`; ở `multi` việc hỏi dùng Scope của hội thoại và "active" không còn tác dụng): mỗi project chỉ hỏi được trên **một** repository, là repository **import sau cùng**; `isActive: true` đánh dấu nó. Import thêm repo thứ hai vào cùng project thì chat chuyển sang repo mới, repo cũ vẫn xem được nhưng chưa có API đổi lại. Xoá repo đang active thì repo mới nhất còn lại trở thành active. Muốn hỏi hai repo khác nhau thì tạo hai project.
 
 **Thay đổi so với trước (ảnh hưởng frontend):** `ref` là tuỳ chọn thật sự. Bỏ `ref` thì backend không gửi `ref` cho RAG, RAG dùng nhánh mặc định của repo (`master`, `develop`, ...; trước đây backend tự điền `main` nên repo dùng `master` bị lỗi). Vì vậy trường `ref` trong response của repository (`POST`/`GET /api/repositories/...`, `GET /api/projects/{id}`) **có thể là `null`**. Frontend nên hiển thị "nhánh mặc định" khi `ref` là `null`, đừng giả định luôn có chuỗi. Import cùng URL lần hai với cùng `ref` (kể cả cùng bỏ trống) trả 409; bỏ trống và `main` tường minh được tính là hai lần import khác nhau.
 
@@ -199,8 +199,12 @@ Mọi lỗi là ProblemDetails (JSON). Lỗi validate (400) có thêm `errors` t
 | `REPOSITORY_NOT_READY` | 409 | Repository chưa `ready` nên chưa tạo hội thoại với nó / chưa thêm vào Scope được (khác `INDEX_NOT_READY` là lỗi lúc hỏi) |
 | `SCOPE_LIMIT_REACHED` | 409 | Scope đã đủ số repository tối đa (mặc định 5), hãy bỏ bớt một repository rồi thêm lại |
 | `SCOPE_CANNOT_BE_EMPTY` | 409 | Không bỏ được repository cuối cùng của Scope |
+| `FOCUS_NOT_IN_SCOPE` | 400 | (`multi`) `focusRepositoryIds` có id không thuộc Scope hiện tại của hội thoại. Một thông báo duy nhất cho mọi trường hợp (id của hội thoại khác, của người khác, không tồn tại), không tiết lộ id có tồn tại hay không. Hãy tải lại Scope |
+| `NO_REPOSITORY_IN_SCOPE` | 409 | (`multi`) Không có repository nào hỏi được: Scope rỗng (không lưu gì), hoặc mọi repository trong Scope chưa `ready` (lượt hỏi vẫn được lưu, xem lịch sử). Gợi ý thêm một repository đã sẵn sàng |
+| `ALL_SOURCES_UNAVAILABLE` | 503 | (`multi`) Không nguồn nào trong Scope truy vấn được. Body không có chi tiết từng nguồn: tải lại lịch sử để xem `sources` của lượt đó |
 | `INVALID_REPO`, `REPO_TOO_LARGE` | 422 | URL không hỗ trợ hoặc repository quá lớn |
 | `INVALID_REQUEST` | 422 | RAG từ chối request không hợp lệ (validation). Thông báo chung "Yêu cầu không hợp lệ" |
+| `INVALID_REQUEST` | 400 | (`multi`) `focusRepositoryIds` có id trùng hoặc nhiều hơn `CONVERSATION_SCOPE_MAX` phần tử; chi tiết ở `errors.FocusRepositoryIds`. Các lỗi validate khác của body không có `code` |
 | `LLM_ERROR` | 502 | Hệ thống AI lỗi tạm thời, cho thử lại |
 | `RAG_UNAVAILABLE` | 502 | Không kết nối được hệ thống AI |
 | `TIMEOUT` | 504 | Hệ thống AI trả lời quá hạn, cho thử lại |
@@ -269,7 +273,7 @@ Cả hai: hội thoại của người khác và hội thoại không tồn tạ
 
 ### Conversation Scope (D40, đang làm)
 
-Mỗi hội thoại có một **Scope**: tập repository mà hội thoại được phép tìm trong đó (tối đa `CONVERSATION_SCOPE_MAX`, mặc định 5). Bước này mới có phần **quản lý Scope**; **luồng hỏi chưa đổi** (câu hỏi vẫn được trả lời từ repository active của project, xem "Repository đang hoạt động"). Focus (ưu tiên repository cho từng câu hỏi) và snapshot lịch sử ở bước tiếp theo. Mọi response ở đây **không bao giờ có `indexId`/`index_id`**.
+Mỗi hội thoại có một **Scope**: tập repository mà hội thoại được phép tìm trong đó (tối đa `CONVERSATION_SCOPE_MAX`, mặc định 5). Phần này là **quản lý Scope**. Khi `RAG_QUERY_API=multi`, câu hỏi được trả lời từ chính Scope này (xem "Hỏi nhiều repository"); ở `single` (mặc định) câu hỏi vẫn được trả lời từ repository active của project (xem "Repository đang hoạt động"). Mọi response ở đây **không bao giờ có `indexId`/`index_id`**.
 
 **Tạo hội thoại với repository đầu tiên:** `POST /api/projects/{id}/conversations`
 
@@ -306,7 +310,89 @@ Response vẫn là `{ id, projectId, title, createdAt }`, không đổi dạng. 
 - Repository không nằm trong Scope (hoặc không tồn tại) thì **404**. Là thành viên cuối cùng thì **409 `SCOPE_CANNOT_BE_EMPTY`** và không bỏ.
 - Chỉ bỏ khỏi Scope: repository, tin nhắn và citation cũ không bị ảnh hưởng.
 
-**Chung:** hội thoại của người khác và hội thoại không tồn tại cho cùng một **404** (kiểm tra trước mọi validate, nên body sai trên hội thoại của người khác vẫn là 404); chưa đăng nhập thì 401. Xoá một repository (`DELETE /api/repositories/{id}`) thì nó tự biến khỏi mọi Scope, còn tin nhắn và citation cũ giữ nguyên; Scope có thể thành rỗng (khi hỏi bằng luồng mới sẽ là 409 `NO_REPOSITORY_IN_SCOPE`, chưa có ở bước này). Hội thoại tạo trước bản này được tạo sẵn Scope gồm repository active của project (nếu có), nếu không thì Scope rỗng.
+**Chung:** hội thoại của người khác và hội thoại không tồn tại cho cùng một **404** (kiểm tra trước mọi validate, nên body sai trên hội thoại của người khác vẫn là 404); chưa đăng nhập thì 401. Xoá một repository (`DELETE /api/repositories/{id}`) thì nó tự biến khỏi mọi Scope, còn tin nhắn và citation cũ giữ nguyên; Scope có thể thành rỗng (khi `RAG_QUERY_API=multi`, hỏi sẽ là 409 `NO_REPOSITORY_IN_SCOPE`). Hội thoại tạo trước bản này được tạo sẵn Scope gồm repository active của project (nếu có), nếu không thì Scope rỗng.
+
+### Hỏi nhiều repository (D40)
+
+Chỉ có khi `RAG_QUERY_API=multi`. Ở `single` (mặc định): `focusRepositoryIds` bị bỏ qua (không validate), câu hỏi dùng repository active như cũ và mọi trường D40 bên dưới là `null`.
+
+**Gửi câu hỏi:** `POST /api/conversations/{id}/messages`
+
+```json
+{ "question": "total_after_discount được tính ở đâu?", "topK": 8, "focusRepositoryIds": ["<repositoryId trong Scope>"] }
+```
+
+- Câu hỏi được tìm trong **toàn bộ Scope hiện tại** của hội thoại. `focusRepositoryIds` là **ưu tiên mềm**: RAG tìm các repository đó trước, và nếu chưa đủ bằng chứng thì tìm tiếp phần còn lại của Scope (`fallbackTriggered`). Bỏ trống, `null` hay `[]` đều là "cả Scope"; `[]` được lưu đúng như vậy.
+- Mỗi id phải thuộc Scope hiện tại, không trùng, và tối đa `CONVERSATION_SCOPE_MAX` id. Sai thì **400** (`FOCUS_NOT_IN_SCOPE` hoặc `INVALID_REQUEST`), kiểm tra **trước** khi gọi RAG và không lưu gì.
+- Backend không nhận `indexId` hay danh sách Scope từ browser (trường lạ trong body bị bỏ qua); Scope và `index_id` luôn lấy từ database.
+- Thứ tự kiểm tra: body (400) → hội thoại là của bạn (404) → Focus thuộc Scope (400 `FOCUS_NOT_IN_SCOPE`) → Scope không rỗng (409 `NO_REPOSITORY_IN_SCOPE`, không lưu) → gọi RAG.
+- Repository trong Scope mà chưa `ready` (đang index lại, thất bại, ...) **không được gửi cho RAG** và hiện trong `sources` là `unavailable` / `repository_not_ready`. Nếu không còn repository nào gửi được thì lượt hỏi vẫn được lưu rồi trả 409 `NO_REPOSITORY_IN_SCOPE`. Nếu Focus chỉ gồm repository không gửi được thì backend bỏ Focus, RAG tìm cả Scope và tin nhắn có `fallbackTriggered: true`, `fallbackReason: "focused_sources_unavailable"`.
+- Không tự thử lại. Nút "thử lại" do người dùng bấm.
+
+**Response** vẫn là `{ userMessage, assistantMessage }`. Các trường **mới và nullable** của tin nhắn (cũng có trong `GET .../messages`); tin nhắn cũ và tin nhắn `single` có tất cả là `null`:
+
+| Trường | Ở đâu | Ý nghĩa |
+| --- | --- | --- |
+| `focusRepositoryIds` | user và assistant | Focus người dùng chọn đúng như đã gửi (`[]` = cả Scope). Assistant lấy từ snapshot |
+| `executionStatus` | assistant | `completed` hoặc `partial`; `null` khi lượt bị lỗi |
+| `answerStatus` | assistant | `answered` hoặc `no_evidence`; `null` khi lượt bị lỗi |
+| `fallbackTriggered`, `fallbackReason` | assistant | RAG (hoặc backend) đã tìm ngoài Focus; lý do `focused_evidence_insufficient` hoặc `focused_sources_unavailable`. `null` khi lỗi |
+| `scopeSnapshot[]` | assistant | Scope lúc hỏi: `repositoryId`, `displayName`, `commitSha` (kể cả repository sau đó đã bị bỏ hoặc xoá) |
+| `sources[]` | assistant | Theo thứ tự Scope: `repositoryId`, `displayName`, `commitSha`, `focused` (người dùng chọn), `usedAsFallback` (chỉ được tìm vì ngoài Focus), `outcome`, `reason`, `evidenceCount`, `latencyMs` |
+| `citations[].displayName` | assistant | `owner/repo` của citation. `repositoryId` và `commitSha` của citation là của chính repository đó |
+
+`sources[].outcome` / `reason`: `searched_with_evidence`, `searched_no_evidence`, `not_searched` (+ `focus_evidence_sufficient`), `failed` (+ `timeout`, `retrieval_error`, `retrieval_capacity`), `unavailable` (+ `index_not_found`, `index_not_ready`, `storage_error`, hoặc do backend: `repository_not_ready`, `repository_deleted`). Riêng lượt bị lỗi giữa chừng (504, 502, ...) thì không biết gì về từng nguồn nên mỗi nguồn là `outcome: "unknown"`, `reason: "request_failed"`, `evidenceCount: null`. Nên hiển thị chuỗi lạ như cũ thay vì coi là lỗi (RAG có thể thêm giá trị mới). Không có trường nào chứa `indexId`.
+
+Ví dụ thật (rút gọn id và commit; `fake:fallback`, Focus là `orders-api`):
+
+```json
+{
+  "userMessage": {
+    "id": "01a2…", "role": "user", "content": "Where is total_after_discount computed?",
+    "focusRepositoryIds": ["01a225bf-dc05-…"], "sources": null, "executionStatus": null
+  },
+  "assistantMessage": {
+    "id": "01a2…", "role": "assistant", "content": "… [1] … [2].", "latencyMs": 120, "errorCode": null,
+    "executionStatus": "completed", "answerStatus": "answered",
+    "fallbackTriggered": true, "fallbackReason": "focused_evidence_insufficient",
+    "scopeSnapshot": [
+      { "repositoryId": "01a225bf-dc05-…", "displayName": "acme/orders-api",    "commitSha": "0123456789ab…" },
+      { "repositoryId": "01a225bf-dc43-…", "displayName": "acme/orders-client", "commitSha": "0123456789ab…" }
+    ],
+    "focusRepositoryIds": ["01a225bf-dc05-…"],
+    "sources": [
+      { "repositoryId": "01a225bf-dc05-…", "displayName": "acme/orders-api", "commitSha": "0123456789ab…",
+        "focused": true, "usedAsFallback": false, "outcome": "searched_with_evidence", "reason": null, "evidenceCount": 1, "latencyMs": 12 },
+      { "repositoryId": "01a225bf-dc43-…", "displayName": "acme/orders-client", "commitSha": "0123456789ab…",
+        "focused": false, "usedAsFallback": true, "outcome": "searched_with_evidence", "reason": null, "evidenceCount": 1, "latencyMs": 12 }
+    ],
+    "citations": [
+      { "refId": 1, "repositoryId": "01a225bf-dc05-…", "displayName": "acme/orders-api", "commitSha": "0123456789ab…",
+        "filePath": "src/Program.cs", "symbol": "Main", "symbolKind": "function", "startLine": 1, "endLine": 3, "snippet": "…", "score": 0.92 },
+      { "refId": 2, "repositoryId": "01a225bf-dc43-…", "displayName": "acme/orders-client", "commitSha": "0123456789ab…",
+        "filePath": "src/Program.cs", "symbol": "Main", "symbolKind": "function", "startLine": 1, "endLine": 3, "snippet": "…", "score": 0.92 }
+    ]
+  }
+}
+```
+
+**Lượt bị lỗi vẫn nằm trong lịch sử.** Khi Scope không rỗng, mọi lượt đã thực sự diễn ra đều được lưu (tin nhắn user và tin nhắn assistant có `content: ""`, `errorCode` và `sources`): 409 `NO_REPOSITORY_IN_SCOPE` (mọi repository chưa `ready`), 503 `ALL_SOURCES_UNAVAILABLE`, 502 (`LLM_ERROR`, `RAG_UNAVAILABLE`), 504 `TIMEOUT`. Scope rỗng thì 409 và không lưu gì. Sau một 503, hãy tải lại `GET .../messages` để hiển thị trạng thái từng nguồn; body của 503 cố ý không có chi tiết đó. Lỗi cấu hình hoặc request sai từ phía backend tới RAG (RAG trả 401 hoặc 422) không được lưu, vì đó là lỗi hệ thống chứ không phải một lượt hỏi.
+
+**Lịch sử bất biến (H2).** Mỗi tin nhắn assistant giữ nguyên Scope, Focus, `sources` và citation như lúc trả lời. Bỏ repository khỏi Scope, xoá repository hay thêm repository mới **không làm đổi** các tin nhắn cũ. Mở file của citation thuộc repository đã xoá thì trả 404 (và `FILE_NOT_FOUND` nếu file không còn trong bản đã index): khi đó hiển thị `snippet` đã lưu kèm nhãn "phiên bản cũ". Mở file bằng `repositoryId` của **chính citation** (`GET /api/repositories/{repositoryId}/files`), không dùng repository active.
+
+**Badge trạng thái (Contract v2 §5.2).** Chỉ dựa vào mã HTTP và hai trường `executionStatus`/`answerStatus` của tin nhắn, không dựa vào outcome từng nguồn:
+
+| Badge | Điều kiện | Hiển thị |
+| --- | --- | --- |
+| Answered | 200, `executionStatus=completed`, `answerStatus=answered` | Câu trả lời và citation |
+| No Evidence | 200, `completed`, `answerStatus=no_evidence` | Các nguồn đã tìm nhưng không đủ bằng chứng (không phải lỗi) |
+| Partial | 200, `executionStatus=partial`, bất kể `answerStatus` | Có câu trả lời thì hiện; `no_evidence` thì giải thích và liệt kê nguồn `failed`/`unavailable` |
+| Failed | 502 / 504 (RAG lỗi nội bộ cũng ra 502 `RAG_UNAVAILABLE`), hoặc tin nhắn trong lịch sử có `errorCode` và không có kết quả | Nút thử lại do người dùng bấm, không tự thử lại |
+| Unavailable | 503 `ALL_SOURCES_UNAVAILABLE` | Báo không nguồn nào dùng được; ở kết quả `partial` chỉ đánh dấu `Unavailable` trên dòng nguồn bị ảnh hưởng, không đổi badge của cả tin nhắn |
+
+Một nguồn tìm xong mà không có bằng chứng là `searched_no_evidence`, không phải Failed hay Unavailable. Nguồn không cần tìm vì Focus đã đủ là `not_searched`.
+
+**Thử cục bộ:** `RAG_MODE=fake` + `RAG_QUERY_API=multi`; đặt `fake:fallback`, `fake:partial`, `fake:no_evidence` hoặc `fake:unavailable` trong câu hỏi để thấy từng trường hợp (bảng trong "D40: nhiều repository trong một hội thoại").
 
 ### Hiển thị câu trả lời
 
