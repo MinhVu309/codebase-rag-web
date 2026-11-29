@@ -51,11 +51,15 @@ public class RecordingRagClient : IRagClient
     public RagException? QueryMultiError { get; set; }
     public Func<RagMultiAnswer>? OnQueryMulti { get; set; }
 
+    /// <summary>Like <see cref="OnQueryMulti"/> but sees the request (scope, focus), so an answer can name the repositories that were sent.</summary>
+    public Func<IReadOnlyList<RagMultiScopeItem>, IReadOnlyList<string>?, RagMultiAnswer>? OnQueryMultiFor { get; set; }
+
     public Task<RagMultiAnswer> QueryMultiAsync(string question, IReadOnlyList<RagMultiScopeItem> scope,
         IReadOnlyList<string>? focusRepositoryIds, int topK, RagQueryOptions? options = null, CancellationToken ct = default)
     {
         MultiQueries.Add((question, scope, focusRepositoryIds, topK));
         if (QueryMultiError is not null) throw QueryMultiError;
+        if (OnQueryMultiFor is not null) return Task.FromResult(OnQueryMultiFor(scope, focusRepositoryIds));
         if (OnQueryMulti is not null) return Task.FromResult(OnQueryMulti());
         var first = scope[0];
         return Task.FromResult(new RagMultiAnswer("completed", "answered", "Canned multi answer [1].",
