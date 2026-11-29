@@ -452,7 +452,8 @@ public class MultiQueryContractTests
     [Theory]
     [InlineData("repository_id")]
     [InlineData("index_id")]
-    public async Task A_Citation_Without_Provenance_Is_An_Invalid_Response(string field)
+    [InlineData("file_path")]
+    public async Task A_Citation_Without_Provenance_Or_File_Path_Is_An_Invalid_Response(string field)
     {
         var handler = Ok(With(n => n["citations"]![0]!.AsObject().Remove(field)));
 
@@ -467,6 +468,16 @@ public class MultiQueryContractTests
     public async Task An_Outcome_Without_Its_Key_Fields_Is_An_Invalid_Response(string field)
     {
         var handler = Ok(With(n => n["repository_outcomes"]![0]!.AsObject().Remove(field)));
+
+        var ex = await Assert.ThrowsAsync<RagException>(() => CreateClient(handler).QueryMultiAsync(Question, Scope, null, 8));
+
+        Assert.Equal(RagFailureKind.InvalidResponse, ex.Kind);
+    }
+
+    [Fact]
+    public async Task A_Citation_With_A_Blank_File_Path_Is_An_Invalid_Response()
+    {
+        var handler = Ok(With(n => n["citations"]![0]!["file_path"] = "  "));
 
         var ex = await Assert.ThrowsAsync<RagException>(() => CreateClient(handler).QueryMultiAsync(Question, Scope, null, 8));
 

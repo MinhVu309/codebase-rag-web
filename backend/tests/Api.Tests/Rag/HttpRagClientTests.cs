@@ -104,6 +104,28 @@ public class HttpRagClientTests
     }
 
     [Fact]
+    public async Task Request_Logs_Never_Contain_The_Index_Id()
+    {
+        const string secretIndex = "idx_SECRET_a1b2c3";
+        var handler = new StubHandler()
+            .Respond(HttpStatusCode.OK, """{"index_id":"idx_SECRET_a1b2c3","status":"ready"}""")
+            .Respond(HttpStatusCode.OK, """{"path":"src/a.cs","start":1,"end":1,"content":"x","language":"csharp"}""")
+            .Respond(HttpStatusCode.NoContent, "");
+        var client = CreateClient(handler);
+
+        await client.GetIndexAsync(secretIndex);
+        await client.GetFileAsync(secretIndex, "src/a.cs", 1, 1);
+        await client.DeleteIndexAsync(secretIndex);
+
+        // The request still goes to the real path; only the log line is redacted.
+        Assert.Equal("/v1/indexes/" + secretIndex, handler.Requests[0].Uri.AbsolutePath);
+        Assert.DoesNotContain(_logs.Entries, e => e.Contains(secretIndex));
+        Assert.Contains(_logs.Entries, e => e.Contains("RAG GET v1/indexes/{id} -> 200"));
+        Assert.Contains(_logs.Entries, e => e.Contains("RAG GET v1/indexes/{id}/files -> 200"));
+        Assert.Contains(_logs.Entries, e => e.Contains("RAG DELETE v1/indexes/{id} -> 204"));
+    }
+
+    [Fact]
     public async Task GetIndex_Failed_Status_Exposes_Error_Code()
     {
         var json = """{"index_id":"i","status":"failed","error":{"code":"REPO_TOO_LARGE","message":"too big"}}""";

@@ -175,7 +175,7 @@ public class HttpRagClient(
         TimeSpan timeout, bool sendKey, CancellationToken ct)
     {
         var requestId = CurrentRequestId();
-        var logPath = relativeUrl.Split('?')[0];
+        var logPath = RedactIndexId(relativeUrl.Split('?')[0]);
         var sw = Stopwatch.StartNew();
 
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -212,6 +212,18 @@ public class HttpRagClient(
                 method.Method, logPath, ex.GetType().Name, requestId);
             throw new RagException(RagFailureKind.Unavailable, RagErrorCodes.Unavailable);
         }
+    }
+
+    /// <summary>
+    /// <c>v1/indexes/idx_abc/files</c> -> <c>v1/indexes/{id}/files</c>: the index id is RAG-internal (D10/D11) and the path is
+    /// logged at Information, so the id is never written. The query string is already cut off by the caller.
+    /// </summary>
+    internal static string RedactIndexId(string path)
+    {
+        const string prefix = "v1/indexes/";
+        if (!path.StartsWith(prefix, StringComparison.Ordinal)) return path;
+        var slash = path.IndexOf('/', prefix.Length);
+        return slash < 0 ? prefix + "{id}" : prefix + "{id}" + path[slash..];
     }
 
     private string CurrentRequestId() =>
@@ -334,7 +346,9 @@ public class HttpRagClient(
     {
         if (string.IsNullOrWhiteSpace(c.RepositoryId) || string.IsNullOrWhiteSpace(c.IndexId))
             throw Invalid("citation without repository_id or index_id");
-        return new RagMultiCitation(c.RefId, c.RepositoryId, c.IndexId, c.CommitSha, c.FilePath ?? "", c.Symbol,
+        if (string.IsNullOrWhiteSpace(c.FilePath))
+            throw Invalid("citation without file_path");
+        return new RagMultiCitation(c.RefId, c.RepositoryId, c.IndexId, c.CommitSha, c.FilePath, c.Symbol,
             c.SymbolKind, c.StartLine, c.EndLine, c.Snippet ?? "", c.Score);
     }
 
