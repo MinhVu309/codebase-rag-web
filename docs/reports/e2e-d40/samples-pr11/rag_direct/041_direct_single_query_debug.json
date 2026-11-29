@@ -1,0 +1,194 @@
+{
+  "step": "direct_single_query_debug",
+  "request": {
+    "method": "POST",
+    "path": "/v1/query",
+    "body": {
+      "index_id": "idx_c9438bc0ea74",
+      "question": "Backend có những router nào và mỗi router phụ trách việc gì?",
+      "top_k": 8,
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": true
+    }
+  },
+  "status": 200,
+  "elapsedMs": 8,
+  "response": {
+    "answer": "Câu trả lời mô phỏng (stub LLM), dựa trên các đoạn: [1] [2] [3] [4] [5] [6] [7] [8]",
+    "citations": [
+      {
+        "ref_id": 1,
+        "file_path": "backend/app/seed.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 57,
+        "snippet": "\"\"\"\nSeed data mẫu cho NhatKi.\nChạy: cd backend && python -m app.seed\n\"\"\"\nimport uuid\nfrom datetime import datetime, timedelta, timezone\n\nfrom .database import SessionLocal\nfrom .models.user import User\nfrom .models.category import Category\nfrom .models.entry import Entry\nfrom .models.entry_tag import EntryTag\nfrom .models.analysis_result import AnalysisResult\nfrom .services.auth_service import get_password_hash\nfrom .constants import EMOTION_MAPPING, AI_SUMMARY_TEMPLATES, AI_TAGS_BY_EMOTION\n\n\nSAMPLE_ENTRIES = [\n    {\n        \"title\": \"Ngày làm việc hiệu quả\",\n        \"content\": \"Hôm nay tôi hoàn thành được rất nhiều việc. Cảm thấy vui vẻ và tràn đầy năng lượng sau một ngày dài.\",\n        \"emotion\": \"Enjoyment\",\n        \"tags\": [\"Công việc\"],\n    },\n    {\n        \"title\": \"Nhớ nhà\",\n        \"content\": \"Nhìn ảnh gia đình mà thấy buồn quá. Lâu rồi chưa về thăm bố mẹ.\",\n        \"emotion\": \"Sadness\",\n        \"tags\": [\"Gia đình\"],\n    },\n    {\n        \"title\": \"Bực bội vì traffic\",\n        \"content\": \"Kẹt xe 2 tiếng đồng hồ, về tới nhà mà vẫn còn tức. Thành phố này đông quá.\",\n        \"emotion\": \"Anger\",\n        \"tags\": [\"Bản thân\"],\n    },\n    {\n        \"title\": \"Lo lắng về deadline\",\n        \"content\": \"Tuần tới nộp báo cáo mà còn nhiều việc chưa xong. Cảm thấy khá lo lắng.\",\n        \"emotion\": \"Fear\",\n        \"tags\": [\"Công việc\"],\n    },\n    {\n        \"title\": \"Buổi sáng bình yên\",\n        \"content\": \"Dậy sớm, uống cà phê, nghe nhạc. Không có gì đặc biệt nhưng cảm thấy ổn.\",\n        \"emotion\": \"Other\",\n        \"tags\": [\"Bản thân\"],\n    },\n]\n\nCATEGORIES = [\n    {\"name\": \"Công việc\",  \"icon\": \"bag\",     \"color_theme\": \"#4A90D9\"},\n    {\"name\": \"Bản thân\",   \"icon\": \"heart\",   \"color_theme\": \"#E57373\"},\n    {\"name\": \"Gia đình\",   \"icon\": \"leaf\",    \"color_theme\": \"#81C784\"},\n]\n\n\n",
+        "score": 0.01639344262295082
+      },
+      {
+        "ref_id": 2,
+        "file_path": "Module/api/main.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 31,
+        "snippet": "import sys\nimport os\n\n# Đảm bảo import được src/ và inference.py từ thư mục Module-1/\nsys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\nfrom api.routes import analyze, assess\nfrom api.services.module1 import get_predictor\nfrom api.services.module2 import get_predictor as get_m2_predictor\n\napp = FastAPI(\n    title=\"NhatKi AI Service\",\n    description=\"Module-1: Emotion & Hate Speech Detection | Module-2: Mental Health Assessment\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:8000\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\napp.include_router(analyze.router)\napp.include_router(assess.router)\n\n\n",
+        "score": 0.01639344262295082
+      },
+      {
+        "ref_id": 3,
+        "file_path": "backend/app/main.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 40,
+        "snippet": "import os\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.staticfiles import StaticFiles\n\nfrom .config import settings\nfrom .database import engine, Base\nfrom .routers import auth, entries, categories, trends, users, admin\n\n# Tạo bảng tự động (dùng cho dev)\n# Khi Alembic ổn định thì bỏ dòng này\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(\n    title=\"NhatKi API\",\n    description=\"Backend cho ứng dụng nhật ký\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:3001\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Static files cho uploads\nos.makedirs(os.path.join(settings.upload_dir, \"avatars\"), exist_ok=True)\napp.mount(\"/uploads\", StaticFiles(directory=settings.upload_dir), name=\"uploads\")\n\napp.include_router(auth.router)\napp.include_router(entries.router)\napp.include_router(categories.router)\napp.include_router(trends.router)\napp.include_router(users.router)\napp.include_router(admin.router)\n\n\n",
+        "score": 0.016129032258064516
+      },
+      {
+        "ref_id": 4,
+        "file_path": "backend/app/constants.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 78,
+        "snippet": "EMOTION_MAPPING = {\n    # ── Legacy VSMEC labels (PascalCase) — giữ cho backward compat ────────────\n    \"Enjoyment\": {\"vi\": \"HẠNH PHÚC\", \"vi_casual\": \"Vui vẻ\",    \"color\": \"green\",  \"mood_score\": 1.0},\n    \"Other\":     {\"vi\": \"BÌNH YÊN\",  \"vi_casual\": \"Bình yên\",  \"color\": \"gray\",   \"mood_score\": 0.6},\n    \"Surprise\":  {\"vi\": \"NGẠC NHIÊN\",\"vi_casual\": \"Hào hứng\",  \"color\": \"purple\", \"mood_score\": 0.7},\n    \"Sadness\":   {\"vi\": \"ÁP LỰC\",   \"vi_casual\": \"Trầm tư\",   \"color\": \"blue\",   \"mood_score\": 0.3},\n    \"Fear\":      {\"vi\": \"LO LẮNG\",  \"vi_casual\": \"Lo âu\",     \"color\": \"orange\", \"mood_score\": 0.25},\n    \"Anger\":     {\"vi\": \"TỨC GIẬN\", \"vi_casual\": \"Mệt mỏi\",   \"color\": \"red\",    \"mood_score\": 0.2},\n    \"Disgust\":   {\"vi\": \"CHÁN NẢN\", \"vi_casual\": \"Chán nản\",  \"color\": \"brown\",  \"mood_score\": 0.15},\n    # ── 28 ViGoEmotions labels (lowercase) ────────────────────────────────────\n    # Tích cực\n    \"amusement\":   {\"vi\": \"VUI VẺ\",     \"vi_casual\": \"Vui vẻ\",     \"color\": \"green\",  \"mood_score\": 0.95},\n    \"excitement\":  {\"vi\": \"HỨNG KHỞI\",  \"vi_casual\": \"Hứng khởi\",  \"color\": \"green\",  \"mood_score\": 0.9},\n    \"joy\":         {\"vi\": \"HẠNH PHÚC\",  \"vi_casual\": \"Vui vẻ\",     \"color\": \"green\",  \"mood_score\": 1.0},\n    \"love\":        {\"vi\": \"YÊU THƯƠNG\", \"vi_casual\": \"Yêu thương\",  \"color\": \"green\",  \"mood_score\": 1.0},\n    \"desire\":      {\"vi\": \"MONG MUỐN\",  \"vi_casual\": \"Khao khát\",   \"color\": \"green\",  \"mood_score\": 0.75},\n    \"optimism\":    {\"vi\": \"LẠC QUAN\",   \"vi_casual\": \"Lạc quan\",    \"color\": \"green\",  \"mood_score\": 0.9},\n    \"caring\":      {\"vi\": \"QUAN TÂM\",   \"vi_casual\": \"Quan tâm\",    \"color\": \"green\",  \"mood_score\": 0.85},\n    \"pride\":       {\"vi\": \"TỰ HÀO\",     \"vi_casual\": \"Tự hào\",      \"color\": \"green\",  \"mood_score\": 0.85},\n    \"admiration\":  {\"vi\": \"NGƯỠNG MỘ\",  \"vi_casual\": \"Ngưỡng mộ\",   \"color\": \"green\",  \"mood_score\": 0.8},\n    \"gratitude\":   {\"vi\": \"BIẾT ƠN\",    \"vi_casual\": \"Biết ơn\",     \"color\": \"green\",  \"mood_score\": 0.9},\n    \"relief\":      {\"vi\": \"NHẸ NHÕM\",   \"vi_casual\": \"Nhẹ nhõm\",    \"color\": \"green\",  \"mood_score\": 0.8},\n    \"approval\":    {\"vi\": \"ĐỒNG TÌNH\",  \"vi_casual\": \"Đồng tình\",   \"color\": \"green\",  \"mood_score\": 0.75},\n    # Trung tính / bất ngờ\n    \"realization\": {\"vi\": \"NHẬN THỨC\",  \"vi_casual\": \"Nhận ra\",     \"color\": \"purple\", \"mood_score\": 0.6},\n    \"surprise\":    {\"vi\": \"NGẠC NHIÊN\", \"vi_casual\": \"Ngạc nhiên\",  \"color\": \"purple\", \"mood_score\": 0.65},\n    \"curiosity\":   {\"vi\": \"TÒ MÒ\",      \"vi_casual\": \"Tò mò\",       \"color\": \"purple\", \"mood_score\": 0.65},\n    \"confusion\":   {\"vi\": \"BỐI RỐI\",    \"vi_casual\": \"Bối rối\",     \"color\": \"gray\",   \"mood_score\": 0.45},\n    \"neutral\":     {\"vi\": \"BÌNH YÊN\",   \"vi_casual\": \"Bình yên\",    \"color\": \"gray\",   \"mood_score\": 0.6},\n    # Lo lắng / sợ hãi\n    \"fear\":        {\"vi\": \"SỢ HÃI\",     \"vi_casual\": \"Lo âu\",       \"color\": \"orange\", \"mood_score\": 0.25},\n    \"nervousness\": {\"vi\": \"HỒI HỘP\",    \"vi_casual\": \"Hồi hộp\",     \"color\": \"orange\", \"mood_score\": 0.35},\n    # Buồn bã\n    \"remorse\":        {\"vi\": \"HỐI HẬN\",    \"vi_casual\": \"Hối hận\",     \"color\": \"blue\",   \"mood_score\": 0.2},\n    \"embarrassment\":  {\"vi\": \"XẤU HỔ\",     \"vi_casual\": \"Xấu hổ\",      \"color\": \"blue\",   \"mood_score\": 0.25},\n    \"disappointment\": {\"vi\": \"THẤT VỌNG\",  \"vi_casual\": \"Thất vọng\",   \"color\": \"blue\",   \"mood_score\": 0.2},\n    \"sadness\":        {\"vi\": \"BUỒN BÃ\",    \"vi_casual\": \"Buồn bã\",     \"color\": \"blue\",   \"mood_score\": 0.3},\n    \"grief\":          {\"vi\": \"ĐAU KHỔ\",    \"vi_casual\": \"Đau khổ\",     \"color\": \"blue\",   \"mood_score\": 0.1},\n    # Tiêu cực khác\n    \"disgust\":      {\"vi\": \"CHÁN NẢN\",  \"vi_casual\": \"Chán nản\",    \"color\": \"brown\",  \"mood_score\": 0.15},\n    \"disapproval\":  {\"vi\": \"PHẢN ĐỐI\",  \"vi_casual\": \"Không đồng ý\",\"color\": \"brown\",  \"mood_score\": 0.2},\n    \"anger\":        {\"vi\": \"TỨC GIẬN\",  \"vi_casual\": \"Tức giận\",    \"color\": \"red\",    \"mood_score\": 0.2},\n    \"annoyance\":    {\"vi\": \"KHÓ CHỊU\",  \"vi_casual\": \"Khó chịu\",    \"color\": \"red\",    \"mood_score\": 0.25},\n}\n\nAI_SUMMARY_TEMPLATES = {\n    (\"Enjoyment\", \"Clean\"):    \"Tâm trạng tích cực, vui vẻ và tràn đầy năng lượng.\",\n    (\"Enjoyment\", \"Offensive\"):\"Tâm trạng vui nhưng có những suy nghĩ cần chú ý.\",\n    (\"Enjoyment\", \"Hate\"):     \"Tâm trạng vui nhưng có những suy nghĩ tiêu cực cần xem xét.\",\n    (\"Sadness\", \"Clean\"):      \"Tâm trạng có chút buồn bã, cần thời gian nghỉ ngơi.\",\n    (\"Sadness\", \"Offensive\"):  \"Tâm trạng tiêu cực, có dấu hiệu cần chú ý.\",\n    (\"Sadness\", \"Hate\"):       \"Tâm trạng tiêu cực rõ rệt, nên tìm người trò chuyện.\",\n    (\"Anger\", \"Clean\"):        \"Cảm xúc có phần căng thẳng, cần tìm cách giải tỏa.\",\n    (\"Anger\", \"Offensive\"):    \"Tâm trạng căng thẳng với những suy nghĩ tiêu cực.\",\n    (\"Anger\", \"Hate\"):         \"Cảm xúc rất tiêu cực, hãy tìm sự hỗ trợ từ người thân.\",\n    (\"Fear\", \"Clean\"):         \"Có những lo lắng nhất định, nên chia sẻ cùng ai đó.\",\n    (\"Fear\", \"Offensive\"):     \"Lo lắng kèm suy nghĩ tiêu cực, cần được quan tâm.\",\n    (\"Fear\", \"Hate\"):          \"Lo lắng và căng thẳng cao, nên tìm hỗ trợ chuyên nghiệp.\",\n    (\"Disgust\", \"Clean\"):      \"Tâm trạng không thoải mái, có thể cần thay đổi góc nhìn.\",\n    (\"Disgust\", \"Offensive\"):  \"Tâm trạng tiêu cực, có dấu hiệu cần chú ý.\",\n    (\"Disgust\", \"Hate\"):       \"Tâm trạng rất tiêu cực, nên tìm sự hỗ trợ.\",\n    (\"Surprise\", \"Clean\"):     \"Có sự bất ngờ hoặc thay đổi trong ngày hôm nay.\",\n    (\"Surprise\", \"Offensive\"): \"Bất ngờ kèm theo những cảm xúc phức tạp.\",\n    (\"Surprise\", \"Hate\"):      \"Bất ngờ với những phản ứng tiêu cực mạnh.\",\n    (\"Other\", \"Clean\"):        \"Tâm trạng ổn định, một ngày bình thường.\",\n    (\"Other\", \"Offensive\"):    \"Tâm trạng trung tính nhưng có vài suy nghĩ cần chú ý.\",\n    (\"Other\", \"Hate\"):         \"Có những suy nghĩ tiêu cực cần được xem xét lại.\",\n}\n\nAI_TAGS_BY_EMOTION = {\n    \"Enjoyment\": [\"#TÍCH_CỰC\", \"#HẠNH_PHÚC\"],\n    \"Sadness\":   [\"#BUỒN_BÃ\", \"#CẦN_CHĂM_SÓC\"],\n    \"Anger\":     [\"#CĂNG_THẲNG\", \"#CẦN_GIẢI_TOẢ\"],\n    \"Fear\":      [\"#LO_LẮNG\", \"#CẦN_HỖ_TRỢ\"],\n    \"Disgust\":   [\"#KHÓ_CHỊU\", \"#KHÔNG_THOẢI_MÁI\"],\n    \"Surprise\":  [\"#BẤT_NGỜ\", \"#THAY_ĐỔI\"],\n    \"Other\":     [\"#BÌNH_THƯỜNG\", \"#ỔN_ĐỊNH\"],\n}\n",
+        "score": 0.016129032258064516
+      },
+      {
+        "ref_id": 5,
+        "file_path": "Module/src/preprocess.py",
+        "symbol": "TextCleaner",
+        "symbol_kind": "class",
+        "start_line": 5,
+        "end_line": 33,
+        "snippet": "class TextCleaner:\n    def __init__(self, dict_path):\n        df_dict = pd.read_excel(dict_path)\n        \n        # CHỈ nạp những từ có Phân loại là 'Viết tắt' vào từ điển replace\n        # Những từ 'Viết lóng' sẽ KHÔNG bị replace để giữ sắc thái cho PhoBERT\n        self.teencode_dict = {\n            str(k).lower().strip(): str(v).lower().strip() \n            for k, v, t in zip(df_dict['Teencode - GenZ'], df_dict['Ý nghĩa'], df_dict['Phân loại']) \n            if pd.notna(k) and str(t).strip() == 'Viết tắt'\n        }\n\n    def clean(self, text):\n        if not text or pd.isna(text): return \"\"\n        \n        text = text.lower().strip()\n\n        # TUYỆT ĐỐI KHÔNG nạp 'Viết lóng' vào đây để tránh mất 'vl', 'cuteee'\n        sorted_keys = sorted(self.teencode_dict.keys(), key=len, reverse=True)\n        for teencode in sorted_keys:\n            pattern = r'\\b' + re.escape(teencode) + r'\\b'\n            text = re.sub(pattern, self.teencode_dict[teencode], text)\n\n        # BƯỚC 3: GIỮ LẠI DẤU CÂU BIỂU CẢM\n        # Thay vì xóa hết, chỉ xóa các ký tự rác, giữ lại .,!? và các icon : ) =\n        # Regex này an toàn hơn cho các icon :)))\n        text = re.sub(r'[^\\w\\s.,!?::)(/=+]', ' ', text)\n        \n        return \" \".join(text.split())\n",
+        "score": 0.015873015873015872
+      },
+      {
+        "ref_id": 6,
+        "file_path": "Module/api/routes/assess.py",
+        "symbol": "assess_mental_health",
+        "symbol_kind": "function",
+        "start_line": 27,
+        "end_line": 38,
+        "snippet": "@router.post(\"/assess\", response_model=AssessResponse)\nasync def assess_mental_health(body: AssessRequest):\n    \"\"\"\n    API 2: Nhận text đã qua filter Module-1, chạy Module-2 dự đoán sức khỏe tâm thần.\n    Endpoint này không nên gọi trực tiếp từ web — chỉ dùng nội bộ hoặc từ /api/analyze.\n    \"\"\"\n    result = await assess(\n        text=body.text,\n        emotions=body.emotions,\n        hate_speech=body.hate_speech,\n    )\n    return AssessResponse(**result)\n",
+        "score": 0.015873015873015872
+      },
+      {
+        "ref_id": 7,
+        "file_path": "backend/seed_demo.py",
+        "symbol": "main",
+        "symbol_kind": "function",
+        "start_line": 110,
+        "end_line": 169,
+        "snippet": "                hate_label=\"Clean\",     hate_score=0.04,\n                conditions=[\n                    {\"label\": \"Rối loạn lo âu\", \"confidence\": 0.58},\n                ],\n                mood_label_vi=\"Sợ hãi\",\n                ai_summary=\"Người dùng biểu hiện lo âu lan tỏa, khó kiểm soát.\")\n\n        # --- WATCH: Rối loạn lưỡng cực (2 lần trong 14 ngày, intensity 0.52) ---\n        for day in [9, 11]:\n            e = _entry(db, uid, day,\n                f\"Ngày -{day}: Tâm trạng thất thường\",\n                \"Sáng nay tràn đầy năng lượng, ý tưởng tuôn ra không ngừng, muốn làm hết mọi thứ. \"\n                \"Chiều tối đột ngột sụp xuống, cáu kỉnh vô cớ với mọi người xung quanh.\")\n            _analysis(db, e.id,\n                emotion_label=\"Anger\",  emotion_score=0.58,\n                hate_label=\"Clean\",     hate_score=0.06,\n                conditions=[\n                    {\"label\": \"Rối loạn lưỡng cực\", \"confidence\": 0.52},\n                ],\n                mood_label_vi=\"Tức giận\",\n                ai_summary=\"Người dùng thay đổi tâm trạng đột ngột giữa hưng phấn và ức chế.\")\n\n        # --- WATCH: ADHD (3 lần trong 30 ngày, intensity 0.45) ---\n        for day in [20, 25, 28]:\n            e = _entry(db, uid, day,\n                f\"Ngày -{day}: Không tập trung được\",\n                \"Ngồi làm việc nhưng đầu óc cứ lang thang. Bắt đầu việc này chưa xong lại nhảy sang \"\n                \"việc khác. Dễ nổi cáu khi bị ngắt quãng. Quên mất mình định làm gì.\")\n            _analysis(db, e.id,\n                emotion_label=\"Anger\",  emotion_score=0.50,\n                hate_label=\"Clean\",     hate_score=0.04,\n                conditions=[\n                    {\"label\": \"ADHD\", \"confidence\": 0.45},\n                ],\n                mood_label_vi=\"Tức giận\",\n                ai_summary=\"Người dùng gặp khó khăn tập trung, dễ phân tâm và bốc đồng.\")\n\n        # --- URGENT: Cảnh báo khủng hoảng (crisis override) ---\n        e = _entry(db, uid, 0.1,\n            \"Không muốn tiếp tục nữa\",\n            \"Tôi không thể chịu đựng thêm được nữa. Mọi thứ đều vô nghĩa và tôi rất mệt. \"\n            \"Tôi không muốn tồn tại ở đây nữa. Không ai hiểu tôi cả.\")\n        _analysis(db, e.id,\n            emotion_label=\"Anger\",  emotion_score=0.82,\n            hate_label=\"Hate\",      hate_score=0.88,\n            conditions=[\n                {\"label\": \"Rối loạn trầm cảm\", \"confidence\": 0.75},\n            ],\n            mood_label_vi=\"Tức giận\",\n            ai_summary=\"CẢNH BÁO: Người dùng biểu hiện suy nghĩ tiêu cực nghiêm trọng.\")\n\n        db.flush()\n\n        # ── 3. Chạy aggregation ────────────────────────────────────────────\n        aggregate_user_conditions(db, uid)\n\n        print(\"\\n✓ Seed hoàn tất!\")\n        print(f\"  Email   : {EMAIL}\")\n        print(f\"  Password: {PASSWORD}\")\n        print(\"\\nWarning tiers được tạo:\")\n",
+        "score": 0.015625
+      },
+      {
+        "ref_id": 8,
+        "file_path": "backend/app/routers/auth.py",
+        "symbol": "get_me",
+        "symbol_kind": "function",
+        "start_line": 83,
+        "end_line": 85,
+        "snippet": "@router.get(\"/me\", response_model=UserResponse)\ndef get_me(current_user: User = Depends(get_current_user)):\n    return current_user\n",
+        "score": 0.015625
+      }
+    ],
+    "usage": {
+      "input_tokens": 3782,
+      "output_tokens": 20
+    },
+    "latency_ms": 6,
+    "debug": {
+      "mode": "hybrid",
+      "retrieved": [
+        {
+          "chunk_id": "175c2e1f051bd5e31e4a61613a206a68a55151a13734842029215a529409b9b4",
+          "file_path": "backend/app/seed.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 57,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "37e11807f2f39f2b2098a0dda07c844ca5739e7a48d1895fa2158374d90f64ad",
+          "file_path": "Module/api/main.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 31,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "1a5c9c2a8ccc7115ec03dd4bec554006fcbd8bb79aaac604ff37f5fe79b1cc25",
+          "file_path": "backend/app/main.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 40,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "3214f178820d34be304bcaaaceca0bdc0361b057e8a66a98757efce996f29359",
+          "file_path": "backend/app/constants.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 78,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "05d7631db731116249865123fe9f14fc1a67c9cef35e6f5202300799e0ed018d",
+          "file_path": "Module/src/preprocess.py",
+          "symbol": "TextCleaner",
+          "symbol_kind": "class",
+          "start_line": 5,
+          "end_line": 33,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "ce590b21b807db3c99211b991f7c70d64a2160b1c156125d663e27e88fbdb584",
+          "file_path": "Module/api/routes/assess.py",
+          "symbol": "assess_mental_health",
+          "symbol_kind": "function",
+          "start_line": 27,
+          "end_line": 38,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "3ef9ed437b8fda184a172ee1f921d462449c74d9f3db28d51b04438d0a8c0dd3",
+          "file_path": "backend/seed_demo.py",
+          "symbol": "main",
+          "symbol_kind": "function",
+          "start_line": 110,
+          "end_line": 169,
+          "score": 0.015625,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "903dffb4aeee2db7d355ddec71fb16af11b9324f5f909e58546755e440ab6be0",
+          "file_path": "backend/app/routers/auth.py",
+          "symbol": "get_me",
+          "symbol_kind": "function",
+          "start_line": 83,
+          "end_line": 85,
+          "score": 0.015625,
+          "used_in_context": true
+        }
+      ]
+    }
+  }
+}

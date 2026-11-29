@@ -1,0 +1,153 @@
+{
+  "step": "pr11_single_ask2",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a226b9-a785-75c1-bea5-0e42747aa4af/messages",
+    "body": {
+      "question": "Đăng ký và đăng nhập hoạt động thế nào, JWT được tạo và kiểm tra ở đâu?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 21,
+  "response": {
+    "userMessage": {
+      "id": "01a226b9-a88a-7c46-82c2-f667329f47e0",
+      "conversationId": "01a226b9-a785-75c1-bea5-0e42747aa4af",
+      "role": "user",
+      "content": "Đăng ký và đăng nhập hoạt động thế nào, JWT được tạo và kiểm tra ở đâu?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:51.2313322+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a226b9-a88a-712c-b873-bc8e32b5c39f",
+      "conversationId": "01a226b9-a785-75c1-bea5-0e42747aa4af",
+      "role": "assistant",
+      "content": "Câu trả lời mô phỏng (stub LLM), dựa trên các đoạn: [1] [2] [3] [4] [5] [6] [7] [8]",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/seed_demo.py",
+          "symbol": "main",
+          "symbolKind": "function",
+          "startLine": 110,
+          "endLine": 169,
+          "snippet": "                hate_label=\"Clean\",     hate_score=0.04,\n                conditions=[\n                    {\"label\": \"Rối loạn lo âu\", \"confidence\": 0.58},\n                ],\n                mood_label_vi=\"Sợ hãi\",\n                ai_summary=\"Người dùng biểu hiện lo âu lan tỏa, khó kiểm soát.\")\n\n        # --- WATCH: Rối loạn lưỡng cực (2 lần trong 14 ngày, intensity 0.52) ---\n        for day in [9, 11]:\n            e = _entry(db, uid, day,\n                f\"Ngày -{day}: Tâm trạng thất thường\",\n                \"Sáng nay tràn đầy năng lượng, ý tưởng tuôn ra không ngừng, muốn làm hết mọi thứ. \"\n                \"Chiều tối đột ngột sụp xuống, cáu kỉnh vô cớ với mọi người xung quanh.\")\n            _analysis(db, e.id,\n                emotion_label=\"Anger\",  emotion_score=0.58,\n                hate_label=\"Clean\",     hate_score=0.06,\n                conditions=[\n                    {\"label\": \"Rối loạn lưỡng cực\", \"confidence\": 0.52},\n                ],\n                mood_label_vi=\"Tức giận\",\n                ai_summary=\"Người dùng thay đổi tâm trạng đột ngột giữa hưng phấn và ức chế.\")\n\n        # --- WATCH: ADHD (3 lần trong 30 ngày, intensity 0.45) ---\n        for day in [20, 25, 28]:\n            e = _entry(db, uid, day,\n                f\"Ngày -{day}: Không tập trung được\",\n                \"Ngồi làm việc nhưng đầu óc cứ lang thang. Bắt đầu việc này chưa xong lại nhảy sang \"\n                \"việc khác. Dễ nổi cáu khi bị ngắt quãng. Quên mất mình định làm gì.\")\n            _analysis(db, e.id,\n                emotion_label=\"Anger\",  emotion_score=0.50,\n                hate_label=\"Clean\",     hate_score=0.04,\n                conditions=[\n                    {\"label\": \"ADHD\", \"confidence\": 0.45},\n                ],\n                mood_label_vi=\"Tức giận\",\n                ai_summary=\"Người dùng gặp khó khăn tập trung, dễ phân tâm và bốc đồng.\")\n\n        # --- URGENT: Cảnh báo khủng hoảng (crisis override) ---\n        e = _entry(db, uid, 0.1,\n            \"Không muốn tiếp tục nữa\",\n            \"Tôi không thể chịu đựng thêm được nữa. Mọi thứ đều vô nghĩa và tôi rất mệt. \"\n            \"Tôi không muốn tồn tại ở đây nữa. Không ai hiểu tôi cả.\")\n        _analysis(db, e.id,\n            emotion_label=\"Anger\",  emotion_score=0.82,\n            hate_label=\"Hate\",      hate_score=0.88,\n            conditions=[\n                {\"label\": \"Rối loạn trầm cảm\", \"confidence\": 0.75},\n            ],\n            mood_label_vi=\"Tức giận\",\n            ai_summary=\"CẢNH BÁO: Người dùng biểu hiện suy nghĩ tiêu cực nghiêm trọng.\")\n\n        db.flush()\n\n        # ── 3. Chạy aggregation ────────────────────────────────────────────\n        aggregate_user_conditions(db, uid)\n\n        print(\"\\n✓ Seed hoàn tất!\")\n        print(f\"  Email   : {EMAIL}\")\n        print(f\"  Password: {PASSWORD}\")\n        print(\"\\nWarning tiers được tạo:\")\n",
+          "score": 0.03278688524590164,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/seed.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 57,
+          "snippet": "\"\"\"\nSeed data mẫu cho NhatKi.\nChạy: cd backend && python -m app.seed\n\"\"\"\nimport uuid\nfrom datetime import datetime, timedelta, timezone\n\nfrom .database import SessionLocal\nfrom .models.user import User\nfrom .models.category import Category\nfrom .models.entry import Entry\nfrom .models.entry_tag import EntryTag\nfrom .models.analysis_result import AnalysisResult\nfrom .services.auth_service import get_password_hash\nfrom .constants import EMOTION_MAPPING, AI_SUMMARY_TEMPLATES, AI_TAGS_BY_EMOTION\n\n\nSAMPLE_ENTRIES = [\n    {\n        \"title\": \"Ngày làm việc hiệu quả\",\n        \"content\": \"Hôm nay tôi hoàn thành được rất nhiều việc. Cảm thấy vui vẻ và tràn đầy năng lượng sau một ngày dài.\",\n        \"emotion\": \"Enjoyment\",\n        \"tags\": [\"Công việc\"],\n    },\n    {\n        \"title\": \"Nhớ nhà\",\n        \"content\": \"Nhìn ảnh gia đình mà thấy buồn quá. Lâu rồi chưa về thăm bố mẹ.\",\n        \"emotion\": \"Sadness\",\n        \"tags\": [\"Gia đình\"],\n    },\n    {\n        \"title\": \"Bực bội vì traffic\",\n        \"content\": \"Kẹt xe 2 tiếng đồng hồ, về tới nhà mà vẫn còn tức. Thành phố này đông quá.\",\n        \"emotion\": \"Anger\",\n        \"tags\": [\"Bản thân\"],\n    },\n    {\n        \"title\": \"Lo lắng về deadline\",\n        \"content\": \"Tuần tới nộp báo cáo mà còn nhiều việc chưa xong. Cảm thấy khá lo lắng.\",\n        \"emotion\": \"Fear\",\n        \"tags\": [\"Công việc\"],\n    },\n    {\n        \"title\": \"Buổi sáng bình yên\",\n        \"content\": \"Dậy sớm, uống cà phê, nghe nhạc. Không có gì đặc biệt nhưng cảm thấy ổn.\",\n        \"emotion\": \"Other\",\n        \"tags\": [\"Bản thân\"],\n    },\n]\n\nCATEGORIES = [\n    {\"name\": \"Công việc\",  \"icon\": \"bag\",     \"color_theme\": \"#4A90D9\"},\n    {\"name\": \"Bản thân\",   \"icon\": \"heart\",   \"color_theme\": \"#E57373\"},\n    {\"name\": \"Gia đình\",   \"icon\": \"leaf\",    \"color_theme\": \"#81C784\"},\n]\n\n\n",
+          "score": 0.03149801587301587,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 3,
+          "filePath": "Module/src/preprocess.py",
+          "symbol": "TextCleaner",
+          "symbolKind": "class",
+          "startLine": 5,
+          "endLine": 33,
+          "snippet": "class TextCleaner:\n    def __init__(self, dict_path):\n        df_dict = pd.read_excel(dict_path)\n        \n        # CHỈ nạp những từ có Phân loại là 'Viết tắt' vào từ điển replace\n        # Những từ 'Viết lóng' sẽ KHÔNG bị replace để giữ sắc thái cho PhoBERT\n        self.teencode_dict = {\n            str(k).lower().strip(): str(v).lower().strip() \n            for k, v, t in zip(df_dict['Teencode - GenZ'], df_dict['Ý nghĩa'], df_dict['Phân loại']) \n            if pd.notna(k) and str(t).strip() == 'Viết tắt'\n        }\n\n    def clean(self, text):\n        if not text or pd.isna(text): return \"\"\n        \n        text = text.lower().strip()\n\n        # TUYỆT ĐỐI KHÔNG nạp 'Viết lóng' vào đây để tránh mất 'vl', 'cuteee'\n        sorted_keys = sorted(self.teencode_dict.keys(), key=len, reverse=True)\n        for teencode in sorted_keys:\n            pattern = r'\\b' + re.escape(teencode) + r'\\b'\n            text = re.sub(pattern, self.teencode_dict[teencode], text)\n\n        # BƯỚC 3: GIỮ LẠI DẤU CÂU BIỂU CẢM\n        # Thay vì xóa hết, chỉ xóa các ký tự rác, giữ lại .,!? và các icon : ) =\n        # Regex này an toàn hơn cho các icon :)))\n        text = re.sub(r'[^\\w\\s.,!?::)(/=+]', ' ', text)\n        \n        return \" \".join(text.split())\n",
+          "score": 0.030798389007344232,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 4,
+          "filePath": "Module/api/services/module2.py",
+          "symbol": "assess",
+          "symbolKind": "function",
+          "startLine": 74,
+          "endLine": 87,
+          "snippet": "async def assess(text: str, emotions: list[str], hate_speech: str) -> dict:\n    \"\"\"\n    Chạy Module-2 dự đoán tình trạng sức khỏe tâm thần.\n    - emotions: danh sách nhãn cảm xúc có confidence > 0.3 từ Module-1.\n    - hate_speech: nhãn hate speech top-1 từ Module-1.\n    - Text được augment với nhãn Module-1 trước khi đưa vào model.\n    - Severity được tính rule-based từ nhãn Module-1 + confidence Module-2.\n    Trả về dict { condition, confidence, severity, conditions }.\n    \"\"\"\n    augmented = _build_augmented_text(text, emotions, hate_speech)\n    loop = asyncio.get_event_loop()\n    result = await loop.run_in_executor(None, lambda: get_predictor().predict(augmented, top_k=5))\n    result[\"severity\"] = _compute_severity(emotions, hate_speech, result[\"confidence\"])\n    return result\n",
+          "score": 0.029631255487269532,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 5,
+          "filePath": "backend/app/main.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 40,
+          "snippet": "import os\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.staticfiles import StaticFiles\n\nfrom .config import settings\nfrom .database import engine, Base\nfrom .routers import auth, entries, categories, trends, users, admin\n\n# Tạo bảng tự động (dùng cho dev)\n# Khi Alembic ổn định thì bỏ dòng này\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(\n    title=\"NhatKi API\",\n    description=\"Backend cho ứng dụng nhật ký\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:3001\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Static files cho uploads\nos.makedirs(os.path.join(settings.upload_dir, \"avatars\"), exist_ok=True)\napp.mount(\"/uploads\", StaticFiles(directory=settings.upload_dir), name=\"uploads\")\n\napp.include_router(auth.router)\napp.include_router(entries.router)\napp.include_router(categories.router)\napp.include_router(trends.router)\napp.include_router(users.router)\napp.include_router(admin.router)\n\n\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 6,
+          "filePath": "backend/seed_demo.py",
+          "symbol": "main",
+          "symbolKind": "function",
+          "startLine": 60,
+          "endLine": 119,
+          "snippet": "def main():\n    db = SessionLocal()\n    try:\n        # ── 1. Tạo / tìm user ──────────────────────────────────────────────\n        user = db.query(User).filter(User.email == EMAIL).first()\n        if not user:\n            user = User(\n                email=EMAIL,\n                username=USERNAME,\n                hashed_password=get_password_hash(PASSWORD),\n                display_name=\"Demo NhatKi\",\n                is_active=True,\n            )\n            db.add(user)\n            db.flush()\n            print(f\"[+] Tạo user: {EMAIL}\")\n        else:\n            print(f\"[~] User đã tồn tại: {EMAIL}\")\n\n        uid = user.id\n\n        # ── 2. Entries ─────────────────────────────────────────────────────\n\n        # --- URGENT: Rối loạn trầm cảm (7 ngày liên tiếp, intensity 0.70) ---\n        # --- ALERT : PTSD (7 lần trong 14 ngày, intensity 0.63)            ---\n        # --- WATCH : Mất ngủ (7 lần trong 7 ngày, intensity 0.40)          ---\n        for day in range(1, 8):\n            e = _entry(db, uid, day,\n                f\"Ngày {day}: Cảm giác không muốn làm gì\",\n                \"Hôm nay lại cảm thấy rất nặng nề. Không có động lực, chỉ muốn nằm im. \"\n                \"Đêm qua mãi không ngủ được, cứ nằm nhìn trần nhà. Mọi thứ đều vô nghĩa.\")\n            _analysis(db, e.id,\n                emotion_label=\"Sadness\", emotion_score=0.72,\n                hate_label=\"Clean\",     hate_score=0.05,\n                conditions=[\n                    {\"label\": \"Rối loạn trầm cảm\", \"confidence\": 0.70},\n                    {\"label\": \"PTSD\",               \"confidence\": 0.63},\n                    {\"label\": \"Mất ngủ\",             \"confidence\": 0.40},\n                ],\n                mood_label_vi=\"Buồn bã\",\n                ai_summary=\"Người dùng biểu hiện trạng thái trầm buồn kéo dài, mất ngủ.\")\n\n        # --- ALERT: Rối loạn lo âu (5 lần trong 21 ngày, intensity 0.58) ---\n        for day in [8, 10, 12, 14, 16]:\n            e = _entry(db, uid, day,\n                f\"Ngày -{day}: Lo lắng không rõ nguyên nhân\",\n                \"Tim đập nhanh, tay chân bứt rứt suốt từ sáng. Cứ lo sợ điều gì đó tệ sẽ xảy ra \"\n                \"dù không có lý do cụ thể. Khó thở, không tập trung được vào công việc.\")\n            _analysis(db, e.id,\n                emotion_label=\"Fear\",   emotion_score=0.62,\n                hate_label=\"Clean\",     hate_score=0.04,\n                conditions=[\n                    {\"label\": \"Rối loạn lo âu\", \"confidence\": 0.58},\n                ],\n                mood_label_vi=\"Sợ hãi\",\n                ai_summary=\"Người dùng biểu hiện lo âu lan tỏa, khó kiểm soát.\")\n\n        # --- WATCH: Rối loạn lưỡng cực (2 lần trong 14 ngày, intensity 0.52) ---\n        for day in [9, 11]:\n            e = _entry(db, uid, day,\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 7,
+          "filePath": "Module/api/main.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 31,
+          "snippet": "import sys\nimport os\n\n# Đảm bảo import được src/ và inference.py từ thư mục Module-1/\nsys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\nfrom api.routes import analyze, assess\nfrom api.services.module1 import get_predictor\nfrom api.services.module2 import get_predictor as get_m2_predictor\n\napp = FastAPI(\n    title=\"NhatKi AI Service\",\n    description=\"Module-1: Emotion & Hate Speech Detection | Module-2: Mental Health Assessment\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:8000\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\napp.include_router(analyze.router)\napp.include_router(assess.router)\n\n\n",
+          "score": 0.015625,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 8,
+          "filePath": "backend/app/schemas/user.py",
+          "symbol": "UserCreate",
+          "symbolKind": "class",
+          "startLine": 6,
+          "endLine": 26,
+          "snippet": "class UserCreate(BaseModel):\n    email: EmailStr\n    username: str\n    password: str\n    display_name: Optional[str] = None\n\n    @field_validator(\"password\")\n    @classmethod\n    def password_strength(cls, v: str) -> str:\n        if len(v) < 8:\n            raise ValueError(\"Mật khẩu phải có ít nhất 8 ký tự\")\n        return v\n\n    @field_validator(\"username\")\n    @classmethod\n    def username_valid(cls, v: str) -> str:\n        if len(v) < 3:\n            raise ValueError(\"Username phải có ít nhất 3 ký tự\")\n        if not v.replace(\"_\", \"\").replace(\"-\", \"\").isalnum():\n            raise ValueError(\"Username chỉ được chứa chữ, số, _ và -\")\n        return v\n",
+          "score": 0.015384615384615385,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        }
+      ],
+      "latencyMs": 7,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:51.2423807+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    }
+  }
+}

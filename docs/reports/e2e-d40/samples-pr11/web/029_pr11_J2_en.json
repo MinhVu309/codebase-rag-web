@@ -1,0 +1,132 @@
+{
+  "step": "pr11_J2_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a226b9-99fd-790e-837b-8feb00a16124/messages",
+    "body": {
+      "question": "How does the create_access_token function create a token?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 13,
+  "response": {
+    "userMessage": {
+      "id": "01a226b9-9a3a-7921-aca4-f3163b4aa875",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "user",
+      "content": "How does the create_access_token function create a token?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.5697249+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a226b9-9a3a-790f-9fd7-123a69159b2b",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "assistant",
+      "content": "Câu trả lời mô phỏng (stub LLM), dựa trên các đoạn: [1] [2] [3] [4] [5]",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "create_access_token",
+          "symbolKind": "function",
+          "startLine": 21,
+          "endLine": 26,
+          "snippet": "def create_access_token(user_id: int, expires_delta: Optional[timedelta] = None) -> str:\n    expire = datetime.now(timezone.utc) + (\n        expires_delta or timedelta(minutes=settings.access_token_expire_minutes)\n    )\n    payload = {\"sub\": str(user_id), \"exp\": expire}\n    return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/schemas/user.py",
+          "symbol": "Token",
+          "symbolKind": "class",
+          "startLine": 41,
+          "endLine": 43,
+          "snippet": "class Token(BaseModel):\n    access_token: str\n    token_type: str = \"bearer\"\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "login",
+          "symbolKind": "function",
+          "startLine": 70,
+          "endLine": 80,
+          "snippet": "@router.post(\"/login\", response_model=Token)\ndef login(credentials: UserLogin, db: Session = Depends(get_db)):\n    user = authenticate_user(db, credentials.email, credentials.password)\n    if not user:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Email hoặc mật khẩu không đúng\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    access_token = create_access_token(user.id)\n    return Token(access_token=access_token)\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 21,
+          "snippet": "from fastapi import APIRouter, Depends, HTTPException, status\nfrom fastapi.security import OAuth2PasswordBearer\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..schemas.user import UserCreate, UserLogin, UserResponse, Token\nfrom ..services.auth_service import (\n    get_password_hash,\n    authenticate_user,\n    create_access_token,\n    get_user_by_email,\n    get_user_by_username,\n    get_user_by_id,\n    decode_token,\n)\n\nrouter = APIRouter(prefix=\"/api/auth\", tags=[\"Auth\"])\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"/api/auth/login\")\n\n\n",
+          "score": 0.015625,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 5,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "decode_token",
+          "symbolKind": "function",
+          "startLine": 29,
+          "endLine": 37,
+          "snippet": "def decode_token(token: str) -> Optional[TokenData]:\n    try:\n        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])\n        user_id = payload.get(\"sub\")\n        if user_id is None:\n            return None\n        return TokenData(user_id=int(user_id))\n    except JWTError:\n        return None\n",
+          "score": 0.015384615384615385,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 7,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.5786694+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 5,
+          "latencyMs": 6
+        }
+      ]
+    }
+  }
+}

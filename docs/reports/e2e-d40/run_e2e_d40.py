@@ -34,6 +34,8 @@ RAG_DIR = pathlib.Path(os.environ.get("RAG_DIR", WEB_ROOT.parent / "codebase-rag
 RAG_LOG = os.environ.get("RAG_LOG", "/tmp/e2e-d40-uvicorn.log")
 FIXTURE_API = "https://github.com/MinhVu309/d40-orders-api"
 FIXTURE_CLIENT = "https://github.com/MinhVu309/d40-orders-client"
+SJS_URL = "https://github.com/MinhVu309/Smart-Journaling-System"
+SJS_NAME = "MinhVu309/Smart-Journaling-System"
 API_NAME, CLIENT_NAME = "MinhVu309/d40-orders-api", "MinhVu309/d40-orders-client"
 FILE_REPO = {"api/main.py": API_NAME, "client/orders.py": CLIENT_NAME}
 
@@ -109,7 +111,7 @@ def rag_up():
 
 
 def rag_stop():
-    sh("pkill -f 'uvicorn api.main:app'")
+    sh("lsof -ti tcp:8000 -sTCP:LISTEN | xargs kill")
     for _ in range(20):
         if not rag_up():
             return
@@ -118,8 +120,9 @@ def rag_stop():
 
 def rag_start():
     py = RAG_DIR / ".venv" / "bin" / "python"
-    subprocess.Popen([str(py), "-m", "uvicorn", "api.main:app", "--host", "127.0.0.1", "--port", "8000"],
-                     cwd=RAG_DIR, stdout=open(RAG_LOG, "a"), stderr=subprocess.STDOUT, start_new_session=True)
+    launcher = os.environ.get("RAG_LAUNCHER")  # ví dụ run_rag_with_stub_llm.py khi OpenRouter hết hạn mức ngày
+    cmd = [str(py), launcher] if launcher else [str(py), "-m", "uvicorn", "api.main:app", "--host", "127.0.0.1", "--port", "8000"]
+    subprocess.Popen(cmd, cwd=RAG_DIR, env=dict(os.environ, RAG_DIR=str(RAG_DIR)), stdout=open(RAG_LOG, "a"), stderr=subprocess.STDOUT, start_new_session=True)
     for _ in range(60):
         if rag_up():
             return
@@ -574,11 +577,196 @@ def stage_leak_scan():
          f"{n} file, {len(idx)} index id thật được tìm; vi phạm: {hits or 'không'}")
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Chạy lại sau PR #11 của RAG (relevance gate 0.45, fallback theo độ liên quan). Dùng: --mode pr11
+# ---------------------------------------------------------------------------------------------------------------
+Q_ONLY_B_EN = "How does the Python client get total_after_discount from the API?"
+Q_ONLY_A_EN = "Which fields does the OrderResponse model in the API define and what does load_order do?"
+Q_NONE_EN = "Where is the VAT calculation function?"
+Q_B5_VI = "Client Python dùng thư viện HTTP nào và xử lý lỗi HTTP ra sao?"
+Q_B5_EN = "Which HTTP library does the Python client use and how does it handle HTTP errors?"
+Q_BOTH_EN = "How does total_after_discount travel from the API to the client? What does get_order do in each repo?"
+
+# Đáp án đúng của Smart-Journaling-System (commit fda682b), ghi trước khi hỏi: (đường dẫn hoặc tiền tố thư mục, dòng đầu, dòng cuối)
+SJS_QUESTIONS = [
+    ("J1 routers", "Backend có những router nào và mỗi router phụ trách việc gì?",
+     "Which routers does the backend have and what is each router responsible for?",
+     [("backend/app/main.py", 33, 38), ("backend/app/routers/", 1, 9999)]),
+    ("J2 create_access_token", "Hàm create_access_token tạo token như thế nào?",
+     "How does the create_access_token function create a token?",
+     [("backend/app/services/auth_service.py", 21, 26)]),
+    ("J3 analyze flow", "Khi gọi POST /api/entries/{id}/analyze thì backend xử lý những bước nào?",
+     "What steps does the backend take when POST /api/entries/{id}/analyze is called?",
+     [("backend/app/routers/entries.py", 87, 96), ("backend/app/services/ai_service.py", 30, 114)]),
+    ("J4 confirmed", "Khi nào một tình trạng sức khỏe tâm thần của người dùng được đánh dấu confirmed?",
+     "When is a user's mental health condition marked as confirmed?",
+     [("backend/app/services/condition_service.py", 54, 460)]),
+    ("J5 triggered_emotions", "Danh sách triggered_emotions được tính như thế nào và những nhãn cảm xúc nào bị loại?",
+     "How is the triggered_emotions list computed and which emotion labels are excluded?",
+     [("Module/api/services/module1.py", 21, 55)]),
+    ("J6 admin toggle", "Admin vô hiệu hóa một người dùng như thế nào, có chặn tự vô hiệu hóa chính mình không?",
+     "How does an admin deactivate a user, and is self-deactivation prevented?",
+     [("backend/app/services/admin_service.py", 93, 115), ("backend/app/routers/admin.py", 41, 47)]),
+]
+pr11_rows = []
+
+
+def src_map(d):
+    return {x["repo"]: x for x in d["sources"]}
+
+
+def pr11_row(cid, lang, status, d, ok, note):
+    src = src_map(d)
+    pr11_rows.append({
+        "case": cid, "lang": lang, "http": status, "verdict": "Pass" if ok else "Fail", "note": note,
+        "answerStatus": d["answerStatus"], "fallbackTriggered": d["fallbackTriggered"], "fallbackReason": d["fallbackReason"],
+        "sources": {k.split("/")[-1]: [v["outcome"], v["reason"], v["evidence"]] for k, v in src.items()},
+        "cited": [f'{c["repo"].split("/")[-1]}:{c["file"]}:{c["start"]}-{c["end"]}' for c in d["citations"]],
+        "latencyMs": d["latencyMs"]})
+    case(f"{cid}/{lang}", f"{cid} ({lang})", note, ok,
+         f"fallback={d['fallbackTriggered']} answer={d['answerStatus']} " +
+         " ".join(f"{k.split('/')[-1]}={v['outcome']}({v['evidence']})" for k, v in src.items()) +
+         f" cited={sorted({c['repo'].split('/')[-1] for c in d['citations']})}")
+
+
+def run_fixture_case(conv, cid, question_vi, question_en, focus, expect, note, top_k=None):
+    for lang, q in (("vi", question_vi), ("en", question_en)):
+        s, r, ms = ask(f"pr11_{cid}_{lang}", conv, q, focus=focus, top_k=top_k)
+        d = digest(r)
+        if s not in (200, 201):
+            d = digest(None)
+            pr11_row(cid, lang, s, d, False, f"{note}; HTTP {s} {(r or {}).get('code')}")
+            continue
+        src, cited = src_map(d), {c["repo"] for c in d["citations"]}
+        pr11_row(cid, lang, s, d, bool(expect(d, src, cited)), note)
+
+
+def stage_pr11_fixture():
+    conv, a, b = state["conv1"], state["A"], state["B"]
+    A, B = API_NAME, CLIENT_NAME
+    run_fixture_case(conv, "F05", Q_ONLY_B, Q_ONLY_B_EN, [a],
+                     lambda d, s, c: d["fallbackTriggered"] is True and s[B]["outcome"] == "searched_with_evidence" and B in c,
+                     "Focus=A, chỉ B trả lời được: fallback sang B, B có bằng chứng, citation từ B")
+    run_fixture_case(conv, "F05b", Q_B5_VI, Q_B5_EN, [a],
+                     lambda d, s, c: d["fallbackTriggered"] is True and s[B]["outcome"] == "searched_with_evidence" and B in c,
+                     "Focus=A, câu chỉ B trả lời được và KHÔNG chứa token trùng với A (total_after_discount): fallback sang B")
+    run_fixture_case(conv, "F05-topK1", Q_ONLY_B, Q_ONLY_B_EN, [a],
+                     lambda d, s, c: d["fallbackTriggered"] is True and s[B]["outcome"] == "searched_with_evidence" and B in c,
+                     "như F05 với topK=1", top_k=1)
+    run_fixture_case(conv, "R03", Q_ONLY_A, Q_ONLY_A_EN, None,
+                     lambda d, s, c: s[A]["outcome"] == "searched_with_evidence" and s[B]["outcome"] == "searched_no_evidence" and B not in c,
+                     "câu chỉ liên quan A, không Focus: B searched_no_evidence")
+    run_fixture_case(conv, "F02", Q_ONLY_A, Q_ONLY_A_EN, [a],
+                     lambda d, s, c: d["fallbackTriggered"] is False and s[A]["outcome"] == "searched_with_evidence" and A in c,
+                     "Focus=A, A trả lời được: không fallback")
+    run_fixture_case(conv, "VAT", Q_NONE, Q_NONE_EN, None,
+                     lambda d, s, c: all(x["outcome"] == "searched_no_evidence" for x in s.values()) and d["answerStatus"] == "no_evidence",
+                     "ngoài phạm vi: cả hai searched_no_evidence, no_evidence")
+    run_fixture_case(conv, "BOTH", Q_BOTH, Q_BOTH_EN, None,
+                     lambda d, s, c: {A, B} <= c, "cần cả hai repo: citation từ A và B")
+
+
+def overlaps(cite, expected):
+    for path, lo, hi in expected:
+        same = cite["file"].startswith(path) if path.endswith("/") else cite["file"] == path
+        if same and cite["start"] <= hi and cite["end"] >= lo:
+            return True
+    return False
+
+
+def stage_pr11_sjs():
+    p3, sjs = state["p3"], state["SJS"]
+    s, c, _ = web("pr11_sjs_conv_create", "POST", f"/api/projects/{p3}/conversations", {"initialRepositoryId": sjs})
+    state["conv_sjs"] = conv = c["id"]
+    for cid, vi, en, expected in SJS_QUESTIONS:
+        for lang, q in (("vi", vi), ("en", en)):
+            s, r, ms = ask(f"pr11_{cid.split()[0]}_{lang}", conv, q)
+            d = digest(r) if s in (200, 201) else digest(None)
+            good = [c for c in d["citations"] if overlaps(c, expected)]
+            ok = s in (200, 201) and d["answerStatus"] == "answered" and bool(good)
+            note = f"{cid}: " + ("citation đúng" if good else ("không có citation đúng" if s in (200, 201) else f"HTTP {s}"))
+            pr11_row(cid.split()[0], lang, s, d, ok, note)
+
+
+def stage_pr11_single():
+    env_set("RAG_QUERY_API", "single")
+    web_restart()
+    s, c, _ = web("pr11_single_conv_create", "POST", f"/api/projects/{state['p3']}/conversations", {})
+    if s not in (200, 201):
+        case("single", "RAG_QUERY_API=single tạo hội thoại", "201", False, f"HTTP {s} {(c or {}).get('code')}")
+    else:
+        for i, q in enumerate(("Backend có những router nào và mỗi router phụ trách việc gì?",
+                               "Đăng ký và đăng nhập hoạt động thế nào, JWT được tạo và kiểm tra ở đâu?"), 1):
+            s, r, ms = ask(f"pr11_single_ask{i}", c["id"], q)
+            am = (r or {}).get("assistantMessage") or {}
+            d40 = ("executionStatus", "answerStatus", "fallbackTriggered", "fallbackReason", "scopeSnapshot", "focusRepositoryIds", "sources")
+            case(f"single-{i}", "RAG_QUERY_API=single, câu tiếng Việt cũ", "200, trường D40 đều null",
+                 s in (200, 201) and all(am.get(k) is None for k in d40),
+                 f"HTTP {s}, {ms} ms, citations={len(am.get('citations') or [])}, D40 null={all(am.get(k) is None for k in d40)}")
+    # truy xuất của /v1/query (đường đơn) không đổi: ghi top chunk để so với lần thủ công trước PR
+    idx = psql(f"select index_id from repositories where id = '{state['SJS']}'")[0][0]
+    st, js, _ = rag_direct("direct_single_query_debug", "/v1/query",
+                           {"index_id": idx, "question": "Backend có những router nào và mỗi router phụ trách việc gì?", "top_k": 8,
+                            "options": {"mode": "hybrid", "rerank": False}, "debug": True})
+    top = [c["file_path"] for c in ((js or {}).get("debug") or {}).get("retrieved", [])][:5]
+    case("single-retrieval", "/v1/query debug, câu tiếng Việt router", "top chunk như trước PR (Module/api/main.py, backend/app/seed.py, backend/app/main.py...)",
+         "Ghi nhận", f"top5={top}")
+    env_set("RAG_QUERY_API", "multi")
+    web_restart()
+
+
+def main_pr11(args):
+    global OUT
+    OUT = pathlib.Path(args.out)
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    orig = env_file().read_text()
+    t0 = time.time()
+    try:
+        email = f"e2e-{secrets.token_hex(4)}@example.test"
+        pw = secrets.token_urlsafe(16)
+        s, _, _ = web("register", "POST", "/api/auth/register", {"email": email, "password": pw}, record=False)
+        assert s in (200, 201), f"đăng ký thất bại: {s}"
+        s, p1, _ = web("project1_create", "POST", "/api/projects", {"name": "e2e-pr11-fixture"})
+        s, p3, _ = web("project3_create", "POST", "/api/projects", {"name": "e2e-pr11-sjs"})
+        state["p1"], state["p3"] = p1["id"], p3["id"]
+        imp = {}
+        for label, proj, url in (("A", state["p1"], FIXTURE_API), ("B", state["p1"], FIXTURE_CLIENT), ("SJS", state["p3"], SJS_URL)):
+            rid, status, secs = import_repo(proj, url, label)
+            state[label] = rid
+            imp[label] = {"status": status, "seconds": secs}
+        case("S-setup", "import A, B, Smart-Journaling-System", "cả ba ready", all(v["status"] == "ready" for v in imp.values()),
+             ", ".join(f"{k}={v['status']}/{v['seconds']}s" for k, v in imp.items()))
+        if all(v["status"] == "ready" for v in imp.values()):
+            s, c, _ = web("pr11_conv_fixture", "POST", f"/api/projects/{state['p1']}/conversations", {"initialRepositoryId": state["A"]})
+            state["conv1"] = c["id"]
+            web("pr11_conv_fixture_add_B", "POST", f"/api/conversations/{c['id']}/repositories", {"repositoryId": state["B"]})
+            for fn in (stage_pr11_fixture, stage_pr11_sjs, stage_pr11_single):
+                try:
+                    fn()
+                except Exception as e:  # noqa: BLE001
+                    case("ERROR", fn.__name__, "chạy hết", False, f"{type(e).__name__}: {e}")
+            idx = [r[0] for r in psql("select index_id from repositories where index_id is not null")]
+            state["idx_all"] = idx
+            stage_leak_scan()
+    finally:
+        env_file().write_text(orig)
+        (OUT / "pr11_rows.json").write_text(json.dumps(pr11_rows, ensure_ascii=False, indent=2) + "\n")
+        (OUT / "results.json").write_text(json.dumps({"results": results, "seconds": int(time.time() - t0)}, ensure_ascii=False, indent=2) + "\n")
+    p = sum(1 for r in results if r["verdict"] == "Pass")
+    f = sum(1 for r in results if r["verdict"] == "Fail")
+    print(f"\nPass {p}, Fail {f}, khác {len(results) - p - f}; {int(time.time() - t0)} s")
+
+
 def main():
     global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="samples")
+    ap.add_argument("--mode", default="full", choices=["full", "pr11"])
     args = ap.parse_args()
+    if args.mode == "pr11":
+        return main_pr11(args)
     OUT = pathlib.Path(args.out)
     if OUT.exists():
         shutil.rmtree(OUT)
