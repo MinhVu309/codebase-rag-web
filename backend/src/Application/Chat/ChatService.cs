@@ -19,6 +19,7 @@ public partial class ChatService(
     IAppDbContext db,
     IRagClient rag,
     RagQueryOptions queryOptions,
+    ConversationScopeSettings scopeSettings,
     RepositoryService repositories,
     IValidator<CreateConversationRequest> createValidator,
     IValidator<UpdateConversationRequest> renameValidator,
@@ -164,6 +165,10 @@ public partial class ChatService(
         await askValidator.EnsureValidAsync(request, ct);
         var question = request.Question!.Trim();
         var topK = request.TopK ?? ChatRules.DefaultTopK;
+
+        // RAG_QUERY_API=multi: the question goes to POST /v1/query/multi over the conversation's Scope (ChatService.Multi.cs).
+        if (scopeSettings.MultiQuery)
+            return await AskMultiAsync(userId, conversationId, request, question, topK, ct);
 
         var conversation = await FindOwnedConversationAsync(userId, conversationId, ct);
         var repo = await GetReadyRepositoryAsync(conversation.Project, ct);
