@@ -1,0 +1,17 @@
+{
+  "step": "hist_open_deleted_B_citation",
+  "request": {
+    "method": "GET",
+    "path": "/api/repositories/01a22673-be76-7463-9770-e5c26b50306a/files?path=client/orders.py&start=4&end=9",
+    "body": null
+  },
+  "status": 404,
+  "elapsedMs": 8,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Not found",
+    "status": 404,
+    "detail": "Repository not found.",
+    "traceId": "00-5f78289a3037f5ceb713eb74c2a10c4e-0ba4350c0aaac2a8-00"
+  }
+}

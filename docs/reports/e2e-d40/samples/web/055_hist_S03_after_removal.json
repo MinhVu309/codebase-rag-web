@@ -1,0 +1,66 @@
+{
+  "step": "hist_S03_after_removal",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a22673-d6cc-77cc-bf49-84405fec2d0d/messages",
+    "body": {
+      "question": "Client Python lấy total_after_discount từ API như thế nào?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 5100,
+  "response": {
+    "userMessage": {
+      "id": "01a22675-9430-7c54-9e68-3decddb3cae5",
+      "conversationId": "01a22673-d6cc-77cc-bf49-84405fec2d0d",
+      "role": "user",
+      "content": "Client Python lấy total_after_discount từ API như thế nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-11-29T08:39:24.4932305+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a22675-9430-745a-b6d7-70f53e0bedd5",
+      "conversationId": "01a22673-d6cc-77cc-bf49-84405fec2d0d",
+      "role": "assistant",
+      "content": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+      "citations": [],
+      "latencyMs": 5087,
+      "errorCode": null,
+      "createdAt": "2026-11-29T08:39:29.5847958+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a22673-b62b-7eb4-b085-b03e2f71953f",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a22673-b62b-7eb4-b085-b03e2f71953f",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 2
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "step": "citation_r1c_1",
+  "request": {
+    "method": "GET",
+    "path": "/api/repositories/01a22673-b62b-7eb4-b085-b03e2f71953f/files?path=api/main.py&start=13&end=20",
+    "body": null
+  },
+  "status": 200,
+  "elapsedMs": 45,
+  "response": {
+    "path": "api/main.py",
+    "start": 13,
+    "end": 20,
+    "content": "@app.get(\"/api/orders/{order_id}\", response_model=OrderResponse)\ndef get_order(order_id: int) -> OrderResponse:\n    \"\"\"Return an order including its discounted total.\"\"\"\n    order = load_order(order_id)\n    return OrderResponse(\n        order_id=order.id,\n        total_after_discount=order.total_after_discount,\n    )\n",
+    "language": "python",
+    "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+  }
+}

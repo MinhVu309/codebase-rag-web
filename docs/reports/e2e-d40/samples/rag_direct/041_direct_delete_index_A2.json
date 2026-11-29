@@ -1,0 +1,11 @@
+{
+  "step": "direct_delete_index_A2",
+  "request": {
+    "method": "DELETE",
+    "path": "/v1/indexes/idx_c59534ea4900",
+    "body": null
+  },
+  "status": 204,
+  "elapsedMs": 3,
+  "response": null
+}

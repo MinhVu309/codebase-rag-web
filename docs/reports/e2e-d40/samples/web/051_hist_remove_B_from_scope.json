@@ -1,0 +1,11 @@
+{
+  "step": "hist_remove_B_from_scope",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/conversations/01a22673-d6cc-77cc-bf49-84405fec2d0d/repositories/01a22673-be76-7463-9770-e5c26b50306a",
+    "body": null
+  },
+  "status": 204,
+  "elapsedMs": 16,
+  "response": null
+}

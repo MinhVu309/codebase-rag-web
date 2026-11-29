@@ -1,0 +1,44 @@
+[
+  {
+    "turn": "r1c",
+    "webLatencyMs": 5027,
+    "sources": [
+      [
+        "MinhVu309/d40-orders-api",
+        4
+      ],
+      [
+        "MinhVu309/d40-orders-client",
+        4
+      ]
+    ]
+  },
+  {
+    "turn": "r1d",
+    "webLatencyMs": 4127,
+    "sources": [
+      [
+        "MinhVu309/d40-orders-api",
+        3
+      ],
+      [
+        "MinhVu309/d40-orders-client",
+        null
+      ]
+    ]
+  },
+  {
+    "turn": "r1e",
+    "webLatencyMs": 10435,
+    "sources": [
+      [
+        "MinhVu309/d40-orders-api",
+        3
+      ],
+      [
+        "MinhVu309/d40-orders-client",
+        3
+      ]
+    ]
+  }
+]

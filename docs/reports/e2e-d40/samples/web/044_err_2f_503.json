@@ -1,0 +1,20 @@
+{
+  "step": "err_2f_503",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a22675-7e9a-7d4b-b7a9-400b4299aa9e/messages",
+    "body": {
+      "question": "Endpoint /api/orders/{order_id} trả về những trường nào?"
+    }
+  },
+  "status": 503,
+  "elapsedMs": 41,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.6.4",
+    "title": "Không có nguồn nào khả dụng",
+    "status": 503,
+    "detail": "Không repository nào trong phạm vi hội thoại truy vấn được lúc này. Xem trạng thái từng nguồn trong lịch sử hội thoại rồi thử lại sau.",
+    "code": "ALL_SOURCES_UNAVAILABLE",
+    "traceId": "00-f48c37da80ddc04e40ded023518aa613-fb23331edcb1feae-00"
+  }
+}

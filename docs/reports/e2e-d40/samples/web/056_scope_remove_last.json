@@ -1,0 +1,18 @@
+{
+  "step": "scope_remove_last",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/conversations/01a22673-d6cc-77cc-bf49-84405fec2d0d/repositories/01a22673-b62b-7eb4-b085-b03e2f71953f",
+    "body": null
+  },
+  "status": 409,
+  "elapsedMs": 20,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Conflict",
+    "status": 409,
+    "detail": "Hội thoại phải có ít nhất một repository.",
+    "code": "SCOPE_CANNOT_BE_EMPTY",
+    "traceId": "00-7ae6e98fdac6bd88770799441b2d3739-ec2bf51d4f088021-00"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "step": "single_ask",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a22675-a0f9-78e9-a94f-440ed646e23b/messages",
+    "body": {
+      "question": "Endpoint /api/orders/{order_id} trả về những trường nào?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4026,
+  "response": {
+    "userMessage": {
+      "id": "01a22675-b0c8-7caa-8fc3-f9cd362ae623",
+      "conversationId": "01a22675-a0f9-78e9-a94f-440ed646e23b",
+      "role": "user",
+      "content": "Endpoint /api/orders/{order_id} trả về những trường nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-11-29T08:39:32.9882487+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a22675-b0d5-722e-a33a-137f4244c60f",
+      "conversationId": "01a22675-a0f9-78e9-a94f-440ed646e23b",
+      "role": "assistant",
+      "content": "Endpoint `/api/orders/{order_id}` trả về một đối tượng `OrderResponse` gồm hai trường:\n- `order_id` (int)\n- `total_after_discount` (float)  \n\n[1][2]",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "api/main.py",
+          "symbol": "get_order",
+          "symbolKind": "function",
+          "startLine": 13,
+          "endLine": 20,
+          "snippet": "@app.get(\"/api/orders/{order_id}\", response_model=OrderResponse)\ndef get_order(order_id: int) -> OrderResponse:\n    \"\"\"Return an order including its discounted total.\"\"\"\n    order = load_order(order_id)\n    return OrderResponse(\n        order_id=order.id,\n        total_after_discount=order.total_after_discount,\n    )\n",
+          "score": 0.03278688524590164,
+          "repositoryId": "01a22673-b62b-7eb4-b085-b03e2f71953f",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "displayName": null
+        },
+        {
+          "refId": 2,
+          "filePath": "api/main.py",
+          "symbol": "OrderResponse",
+          "symbolKind": "class",
+          "startLine": 5,
+          "endLine": 7,
+          "snippet": "class OrderResponse(BaseModel):\n    order_id: int\n    total_after_discount: float\n",
+          "score": 0.03200204813108039,
+          "repositoryId": "01a22673-b62b-7eb4-b085-b03e2f71953f",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "displayName": null
+        }
+      ],
+      "latencyMs": 3863,
+      "errorCode": null,
+      "createdAt": "2026-11-29T08:39:36.9173368+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "step": "err_2d_timeout",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a22673-d6cc-77cc-bf49-84405fec2d0d/messages",
+    "body": {
+      "question": "Endpoint /api/orders/{order_id} trả về những trường nào?"
+    }
+  },
+  "status": 504,
+  "elapsedMs": 1296,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.6.5",
+    "title": "Hệ thống AI quá hạn",
+    "status": 504,
+    "detail": "Hệ thống AI phản hồi quá hạn. Vui lòng thử lại.",
+    "code": "TIMEOUT",
+    "traceId": "00-693414712dc63e85ed986287fd207362-15189ac1f160b3fc-00"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "step": "err_2e_rag_down",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a22673-d6cc-77cc-bf49-84405fec2d0d/messages",
+    "body": {
+      "question": "Endpoint /api/orders/{order_id} trả về những trường nào?"
+    }
+  },
+  "status": 502,
+  "elapsedMs": 337,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.6.3",
+    "title": "Hệ thống AI không khả dụng",
+    "status": 502,
+    "detail": "Hệ thống AI tạm thời không khả dụng. Vui lòng thử lại sau.",
+    "code": "RAG_UNAVAILABLE",
+    "traceId": "00-eb823735b26b46116a88381c57788b37-21dc40a8c04e3ae5-00"
+  }
+}

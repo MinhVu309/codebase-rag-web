@@ -1,0 +1,28 @@
+{
+  "step": "err_2f_repo_A2",
+  "request": {
+    "method": "GET",
+    "path": "/api/repositories/01a22673-c688-728d-94d5-14df31dbf562",
+    "body": null
+  },
+  "status": 200,
+  "elapsedMs": 19,
+  "response": {
+    "id": "01a22673-c688-728d-94d5-14df31dbf562",
+    "projectId": "01a22673-b5f6-7b8e-911b-5904a943f275",
+    "repoUrl": "https://github.com/MinhVu309/d40-orders-api",
+    "ref": null,
+    "status": "failed",
+    "stage": null,
+    "filesDone": 1,
+    "totalFiles": 1,
+    "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+    "files": 1,
+    "chunks": 4,
+    "errorCode": "INDEX_NOT_FOUND",
+    "isActive": false,
+    "stale": false,
+    "createdAt": "2026-11-29T08:37:31.400899+00:00",
+    "updatedAt": "2026-11-29T08:39:24.369585+00:00"
+  }
+}

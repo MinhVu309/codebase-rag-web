@@ -1,0 +1,18 @@
+{
+  "step": "citation_r1e_2",
+  "request": {
+    "method": "GET",
+    "path": "/api/repositories/01a22673-be76-7463-9770-e5c26b50306a/files?path=client/orders.py&start=4&end=9",
+    "body": null
+  },
+  "status": 200,
+  "elapsedMs": 6,
+  "response": {
+    "path": "client/orders.py",
+    "start": 4,
+    "end": 9,
+    "content": "def get_order(client: httpx.Client, order_id: int) -> float:\n    \"\"\"Fetch an order and return the discounted total from the API.\"\"\"\n    response = client.get(f\"/api/orders/{order_id}\")\n    response.raise_for_status()\n    payload = response.json()\n    return float(payload[\"total_after_discount\"])\n",
+    "language": "python",
+    "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+  }
+}

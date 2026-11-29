@@ -1,0 +1,20 @@
+{
+  "step": "err_2g_not_ready",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a22675-7e9a-7d4b-b7a9-400b4299aa9e/messages",
+    "body": {
+      "question": "Endpoint /api/orders/{order_id} trả về những trường nào?"
+    }
+  },
+  "status": 409,
+  "elapsedMs": 4,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Conflict",
+    "status": 409,
+    "detail": "Chưa repository nào trong hội thoại sẵn sàng để hỏi. Chờ trạng thái 'ready' hoặc thêm repository khác.",
+    "code": "NO_REPOSITORY_IN_SCOPE",
+    "traceId": "00-fcb10217afd27d190b328f639ee89384-b93d6a50642e3d03-00"
+  }
+}

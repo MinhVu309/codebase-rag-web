@@ -1,0 +1,18 @@
+{
+  "step": "project2_create",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects",
+    "body": {
+      "name": "e2e-d40-second"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4,
+  "response": {
+    "id": "01a22673-b5f6-7b8e-911b-5904a943f275",
+    "name": "e2e-d40-second",
+    "createdAt": "2026-11-29T08:37:27.158131+00:00",
+    "repositories": []
+  }
+}
