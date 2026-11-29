@@ -661,8 +661,9 @@ public class ConversationScopeTests(ApiFactory factory)
     [Fact]
     public async Task The_Question_Flow_Is_Unchanged_By_Scope_Membership()
     {
-        // Still answered from the project's active index, whatever the Scope holds, and RAG_QUERY_API is not consulted.
-        var env = await NewEnvAsync(("RAG_QUERY_API", "multi"));
+        // RAG_QUERY_API=single (the default): still answered from the project's active index, whatever the Scope holds.
+        // (With =multi the Scope is what is asked: see MultiQueryTests.)
+        var env = await NewEnvAsync();
         var a = await ImportAsync(env);
         var active = await ImportAsync(env);
         var id = await CreateConversationAsync(env, a);
@@ -676,7 +677,7 @@ public class ConversationScopeTests(ApiFactory factory)
     }
 
     [Fact]
-    public async Task New_Message_Columns_Stay_Empty_Until_The_Multi_Flow_Writes_Them()
+    public async Task New_Message_Columns_Stay_Empty_In_Single_Mode()
     {
         var env = await NewEnvAsync();
         var repo = await ImportAsync(env);

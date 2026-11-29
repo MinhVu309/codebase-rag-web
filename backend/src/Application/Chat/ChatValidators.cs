@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using Application.Common;
 using FluentValidation;
 
 namespace Application.Chat;
@@ -76,8 +77,23 @@ public class UpdateConversationRequestValidator : AbstractValidator<UpdateConver
 
 public class AskRequestValidator : AbstractValidator<AskRequest>
 {
-    public AskRequestValidator()
+    /// <summary>The Focus rules apply only while <paramref name="scope"/> says multi; without settings (plain unit tests) they do not.</summary>
+    public AskRequestValidator(ConversationScopeSettings? scope = null)
     {
+        if (scope is { MultiQuery: true })
+        {
+            RuleFor(x => x.FocusRepositoryIds)
+                .Must(f => f!.Count <= scope.Max)
+                .WithMessage($"'Focus Repository Ids' must have at most {scope.Max} items.")
+                .WithErrorCode(ValidationCodes.InvalidRequest)
+                .When(x => x.FocusRepositoryIds is not null);
+            RuleFor(x => x.FocusRepositoryIds)
+                .Must(f => f!.Distinct().Count() == f!.Count)
+                .WithMessage("'Focus Repository Ids' must not contain duplicates.")
+                .WithErrorCode(ValidationCodes.InvalidRequest)
+                .When(x => x.FocusRepositoryIds is not null);
+        }
+
         RuleFor(x => x.Question).NotEmpty();
         RuleFor(x => x.Question)
             .Must(q => q!.Trim().Length <= ChatRules.MaxQuestionLength)

@@ -20,6 +20,11 @@ public class ApiExceptionHandler(IProblemDetailsService problemDetails, ILogger<
                     Status = StatusCodes.Status400BadRequest,
                     Title = "Validation failed",
                 };
+                if (v.Code is not null) problem.Extensions["code"] = v.Code;
+                break;
+            case BadRequestException br:
+                problem = new ProblemDetails { Status = StatusCodes.Status400BadRequest, Title = "Bad request", Detail = br.Message };
+                problem.Extensions["code"] = br.Code;
                 break;
             case NotFoundException n:
                 problem = new ProblemDetails { Status = StatusCodes.Status404NotFound, Title = "Not found", Detail = n.Message };
