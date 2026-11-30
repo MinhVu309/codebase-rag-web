@@ -17,12 +17,12 @@ import {
   Loader2,
   AlertCircle,
   Check,
-  X,
   Clock,
   FolderGit2,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
+import { Modal } from '@/components/ui/Modal';
 import { useNotificationStore } from '@/stores/notificationStore';
 import { IndexingPipelineStepper } from '@/components/repository/IndexingPipelineStepper';
 import { SmartRepoInput } from '@/components/repository/SmartRepoInput';
@@ -250,11 +250,11 @@ export const ProjectDetailPage: React.FC = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center flex-wrap gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsImportOpen(true)}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-all shadow-xs active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-foreground text-background text-xs font-medium hover:bg-foreground/90 shadow-xs motion-press cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Import Repository</span>
@@ -264,7 +264,7 @@ export const ProjectDetailPage: React.FC = () => {
                 type="button"
                 onClick={() => navigate(`/projects/${projectId}/chat`)}
                 disabled={project.repositories.length === 0}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-card text-foreground hover:bg-accent text-xs font-medium border border-border transition-colors disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-card text-foreground hover:bg-accent text-xs font-medium border border-border motion-press disabled:opacity-40 cursor-pointer"
               >
                 <MessageSquareCode className="w-3.5 h-3.5 text-muted-foreground" />
                 <span>Chat</span>
@@ -274,7 +274,7 @@ export const ProjectDetailPage: React.FC = () => {
                 type="button"
                 onClick={() => navigate(`/projects/${projectId}/explorer`)}
                 disabled={project.repositories.length === 0}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-card text-foreground hover:bg-accent text-xs font-medium border border-border transition-colors disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-card text-foreground hover:bg-accent text-xs font-medium border border-border motion-press disabled:opacity-40 cursor-pointer"
               >
                 <Code2 className="w-3.5 h-3.5 text-muted-foreground" />
                 <span>Code Explorer</span>
@@ -340,7 +340,7 @@ export const ProjectDetailPage: React.FC = () => {
                   return (
                     <article
                       key={repo.id}
-                      className="p-4 rounded-lg bg-card border border-border hover:border-border/80 transition-all flex flex-col gap-3.5"
+                      className="p-4 rounded-xl bg-card border border-border hover:border-border/80 hover:shadow-sm motion-card-press flex flex-col gap-3.5"
                     >
                       {/* Top Row */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -453,119 +453,103 @@ export const ProjectDetailPage: React.FC = () => {
         </div>
 
         {/* Import Modal */}
-        {isImportOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-in fade-in duration-150">
-            <div className="w-full max-w-md rounded-lg bg-card border border-border shadow-2xl p-5 flex flex-col gap-4 animate-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between pb-3 border-b border-border">
-                <div className="flex items-center gap-2">
-                  <GitFork className="w-4 h-4 text-primary" />
-                  <h3 className="text-sm font-semibold text-foreground">Import GitHub Repository</h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsImportOpen(false)}
-                  aria-label="Close dialog"
-                  className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-accent transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
+        <Modal
+          isOpen={isImportOpen}
+          onClose={() => setIsImportOpen(false)}
+          title="Import GitHub Repository"
+          maxWidth="md"
+        >
+          <form onSubmit={handleImportSubmit} className="flex flex-col gap-3.5">
+            <SmartRepoInput
+              value={repoUrl}
+              onChange={setRepoUrl}
+              selectedBranch={gitRef}
+              onSelectBranch={setGitRef}
+            />
 
-              <form onSubmit={handleImportSubmit} className="flex flex-col gap-3.5">
-                <SmartRepoInput
-                  value={repoUrl}
-                  onChange={setRepoUrl}
-                  selectedBranch={gitRef}
-                  onSelectBranch={setGitRef}
-                />
-
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-foreground" htmlFor="git-ref-input">
-                    Branch / Tag / Ref (Optional)
-                  </label>
-                  <input
-                    id="git-ref-input"
-                    type="text"
-                    value={gitRef}
-                    onChange={(e) => setGitRef(e.target.value)}
-                    placeholder="main (defaults to primary branch)"
-                    className="w-full px-3 py-1.5 rounded-md bg-muted text-foreground placeholder:text-muted-foreground text-xs font-mono border border-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary transition-colors"
-                  />
-                </div>
-
-                <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
-                  <button
-                    type="button"
-                    onClick={() => setIsImportOpen(false)}
-                    className="px-3 py-1.5 rounded-md text-foreground hover:bg-accent text-xs transition-colors"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={importMutation.isPending || !repoUrl.trim()}
-                    className="px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center gap-1.5 shadow-xs"
-                  >
-                    {importMutation.isPending ? (
-                      <>
-                        <Loader2 className="w-3 h-3 animate-spin" />
-                        <span>Starting...</span>
-                      </>
-                    ) : (
-                      <span>Import</span>
-                    )}
-                  </button>
-                </div>
-              </form>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-medium text-foreground" htmlFor="git-ref-input">
+                Branch / Tag / Ref (Optional)
+              </label>
+              <input
+                id="git-ref-input"
+                type="text"
+                value={gitRef}
+                onChange={(e) => setGitRef(e.target.value)}
+                placeholder="main (defaults to primary branch)"
+                className="w-full px-3 py-1.5 rounded-md bg-muted text-foreground placeholder:text-muted-foreground text-xs font-mono border border-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary transition-colors"
+              />
             </div>
-          </div>
-        )}
+
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
+              <button
+                type="button"
+                onClick={() => setIsImportOpen(false)}
+                className="px-3 py-1.5 rounded-md text-foreground hover:bg-accent text-xs transition-colors motion-press cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={importMutation.isPending || !repoUrl.trim()}
+                className="px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors motion-press disabled:opacity-50 flex items-center gap-1.5 shadow-xs cursor-pointer"
+              >
+                {importMutation.isPending ? (
+                  <>
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                    <span>Starting...</span>
+                  </>
+                ) : (
+                  <span>Import</span>
+                )}
+              </button>
+            </div>
+          </form>
+        </Modal>
 
         {/* Rename Modal */}
-        {isRenameOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-in fade-in duration-150">
-            <div className="w-full max-w-sm rounded-lg bg-card border border-border shadow-2xl p-5 flex flex-col gap-4 animate-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between pb-3 border-b border-border">
-                <h3 className="text-sm font-semibold text-foreground">Rename Project</h3>
-                <button
-                  type="button"
-                  onClick={() => setIsRenameOpen(false)}
-                  aria-label="Close dialog"
-                  className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-accent transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
+        <Modal
+          isOpen={isRenameOpen}
+          onClose={() => setIsRenameOpen(false)}
+          title="Rename Project"
+          maxWidth="sm"
+        >
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (newProjectName.trim()) {
+                renameMutation.mutate(newProjectName.trim());
+              }
+            }}
+            className="flex flex-col gap-4"
+          >
+            <input
+              type="text"
+              required
+              autoFocus
+              value={newProjectName}
+              onChange={(e) => setNewProjectName(e.target.value)}
+              className="w-full px-3 py-1.5 rounded-md bg-muted text-foreground text-xs border border-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary transition-colors"
+            />
 
-              <input
-                type="text"
-                required
-                autoFocus
-                value={newProjectName}
-                onChange={(e) => setNewProjectName(e.target.value)}
-                className="w-full px-3 py-1.5 rounded-md bg-muted text-foreground text-xs border border-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary transition-colors"
-              />
-
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
-                <button
-                  type="button"
-                  onClick={() => setIsRenameOpen(false)}
-                  className="px-3 py-1.5 rounded-md text-foreground hover:bg-accent text-xs transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  disabled={renameMutation.isPending || !newProjectName.trim()}
-                  onClick={() => renameMutation.mutate(newProjectName.trim())}
-                  className="px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-all disabled:opacity-50 shadow-xs"
-                >
-                  Save
-                </button>
-              </div>
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
+              <button
+                type="button"
+                onClick={() => setIsRenameOpen(false)}
+                className="px-3 py-1.5 rounded-md text-foreground hover:bg-accent text-xs transition-colors motion-press cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={renameMutation.isPending || !newProjectName.trim()}
+                className="px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors motion-press disabled:opacity-50 shadow-xs cursor-pointer"
+              >
+                Save
+              </button>
             </div>
-          </div>
-        )}
+          </form>
+        </Modal>
       </main>
     </>
   );

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useNotificationStore, NotificationItem } from '@/stores/notificationStore';
+import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
 
 export const LucianNotificationPopover: React.FC = () => {
   const navigate = useNavigate();
@@ -9,6 +10,11 @@ export const LucianNotificationPopover: React.FC = () => {
   const [isRinging, setIsRinging] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
   const bellRef = useRef<HTMLButtonElement>(null);
+
+  const {
+    containerRef: tabTrackRef,
+    indicatorStyle: tabIndicatorStyle,
+  } = useSlidingIndicator(activeTab, 'horizontal', [isOpen]);
 
   const {
     notifications,
@@ -345,6 +351,8 @@ export const LucianNotificationPopover: React.FC = () => {
         }
 
         .u074-tab {
+          position: relative;
+          z-index: 2;
           height: 28px;
           padding: 0 12px;
           border: 1px solid transparent;
@@ -353,19 +361,20 @@ export const LucianNotificationPopover: React.FC = () => {
           font-size: 12px;
           font-weight: 600;
           color: rgb(var(--muted-foreground));
-          transition: all 0.2s;
+          transition: color 0.2s ease, transform 0.12s ease-out;
           cursor: pointer;
         }
 
+        .u074-tab:active {
+          transform: scale(0.97);
+        }
+
         .u074-tab[aria-selected="true"] {
-          background: rgb(var(--foreground));
           color: rgb(var(--background));
-          border-color: rgb(var(--foreground));
           font-weight: 700;
         }
 
         .u074-tab:hover:not([aria-selected="true"]) {
-          background: rgb(var(--accent));
           color: rgb(var(--foreground));
         }
 
@@ -628,26 +637,34 @@ export const LucianNotificationPopover: React.FC = () => {
         role="region"
         aria-label="Danh sách thông báo"
       >
-        {/* Header with Tabs & Mark All Read */}
+        {/* Header with Sliding Tabs & Mark All Read */}
         <div className="u074-ph" role="tablist" aria-label="Phân loại thông báo">
-          <button
-            type="button"
-            className="u074-tab"
-            role="tab"
-            aria-selected={activeTab === 'all'}
-            onClick={() => setActiveTab('all')}
-          >
-            Tất cả
-          </button>
-          <button
-            type="button"
-            className="u074-tab"
-            role="tab"
-            aria-selected={activeTab === 'rag'}
-            onClick={() => setActiveTab('rag')}
-          >
-            RAG / Codebase
-          </button>
+          <div ref={tabTrackRef} className="relative flex items-center gap-1 isolate">
+            <div
+              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-full bg-foreground z-[1]"
+              style={tabIndicatorStyle}
+            />
+            <button
+              type="button"
+              data-indicator-id="all"
+              className="u074-tab"
+              role="tab"
+              aria-selected={activeTab === 'all'}
+              onClick={() => setActiveTab('all')}
+            >
+              Tất cả
+            </button>
+            <button
+              type="button"
+              data-indicator-id="rag"
+              className="u074-tab"
+              role="tab"
+              aria-selected={activeTab === 'rag'}
+              onClick={() => setActiveTab('rag')}
+            >
+              RAG / Codebase
+            </button>
+          </div>
           <button
             type="button"
             className="u074-all"

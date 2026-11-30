@@ -7,8 +7,8 @@ import { useAuthStore } from '@/stores/authStore';
 import { MessageItem } from '@/components/chat/MessageItem';
 import { CitationDrawer } from '@/components/chat/CitationDrawer';
 import { Header } from '@/components/layout/Header';
-import { getErrorMessage, formatTimeAgo } from '@/lib/utils';
-import type { CitationDto, MessageDto } from '@/types/api';
+import { getErrorMessage, cn } from '@/lib/utils';
+import type { CitationDto } from '@/types/api';
 import {
   Send,
   Plus,
@@ -21,15 +21,19 @@ import {
   Loader2,
   Search,
   BookOpen,
-  X,
   Sparkles,
+  PanelLeft,
+  GitFork,
+  ChevronDown,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
+import { Modal } from '@/components/ui/Modal';
 import { useNotificationStore } from '@/stores/notificationStore';
 import { repositoryService } from '@/services/repositoryService';
 import { IndexingPipelineStepper } from '@/components/repository/IndexingPipelineStepper';
 import { AiThinkingIndicator } from '@/components/chat/AiThinkingIndicator';
+import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
 
 export const ChatPage: React.FC = () => {
   const { projectId, conversationId } = useParams<{ projectId: string; conversationId?: string }>();
@@ -45,11 +49,91 @@ export const ChatPage: React.FC = () => {
   const [selectedCitation, setSelectedCitation] = useState<CitationDto | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isRenameOpen, setIsRenameOpen] = useState(false);
+  const [renameTargetId, setRenameTargetId] = useState<string | null>(null);
   const [newTitle, setNewTitle] = useState('');
   const [searchConvQuery, setSearchConvQuery] = useState('');
   const [isTopKOpen, setIsTopKOpen] = useState(false);
+  const [isRepoPopoverOpen, setIsRepoPopoverOpen] = useState(false);
+  const [isMobileHistoryOpen, setIsMobileHistoryOpen] = useState(false);
+
+  // Resizable Conversation List Panel (Desktop)
+  const [convSidebarWidth, setConvSidebarWidth] = useState<number>(() => {
+    if (typeof window === 'undefined') return 256;
+    const saved = localStorage.getItem('codeinsight_chat_conv_sidebar_width');
+    const parsed = saved ? parseInt(saved, 10) : 256;
+    return Number.isFinite(parsed) && parsed >= 180 && parsed <= 500 ? parsed : 256;
+  });
+  const [isResizingConv, setIsResizingConv] = useState(false);
+  const [isConvSidebarCollapsed, setIsConvSidebarCollapsed] = useState(false);
+
+  const handleStartResize = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsResizingConv(true);
+
+    const startX = e.clientX;
+    const startWidth = convSidebarWidth;
+
+    const handleMouseMove = (moveEvent: MouseEvent) => {
+      const delta = moveEvent.clientX - startX;
+      const nextWidth = Math.min(Math.max(startWidth + delta, 180), 500);
+      setConvSidebarWidth(nextWidth);
+    };
+
+    const handleMouseUp = (upEvent: MouseEvent) => {
+      const delta = upEvent.clientX - startX;
+      const finalWidth = Math.min(Math.max(startWidth + delta, 180), 500);
+      setConvSidebarWidth(finalWidth);
+      try {
+        localStorage.setItem('codeinsight_chat_conv_sidebar_width', String(finalWidth));
+      } catch {
+        // ignore
+      }
+      setIsResizingConv(false);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', handleMouseUp);
+  };
+
+  const handleResetSidebarWidth = () => {
+    setConvSidebarWidth(256);
+    try {
+      localStorage.setItem('codeinsight_chat_conv_sidebar_width', '256');
+    } catch {
+      // ignore
+    }
+    toast.info('Đã đặt lại độ rộng danh sách hội thoại về mặc định (256px).');
+  };
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const topKRef = useRef<HTMLDivElement>(null);
+  const repoPopoverRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isTopKOpen && !isRepoPopoverOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (isTopKOpen && topKRef.current && !topKRef.current.contains(e.target as Node)) {
+        setIsTopKOpen(false);
+      }
+      if (isRepoPopoverOpen && repoPopoverRef.current && !repoPopoverRef.current.contains(e.target as Node)) {
+        setIsRepoPopoverOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsTopKOpen(false);
+        setIsRepoPopoverOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [isTopKOpen, isRepoPopoverOpen]);
 
   // 1. Fetch Project Details
   const { data: project } = useQuery({
@@ -58,8 +142,101 @@ export const ChatPage: React.FC = () => {
     enabled: !!projectId,
   });
 
+  // 1b. Fetch Scope of active conversation (D40: Multi-repo in conversation)
+  const { data: scopeRepos = [] } = useQuery({
+    queryKey: ['conversation-scope', conversationId],
+    queryFn: () => chatService.getScope(conversationId!),
+    enabled: !!conversationId,
+  });
+
+  const allProjectRepos = project?.repositories || [];
+  const readyProjectRepos = allProjectRepos.filter((r) => r.status === 'ready');
+
+  // User's explicitly chosen repositories to chat with (1, multiple, or all)
+  const [selectedRepoIds, setSelectedRepoIds] = useState<string[]>(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const saved = localStorage.getItem(`codeinsight_chat_selected_repos_${projectId}`);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // ignore
+    }
+    return [];
+  });
+
+  // Automatically keep selectedRepoIds in sync with project repositories
+  useEffect(() => {
+    if (readyProjectRepos.length === 0) return;
+
+    setSelectedRepoIds((prev) => {
+      const valid = prev.filter((id) => readyProjectRepos.some((r) => r.id === id));
+      if (valid.length > 0) return valid;
+      return readyProjectRepos.map((r) => r.id);
+    });
+  }, [project?.repositories]);
+
+  // Save selectedRepoIds to localStorage
+  useEffect(() => {
+    if (projectId && selectedRepoIds.length > 0) {
+      try {
+        localStorage.setItem(`codeinsight_chat_selected_repos_${projectId}`, JSON.stringify(selectedRepoIds));
+      } catch {
+        // ignore
+      }
+    }
+  }, [projectId, selectedRepoIds]);
+
+  // Handlers for switching/toggling repos
+  const handleToggleRepo = async (repoId: string) => {
+    let nextIds: string[];
+    if (selectedRepoIds.includes(repoId)) {
+      if (selectedRepoIds.length === 1) {
+        toast.info('Cần chọn ít nhất một repository để đặt câu hỏi.');
+        return;
+      }
+      nextIds = selectedRepoIds.filter((id) => id !== repoId);
+    } else {
+      nextIds = [...selectedRepoIds, repoId];
+      if (conversationId && !scopeRepos.some((s) => s.repositoryId === repoId)) {
+        if (scopeRepos.length >= 5) {
+          toast.warning('Một hội thoại hỗ trợ tối đa 5 repositories cùng lúc.');
+          return;
+        }
+        try {
+          await chatService.addRepoToScope(conversationId, repoId);
+          queryClient.invalidateQueries({ queryKey: ['conversation-scope', conversationId] });
+        } catch (err) {
+          toast.error(getErrorMessage(err).message);
+          return;
+        }
+      }
+    }
+    setSelectedRepoIds(nextIds);
+  };
+
+  const handleSelectAllRepos = async () => {
+    const allIds = readyProjectRepos.map((r) => r.id);
+    setSelectedRepoIds(allIds);
+
+    if (conversationId) {
+      const missing = readyProjectRepos.filter((r) => !scopeRepos.some((s) => s.repositoryId === r.id));
+      for (const m of missing.slice(0, 5 - scopeRepos.length)) {
+        try {
+          await chatService.addRepoToScope(conversationId, m.id);
+        } catch {
+          // ignore
+        }
+      }
+      queryClient.invalidateQueries({ queryKey: ['conversation-scope', conversationId] });
+    }
+  };
+
   const activeRepo = project?.repositories.find((r) => r.isActive) || project?.repositories[0];
-  const isRepoReady = activeRepo?.status === 'ready';
+  const isRepoReady =
+    readyProjectRepos.length > 0 && selectedRepoIds.length > 0;
   const getRepoName = (url?: string) => (url ? url.replace('https://github.com/', '') : 'Repository');
 
   // Active polling on indexing activeRepo via GET /api/repositories/{id}
@@ -125,11 +302,36 @@ export const ChatPage: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // Create Conversation
+  // Create Conversation (supports initialRepositoryId and auto-populates all selected repos)
   const createConvMutation = useMutation({
-    mutationFn: (title?: string) => chatService.createConversation(projectId!, { title }),
+    mutationFn: async (data?: string | { title?: string; initialRepositoryId?: string }) => {
+      const readyRepos = (project?.repositories || []).filter((r) => r.status === 'ready');
+      const title = typeof data === 'string' ? data : data?.title;
+      const initialRepoId =
+        typeof data === 'object' && data?.initialRepositoryId
+          ? data.initialRepositoryId
+          : selectedRepoIds[0] || readyRepos[0]?.id || activeRepo?.id;
+
+      const newConv = await chatService.createConversation(projectId!, {
+        title,
+        initialRepositoryId: initialRepoId,
+      });
+
+      // Auto-populate other selected repos into the newly created conversation scope
+      const otherSelected = selectedRepoIds.filter((id) => id !== initialRepoId).slice(0, 4);
+      for (const extraId of otherSelected) {
+        try {
+          await chatService.addRepoToScope(newConv.id, extraId);
+        } catch {
+          // ignore scope error during initial creation
+        }
+      }
+
+      return newConv;
+    },
     onSuccess: (newConv) => {
       queryClient.invalidateQueries({ queryKey: ['conversations', projectId] });
+      queryClient.invalidateQueries({ queryKey: ['conversation-scope', newConv.id] });
       navigate(`/projects/${projectId}/chat/${newConv.id}`);
       toast.success('Đã tạo cuộc trò chuyện mới.');
     },
@@ -167,8 +369,22 @@ export const ChatPage: React.FC = () => {
 
   // Ask Question
   const askMutation = useMutation({
-    mutationFn: async ({ convId, q, k }: { convId: string; q: string; k: number }) => {
-      return chatService.ask(convId, { question: q, topK: k });
+    mutationFn: async ({
+      convId,
+      q,
+      k,
+      focusIds,
+    }: {
+      convId: string;
+      q: string;
+      k: number;
+      focusIds?: string[];
+    }) => {
+      return chatService.ask(convId, {
+        question: q,
+        topK: k,
+        focusRepositoryIds: focusIds && focusIds.length > 0 ? focusIds : undefined,
+      });
     },
   });
 
@@ -183,22 +399,67 @@ export const ChatPage: React.FC = () => {
 
       // 1. Create conversation first if user started from /chat without an existing ID
       if (!targetConvId) {
-        const created = await chatService.createConversation(projectId!, {});
+        const initialRepoId = selectedRepoIds[0] || readyProjectRepos[0]?.id || activeRepo?.id;
+        const created = await chatService.createConversation(projectId!, {
+          initialRepositoryId: initialRepoId,
+        });
         targetConvId = created.id;
+
+        // Auto-add other selected repos into the newly created conversation scope (up to 5)
+        const otherSelected = selectedRepoIds.filter((id) => id !== initialRepoId).slice(0, 4);
+        for (const extraId of otherSelected) {
+          try {
+            await chatService.addRepoToScope(targetConvId, extraId);
+          } catch {
+            // ignore scope error during initial creation
+          }
+        }
         queryClient.invalidateQueries({ queryKey: ['conversations', projectId] });
+      } else {
+        // If conversation already exists, ensure all selected repos are in the scope
+        const currentScope = scopeRepos.length > 0 ? scopeRepos : await chatService.getScope(targetConvId);
+        const currentScopeIds = currentScope.map((s) => s.repositoryId);
+        for (const repoId of selectedRepoIds) {
+          if (!currentScopeIds.includes(repoId) && currentScopeIds.length < 5) {
+            try {
+              await chatService.addRepoToScope(targetConvId, repoId);
+              currentScopeIds.push(repoId);
+            } catch {
+              // ignore
+            }
+          }
+        }
       }
 
       // 2. Clear input before query
       setQuestion('');
 
-      // 3. Ask question via mutateAsync (sequential execution prevents race conditions)
-      const result = await askMutation.mutateAsync({ convId: targetConvId, q, k: topK });
+      // 3. Ask question:
+      // In D40 multi-repo query API:
+      // If focusRepositoryIds is omitted or empty, backend searches all repos in the conversation's scope.
+      // If the user selected a specific subset of repos (e.g. only 1 or 2 repos), we pass selectedRepoIds as focusRepositoryIds.
+      const currentScope = scopeRepos.length > 0 ? scopeRepos : await chatService.getScope(targetConvId);
+      const scopeIds = currentScope.map((s) => s.repositoryId);
+      const isSelectingAllScope =
+        scopeIds.length > 0 &&
+        scopeIds.every((id) => selectedRepoIds.includes(id)) &&
+        selectedRepoIds.length >= scopeIds.length;
+
+      const focusIdsToSend = isSelectingAllScope ? undefined : selectedRepoIds;
+
+      const result = await askMutation.mutateAsync({
+        convId: targetConvId,
+        q,
+        k: topK,
+        focusIds: focusIdsToSend,
+      });
 
       // 4. Invalidate queries for the specific active conversation
       queryClient.invalidateQueries({ queryKey: ['messages', targetConvId] });
       queryClient.invalidateQueries({ queryKey: ['conversations', projectId] });
+      queryClient.invalidateQueries({ queryKey: ['conversation-scope', targetConvId] });
 
-      // 5. Update route URL if was newly created (after answer arrives)
+      // 5. Update route URL if was newly created
       if (!conversationId) {
         navigate(`/projects/${projectId}/chat/${targetConvId}`, { replace: true });
       }
@@ -207,13 +468,13 @@ export const ChatPage: React.FC = () => {
       if (assistantMsg?.citations && assistantMsg.citations.length > 0) {
         setSelectedCitation(assistantMsg.citations[0]);
       }
-    } catch (err: any) {
-      if (err?.code !== 'ERR_CANCELED' && err?.name !== 'CanceledError') {
-        const errInfo = getErrorMessage(err);
-        if (errInfo.message) {
-          toast.error(errInfo.message);
-        }
+      if (assistantMsg?.errorCode) {
+        toast.error(`RAG phản hồi lỗi: ${assistantMsg.errorCode}`);
+      } else {
+        toast.success('Đã nhận được câu trả lời.');
       }
+    } catch (err: unknown) {
+      toast.error(getErrorMessage(err).message);
     } finally {
       setIsSending(false);
     }
@@ -231,6 +492,15 @@ export const ChatPage: React.FC = () => {
     c.title.toLowerCase().includes(searchConvQuery.toLowerCase())
   );
 
+  const {
+    containerRef: convContainerRef,
+    indicatorStyle: convIndicatorStyle,
+  } = useSlidingIndicator(conversationId, 'vertical', [
+    filteredConversations.length,
+    isConvsLoading,
+    searchConvQuery,
+  ]);
+
   return (
     <>
       <Header
@@ -241,22 +511,43 @@ export const ChatPage: React.FC = () => {
         ]}
       />
 
-      <div className="pt-14 flex flex-1 h-[calc(100vh-3.5rem)] overflow-hidden bg-background text-foreground">
+      <div className="pt-14 flex flex-1 h-screen overflow-hidden bg-background text-foreground relative">
+        {/* Mobile Backdrop for Conversation History */}
+        {isMobileHistoryOpen && (
+          <div
+            className="fixed inset-0 top-14 z-30 bg-black/50 md:hidden animate-overlay-enter"
+            onClick={() => setIsMobileHistoryOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
         {/* Sidebar: Conversation History */}
-        <aside className="w-64 bg-card border-r border-border flex flex-col justify-between shrink-0 hidden md:flex select-none">
+        <aside
+          style={{
+            width: isMobileHistoryOpen ? undefined : `${convSidebarWidth}px`,
+          }}
+          className={cn(
+            'bg-card border-r border-border flex flex-col justify-between shrink-0 select-none',
+            isMobileHistoryOpen
+              ? 'fixed inset-y-0 top-14 left-0 z-40 flex shadow-2xl animate-sheet-left w-64 md:static md:shadow-none'
+              : isConvSidebarCollapsed
+                ? 'hidden'
+                : 'hidden md:flex',
+            isResizingConv ? 'transition-none select-none' : 'transition-[width] duration-150 ease-out'
+          )}
+        >
           {/* Top Actions */}
           <div className="p-3 flex flex-col gap-2 border-b border-border">
             <button
               type="button"
               onClick={() => createConvMutation.mutate(undefined)}
               disabled={createConvMutation.isPending}
-              className="w-full h-8 px-2.5 rounded-md bg-foreground text-background text-xs font-medium flex items-center justify-between hover:bg-foreground/90 transition-all shadow-xs"
+              className="w-full h-8 px-2.5 rounded-md bg-foreground text-background text-xs font-medium flex items-center justify-between hover:bg-foreground/90 transition-colors shadow-xs motion-press cursor-pointer"
             >
               <div className="flex items-center gap-1.5">
                 <Plus className="w-3.5 h-3.5" />
                 <span>New Chat</span>
               </div>
-              <span className="text-[10px] text-background/70 font-mono">⌘N</span>
             </button>
             <div className="relative">
               <Search className="w-3 h-3 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
@@ -265,13 +556,26 @@ export const ChatPage: React.FC = () => {
                 placeholder="Search chats..."
                 value={searchConvQuery}
                 onChange={(e) => setSearchConvQuery(e.target.value)}
-                className="w-full bg-background border border-border rounded-md pl-7 pr-2 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full bg-background border border-border rounded-md pl-7 pr-2 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
               />
             </div>
           </div>
 
-          {/* Conversations List */}
-          <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-0.5">
+          {/* Conversations List with Animate UI Sliding Indicator */}
+          <div
+            ref={convContainerRef}
+            className="relative flex-1 overflow-y-auto p-2 flex flex-col gap-0.5 isolate"
+          >
+            {!isConvsLoading && filteredConversations.length > 0 && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-2 right-2 rounded-md bg-accent/85 border border-border/60 shadow-xs z-[1]"
+                style={convIndicatorStyle}
+              >
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-3.5 rounded-r-full bg-primary" />
+              </div>
+            )}
+
             {isConvsLoading ? (
               <div className="p-4 text-center text-xs text-muted-foreground">Loading...</div>
             ) : filteredConversations.length === 0 ? (
@@ -284,27 +588,34 @@ export const ChatPage: React.FC = () => {
                 return (
                   <div
                     key={conv.id}
-                    onClick={() => navigate(`/projects/${projectId}/chat/${conv.id}`)}
-                    className={`group relative flex items-center justify-between p-2 rounded-md cursor-pointer transition-colors text-xs ${
-                      isActive
-                        ? 'bg-accent text-accent-foreground font-medium'
-                        : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
-                    }`}
+                    data-indicator-id={conv.id}
+                    onClick={() => {
+                      navigate(`/projects/${projectId}/chat/${conv.id}`);
+                      setIsMobileHistoryOpen(false);
+                    }}
+                    className={`group relative z-[2] flex items-center justify-between p-2 rounded-md cursor-pointer transition-colors duration-150 motion-card-press text-xs ${isActive
+                        ? 'text-accent-foreground font-semibold'
+                        : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground'
+                      }`}
                   >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <MessageSquare className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
+                    <div className="flex items-center gap-2 min-w-0 pl-1">
+                      <MessageSquare
+                        className={`w-3.5 h-3.5 shrink-0 transition-colors ${isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground'
+                          }`}
+                      />
                       <span className="truncate">{conv.title}</span>
                     </div>
 
-                    <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
+                          setRenameTargetId(conv.id);
                           setNewTitle(conv.title);
                           setIsRenameOpen(true);
                         }}
-                        className="p-1 hover:text-foreground text-muted-foreground transition-colors"
+                        className="p-1 rounded hover:text-foreground text-muted-foreground transition-colors motion-press"
                         title="Rename"
                       >
                         <Edit2 className="w-3 h-3" />
@@ -324,7 +635,7 @@ export const ChatPage: React.FC = () => {
                             deleteConvMutation.mutate(conv.id);
                           }
                         }}
-                        className="p-1 hover:text-destructive text-muted-foreground transition-colors"
+                        className="p-1 rounded hover:text-destructive text-muted-foreground transition-colors motion-press"
                         title="Delete"
                       >
                         <Trash2 className="w-3 h-3" />
@@ -336,21 +647,139 @@ export const ChatPage: React.FC = () => {
             )}
           </div>
 
-          {/* Active Repo Info */}
-          {activeRepo && (
+          {/* Project Repositories Info */}
+          {allProjectRepos.length > 0 && (
             <div className="p-3 bg-card border-t border-border text-xs">
-              <span className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">Indexed Repo</span>
-              <div className="text-foreground font-medium truncate mt-0.5">{getRepoName(activeRepo.repoUrl)}</div>
-              <div className="text-muted-foreground text-[11px] font-mono">{activeRepo.ref || 'main'}</div>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">
+                  Indexed Repos
+                </span>
+                <span className="text-[10px] font-mono text-muted-foreground">
+                  {readyProjectRepos.length}/{allProjectRepos.length}
+                </span>
+              </div>
+              <div className="mt-2 flex flex-col gap-1.5 max-h-36 overflow-y-auto pr-0.5">
+                {allProjectRepos.map((repo) => {
+                  const isReady = repo.status === 'ready';
+                  return (
+                    <div
+                      key={repo.id}
+                      className="flex items-center justify-between gap-2 min-w-0"
+                      title={`${getRepoName(repo.repoUrl)} (${repo.ref || 'main'}) · ${repo.status}`}
+                    >
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span
+                          className={cn(
+                            'w-1.5 h-1.5 rounded-full shrink-0',
+                            isReady
+                              ? 'bg-emerald-500'
+                              : repo.status !== 'failed'
+                              ? 'bg-amber-500 animate-pulse'
+                              : 'bg-destructive'
+                          )}
+                        />
+                        <span className="text-foreground font-medium truncate text-xs">
+                          {getRepoName(repo.repoUrl)}
+                        </span>
+                      </div>
+                      <span className="text-muted-foreground text-[11px] font-mono shrink-0">
+                        {repo.ref || 'main'}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
         </aside>
 
+        {/* Desktop Resizer Divider */}
+        {!isConvSidebarCollapsed && (
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Kéo để điều chỉnh kích thước danh sách hội thoại"
+            aria-valuenow={convSidebarWidth}
+            aria-valuemin={180}
+            aria-valuemax={500}
+            tabIndex={0}
+            onMouseDown={handleStartResize}
+            onDoubleClick={handleResetSidebarWidth}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const next = Math.max(convSidebarWidth - 16, 180);
+                setConvSidebarWidth(next);
+                try {
+                  localStorage.setItem('codeinsight_chat_conv_sidebar_width', String(next));
+                } catch {
+                  // ignore
+                }
+              } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                const next = Math.min(convSidebarWidth + 16, 500);
+                setConvSidebarWidth(next);
+                try {
+                  localStorage.setItem('codeinsight_chat_conv_sidebar_width', String(next));
+                } catch {
+                  // ignore
+                }
+              }
+            }}
+            title="Kéo để thay đổi độ rộng (180px - 500px), nhấp đúp để đặt lại 256px"
+            className={cn(
+              'hidden md:flex relative items-center justify-center w-2 -ml-1 cursor-col-resize z-20 group shrink-0 select-none transition-colors duration-150',
+              isResizingConv ? 'bg-primary/40' : 'hover:bg-primary/20'
+            )}
+          >
+            <div
+              className={cn(
+                'w-[2px] h-8 rounded-full bg-border group-hover:bg-primary group-hover:h-12 transition-all duration-200',
+                isResizingConv && 'bg-primary h-16 w-1'
+              )}
+            />
+          </div>
+        )}
+
+        {/* Global mouse tracker overlay while resizing */}
+        {isResizingConv && (
+          <div
+            className="fixed inset-0 z-50 cursor-col-resize select-none pointer-events-auto"
+            aria-hidden="true"
+          />
+        )}
+
         {/* Main Chat Panel */}
         <main id="main-content" className="flex-1 flex flex-col h-full min-w-0 bg-background">
           {/* Subheader */}
-          <div className="h-12 px-6 flex items-center justify-between border-b border-border shrink-0 bg-background">
+          <div className="min-h-12 py-1.5 px-3 sm:px-6 flex items-center justify-between gap-2 border-b border-border shrink-0 bg-background">
             <div className="flex items-center gap-2 min-w-0">
+              {/* Mobile Chats Drawer Toggle */}
+              <button
+                type="button"
+                onClick={() => setIsMobileHistoryOpen((v) => !v)}
+                className="md:hidden inline-flex items-center gap-1 px-2 py-1 rounded-md bg-card hover:bg-accent text-foreground text-xs border border-border motion-press shrink-0 cursor-pointer"
+                aria-label="Toggle conversation history"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-muted-foreground" />
+                <span>Chats</span>
+              </button>
+
+              {/* Desktop Conversation Panel Toggle */}
+              <button
+                type="button"
+                onClick={() => setIsConvSidebarCollapsed((v) => !v)}
+                className={cn(
+                  'hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors motion-press cursor-pointer border border-border/60',
+                  isConvSidebarCollapsed && 'text-primary bg-primary/10 border-primary/30'
+                )}
+                aria-label={isConvSidebarCollapsed ? 'Mở danh sách hội thoại' : 'Thu gọn danh sách hội thoại'}
+                title={isConvSidebarCollapsed ? 'Mở danh sách hội thoại' : 'Thu gọn danh sách hội thoại'}
+              >
+                <PanelLeft className="w-3.5 h-3.5" />
+                <span>Chats</span>
+              </button>
+
               <span className="text-xs font-semibold text-foreground truncate">
                 {activeConversation?.title || 'Chat'}
               </span>
@@ -358,10 +787,11 @@ export const ChatPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
+                    setRenameTargetId(activeConversation.id);
                     setNewTitle(activeConversation.title);
                     setIsRenameOpen(true);
                   }}
-                  className="p-1 rounded text-muted-foreground hover:text-foreground transition-colors"
+                  className="p-1 rounded text-muted-foreground hover:text-foreground transition-colors motion-press cursor-pointer"
                   title="Rename title"
                 >
                   <Edit2 className="w-3 h-3" />
@@ -372,11 +802,13 @@ export const ChatPage: React.FC = () => {
             {/* Controls */}
             <div className="flex items-center gap-2">
               {/* Top-K Selector */}
-              <div className="relative">
+              <div className="relative" ref={topKRef}>
                 <button
                   type="button"
                   onClick={() => setIsTopKOpen(!isTopKOpen)}
-                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-card text-muted-foreground hover:text-foreground font-mono text-[11px] border border-border"
+                  aria-expanded={isTopKOpen}
+                  aria-haspopup="true"
+                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-card hover:bg-accent text-muted-foreground hover:text-foreground font-mono text-[11px] border border-border transition-colors motion-press cursor-pointer"
                   title="Retrieval Depth"
                 >
                   <SlidersHorizontal className="w-3 h-3" />
@@ -384,7 +816,7 @@ export const ChatPage: React.FC = () => {
                 </button>
 
                 {isTopKOpen && (
-                  <div className="absolute right-0 top-full mt-1.5 w-48 p-3 rounded-lg bg-popover shadow-md border border-border z-30 flex flex-col gap-2">
+                  <div className="absolute right-0 top-full mt-1.5 w-48 p-3 rounded-lg bg-popover shadow-lg border border-border z-30 flex flex-col gap-2 animate-popover-enter origin-top-right">
                     <div className="flex justify-between text-xs">
                       <span>Top-K Chunks</span>
                       <span className="font-semibold">{topK}</span>
@@ -405,7 +837,7 @@ export const ChatPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate(`/projects/${projectId}/explorer`)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-card hover:bg-accent text-foreground text-xs border border-border transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-card hover:bg-accent text-foreground text-xs border border-border transition-colors motion-press cursor-pointer"
               >
                 <Code2 className="w-3.5 h-3.5 text-muted-foreground" />
                 <span className="hidden sm:inline">Code Explorer</span>
@@ -419,7 +851,7 @@ export const ChatPage: React.FC = () => {
                     setSelectedCitation(latestCitations[0]);
                     setIsDrawerOpen(!isDrawerOpen);
                   }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-foreground text-background text-xs font-medium shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-foreground hover:bg-foreground/90 text-background text-xs font-medium shadow-xs transition-colors motion-press cursor-pointer"
                 >
                   <BookOpen className="w-3 h-3" />
                   <span>Citations ({latestCitations.length})</span>
@@ -493,7 +925,7 @@ export const ChatPage: React.FC = () => {
                       key={idx}
                       type="button"
                       onClick={() => setQuestion(sample)}
-                      className="p-2.5 rounded-md bg-card hover:bg-accent border border-border text-muted-foreground hover:text-foreground transition-colors text-left"
+                      className="p-2.5 rounded-md bg-card hover:bg-accent border border-border hover:border-border/80 text-muted-foreground hover:text-foreground transition-colors motion-card-press text-left cursor-pointer"
                     >
                       {sample}
                     </button>
@@ -519,9 +951,160 @@ export const ChatPage: React.FC = () => {
           </div>
 
           {/* Input Form Bar */}
-          <div className="p-4 border-t border-border bg-background shrink-0">
-            <div className="max-w-4xl mx-auto flex flex-col gap-1.5">
-              <form onSubmit={handleSend} className="relative flex items-center">
+          <div className="px-4 pb-3 pt-2.5 border-t border-border/60 bg-background shrink-0">
+            <div className="max-w-4xl mx-auto flex flex-col gap-2">
+              {/* Repository Selector Bar (Above Input Box) */}
+              {allProjectRepos.length > 0 && (
+                <div className="flex items-center justify-between gap-2">
+                  <div className="relative" ref={repoPopoverRef}>
+                    <button
+                      type="button"
+                      onClick={() => allProjectRepos.length > 1 && setIsRepoPopoverOpen((v) => !v)}
+                      aria-expanded={allProjectRepos.length > 1 ? isRepoPopoverOpen : undefined}
+                      aria-haspopup={allProjectRepos.length > 1 ? 'listbox' : undefined}
+                      className={cn(
+                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border border-border bg-card text-foreground transition-colors duration-150 select-none max-w-[280px] sm:max-w-[380px] focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none',
+                        allProjectRepos.length > 1
+                          ? 'hover:bg-accent cursor-pointer motion-press'
+                          : 'cursor-default text-muted-foreground'
+                      )}
+                      title="Chọn repository để hỏi đáp"
+                    >
+                      <GitFork className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span className="truncate font-mono text-[11px]">
+                        {(() => {
+                          if (readyProjectRepos.length === 0) {
+                            return 'Đang index...';
+                          }
+                          if (selectedRepoIds.length === readyProjectRepos.length && readyProjectRepos.length > 1) {
+                            return `Tất cả repos (${readyProjectRepos.length})`;
+                          }
+                          if (selectedRepoIds.length === 1) {
+                            const r = allProjectRepos.find((x) => x.id === selectedRepoIds[0]);
+                            return getRepoName(r?.repoUrl);
+                          }
+                          const first = allProjectRepos.find((x) => x.id === selectedRepoIds[0]);
+                          return `${getRepoName(first?.repoUrl)} +${selectedRepoIds.length - 1}`;
+                        })()}
+                      </span>
+                      {allProjectRepos.length > 1 && (
+                        <ChevronDown
+                          className={cn(
+                            'w-3 h-3 text-muted-foreground shrink-0 transition-transform duration-150',
+                            isRepoPopoverOpen && 'rotate-180'
+                          )}
+                        />
+                      )}
+                    </button>
+
+                    {/* Lucian #014 Repository Selection Popover (Opens Upward) */}
+                    {isRepoPopoverOpen && allProjectRepos.length > 1 && (() => {
+                      const totalReady = readyProjectRepos.length;
+                      const selectedCount = selectedRepoIds.length;
+                      const progressRatio = totalReady > 0 ? selectedCount / totalReady : 0;
+                      const isAllSelected = totalReady > 0 && selectedCount === totalReady;
+
+                      return (
+                        <div
+                          role="listbox"
+                          aria-label="Chọn repositories"
+                          style={{ '--p': progressRatio.toFixed(3) } as React.CSSProperties}
+                          className={cn(
+                            'repo-u014 absolute left-0 bottom-full mb-2.5 z-30 animate-popover-enter origin-bottom-left',
+                            isAllSelected && 'is-all'
+                          )}
+                        >
+                          {/* Header */}
+                          <div className="repo-u014-head">
+                            <div>
+                              <b className="repo-u014-title">Repositories</b>
+                              <span className="repo-u014-sub" aria-live="polite">
+                                <span>Chọn repo để tra cứu</span>
+                                <span>Đang hỏi tất cả repos</span>
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={handleSelectAllRepos}
+                              className="repo-u014-ring"
+                              title="Chọn tất cả repositories"
+                              aria-label={`Đã chọn ${selectedCount} trên ${totalReady} repositories. Bấm để chọn tất cả.`}
+                            >
+                              <svg viewBox="0 0 48 48" aria-hidden="true">
+                                <circle className="bg" cx="24" cy="24" r="20" />
+                                <circle className="fg" cx="24" cy="24" r="20" />
+                              </svg>
+                              <span className="repo-u014-num">
+                                {selectedCount}/{totalReady}
+                              </span>
+                              <span className="repo-u014-done" aria-hidden="true">
+                                <svg viewBox="0 0 16 16">
+                                  <path d="M3.5 8.4l3 3 6-6.4" />
+                                </svg>
+                              </span>
+                            </button>
+                          </div>
+
+                          {/* Checklist Rows */}
+                          <ul className="repo-u014-list">
+                            {allProjectRepos.map((repo) => {
+                              const isReady = repo.status === 'ready';
+                              const isSelected = selectedRepoIds.includes(repo.id);
+
+                              return (
+                                <li key={repo.id}>
+                                  <label
+                                    className={cn(
+                                      'repo-u014-row',
+                                      !isReady && 'is-disabled'
+                                    )}
+                                    title={
+                                      !isReady
+                                        ? `Repository đang ${repo.status}, chưa thể chọn`
+                                        : isSelected
+                                        ? 'Bỏ chọn repository này'
+                                        : 'Chọn repository này'
+                                    }
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      className="repo-u014-in"
+                                      checked={isSelected}
+                                      disabled={!isReady}
+                                      onChange={() => handleToggleRepo(repo.id)}
+                                    />
+                                    <span className="repo-u014-box" aria-hidden="true">
+                                      <svg viewBox="0 0 26 26">
+                                        <path d="M7.5 13.5l3.8 3.8 7.4-8" />
+                                      </svg>
+                                    </span>
+                                    <span className="repo-u014-t">
+                                      {getRepoName(repo.repoUrl)}
+                                    </span>
+                                    <span className="repo-u014-tag">
+                                      {!isReady ? repo.status : repo.ref || 'main'}
+                                    </span>
+                                  </label>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      );
+                    })()}
+                  </div>
+
+                  <span className="text-[11px] font-mono text-muted-foreground hidden sm:inline">
+                    {selectedRepoIds.length}/{readyProjectRepos.length} selected
+                  </span>
+                </div>
+              )}
+
+              {/* Text Input Composer */}
+              <form
+                onSubmit={handleSend}
+                className="flex items-end gap-2 rounded-xl bg-card border border-border focus-within:border-primary/60 focus-within:ring-1 focus-within:ring-primary/20 px-3.5 py-2.5 transition-all duration-150"
+              >
                 <textarea
                   rows={2}
                   disabled={!isRepoReady || isSending || askMutation.isPending}
@@ -536,25 +1119,30 @@ export const ChatPage: React.FC = () => {
                   }}
                   placeholder={
                     isRepoReady
-                      ? 'Ask a question about the codebase... (Press Enter to send, Shift+Enter for newline)'
+                      ? 'Ask a question about the codebase...'
                       : 'Repository is indexing, please wait...'
                   }
-                  className="w-full pl-3.5 pr-12 py-2.5 rounded-lg bg-card text-foreground placeholder:text-muted-foreground text-xs sm:text-sm border border-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary resize-none disabled:opacity-50"
+                  className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground text-xs sm:text-sm border-0 focus:outline-none focus:ring-0 resize-none disabled:opacity-50 py-0.5"
                 />
 
-                <button
-                  type="submit"
-                  disabled={!question.trim() || isSending || askMutation.isPending || !isRepoReady}
-                  className="group absolute right-2.5 p-2 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-30 transition-all duration-200 shadow-md focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[32px] min-w-[32px] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed active:scale-95"
-                  title="Gửi câu hỏi (Enter)"
-                  aria-label="Gửi câu hỏi"
-                >
-                  {(isSending || askMutation.isPending) ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Send className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  )}
-                </button>
+                <div className="flex items-center gap-2 shrink-0 pb-0.5">
+                  <span className="hidden sm:inline text-[11px] font-mono text-muted-foreground/70 select-none">
+                    Enter ↵
+                  </span>
+                  <button
+                    type="submit"
+                    disabled={!question.trim() || isSending || askMutation.isPending || !isRepoReady}
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-30 transition-all duration-150 motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none cursor-pointer disabled:cursor-not-allowed"
+                    title="Gửi câu hỏi (Enter)"
+                    aria-label="Gửi câu hỏi"
+                  >
+                    {isSending || askMutation.isPending ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Send className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
               </form>
 
               <div className="flex items-center justify-between text-[11px] text-muted-foreground px-1">
@@ -570,58 +1158,53 @@ export const ChatPage: React.FC = () => {
           isOpen={isDrawerOpen}
           onClose={() => setIsDrawerOpen(false)}
           citation={selectedCitation}
-          repositoryId={activeRepo?.id}
+          repositoryId={selectedCitation?.repositoryId || activeRepo?.id}
           projectId={projectId}
         />
 
         {/* Rename Conversation Modal */}
-        {isRenameOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-in fade-in duration-150">
-            <div className="w-full max-w-sm rounded-lg bg-card border border-border shadow-2xl p-5 flex flex-col gap-4 animate-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between pb-3 border-b border-border">
-                <h3 className="text-sm font-semibold text-foreground">Rename Conversation</h3>
-                <button
-                  type="button"
-                  onClick={() => setIsRenameOpen(false)}
-                  aria-label="Close dialog"
-                  className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-accent transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              <input
-                type="text"
-                required
-                autoFocus
-                value={newTitle}
-                onChange={(e) => setNewTitle(e.target.value)}
-                className="w-full px-3 py-1.5 rounded-md bg-muted text-foreground text-xs border border-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary transition-colors"
-              />
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
-                <button
-                  type="button"
-                  onClick={() => setIsRenameOpen(false)}
-                  className="px-3 py-1.5 rounded-md text-foreground hover:bg-accent text-xs transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  disabled={renameConvMutation.isPending || !newTitle.trim()}
-                  onClick={() => {
-                    if (conversationId && newTitle.trim()) {
-                      renameConvMutation.mutate({ id: conversationId, title: newTitle.trim() });
-                    }
-                  }}
-                  className="px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-all disabled:opacity-50 shadow-xs"
-                >
-                  Save
-                </button>
-              </div>
+        <Modal
+          isOpen={isRenameOpen}
+          onClose={() => setIsRenameOpen(false)}
+          title="Rename Conversation"
+          maxWidth="sm"
+        >
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const targetId = renameTargetId || conversationId;
+              if (targetId && newTitle.trim()) {
+                renameConvMutation.mutate({ id: targetId, title: newTitle.trim() });
+              }
+            }}
+            className="flex flex-col gap-4"
+          >
+            <input
+              type="text"
+              required
+              autoFocus
+              value={newTitle}
+              onChange={(e) => setNewTitle(e.target.value)}
+              className="w-full px-3 py-1.5 rounded-md bg-muted text-foreground text-xs border border-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary transition-colors"
+            />
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
+              <button
+                type="button"
+                onClick={() => setIsRenameOpen(false)}
+                className="px-3 py-1.5 rounded-md text-foreground hover:bg-accent text-xs transition-colors motion-press cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={renameConvMutation.isPending || !newTitle.trim()}
+                className="px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors motion-press disabled:opacity-50 shadow-xs cursor-pointer"
+              >
+                Save
+              </button>
             </div>
-          </div>
-        )}
+          </form>
+        </Modal>
       </div>
     </>
   );

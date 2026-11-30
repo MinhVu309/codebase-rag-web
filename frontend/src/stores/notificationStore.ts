@@ -35,64 +35,21 @@ interface NotificationState {
 }
 
 const STORAGE_KEY = 'codeinsight_lucian_notifs';
-
-const INITIAL_NOTIFICATIONS: NotificationItem[] = [
-  {
-    id: 'n-1',
-    sender: 'AI Indexer',
-    text: 'Repository ponytail (main) đã phân tích AST và tạo vector RAG thành công.',
-    time: 'Vừa xong',
-    gradient: 'linear-gradient(140deg,#10B981,#059669)',
-    emoji: '⚡',
-    isRag: true,
-    read: false,
-    href: '/projects',
-    createdAt: Date.now() - 60000,
-  },
-  {
-    id: 'n-2',
-    sender: 'Workspace',
-    text: 'Dự án testproject2 đã khởi tạo xong và sẵn sàng cho việc phân tích codebase.',
-    time: '12m ago',
-    gradient: 'linear-gradient(140deg,#3D8BFF,#22C3A6)',
-    emoji: '📁',
-    isRag: false,
-    read: false,
-    href: '/projects',
-    createdAt: Date.now() - 720000,
-  },
-  {
-    id: 'n-3',
-    sender: 'Codebase RAG',
-    text: 'FakeRagClient đang hoạt động ổn định với độ trễ phản hồi ~120ms.',
-    time: '1h ago',
-    gradient: 'linear-gradient(140deg,#8B6CFF,#5B8CFF)',
-    emoji: '🤖',
-    isRag: true,
-    read: false,
-    createdAt: Date.now() - 3600000,
-  },
-  {
-    id: 'n-4',
-    sender: 'System Health',
-    text: 'Database PostgreSQL và API backend container đang hoạt động tốt.',
-    time: 'Hôm qua',
-    gradient: 'linear-gradient(140deg,#FFB547,#FF7A45)',
-    emoji: '📊',
-    isRag: false,
-    read: true,
-    createdAt: Date.now() - 86400000,
-  },
-];
+const LEGACY_SEED_IDS = new Set(['n-1', 'n-2', 'n-3', 'n-4']);
 
 function loadSavedNotifications(): NotificationItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return INITIAL_NOTIFICATIONS;
+    if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_NOTIFICATIONS;
+    if (!Array.isArray(parsed)) return [];
+    const cleaned = parsed.filter((n) => n && !LEGACY_SEED_IDS.has(n.id));
+    if (cleaned.length !== parsed.length) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
+    }
+    return cleaned;
   } catch {
-    return INITIAL_NOTIFICATIONS;
+    return [];
   }
 }
 

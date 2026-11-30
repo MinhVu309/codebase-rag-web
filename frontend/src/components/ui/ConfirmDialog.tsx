@@ -105,7 +105,7 @@ export const ConfirmProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[3px] animate-in fade-in duration-200"
           onClick={() => handleClose(false)}
         >
           <div
@@ -114,10 +114,10 @@ export const ConfirmProvider: React.FC<{ children: React.ReactNode }> = ({ child
             aria-labelledby="confirm-dialog-title"
             aria-describedby={options.description ? 'confirm-dialog-description' : undefined}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-card border border-border rounded-xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-150"
+            className="w-full max-w-md bg-card border border-border rounded-xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 fade-in duration-200 ease-[cubic-bezier(0.215,0.61,0.355,1)]"
           >
             {/* Header + Content */}
-            <div className="p-5 flex items-start gap-4">
+            <div className="p-5 flex items-start gap-4 relative">
               {renderIcon()}
 
               <div className="flex-1 min-w-0 pr-6">
@@ -135,9 +135,9 @@ export const ConfirmProvider: React.FC<{ children: React.ReactNode }> = ({ child
                 type="button"
                 onClick={() => handleClose(false)}
                 aria-label="Đóng hộp thoại"
-                className="absolute top-4 right-4 p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center"
+                className="absolute top-4 right-4 p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-150 active:scale-90 focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center group cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 group-hover:rotate-90 transition-transform duration-200" />
               </button>
             </div>
 

@@ -10,16 +10,15 @@ import {
   Check,
   Copy,
   AlertCircle,
-  FileCode,
-  Clock,
   ExternalLink,
-  ChevronDown,
-  ChevronRight,
   ThumbsUp,
   ThumbsDown,
+  GitFork,
+  Info,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { CopyButton } from '@/components/ui/CopyButton';
+import { cn } from '@/lib/utils';
 
 interface MessageItemProps {
   message: MessageDto;
@@ -47,7 +46,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
 
   if (message.role === 'user') {
     return (
-      <article className="flex items-start gap-3 self-end max-w-2xl">
+      <article className="flex items-start gap-3 self-end max-w-2xl animate-message-enter">
         <div className="flex flex-col items-end">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-[10px] font-mono text-muted-foreground">
@@ -70,7 +69,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
 
   // Assistant Message (Linear / Cursor style)
   return (
-    <article className="flex items-start gap-3 self-start max-w-3xl w-full">
+    <article className="flex items-start gap-3 self-start max-w-3xl w-full animate-message-enter">
       {/* Bot Icon */}
       <div className="w-7 h-7 rounded-md bg-foreground text-background flex items-center justify-center shrink-0 shadow-xs">
         <Bot className="w-3.5 h-3.5" />
@@ -78,7 +77,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
 
       <div className="flex flex-col flex-1 min-w-0">
         {/* Header */}
-        <div className="flex items-center gap-2 mb-1.5 text-xs text-muted-foreground">
+        <div className="flex items-center gap-2 mb-1.5 text-xs text-muted-foreground flex-wrap">
           <span className="font-medium text-foreground">CodeInsight</span>
           <span>•</span>
           <span className="font-mono text-[10px]">
@@ -90,10 +89,45 @@ export const MessageItem: React.FC<MessageItemProps> = ({
               <span className="font-mono text-[10px]">{message.latencyMs}ms</span>
             </>
           )}
+
+          {/* Execution / Answer Status */}
+          {message.executionStatus && (
+            <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+              <span
+                className={cn(
+                  'w-1.5 h-1.5 rounded-full',
+                  message.executionStatus === 'completed' && message.answerStatus === 'answered'
+                    ? 'bg-emerald-500'
+                    : message.answerStatus === 'no_evidence'
+                    ? 'bg-amber-500'
+                    : 'bg-primary'
+                )}
+              />
+              <span>
+                {message.executionStatus === 'completed' && message.answerStatus === 'answered'
+                  ? 'Answered'
+                  : message.answerStatus === 'no_evidence'
+                  ? 'No evidence'
+                  : 'Partial'}
+              </span>
+            </span>
+          )}
         </div>
 
         {/* Content Box */}
         <div className="p-4 rounded-lg rounded-tl-none bg-card text-foreground border border-border flex flex-col gap-3">
+          {/* Fallback Notice */}
+          {message.fallbackTriggered && (
+            <div className="px-3 py-2 rounded-md bg-muted/50 border border-border flex items-start gap-2 text-xs text-muted-foreground">
+              <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-foreground/70" />
+              <span>
+                {message.fallbackReason === 'focused_evidence_insufficient'
+                  ? 'Bằng chứng trong repo ưu tiên chưa đủ, hệ thống đã mở rộng tìm kiếm sang các repository khác trong hội thoại.'
+                  : 'Nguồn ưu tiên không khả dụng, hệ thống đã tự động chuyển sang các repository khác trong hội thoại.'}
+              </span>
+            </div>
+          )}
+
           {/* Error Notice */}
           {message.errorCode ? (
             <div className="p-3 rounded-md bg-destructive/10 border border-destructive/20 flex items-start gap-2 text-xs text-destructive">
@@ -139,6 +173,48 @@ export const MessageItem: React.FC<MessageItemProps> = ({
             </div>
           )}
 
+          {/* Multi-repo Sources Metadata */}
+          {message.sources && message.sources.length > 0 && (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2.5 border-t border-border/60 text-[11px] font-mono text-muted-foreground">
+              <span className="inline-flex items-center gap-1 text-foreground/70 select-none">
+                <GitFork className="w-3 h-3" />
+                <span>Sources:</span>
+              </span>
+              {message.sources.map((src) => {
+                const hasEvidence = src.outcome === 'searched_with_evidence';
+                const isUnavailableOrFailed = src.outcome === 'unavailable' || src.outcome === 'failed';
+
+                return (
+                  <span
+                    key={src.repositoryId}
+                    className="inline-flex items-center gap-1.5"
+                    title={`Outcome: ${src.outcome}${src.latencyMs !== null ? ` · ${src.latencyMs}ms` : ''}${src.reason ? ` (${src.reason})` : ''}`}
+                  >
+                    <span
+                      className={cn(
+                        'w-1.5 h-1.5 rounded-full shrink-0',
+                        hasEvidence
+                          ? 'bg-emerald-500'
+                          : isUnavailableOrFailed
+                          ? 'bg-destructive'
+                          : 'bg-muted-foreground/40'
+                      )}
+                    />
+                    <span className={cn('truncate max-w-[150px]', hasEvidence && 'text-foreground')}>
+                      {src.displayName}
+                    </span>
+                    {src.evidenceCount !== null && src.evidenceCount > 0 && (
+                      <span className="text-muted-foreground/80">({src.evidenceCount})</span>
+                    )}
+                    {src.usedAsFallback && (
+                      <span className="text-primary">· fallback</span>
+                    )}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+
           {/* Citations list */}
           {message.citations && message.citations.length > 0 && (
             <div className="flex flex-col gap-2 pt-3 border-t border-border">
@@ -150,7 +226,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                   <button
                     type="button"
                     onClick={() => navigate(`/projects/${projectId}/explorer`)}
-                    className="hover:text-foreground transition-colors flex items-center gap-1 text-[10px]"
+                    className="hover:text-foreground transition-colors flex items-center gap-1 text-[10px] cursor-pointer"
                   >
                     <span>Open in Code Explorer</span>
                     <ExternalLink className="w-2.5 h-2.5" />
@@ -162,19 +238,24 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                 {message.citations.map((c) => (
                   <div
                     key={c.refId}
-                    className="inline-flex items-center rounded-md bg-muted hover:bg-accent border border-border transition-colors text-xs font-mono overflow-hidden"
+                    className="inline-flex items-center rounded-md bg-muted hover:bg-accent border border-border transition-colors motion-press text-xs font-mono overflow-hidden select-none"
                   >
                     <button
                       type="button"
                       onClick={() => onCitationClick(c)}
-                      className="flex items-center gap-1.5 px-2 py-1 text-foreground hover:text-primary transition-colors text-left"
+                      className="flex items-center gap-1.5 px-2 py-1 text-foreground hover:text-primary transition-colors text-left cursor-pointer"
                       title="Quick preview in side drawer"
                     >
                       <span className="font-semibold text-primary">[{c.refId}]</span>
-                      <span className="truncate max-w-[160px]">
+                      {c.displayName && (
+                        <span className="text-muted-foreground truncate max-w-[100px]">
+                          {c.displayName.split('/').pop()}/
+                        </span>
+                      )}
+                      <span className="truncate max-w-[150px]">
                         {c.filePath.split('/').pop()}
                       </span>
-                      <span className="text-muted-foreground text-[10px]">
+                      <span className="text-muted-foreground text-[11px]">
                         :{c.startLine}-{c.endLine}
                       </span>
                     </button>
@@ -190,7 +271,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                             )}&lineStart=${c.startLine}&lineEnd=${c.endLine}`
                           );
                         }}
-                        className="px-1.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent border-l border-border transition-colors"
+                        className="px-1.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent border-l border-border transition-colors cursor-pointer"
                         title="Jump to full code explorer"
                       >
                         <ExternalLink className="w-3 h-3" />
@@ -209,7 +290,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                 type="button"
                 onClick={() => handleCopy(message.content)}
                 aria-label="Copy assistant message"
-                className="px-2 py-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1 text-xs focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px]"
+                className="px-2 py-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors motion-press flex items-center gap-1 text-xs focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] cursor-pointer"
               >
                 {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -223,7 +304,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                 }}
                 aria-label="Helpful response"
                 aria-pressed={feedback === 'up'}
-                className={`p-1 rounded transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center ${
+                className={`p-1 rounded transition-colors motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center cursor-pointer ${
                   feedback === 'up'
                     ? 'text-emerald-500 bg-emerald-500/10'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -241,7 +322,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                 }}
                 aria-label="Unhelpful response"
                 aria-pressed={feedback === 'down'}
-                className={`p-1 rounded transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center ${
+                className={`p-1 rounded transition-colors motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center cursor-pointer ${
                   feedback === 'down'
                     ? 'text-destructive bg-destructive/10'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'

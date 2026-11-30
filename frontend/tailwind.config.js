@@ -80,10 +80,12 @@ export default {
         'on-background': withOpacity('--on-background'),
       },
       borderRadius: {
-        DEFAULT: '0.25rem',
-        md: '0.375rem',
-        lg: '0.5rem',
-        xl: '0.75rem',
+        DEFAULT: '0.5rem',
+        sm: '0.5rem',
+        md: '0.75rem',
+        lg: '1rem',
+        xl: '1.375rem',
+        '2xl': '1.75rem',
         full: '9999px',
       },
       fontFamily: {
