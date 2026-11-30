@@ -23,7 +23,11 @@ import {
   BookOpen,
   Sparkles,
   PanelLeft,
+  GitFork,
+  Layers,
+  X,
 } from 'lucide-react';
+import type { ScopeRepositoryDto } from '@/types/api';
 import { toast } from 'sonner';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { Modal } from '@/components/ui/Modal';
@@ -132,8 +136,38 @@ export const ChatPage: React.FC = () => {
     enabled: !!projectId,
   });
 
+  // 1b. Fetch Scope of active conversation (D40: Multi-repo in conversation)
+  const { data: scopeRepos = [], isLoading: isScopeLoading } = useQuery({
+    queryKey: ['conversation-scope', conversationId],
+    queryFn: () => chatService.getScope(conversationId!),
+    enabled: !!conversationId,
+  });
+
+  const [selectedFocusIds, setSelectedFocusIds] = useState<string[]>([]);
+  const [isAddScopeOpen, setIsAddScopeOpen] = useState(false);
+  const addScopeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isAddScopeOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (addScopeRef.current && !addScopeRef.current.contains(e.target as Node)) {
+        setIsAddScopeOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, [isAddScopeOpen]);
+
+  // Clean up selectedFocusIds if any repo is removed from scope
+  useEffect(() => {
+    setSelectedFocusIds((prev) => prev.filter((id) => scopeRepos.some((s) => s.repositoryId === id)));
+  }, [scopeRepos]);
+
   const activeRepo = project?.repositories.find((r) => r.isActive) || project?.repositories[0];
-  const isRepoReady = activeRepo?.status === 'ready';
+  const isRepoReady =
+    scopeRepos.length > 0
+      ? scopeRepos.some((r) => r.status === 'ready')
+      : (project?.repositories || []).some((r) => r.status === 'ready') || activeRepo?.status === 'ready';
   const getRepoName = (url?: string) => (url ? url.replace('https://github.com/', '') : 'Repository');
 
   // Active polling on indexing activeRepo via GET /api/repositories/{id}
@@ -199,9 +233,47 @@ export const ChatPage: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // Create Conversation
+  // Add repository to conversation scope
+  const addRepoToScopeMutation = useMutation({
+    mutationFn: (repoId: string) => chatService.addRepoToScope(conversationId!, repoId),
+    onSuccess: (updatedScope) => {
+      queryClient.setQueryData(['conversation-scope', conversationId], updatedScope);
+      queryClient.invalidateQueries({ queryKey: ['conversation-scope', conversationId] });
+      toast.success('Đã thêm repository vào hội thoại.');
+      setIsAddScopeOpen(false);
+    },
+    onError: (err) => {
+      toast.error(getErrorMessage(err).message);
+    },
+  });
+
+  // Remove repository from conversation scope
+  const removeRepoFromScopeMutation = useMutation({
+    mutationFn: (repoId: string) => chatService.removeRepoFromScope(conversationId!, repoId),
+    onSuccess: (_, repoId) => {
+      queryClient.setQueryData<ScopeRepositoryDto[]>(['conversation-scope', conversationId], (old) =>
+        old ? old.filter((r) => r.repositoryId !== repoId) : []
+      );
+      setSelectedFocusIds((prev) => prev.filter((id) => id !== repoId));
+      queryClient.invalidateQueries({ queryKey: ['conversation-scope', conversationId] });
+      toast.success('Đã gỡ repository khỏi hội thoại.');
+    },
+    onError: (err) => {
+      toast.error(getErrorMessage(err).message);
+    },
+  });
+
+  // Create Conversation (supports initialRepositoryId for multi mode)
   const createConvMutation = useMutation({
-    mutationFn: (title?: string) => chatService.createConversation(projectId!, { title }),
+    mutationFn: (data?: string | { title?: string; initialRepositoryId?: string }) => {
+      const readyRepo = project?.repositories?.find((r) => r.status === 'ready') || activeRepo;
+      const title = typeof data === 'string' ? data : data?.title;
+      const initialRepositoryId =
+        typeof data === 'object' && data?.initialRepositoryId
+          ? data.initialRepositoryId
+          : readyRepo?.id;
+      return chatService.createConversation(projectId!, { title, initialRepositoryId });
+    },
     onSuccess: (newConv) => {
       queryClient.invalidateQueries({ queryKey: ['conversations', projectId] });
       navigate(`/projects/${projectId}/chat/${newConv.id}`);
@@ -241,8 +313,22 @@ export const ChatPage: React.FC = () => {
 
   // Ask Question
   const askMutation = useMutation({
-    mutationFn: async ({ convId, q, k }: { convId: string; q: string; k: number }) => {
-      return chatService.ask(convId, { question: q, topK: k });
+    mutationFn: async ({
+      convId,
+      q,
+      k,
+      focusIds,
+    }: {
+      convId: string;
+      q: string;
+      k: number;
+      focusIds?: string[];
+    }) => {
+      return chatService.ask(convId, {
+        question: q,
+        topK: k,
+        focusRepositoryIds: focusIds && focusIds.length > 0 ? focusIds : undefined,
+      });
     },
   });
 
@@ -257,7 +343,10 @@ export const ChatPage: React.FC = () => {
 
       // 1. Create conversation first if user started from /chat without an existing ID
       if (!targetConvId) {
-        const created = await chatService.createConversation(projectId!, {});
+        const readyRepo = project?.repositories?.find((r) => r.status === 'ready') || activeRepo;
+        const created = await chatService.createConversation(projectId!, {
+          initialRepositoryId: readyRepo?.id,
+        });
         targetConvId = created.id;
         queryClient.invalidateQueries({ queryKey: ['conversations', projectId] });
       }
@@ -265,14 +354,25 @@ export const ChatPage: React.FC = () => {
       // 2. Clear input before query
       setQuestion('');
 
-      // 3. Ask question via mutateAsync (sequential execution prevents race conditions)
-      const result = await askMutation.mutateAsync({ convId: targetConvId, q, k: topK });
+      // 3. Ask question with selected Focus Repositories
+      const focusIdsToSend =
+        selectedFocusIds.length > 0 && selectedFocusIds.length < scopeRepos.length
+          ? selectedFocusIds
+          : undefined;
+
+      const result = await askMutation.mutateAsync({
+        convId: targetConvId,
+        q,
+        k: topK,
+        focusIds: focusIdsToSend,
+      });
 
       // 4. Invalidate queries for the specific active conversation
       queryClient.invalidateQueries({ queryKey: ['messages', targetConvId] });
       queryClient.invalidateQueries({ queryKey: ['conversations', projectId] });
+      queryClient.invalidateQueries({ queryKey: ['conversation-scope', targetConvId] });
 
-      // 5. Update route URL if was newly created (after answer arrives)
+      // 5. Update route URL if was newly created
       if (!conversationId) {
         navigate(`/projects/${projectId}/chat/${targetConvId}`, { replace: true });
       }
@@ -281,13 +381,13 @@ export const ChatPage: React.FC = () => {
       if (assistantMsg?.citations && assistantMsg.citations.length > 0) {
         setSelectedCitation(assistantMsg.citations[0]);
       }
-    } catch (err: any) {
-      if (err?.code !== 'ERR_CANCELED' && err?.name !== 'CanceledError') {
-        const errInfo = getErrorMessage(err);
-        if (errInfo.message) {
-          toast.error(errInfo.message);
-        }
+      if (assistantMsg?.errorCode) {
+        toast.error(`RAG phản hồi lỗi: ${assistantMsg.errorCode}`);
+      } else {
+        toast.success('Đã nhận được câu trả lời.');
       }
+    } catch (err: unknown) {
+      toast.error(getErrorMessage(err).message);
     } finally {
       setIsSending(false);
     }
@@ -729,7 +829,153 @@ export const ChatPage: React.FC = () => {
 
           {/* Input Form Bar */}
           <div className="p-4 border-t border-border bg-background shrink-0">
-            <div className="max-w-4xl mx-auto flex flex-col gap-1.5">
+            <div className="max-w-4xl mx-auto flex flex-col gap-2">
+              {/* Repository Scope & Focus Selector (D40) */}
+              {conversationId && (
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase font-semibold text-muted-foreground mr-0.5 select-none">
+                      <GitFork className="w-3 h-3 text-primary" />
+                      <span>Scope:</span>
+                    </span>
+
+                    {/* Master All Scope Button */}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedFocusIds([])}
+                      className={cn(
+                        'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer motion-press border select-none',
+                        selectedFocusIds.length === 0 || selectedFocusIds.length === scopeRepos.length
+                          ? 'bg-primary text-primary-foreground border-primary shadow-xs'
+                          : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent'
+                      )}
+                      title="Tìm kiếm trên tất cả repositories trong Scope của hội thoại"
+                    >
+                      <Layers className="w-3 h-3" />
+                      <span>Tất cả ({scopeRepos.length})</span>
+                    </button>
+
+                    {/* Individual Scope Repo Chips */}
+                    {scopeRepos.map((sr) => {
+                      const isFocused =
+                        selectedFocusIds.length > 0 && selectedFocusIds.includes(sr.repositoryId);
+                      const isReady = sr.status === 'ready';
+
+                      return (
+                        <div
+                          key={sr.repositoryId}
+                          className={cn(
+                            'group inline-flex items-center rounded-md border text-[11px] font-mono transition-all select-none',
+                            isFocused
+                              ? 'bg-primary/15 text-foreground border-primary font-semibold shadow-xs'
+                              : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent'
+                          )}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedFocusIds((prev) => {
+                                if (prev.includes(sr.repositoryId)) {
+                                  return prev.filter((id) => id !== sr.repositoryId);
+                                } else {
+                                  return [...prev, sr.repositoryId];
+                                }
+                              });
+                            }}
+                            className="flex items-center gap-1.5 px-2 py-1 cursor-pointer"
+                            title={isFocused ? 'Đang ưu tiên repo này (Focus)' : 'Click để ưu tiên (Focus) repo này'}
+                          >
+                            <span
+                              className={cn(
+                                'w-1.5 h-1.5 rounded-full shrink-0',
+                                isReady ? 'bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.5)]' : 'bg-amber-500 animate-pulse'
+                              )}
+                            />
+                            <span className="truncate max-w-[130px] sm:max-w-[180px]">
+                              {sr.displayName || sr.repoUrl.replace('https://github.com/', '')}
+                            </span>
+                            {isFocused && (
+                              <span className="text-[9px] uppercase px-1 py-0.2 bg-primary/25 text-primary rounded font-bold">
+                                Focus
+                              </span>
+                            )}
+                          </button>
+
+                          {/* Remove from scope button (only if scope has > 1 member) */}
+                          {scopeRepos.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                removeRepoFromScopeMutation.mutate(sr.repositoryId);
+                              }}
+                              disabled={removeRepoFromScopeMutation.isPending}
+                              className="px-1.5 py-1 text-muted-foreground/60 hover:text-destructive hover:bg-destructive/10 transition-colors border-l border-border/60 cursor-pointer"
+                              title="Bỏ repository khỏi hội thoại này"
+                            >
+                              <X className="w-2.5 h-2.5" />
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+
+                    {/* Add Repository to Scope Popover */}
+                    {scopeRepos.length < 5 && (() => {
+                      const availableToAdd = (project?.repositories || []).filter(
+                        (r) => r.status === 'ready' && !scopeRepos.some((s) => s.repositoryId === r.id)
+                      );
+                      if (availableToAdd.length === 0) return null;
+
+                      return (
+                        <div className="relative" ref={addScopeRef}>
+                          <button
+                            type="button"
+                            onClick={() => setIsAddScopeOpen((v) => !v)}
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-muted-foreground hover:text-foreground bg-card hover:bg-accent border border-dashed border-border transition-colors cursor-pointer motion-press"
+                            title="Thêm repository vào hội thoại này (tối đa 5)"
+                          >
+                            <Plus className="w-3 h-3" />
+                            <span>Add Repo</span>
+                          </button>
+
+                          {isAddScopeOpen && (
+                            <div className="absolute left-0 bottom-full mb-1.5 w-64 p-2 rounded-lg bg-popover shadow-xl border border-border z-30 flex flex-col gap-1 animate-popover-enter">
+                              <span className="text-[10px] uppercase font-bold text-muted-foreground px-2 py-1 tracking-wider">
+                                Thêm vào hội thoại ({scopeRepos.length}/5)
+                              </span>
+                              {availableToAdd.map((repo) => (
+                                <button
+                                  key={repo.id}
+                                  type="button"
+                                  onClick={() => addRepoToScopeMutation.mutate(repo.id)}
+                                  disabled={addRepoToScopeMutation.isPending}
+                                  className="flex items-center justify-between p-2 rounded-md hover:bg-accent text-left text-xs transition-colors cursor-pointer group"
+                                >
+                                  <div className="flex items-center gap-2 truncate">
+                                    <GitFork className="w-3.5 h-3.5 text-primary shrink-0" />
+                                    <span className="truncate font-mono text-[11px] text-foreground">
+                                      {getRepoName(repo.repoUrl)}
+                                    </span>
+                                  </div>
+                                  <Plus className="w-3 h-3 text-muted-foreground group-hover:text-foreground shrink-0" />
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
+                  </div>
+
+                  {/* Test Shortcuts Dropdown or Helper Pill */}
+                  <span className="hidden lg:inline text-[10px] text-muted-foreground/60 font-mono">
+                    Gợi ý test: <code className="text-muted-foreground">fake:fallback</code>,{' '}
+                    <code className="text-muted-foreground">fake:partial</code>
+                  </span>
+                </div>
+              )}
+
               <form onSubmit={handleSend} className="relative flex items-center">
                 <textarea
                   rows={2}

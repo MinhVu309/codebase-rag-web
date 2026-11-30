@@ -86,6 +86,20 @@ export interface ConversationDto {
 
 export interface CreateConversationRequest {
   title?: string;
+  initialRepositoryId?: string;
+}
+
+export interface ScopeRepositoryDto {
+  repositoryId: string;
+  displayName: string;
+  repoUrl: string;
+  status: string;
+  commitSha: string | null;
+  addedAt: string;
+}
+
+export interface AddScopeRepositoryRequest {
+  repositoryId: string;
 }
 
 export interface UpdateConversationRequest {
@@ -103,9 +117,28 @@ export interface CitationDto {
   score: number | null;
   repositoryId: string;
   commitSha: string | null;
+  displayName?: string | null;
 }
 
 export type MessageRole = 'user' | 'assistant';
+
+export interface ScopeSnapshotDto {
+  repositoryId: string;
+  displayName: string;
+  commitSha: string | null;
+}
+
+export interface SourceDto {
+  repositoryId: string;
+  displayName: string;
+  commitSha: string | null;
+  focused: boolean;
+  usedAsFallback: boolean;
+  outcome: string; // searched_with_evidence | searched_no_evidence | not_searched | failed | unavailable | unknown
+  reason: string | null;
+  evidenceCount: number | null;
+  latencyMs: number | null;
+}
 
 export interface MessageDto {
   id: string;
@@ -116,11 +149,19 @@ export interface MessageDto {
   latencyMs: number | null;
   errorCode: string | null;
   createdAt: string;
+  executionStatus?: 'completed' | 'partial' | null;
+  answerStatus?: 'answered' | 'no_evidence' | null;
+  fallbackTriggered?: boolean | null;
+  fallbackReason?: string | null;
+  scopeSnapshot?: ScopeSnapshotDto[] | null;
+  focusRepositoryIds?: string[] | null;
+  sources?: SourceDto[] | null;
 }
 
 export interface AskRequest {
   question: string;
   topK?: number;
+  focusRepositoryIds?: string[];
 }
 
 export interface AskResultDto {

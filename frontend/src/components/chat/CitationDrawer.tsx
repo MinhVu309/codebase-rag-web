@@ -11,7 +11,6 @@ import {
   Code2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { toast } from 'sonner';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { useUiStore } from '@/stores/uiStore';
 
