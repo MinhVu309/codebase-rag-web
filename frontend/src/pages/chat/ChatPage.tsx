@@ -24,8 +24,6 @@ import {
   Sparkles,
   PanelLeft,
   GitFork,
-  Layers,
-  Check,
   ChevronDown,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -233,20 +231,6 @@ export const ChatPage: React.FC = () => {
         }
       }
       queryClient.invalidateQueries({ queryKey: ['conversation-scope', conversationId] });
-    }
-  };
-
-  const handleSelectOnlyRepo = async (repoId: string) => {
-    setSelectedRepoIds([repoId]);
-    if (conversationId && !scopeRepos.some((s) => s.repositoryId === repoId)) {
-      if (scopeRepos.length < 5) {
-        try {
-          await chatService.addRepoToScope(conversationId, repoId);
-          queryClient.invalidateQueries({ queryKey: ['conversation-scope', conversationId] });
-        } catch {
-          // ignore
-        }
-      }
     }
   };
 
@@ -1003,132 +987,101 @@ export const ChatPage: React.FC = () => {
                           )}
                         </button>
 
-                        {/* Repository Selection Popover */}
-                        {isRepoPopoverOpen && allProjectRepos.length > 1 && (
-                          <div
-                            role="listbox"
-                            aria-label="Chọn repositories"
-                            className="absolute left-0 bottom-full mb-2 w-72 sm:w-80 rounded-lg bg-popover border border-border shadow-xl z-30 overflow-hidden animate-popover-enter origin-bottom-left"
-                          >
-                            {/* Header */}
-                            <div className="px-3 py-2 border-b border-border flex items-center justify-between bg-muted/30">
-                              <span className="text-[11px] font-medium text-muted-foreground">
-                                Phạm vi tìm kiếm
-                              </span>
-                              <span className="text-[11px] font-mono text-muted-foreground">
-                                {selectedRepoIds.length}/{readyProjectRepos.length}
-                              </span>
-                            </div>
+                        {/* Lucian #014 Repository Selection Popover */}
+                        {isRepoPopoverOpen && allProjectRepos.length > 1 && (() => {
+                          const totalReady = readyProjectRepos.length;
+                          const selectedCount = selectedRepoIds.length;
+                          const progressRatio = totalReady > 0 ? selectedCount / totalReady : 0;
+                          const isAllSelected = totalReady > 0 && selectedCount === totalReady;
 
-                            <div className="p-1.5 flex flex-col gap-0.5 max-h-64 overflow-y-auto">
-                              {/* Select All Option */}
-                              {readyProjectRepos.length > 1 && (
-                                <>
-                                  <button
-                                    type="button"
-                                    onClick={handleSelectAllRepos}
-                                    className={cn(
-                                      'w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs transition-colors duration-150 cursor-pointer motion-press',
-                                      selectedRepoIds.length === readyProjectRepos.length
-                                        ? 'bg-accent text-foreground font-medium'
-                                        : 'text-muted-foreground hover:text-foreground hover:bg-accent/60'
-                                    )}
-                                  >
-                                    <div className="flex items-center gap-2 min-w-0">
-                                      <Layers className="w-3.5 h-3.5 text-primary shrink-0" />
-                                      <span>Tất cả repositories ({readyProjectRepos.length})</span>
-                                    </div>
-                                    {selectedRepoIds.length === readyProjectRepos.length && (
-                                      <Check className="w-3.5 h-3.5 text-primary shrink-0" />
-                                    )}
-                                  </button>
-                                  <div className="h-px bg-border my-1 mx-1" />
-                                </>
+                          return (
+                            <div
+                              role="listbox"
+                              aria-label="Chọn repositories"
+                              style={{ '--p': progressRatio.toFixed(3) } as React.CSSProperties}
+                              className={cn(
+                                'repo-u014 absolute left-0 bottom-full mb-2.5 z-30 animate-popover-enter origin-bottom-left',
+                                isAllSelected && 'is-all'
                               )}
+                            >
+                              {/* Header */}
+                              <div className="repo-u014-head">
+                                <div>
+                                  <b className="repo-u014-title">Repositories</b>
+                                  <span className="repo-u014-sub" aria-live="polite">
+                                    <span>Chọn repo để tra cứu</span>
+                                    <span>Đang hỏi tất cả repos</span>
+                                  </span>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={handleSelectAllRepos}
+                                  className="repo-u014-ring"
+                                  title="Chọn tất cả repositories"
+                                  aria-label={`Đã chọn ${selectedCount} trên ${totalReady} repositories. Bấm để chọn tất cả.`}
+                                >
+                                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                                    <circle className="bg" cx="24" cy="24" r="20" />
+                                    <circle className="fg" cx="24" cy="24" r="20" />
+                                  </svg>
+                                  <span className="repo-u014-num">
+                                    {selectedCount}/{totalReady}
+                                  </span>
+                                  <span className="repo-u014-done" aria-hidden="true">
+                                    <svg viewBox="0 0 16 16">
+                                      <path d="M3.5 8.4l3 3 6-6.4" />
+                                    </svg>
+                                  </span>
+                                </button>
+                              </div>
 
-                              {/* Individual Repo Rows */}
-                              {allProjectRepos.map((repo) => {
-                                const isReady = repo.status === 'ready';
-                                const isSelected = selectedRepoIds.includes(repo.id);
+                              {/* Checklist Rows */}
+                              <ul className="repo-u014-list">
+                                {allProjectRepos.map((repo) => {
+                                  const isReady = repo.status === 'ready';
+                                  const isSelected = selectedRepoIds.includes(repo.id);
 
-                                return (
-                                  <div
-                                    key={repo.id}
-                                    className={cn(
-                                      'group flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md transition-colors duration-150',
-                                      !isReady
-                                        ? 'opacity-50 cursor-not-allowed'
-                                        : isSelected
-                                        ? 'bg-accent/70 text-foreground'
-                                        : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
-                                    )}
-                                  >
-                                    <button
-                                      type="button"
-                                      disabled={!isReady}
-                                      onClick={() => handleToggleRepo(repo.id)}
-                                      className={cn(
-                                        'flex items-center gap-2.5 flex-1 min-w-0 text-left py-0.5',
-                                        isReady ? 'cursor-pointer' : 'cursor-not-allowed'
-                                      )}
-                                    >
-                                      {/* Clean Checkbox */}
-                                      <span
+                                  return (
+                                    <li key={repo.id}>
+                                      <label
                                         className={cn(
-                                          'w-3.5 h-3.5 rounded-[4px] flex items-center justify-center border shrink-0 transition-colors duration-150',
-                                          isSelected
-                                            ? 'bg-primary border-primary text-primary-foreground'
-                                            : 'border-border bg-background'
+                                          'repo-u014-row',
+                                          !isReady && 'is-disabled'
                                         )}
+                                        title={
+                                          !isReady
+                                            ? `Repository đang ${repo.status}, chưa thể chọn`
+                                            : isSelected
+                                            ? 'Bỏ chọn repository này'
+                                            : 'Chọn repository này'
+                                        }
                                       >
-                                        {isSelected && <Check className="w-2.5 h-2.5 stroke-[2.5]" />}
-                                      </span>
-
-                                      {/* Repo Info */}
-                                      <div className="flex flex-col min-w-0 flex-1">
-                                        <div className="flex items-center gap-1.5 min-w-0">
-                                          <span
-                                            className={cn(
-                                              'w-1.5 h-1.5 rounded-full shrink-0',
-                                              isReady
-                                                ? 'bg-emerald-500'
-                                                : repo.status !== 'failed'
-                                                ? 'bg-amber-500 animate-pulse'
-                                                : 'bg-destructive'
-                                            )}
-                                          />
-                                          <span className="truncate font-mono text-xs text-foreground">
-                                            {getRepoName(repo.repoUrl)}
-                                          </span>
-                                        </div>
-                                        {repo.ref && (
-                                          <span className="text-[11px] font-mono text-muted-foreground pl-3 truncate">
-                                            {repo.ref}
-                                          </span>
-                                        )}
-                                      </div>
-                                    </button>
-
-                                    {/* Fixed-slot Solo action (no layout shift) */}
-                                    {isReady && (
-                                      <button
-                                        type="button"
-                                        onClick={() => {
-                                          handleSelectOnlyRepo(repo.id);
-                                          setIsRepoPopoverOpen(false);
-                                        }}
-                                        className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-150 px-1.5 py-0.5 rounded text-[11px] font-medium text-primary hover:bg-primary/10 shrink-0 cursor-pointer"
-                                        title="Chỉ tìm trong repository này"
-                                      >
-                                        Chỉ chọn
-                                      </button>
-                                    )}
-                                  </div>
-                                );
-                              })}
+                                        <input
+                                          type="checkbox"
+                                          className="repo-u014-in"
+                                          checked={isSelected}
+                                          disabled={!isReady}
+                                          onChange={() => handleToggleRepo(repo.id)}
+                                        />
+                                        <span className="repo-u014-box" aria-hidden="true">
+                                          <svg viewBox="0 0 26 26">
+                                            <path d="M7.5 13.5l3.8 3.8 7.4-8" />
+                                          </svg>
+                                        </span>
+                                        <span className="repo-u014-t">
+                                          {getRepoName(repo.repoUrl)}
+                                        </span>
+                                        <span className="repo-u014-tag">
+                                          {!isReady ? repo.status : repo.ref || 'main'}
+                                        </span>
+                                      </label>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
                             </div>
-                          </div>
-                        )}
+                          );
+                        })()}
                       </div>
                     )}
                   </div>
