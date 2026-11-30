@@ -326,16 +326,15 @@
 
 /* Lucian UX/UI #014 — Animated Repository Picker Card */
 .repo-u014 {
-  position: relative;
-  width: 340px;
+  width: 360px;
   max-width: calc(100vw - 2rem);
-  padding: 18px 18px 10px;
-  border-radius: 22px;
+  padding: 16px 18px 10px;
+  border-radius: 20px;
   background: rgb(var(--popover));
   color: rgb(var(--popover-foreground));
   box-shadow:
     0 0 0 1px rgb(var(--border)),
-    0 24px 48px -20px rgba(0, 0, 0, 0.28);
+    0 24px 48px -16px rgba(0, 0, 0, 0.35);
 }
 
 .repo-u014-head {

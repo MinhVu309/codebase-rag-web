@@ -915,11 +915,159 @@ export const ChatPage: React.FC = () => {
           </div>
 
           {/* Input Form Bar */}
-          <div className="px-4 pb-4 pt-2 bg-background shrink-0">
-            <div className="max-w-4xl mx-auto flex flex-col gap-1.5">
+          <div className="px-4 pb-3 pt-2.5 border-t border-border/60 bg-background shrink-0">
+            <div className="max-w-4xl mx-auto flex flex-col gap-2">
+              {/* Repository Selector Bar (Above Input Box) */}
+              {allProjectRepos.length > 0 && (
+                <div className="flex items-center justify-between gap-2">
+                  <div className="relative" ref={repoPopoverRef}>
+                    <button
+                      type="button"
+                      onClick={() => allProjectRepos.length > 1 && setIsRepoPopoverOpen((v) => !v)}
+                      aria-expanded={allProjectRepos.length > 1 ? isRepoPopoverOpen : undefined}
+                      aria-haspopup={allProjectRepos.length > 1 ? 'listbox' : undefined}
+                      className={cn(
+                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border border-border bg-card text-foreground transition-colors duration-150 select-none max-w-[280px] sm:max-w-[380px] focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none',
+                        allProjectRepos.length > 1
+                          ? 'hover:bg-accent cursor-pointer motion-press'
+                          : 'cursor-default text-muted-foreground'
+                      )}
+                      title="Chọn repository để hỏi đáp"
+                    >
+                      <GitFork className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span className="truncate font-mono text-[11px]">
+                        {(() => {
+                          if (readyProjectRepos.length === 0) {
+                            return 'Đang index...';
+                          }
+                          if (selectedRepoIds.length === readyProjectRepos.length && readyProjectRepos.length > 1) {
+                            return `Tất cả repos (${readyProjectRepos.length})`;
+                          }
+                          if (selectedRepoIds.length === 1) {
+                            const r = allProjectRepos.find((x) => x.id === selectedRepoIds[0]);
+                            return getRepoName(r?.repoUrl);
+                          }
+                          const first = allProjectRepos.find((x) => x.id === selectedRepoIds[0]);
+                          return `${getRepoName(first?.repoUrl)} +${selectedRepoIds.length - 1}`;
+                        })()}
+                      </span>
+                      {allProjectRepos.length > 1 && (
+                        <ChevronDown
+                          className={cn(
+                            'w-3 h-3 text-muted-foreground shrink-0 transition-transform duration-150',
+                            isRepoPopoverOpen && 'rotate-180'
+                          )}
+                        />
+                      )}
+                    </button>
+
+                    {/* Lucian #014 Repository Selection Popover (Opens Upward) */}
+                    {isRepoPopoverOpen && allProjectRepos.length > 1 && (() => {
+                      const totalReady = readyProjectRepos.length;
+                      const selectedCount = selectedRepoIds.length;
+                      const progressRatio = totalReady > 0 ? selectedCount / totalReady : 0;
+                      const isAllSelected = totalReady > 0 && selectedCount === totalReady;
+
+                      return (
+                        <div
+                          role="listbox"
+                          aria-label="Chọn repositories"
+                          style={{ '--p': progressRatio.toFixed(3) } as React.CSSProperties}
+                          className={cn(
+                            'repo-u014 absolute left-0 bottom-full mb-2.5 z-30 animate-popover-enter origin-bottom-left',
+                            isAllSelected && 'is-all'
+                          )}
+                        >
+                          {/* Header */}
+                          <div className="repo-u014-head">
+                            <div>
+                              <b className="repo-u014-title">Repositories</b>
+                              <span className="repo-u014-sub" aria-live="polite">
+                                <span>Chọn repo để tra cứu</span>
+                                <span>Đang hỏi tất cả repos</span>
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={handleSelectAllRepos}
+                              className="repo-u014-ring"
+                              title="Chọn tất cả repositories"
+                              aria-label={`Đã chọn ${selectedCount} trên ${totalReady} repositories. Bấm để chọn tất cả.`}
+                            >
+                              <svg viewBox="0 0 48 48" aria-hidden="true">
+                                <circle className="bg" cx="24" cy="24" r="20" />
+                                <circle className="fg" cx="24" cy="24" r="20" />
+                              </svg>
+                              <span className="repo-u014-num">
+                                {selectedCount}/{totalReady}
+                              </span>
+                              <span className="repo-u014-done" aria-hidden="true">
+                                <svg viewBox="0 0 16 16">
+                                  <path d="M3.5 8.4l3 3 6-6.4" />
+                                </svg>
+                              </span>
+                            </button>
+                          </div>
+
+                          {/* Checklist Rows */}
+                          <ul className="repo-u014-list">
+                            {allProjectRepos.map((repo) => {
+                              const isReady = repo.status === 'ready';
+                              const isSelected = selectedRepoIds.includes(repo.id);
+
+                              return (
+                                <li key={repo.id}>
+                                  <label
+                                    className={cn(
+                                      'repo-u014-row',
+                                      !isReady && 'is-disabled'
+                                    )}
+                                    title={
+                                      !isReady
+                                        ? `Repository đang ${repo.status}, chưa thể chọn`
+                                        : isSelected
+                                        ? 'Bỏ chọn repository này'
+                                        : 'Chọn repository này'
+                                    }
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      className="repo-u014-in"
+                                      checked={isSelected}
+                                      disabled={!isReady}
+                                      onChange={() => handleToggleRepo(repo.id)}
+                                    />
+                                    <span className="repo-u014-box" aria-hidden="true">
+                                      <svg viewBox="0 0 26 26">
+                                        <path d="M7.5 13.5l3.8 3.8 7.4-8" />
+                                      </svg>
+                                    </span>
+                                    <span className="repo-u014-t">
+                                      {getRepoName(repo.repoUrl)}
+                                    </span>
+                                    <span className="repo-u014-tag">
+                                      {!isReady ? repo.status : repo.ref || 'main'}
+                                    </span>
+                                  </label>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      );
+                    })()}
+                  </div>
+
+                  <span className="text-[11px] font-mono text-muted-foreground hidden sm:inline">
+                    {selectedRepoIds.length}/{readyProjectRepos.length} selected
+                  </span>
+                </div>
+              )}
+
+              {/* Text Input Composer */}
               <form
                 onSubmit={handleSend}
-                className="rounded-xl bg-card border border-border focus-within:border-primary/60 focus-within:ring-1 focus-within:ring-primary/20 transition-all duration-150"
+                className="flex items-end gap-2 rounded-xl bg-card border border-border focus-within:border-primary/60 focus-within:ring-1 focus-within:ring-primary/20 px-3.5 py-2.5 transition-all duration-150"
               >
                 <textarea
                   rows={2}
@@ -938,173 +1086,26 @@ export const ChatPage: React.FC = () => {
                       ? 'Ask a question about the codebase...'
                       : 'Repository is indexing, please wait...'
                   }
-                  className="w-full px-3.5 pt-3 pb-1.5 bg-transparent text-foreground placeholder:text-muted-foreground text-xs sm:text-sm border-0 focus:outline-none focus:ring-0 resize-none disabled:opacity-50"
+                  className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground text-xs sm:text-sm border-0 focus:outline-none focus:ring-0 resize-none disabled:opacity-50 py-0.5"
                 />
 
-                {/* Composer Bottom Toolbar */}
-                <div className="px-2.5 pb-2.5 pt-1 flex items-center justify-between gap-2">
-                  {/* Left: Repository Context Picker (Cursor / Linear Style) */}
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    {allProjectRepos.length > 0 && (
-                      <div className="relative" ref={repoPopoverRef}>
-                        <button
-                          type="button"
-                          onClick={() => allProjectRepos.length > 1 && setIsRepoPopoverOpen((v) => !v)}
-                          aria-expanded={allProjectRepos.length > 1 ? isRepoPopoverOpen : undefined}
-                          aria-haspopup={allProjectRepos.length > 1 ? 'listbox' : undefined}
-                          className={cn(
-                            'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border border-border/80 bg-background/70 text-foreground transition-colors duration-150 select-none max-w-[260px] sm:max-w-[340px] focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none',
-                            allProjectRepos.length > 1
-                              ? 'hover:bg-accent cursor-pointer motion-press'
-                              : 'cursor-default text-muted-foreground'
-                          )}
-                          title="Chọn repository để hỏi đáp"
-                        >
-                          <GitFork className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                          <span className="truncate font-mono text-[11px]">
-                            {(() => {
-                              if (readyProjectRepos.length === 0) {
-                                return 'Đang index...';
-                              }
-                              if (selectedRepoIds.length === readyProjectRepos.length && readyProjectRepos.length > 1) {
-                                return `Tất cả repos (${readyProjectRepos.length})`;
-                              }
-                              if (selectedRepoIds.length === 1) {
-                                const r = allProjectRepos.find((x) => x.id === selectedRepoIds[0]);
-                                return getRepoName(r?.repoUrl);
-                              }
-                              const first = allProjectRepos.find((x) => x.id === selectedRepoIds[0]);
-                              return `${getRepoName(first?.repoUrl)} +${selectedRepoIds.length - 1}`;
-                            })()}
-                          </span>
-                          {allProjectRepos.length > 1 && (
-                            <ChevronDown
-                              className={cn(
-                                'w-3 h-3 text-muted-foreground shrink-0 transition-transform duration-150',
-                                isRepoPopoverOpen && 'rotate-180'
-                              )}
-                            />
-                          )}
-                        </button>
-
-                        {/* Lucian #014 Repository Selection Popover */}
-                        {isRepoPopoverOpen && allProjectRepos.length > 1 && (() => {
-                          const totalReady = readyProjectRepos.length;
-                          const selectedCount = selectedRepoIds.length;
-                          const progressRatio = totalReady > 0 ? selectedCount / totalReady : 0;
-                          const isAllSelected = totalReady > 0 && selectedCount === totalReady;
-
-                          return (
-                            <div
-                              role="listbox"
-                              aria-label="Chọn repositories"
-                              style={{ '--p': progressRatio.toFixed(3) } as React.CSSProperties}
-                              className={cn(
-                                'repo-u014 absolute left-0 bottom-full mb-2.5 z-30 animate-popover-enter origin-bottom-left',
-                                isAllSelected && 'is-all'
-                              )}
-                            >
-                              {/* Header */}
-                              <div className="repo-u014-head">
-                                <div>
-                                  <b className="repo-u014-title">Repositories</b>
-                                  <span className="repo-u014-sub" aria-live="polite">
-                                    <span>Chọn repo để tra cứu</span>
-                                    <span>Đang hỏi tất cả repos</span>
-                                  </span>
-                                </div>
-                                <button
-                                  type="button"
-                                  onClick={handleSelectAllRepos}
-                                  className="repo-u014-ring"
-                                  title="Chọn tất cả repositories"
-                                  aria-label={`Đã chọn ${selectedCount} trên ${totalReady} repositories. Bấm để chọn tất cả.`}
-                                >
-                                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                                    <circle className="bg" cx="24" cy="24" r="20" />
-                                    <circle className="fg" cx="24" cy="24" r="20" />
-                                  </svg>
-                                  <span className="repo-u014-num">
-                                    {selectedCount}/{totalReady}
-                                  </span>
-                                  <span className="repo-u014-done" aria-hidden="true">
-                                    <svg viewBox="0 0 16 16">
-                                      <path d="M3.5 8.4l3 3 6-6.4" />
-                                    </svg>
-                                  </span>
-                                </button>
-                              </div>
-
-                              {/* Checklist Rows */}
-                              <ul className="repo-u014-list">
-                                {allProjectRepos.map((repo) => {
-                                  const isReady = repo.status === 'ready';
-                                  const isSelected = selectedRepoIds.includes(repo.id);
-
-                                  return (
-                                    <li key={repo.id}>
-                                      <label
-                                        className={cn(
-                                          'repo-u014-row',
-                                          !isReady && 'is-disabled'
-                                        )}
-                                        title={
-                                          !isReady
-                                            ? `Repository đang ${repo.status}, chưa thể chọn`
-                                            : isSelected
-                                            ? 'Bỏ chọn repository này'
-                                            : 'Chọn repository này'
-                                        }
-                                      >
-                                        <input
-                                          type="checkbox"
-                                          className="repo-u014-in"
-                                          checked={isSelected}
-                                          disabled={!isReady}
-                                          onChange={() => handleToggleRepo(repo.id)}
-                                        />
-                                        <span className="repo-u014-box" aria-hidden="true">
-                                          <svg viewBox="0 0 26 26">
-                                            <path d="M7.5 13.5l3.8 3.8 7.4-8" />
-                                          </svg>
-                                        </span>
-                                        <span className="repo-u014-t">
-                                          {getRepoName(repo.repoUrl)}
-                                        </span>
-                                        <span className="repo-u014-tag">
-                                          {!isReady ? repo.status : repo.ref || 'main'}
-                                        </span>
-                                      </label>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            </div>
-                          );
-                        })()}
-                      </div>
+                <div className="flex items-center gap-2 shrink-0 pb-0.5">
+                  <span className="hidden sm:inline text-[11px] font-mono text-muted-foreground/70 select-none">
+                    Enter ↵
+                  </span>
+                  <button
+                    type="submit"
+                    disabled={!question.trim() || isSending || askMutation.isPending || !isRepoReady}
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-30 transition-all duration-150 motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none cursor-pointer disabled:cursor-not-allowed"
+                    title="Gửi câu hỏi (Enter)"
+                    aria-label="Gửi câu hỏi"
+                  >
+                    {isSending || askMutation.isPending ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Send className="w-3.5 h-3.5" />
                     )}
-                  </div>
-
-                  {/* Right: Meta + Send Button */}
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="hidden sm:inline text-[11px] font-mono text-muted-foreground/70 select-none">
-                      Enter ↵
-                    </span>
-                    <button
-                      type="submit"
-                      disabled={!question.trim() || isSending || askMutation.isPending || !isRepoReady}
-                      className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-30 transition-all duration-150 motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none cursor-pointer disabled:cursor-not-allowed"
-                      title="Gửi câu hỏi (Enter)"
-                      aria-label="Gửi câu hỏi"
-                    >
-                      {isSending || askMutation.isPending ? (
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                      ) : (
-                        <Send className="w-3.5 h-3.5" />
-                      )}
-                    </button>
-                  </div>
+                  </button>
                 </div>
               </form>
 
