@@ -12,6 +12,7 @@ import {
   CodeXml,
   X,
   Sparkles,
+  PanelLeftClose,
 } from 'lucide-react';
 import { projectService } from '@/services/projectService';
 import { cn } from '@/lib/utils';
@@ -21,7 +22,7 @@ export const Sidebar: React.FC = () => {
   const { projectId } = useParams<{ projectId?: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const { isMobileSidebarOpen, closeMobileSidebar } = useUiStore();
+  const { isMobileSidebarOpen, closeMobileSidebar, isDesktopSidebarOpen, toggleDesktopSidebar } = useUiStore();
 
   const navRef = useRef<HTMLElement>(null);
   const itemRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
@@ -156,15 +157,28 @@ export const Sidebar: React.FC = () => {
             </span>
           </div>
 
-          {/* Close button on mobile with micro rotation */}
-          <button
-            type="button"
-            onClick={closeMobileSidebar}
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted md:hidden transition-all duration-150 active:scale-90 focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none group"
-            aria-label="Close navigation menu"
-          >
-            <X className="w-4 h-4 group-hover:rotate-90 transition-transform duration-200" />
-          </button>
+          <div className="flex items-center gap-1">
+            {/* Desktop Toggle Hide Button */}
+            <button
+              type="button"
+              onClick={toggleDesktopSidebar}
+              className="hidden md:flex p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-150 active:scale-90 focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
+              aria-label="Ẩn thanh bar tác vụ (Ctrl+B)"
+              title="Ẩn thanh bar tác vụ (Ctrl+B)"
+            >
+              <PanelLeftClose className="w-4 h-4" />
+            </button>
+
+            {/* Close button on mobile with micro rotation */}
+            <button
+              type="button"
+              onClick={closeMobileSidebar}
+              className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted md:hidden transition-all duration-150 active:scale-90 focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none group cursor-pointer"
+              aria-label="Close navigation menu"
+            >
+              <X className="w-4 h-4 group-hover:rotate-90 transition-transform duration-200" />
+            </button>
+          </div>
         </div>
 
         {/* Quick Project Workspace Selector with pulse & slide */}
@@ -304,7 +318,13 @@ export const Sidebar: React.FC = () => {
   return (
     <>
       {/* Desktop Persistent Sidebar */}
-      <aside className="fixed left-0 top-0 h-screen w-64 bg-card border-r border-border z-40 hidden md:flex flex-col">
+      <aside
+        className={cn(
+          'fixed left-0 top-0 h-screen w-64 bg-card border-r border-border z-40 hidden md:flex flex-col',
+          'transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
+          isDesktopSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        )}
+      >
         {sidebarContent}
       </aside>
 

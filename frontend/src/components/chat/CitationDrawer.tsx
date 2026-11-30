@@ -1,21 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { repositoryService } from '@/services/repositoryService';
 import type { CitationDto } from '@/types/api';
 import {
   X,
-  Copy,
-  Check,
   Maximize2,
   Minimize2,
   FileCode,
-  ExternalLink,
   Code2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { CopyButton } from '@/components/ui/CopyButton';
+import { useUiStore } from '@/stores/uiStore';
 
 interface CitationDrawerProps {
   isOpen: boolean;
@@ -32,13 +30,13 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
   repositoryId,
   projectId,
 }) => {
-  const [copied, setCopied] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const { isDesktopSidebarOpen } = useUiStore();
   const navigate = useNavigate();
 
   const targetRepoId = citation?.repositoryId || repositoryId;
 
-  const { data: fileData, isLoading, isError } = useQuery({
+  const { data: fileData, isLoading } = useQuery({
     queryKey: ['code-file', targetRepoId, citation?.filePath, citation?.startLine, citation?.endLine],
     queryFn: () =>
       repositoryService.readFile(
@@ -51,14 +49,16 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
     retry: false,
   });
 
-  if (!isOpen || !citation) return null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
-  const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    toast.success('Đã sao chép đoạn code.');
-    setTimeout(() => setCopied(false), 2000);
-  };
+  if (!isOpen || !citation) return null;
 
   const contentToDisplay = fileData?.content || citation.snippet;
   const lines = contentToDisplay ? contentToDisplay.split('\n') : [];
@@ -77,8 +77,10 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
   return (
     <aside
       className={cn(
-        'fixed top-14 bottom-0 right-0 bg-card border-l border-border z-30 flex flex-col shadow-xl transition-all duration-200',
-        isFullscreen ? 'left-64' : 'w-full md:w-[600px] xl:w-[680px]'
+        'fixed top-14 bottom-0 right-0 bg-card border-l border-border z-30 flex flex-col shadow-xl animate-sheet-right transition-[width,left] duration-300 ease-[var(--ease-soft)]',
+        isFullscreen
+          ? (isDesktopSidebarOpen ? 'left-0 md:left-64' : 'left-0')
+          : 'w-full md:w-[600px] xl:w-[680px]'
       )}
     >
       {/* Header */}
@@ -99,7 +101,7 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
             <button
               onClick={handleOpenFullExplorer}
               aria-label="Open full file in Code Explorer"
-              className="px-2 py-1 rounded text-xs text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1 transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px]"
+              className="px-2 py-1 rounded text-xs text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1 transition-colors motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] cursor-pointer"
               title="Open full file in Code Explorer"
             >
               <Code2 className="w-3.5 h-3.5" />
@@ -112,7 +114,7 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
             onClick={() => setIsFullscreen(!isFullscreen)}
             aria-label={isFullscreen ? 'Collapse drawer' : 'Expand drawer to full width'}
             aria-pressed={isFullscreen}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors hidden sm:flex min-h-[28px] min-w-[28px] items-center justify-center focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
+            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors motion-press hidden sm:flex min-h-[28px] min-w-[28px] items-center justify-center focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
             title={isFullscreen ? 'Collapse' : 'Expand'}
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -120,10 +122,10 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
           <button
             onClick={onClose}
             aria-label="Close citation drawer"
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center"
+            className="group p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center cursor-pointer"
             title="Close"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-3.5 h-3.5 group-hover:rotate-90 transition-transform duration-200" />
           </button>
         </div>
       </div>

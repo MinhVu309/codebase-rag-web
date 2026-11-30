@@ -30,43 +30,18 @@ interface NotificationDrawerProps {
   onClose: () => void;
 }
 
-const INITIAL_NOTIFICATIONS: NotificationItem[] = [
-  {
-    id: 'notif-1',
-    title: 'Indexing hoàn tất',
-    message: 'Repository ponytail (nhánh main) đã được phân tích AST và nhúng vector RAG thành công.',
-    type: 'success',
-    timestamp: new Date(Date.now() - 1000 * 60 * 12).toISOString(),
-    read: false,
-    href: '/projects',
-  },
-  {
-    id: 'notif-2',
-    title: 'Dự án mới khởi tạo',
-    message: 'Dự án testproject2 đã được tạo và kích hoạt trong workspace của bạn.',
-    type: 'info',
-    timestamp: new Date(Date.now() - 1000 * 60 * 45).toISOString(),
-    read: false,
-    href: '/projects',
-  },
-  {
-    id: 'notif-3',
-    title: 'RAG Service sẵn sàng',
-    message: 'Chế độ giả lập RAG (FakeRagClient) đang phục vụ các truy vấn kiểm thử mã nguồn với độ trễ thấp.',
-    type: 'info',
-    timestamp: new Date(Date.now() - 1000 * 60 * 180).toISOString(),
-    read: true,
-  },
-];
+const LEGACY_SEED_IDS = new Set(['notif-1', 'notif-2', 'notif-3']);
 
 export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState<NotificationItem[]>(() => {
     try {
       const saved = localStorage.getItem('codeinsight_notifications');
-      return saved ? JSON.parse(saved) : INITIAL_NOTIFICATIONS;
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      return Array.isArray(parsed) ? parsed.filter((n) => n && !LEGACY_SEED_IDS.has(n.id)) : [];
     } catch {
-      return INITIAL_NOTIFICATIONS;
+      return [];
     }
   });
 

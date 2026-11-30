@@ -93,7 +93,7 @@ export const IndexingPipelineStepper: React.FC<IndexingPipelineStepperProps> = (
       <div className="w-full h-1.5 rounded-full bg-muted overflow-hidden">
         <div
           className={cn(
-            'h-full transition-all duration-300 rounded-full',
+            'h-full transition-[width,background-color] duration-500 ease-[var(--ease-spring)] rounded-full',
             isReady ? 'bg-emerald-500' : isFailed ? 'bg-destructive' : 'bg-amber-500'
           )}
           style={{ width: `${percent}%` }}
@@ -101,7 +101,7 @@ export const IndexingPipelineStepper: React.FC<IndexingPipelineStepperProps> = (
       </div>
 
       {/* Stepper Pills */}
-      <div className="grid grid-cols-5 gap-1.5 pt-1">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 pt-1">
         {stages.map((st, idx) => {
           const isPast = currentIdx > idx || isReady;
           const isCurrent = currentStage === st && !isReady && !isFailed;
@@ -110,7 +110,7 @@ export const IndexingPipelineStepper: React.FC<IndexingPipelineStepperProps> = (
             <div
               key={st}
               className={cn(
-                'flex items-center justify-center gap-1 py-1 px-1.5 rounded text-[10px] font-mono capitalize transition-all select-none',
+                'flex items-center justify-center gap-1 py-1 px-1.5 rounded text-[10px] font-mono capitalize transition-colors duration-200 select-none',
                 isPast && 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-medium',
                 isCurrent && 'bg-amber-500/15 text-amber-500 border border-amber-500/30 font-semibold animate-pulse',
                 !isPast && !isCurrent && 'bg-muted/60 text-muted-foreground border border-transparent'

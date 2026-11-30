@@ -47,7 +47,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
 
   if (message.role === 'user') {
     return (
-      <article className="flex items-start gap-3 self-end max-w-2xl">
+      <article className="flex items-start gap-3 self-end max-w-2xl animate-message-enter">
         <div className="flex flex-col items-end">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-[10px] font-mono text-muted-foreground">
@@ -70,7 +70,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
 
   // Assistant Message (Linear / Cursor style)
   return (
-    <article className="flex items-start gap-3 self-start max-w-3xl w-full">
+    <article className="flex items-start gap-3 self-start max-w-3xl w-full animate-message-enter">
       {/* Bot Icon */}
       <div className="w-7 h-7 rounded-md bg-foreground text-background flex items-center justify-center shrink-0 shadow-xs">
         <Bot className="w-3.5 h-3.5" />
@@ -162,7 +162,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                 {message.citations.map((c) => (
                   <div
                     key={c.refId}
-                    className="inline-flex items-center rounded-md bg-muted hover:bg-accent border border-border transition-colors text-xs font-mono overflow-hidden"
+                    className="inline-flex items-center rounded-md bg-muted hover:bg-accent border border-border transition-colors motion-press text-xs font-mono overflow-hidden"
                   >
                     <button
                       type="button"
@@ -209,7 +209,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                 type="button"
                 onClick={() => handleCopy(message.content)}
                 aria-label="Copy assistant message"
-                className="px-2 py-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1 text-xs focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px]"
+                className="px-2 py-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors motion-press flex items-center gap-1 text-xs focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] cursor-pointer"
               >
                 {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -223,7 +223,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                 }}
                 aria-label="Helpful response"
                 aria-pressed={feedback === 'up'}
-                className={`p-1 rounded transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center ${
+                className={`p-1 rounded transition-colors motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center cursor-pointer ${
                   feedback === 'up'
                     ? 'text-emerald-500 bg-emerald-500/10'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -241,7 +241,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                 }}
                 aria-label="Unhelpful response"
                 aria-pressed={feedback === 'down'}
-                className={`p-1 rounded transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center ${
+                className={`p-1 rounded transition-colors motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center cursor-pointer ${
                   feedback === 'down'
                     ? 'text-destructive bg-destructive/10'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
