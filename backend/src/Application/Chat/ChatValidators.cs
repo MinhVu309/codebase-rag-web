@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using Application.Common;
 using FluentValidation;
 
 namespace Application.Chat;
@@ -43,10 +44,25 @@ internal static class ConversationTitleRules
     }
 }
 
-/// <summary>Title is optional when creating (null = default title); when given it follows <see cref="ConversationTitleRules"/>.</summary>
+/// <summary>
+/// Title is optional when creating (null = default title); when given it follows <see cref="ConversationTitleRules"/>.
+/// <c>InitialRepositoryId</c> is required only when <paramref name="scope"/> says so (RAG_QUERY_API=multi); without
+/// settings (plain unit tests) it is optional.
+/// </summary>
 public class CreateConversationRequestValidator : AbstractValidator<CreateConversationRequest>
 {
-    public CreateConversationRequestValidator() => this.AddTitleRules(x => x.Title);
+    public CreateConversationRequestValidator(ConversationScopeSettings? scope = null)
+    {
+        this.AddTitleRules(x => x.Title);
+        if (scope is { InitialRepositoryRequired: true })
+            RuleFor(x => x.InitialRepositoryId).NotNull().WithMessage("'Initial Repository Id' is required.");
+    }
+}
+
+public class AddScopeRepositoryRequestValidator : AbstractValidator<AddScopeRepositoryRequest>
+{
+    public AddScopeRepositoryRequestValidator() =>
+        RuleFor(x => x.RepositoryId).NotNull().WithMessage("'Repository Id' must not be empty.");
 }
 
 /// <summary>Title is required when renaming; it follows <see cref="ConversationTitleRules"/>.</summary>
@@ -61,8 +77,23 @@ public class UpdateConversationRequestValidator : AbstractValidator<UpdateConver
 
 public class AskRequestValidator : AbstractValidator<AskRequest>
 {
-    public AskRequestValidator()
+    /// <summary>The Focus rules apply only while <paramref name="scope"/> says multi; without settings (plain unit tests) they do not.</summary>
+    public AskRequestValidator(ConversationScopeSettings? scope = null)
     {
+        if (scope is { MultiQuery: true })
+        {
+            RuleFor(x => x.FocusRepositoryIds)
+                .Must(f => f!.Count <= scope.Max)
+                .WithMessage($"'Focus Repository Ids' must have at most {scope.Max} items.")
+                .WithErrorCode(ValidationCodes.InvalidRequest)
+                .When(x => x.FocusRepositoryIds is not null);
+            RuleFor(x => x.FocusRepositoryIds)
+                .Must(f => f!.Distinct().Count() == f!.Count)
+                .WithMessage("'Focus Repository Ids' must not contain duplicates.")
+                .WithErrorCode(ValidationCodes.InvalidRequest)
+                .When(x => x.FocusRepositoryIds is not null);
+        }
+
         RuleFor(x => x.Question).NotEmpty();
         RuleFor(x => x.Question)
             .Must(q => q!.Trim().Length <= ChatRules.MaxQuestionLength)

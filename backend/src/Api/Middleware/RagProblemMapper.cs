@@ -14,6 +14,21 @@ public static class RagProblemMapper
 
     public static ProblemDetails ToProblem(RagException ex)
     {
+        // Every Scope source was unavailable (D40, E2). Deliberately no per-source detail and no index id in the body:
+        // the turn is stored with its snapshot, so the frontend reloads the history to show which source failed and why.
+        if (ex is RagAllIndexesUnavailableException)
+        {
+            var all = new ProblemDetails
+            {
+                Status = 503,
+                Title = "Không có nguồn nào khả dụng",
+                Detail = "Không repository nào trong phạm vi hội thoại truy vấn được lúc này. "
+                         + "Xem trạng thái từng nguồn trong lịch sử hội thoại rồi thử lại sau.",
+            };
+            all.Extensions["code"] = Application.Chat.ScopeErrorCodes.AllSourcesUnavailable;
+            return all;
+        }
+
         var (status, title, detail, code) = ex.Kind switch
         {
             RagFailureKind.NotReady => (409, "Repository chưa sẵn sàng",
