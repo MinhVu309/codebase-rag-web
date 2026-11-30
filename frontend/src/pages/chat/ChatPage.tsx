@@ -25,10 +25,9 @@ import {
   PanelLeft,
   GitFork,
   Layers,
-  X,
   Check,
+  ChevronDown,
 } from 'lucide-react';
-import type { ScopeRepositoryDto } from '@/types/api';
 import { toast } from 'sonner';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { Modal } from '@/components/ui/Modal';
@@ -56,6 +55,7 @@ export const ChatPage: React.FC = () => {
   const [newTitle, setNewTitle] = useState('');
   const [searchConvQuery, setSearchConvQuery] = useState('');
   const [isTopKOpen, setIsTopKOpen] = useState(false);
+  const [isRepoPopoverOpen, setIsRepoPopoverOpen] = useState(false);
   const [isMobileHistoryOpen, setIsMobileHistoryOpen] = useState(false);
 
   // Resizable Conversation List Panel (Desktop)
@@ -111,16 +111,23 @@ export const ChatPage: React.FC = () => {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const topKRef = useRef<HTMLDivElement>(null);
+  const repoPopoverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isTopKOpen) return;
+    if (!isTopKOpen && !isRepoPopoverOpen) return;
     const handleOutside = (e: MouseEvent) => {
-      if (topKRef.current && !topKRef.current.contains(e.target as Node)) {
+      if (isTopKOpen && topKRef.current && !topKRef.current.contains(e.target as Node)) {
         setIsTopKOpen(false);
+      }
+      if (isRepoPopoverOpen && repoPopoverRef.current && !repoPopoverRef.current.contains(e.target as Node)) {
+        setIsRepoPopoverOpen(false);
       }
     };
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsTopKOpen(false);
+      if (e.key === 'Escape') {
+        setIsTopKOpen(false);
+        setIsRepoPopoverOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutside);
     window.addEventListener('keydown', handleEsc);
@@ -128,7 +135,7 @@ export const ChatPage: React.FC = () => {
       document.removeEventListener('mousedown', handleOutside);
       window.removeEventListener('keydown', handleEsc);
     };
-  }, [isTopKOpen]);
+  }, [isTopKOpen, isRepoPopoverOpen]);
 
   // 1. Fetch Project Details
   const { data: project } = useQuery({
@@ -310,22 +317,6 @@ export const ChatPage: React.FC = () => {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
-
-  // Remove repository from conversation scope
-  const removeRepoFromScopeMutation = useMutation({
-    mutationFn: (repoId: string) => chatService.removeRepoFromScope(conversationId!, repoId),
-    onSuccess: (_, repoId) => {
-      queryClient.setQueryData<ScopeRepositoryDto[]>(['conversation-scope', conversationId], (old) =>
-        old ? old.filter((r) => r.repositoryId !== repoId) : []
-      );
-      setSelectedRepoIds((prev) => (prev.length > 1 ? prev.filter((id) => id !== repoId) : prev));
-      queryClient.invalidateQueries({ queryKey: ['conversation-scope', conversationId] });
-      toast.success('Đã gỡ repository khỏi hội thoại.');
-    },
-    onError: (err) => {
-      toast.error(getErrorMessage(err).message);
-    },
-  });
 
   // Create Conversation (supports initialRepositoryId and auto-populates all selected repos)
   const createConvMutation = useMutation({
@@ -940,153 +931,12 @@ export const ChatPage: React.FC = () => {
           </div>
 
           {/* Input Form Bar */}
-          <div className="p-4 border-t border-border bg-background shrink-0">
-            <div className="max-w-4xl mx-auto flex flex-col gap-2">
-              {/* Repository Selection Bar (Single or Multi-Repo Chat) */}
-              {allProjectRepos.length > 0 && (
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs py-1">
-                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground mr-1 select-none">
-                      <GitFork className="w-3.5 h-3.5 text-primary" />
-                      <span>Hỏi trong:</span>
-                    </span>
-
-                    {/* Master All Repositories Button */}
-                    <button
-                      type="button"
-                      onClick={handleSelectAllRepos}
-                      className={cn(
-                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer motion-press border select-none',
-                        readyProjectRepos.length > 0 && selectedRepoIds.length === readyProjectRepos.length
-                          ? 'bg-primary text-primary-foreground border-primary shadow-xs font-semibold'
-                          : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent'
-                      )}
-                      title="Tìm kiếm và đối chiếu trên toàn bộ repositories sẵn sàng trong project"
-                    >
-                      <Layers className="w-3 h-3" />
-                      <span>Tất cả ({readyProjectRepos.length})</span>
-                    </button>
-
-                    {/* Individual Repository Chips */}
-                    {allProjectRepos.map((repo) => {
-                      const isReady = repo.status === 'ready';
-                      const isSelected = selectedRepoIds.includes(repo.id);
-                      const isInScope = scopeRepos.some((s) => s.repositoryId === repo.id);
-
-                      return (
-                        <div
-                          key={repo.id}
-                          className={cn(
-                            'group inline-flex items-center rounded-md border text-[11px] font-mono transition-all select-none',
-                            !isReady
-                              ? 'opacity-60 bg-muted/40 border-dashed border-border cursor-not-allowed'
-                              : isSelected
-                              ? 'bg-primary/10 text-foreground border-primary/60 font-medium shadow-xs'
-                              : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent'
-                          )}
-                        >
-                          <button
-                            type="button"
-                            disabled={!isReady}
-                            onClick={() => handleToggleRepo(repo.id)}
-                            className={cn(
-                              'flex items-center gap-1.5 px-2 py-1',
-                              isReady ? 'cursor-pointer' : 'cursor-not-allowed'
-                            )}
-                            title={
-                              !isReady
-                                ? `Repository đang ${repo.status}, chưa thể chat`
-                                : isSelected
-                                ? 'Bỏ chọn repo này'
-                                : 'Chọn thêm repo này để chat cùng lúc'
-                            }
-                          >
-                            {/* Checkbox indicator */}
-                            <span
-                              className={cn(
-                                'w-3.5 h-3.5 rounded flex items-center justify-center border text-[9px] shrink-0 transition-colors',
-                                isSelected
-                                  ? 'bg-primary border-primary text-primary-foreground'
-                                  : 'border-muted-foreground/40 bg-background/50'
-                              )}
-                            >
-                              {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
-                            </span>
-
-                            {/* Status Dot */}
-                            <span
-                              className={cn(
-                                'w-1.5 h-1.5 rounded-full shrink-0',
-                                isReady
-                                  ? 'bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.5)]'
-                                  : repo.status !== 'failed'
-                                  ? 'bg-amber-500 animate-pulse'
-                                  : 'bg-destructive'
-                              )}
-                            />
-
-                            {/* Repo Name */}
-                            <span className="truncate max-w-[120px] sm:max-w-[170px]">
-                              {getRepoName(repo.repoUrl)}
-                            </span>
-
-                            {/* Branch pill */}
-                            {repo.ref && (
-                              <span className="text-[9px] px-1 py-0.2 rounded bg-muted text-muted-foreground hidden sm:inline">
-                                {repo.ref}
-                              </span>
-                            )}
-                          </button>
-
-                          {/* Quick "Solo" action on hover: Click to only select this repo */}
-                          {isReady && allProjectRepos.length > 1 && (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleSelectOnlyRepo(repo.id);
-                              }}
-                              className="hidden group-hover:inline-flex items-center px-1.5 py-1 text-[9px] text-primary hover:bg-primary/10 border-l border-border/60 transition-colors cursor-pointer"
-                              title="Chỉ tìm kiếm trong riêng repository này"
-                            >
-                              Chỉ repo này
-                            </button>
-                          )}
-
-                          {/* Remove from conversation scope (if > 1 repo in scope and user wants to purge from scope) */}
-                          {conversationId && isInScope && scopeRepos.length > 1 && (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                removeRepoFromScopeMutation.mutate(repo.id);
-                              }}
-                              disabled={removeRepoFromScopeMutation.isPending}
-                              className="px-1.5 py-1 text-muted-foreground/40 hover:text-destructive hover:bg-destructive/10 transition-colors border-l border-border/60 cursor-pointer"
-                              title="Gỡ hoàn toàn repository khỏi hội thoại này"
-                            >
-                              <X className="w-2.5 h-2.5" />
-                            </button>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Right side status / hint */}
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[10px] text-muted-foreground font-mono">
-                      Đã chọn: <strong className="text-foreground">{selectedRepoIds.length}</strong>/{readyProjectRepos.length}
-                    </span>
-                    <span className="hidden xl:inline text-[10px] text-muted-foreground/60 font-mono">
-                      Test: <code className="text-muted-foreground">fake:fallback</code>,{' '}
-                      <code className="text-muted-foreground">fake:partial</code>
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              <form onSubmit={handleSend} className="relative flex items-center">
+          <div className="px-4 pb-4 pt-2 bg-background shrink-0">
+            <div className="max-w-4xl mx-auto flex flex-col gap-1.5">
+              <form
+                onSubmit={handleSend}
+                className="rounded-xl bg-card border border-border focus-within:border-primary/60 focus-within:ring-1 focus-within:ring-primary/20 transition-all duration-150"
+              >
                 <textarea
                   rows={2}
                   disabled={!isRepoReady || isSending || askMutation.isPending}
@@ -1101,25 +951,208 @@ export const ChatPage: React.FC = () => {
                   }}
                   placeholder={
                     isRepoReady
-                      ? 'Ask a question about the codebase... (Press Enter to send, Shift+Enter for newline)'
+                      ? 'Ask a question about the codebase...'
                       : 'Repository is indexing, please wait...'
                   }
-                  className="w-full pl-3.5 pr-12 py-2.5 rounded-lg bg-card text-foreground placeholder:text-muted-foreground text-xs sm:text-sm border border-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary resize-none disabled:opacity-50"
+                  className="w-full px-3.5 pt-3 pb-1.5 bg-transparent text-foreground placeholder:text-muted-foreground text-xs sm:text-sm border-0 focus:outline-none focus:ring-0 resize-none disabled:opacity-50"
                 />
 
-                <button
-                  type="submit"
-                  disabled={!question.trim() || isSending || askMutation.isPending || !isRepoReady}
-                  className="group absolute right-2.5 p-2 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-30 transition-all duration-200 shadow-md focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[32px] min-w-[32px] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed active:scale-95"
-                  title="Gửi câu hỏi (Enter)"
-                  aria-label="Gửi câu hỏi"
-                >
-                  {(isSending || askMutation.isPending) ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Send className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  )}
-                </button>
+                {/* Composer Bottom Toolbar */}
+                <div className="px-2.5 pb-2.5 pt-1 flex items-center justify-between gap-2">
+                  {/* Left: Repository Context Picker (Cursor / Linear Style) */}
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    {allProjectRepos.length > 0 && (
+                      <div className="relative" ref={repoPopoverRef}>
+                        <button
+                          type="button"
+                          onClick={() => allProjectRepos.length > 1 && setIsRepoPopoverOpen((v) => !v)}
+                          aria-expanded={allProjectRepos.length > 1 ? isRepoPopoverOpen : undefined}
+                          aria-haspopup={allProjectRepos.length > 1 ? 'listbox' : undefined}
+                          className={cn(
+                            'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border border-border/80 bg-background/70 text-foreground transition-colors duration-150 select-none max-w-[260px] sm:max-w-[340px] focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none',
+                            allProjectRepos.length > 1
+                              ? 'hover:bg-accent cursor-pointer motion-press'
+                              : 'cursor-default text-muted-foreground'
+                          )}
+                          title="Chọn repository để hỏi đáp"
+                        >
+                          <GitFork className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                          <span className="truncate font-mono text-[11px]">
+                            {(() => {
+                              if (readyProjectRepos.length === 0) {
+                                return 'Đang index...';
+                              }
+                              if (selectedRepoIds.length === readyProjectRepos.length && readyProjectRepos.length > 1) {
+                                return `Tất cả repos (${readyProjectRepos.length})`;
+                              }
+                              if (selectedRepoIds.length === 1) {
+                                const r = allProjectRepos.find((x) => x.id === selectedRepoIds[0]);
+                                return getRepoName(r?.repoUrl);
+                              }
+                              const first = allProjectRepos.find((x) => x.id === selectedRepoIds[0]);
+                              return `${getRepoName(first?.repoUrl)} +${selectedRepoIds.length - 1}`;
+                            })()}
+                          </span>
+                          {allProjectRepos.length > 1 && (
+                            <ChevronDown
+                              className={cn(
+                                'w-3 h-3 text-muted-foreground shrink-0 transition-transform duration-150',
+                                isRepoPopoverOpen && 'rotate-180'
+                              )}
+                            />
+                          )}
+                        </button>
+
+                        {/* Repository Selection Popover */}
+                        {isRepoPopoverOpen && allProjectRepos.length > 1 && (
+                          <div
+                            role="listbox"
+                            aria-label="Chọn repositories"
+                            className="absolute left-0 bottom-full mb-2 w-72 sm:w-80 rounded-lg bg-popover border border-border shadow-xl z-30 overflow-hidden animate-popover-enter origin-bottom-left"
+                          >
+                            {/* Header */}
+                            <div className="px-3 py-2 border-b border-border flex items-center justify-between bg-muted/30">
+                              <span className="text-[11px] font-medium text-muted-foreground">
+                                Phạm vi tìm kiếm
+                              </span>
+                              <span className="text-[11px] font-mono text-muted-foreground">
+                                {selectedRepoIds.length}/{readyProjectRepos.length}
+                              </span>
+                            </div>
+
+                            <div className="p-1.5 flex flex-col gap-0.5 max-h-64 overflow-y-auto">
+                              {/* Select All Option */}
+                              {readyProjectRepos.length > 1 && (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={handleSelectAllRepos}
+                                    className={cn(
+                                      'w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs transition-colors duration-150 cursor-pointer motion-press',
+                                      selectedRepoIds.length === readyProjectRepos.length
+                                        ? 'bg-accent text-foreground font-medium'
+                                        : 'text-muted-foreground hover:text-foreground hover:bg-accent/60'
+                                    )}
+                                  >
+                                    <div className="flex items-center gap-2 min-w-0">
+                                      <Layers className="w-3.5 h-3.5 text-primary shrink-0" />
+                                      <span>Tất cả repositories ({readyProjectRepos.length})</span>
+                                    </div>
+                                    {selectedRepoIds.length === readyProjectRepos.length && (
+                                      <Check className="w-3.5 h-3.5 text-primary shrink-0" />
+                                    )}
+                                  </button>
+                                  <div className="h-px bg-border my-1 mx-1" />
+                                </>
+                              )}
+
+                              {/* Individual Repo Rows */}
+                              {allProjectRepos.map((repo) => {
+                                const isReady = repo.status === 'ready';
+                                const isSelected = selectedRepoIds.includes(repo.id);
+
+                                return (
+                                  <div
+                                    key={repo.id}
+                                    className={cn(
+                                      'group flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md transition-colors duration-150',
+                                      !isReady
+                                        ? 'opacity-50 cursor-not-allowed'
+                                        : isSelected
+                                        ? 'bg-accent/70 text-foreground'
+                                        : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
+                                    )}
+                                  >
+                                    <button
+                                      type="button"
+                                      disabled={!isReady}
+                                      onClick={() => handleToggleRepo(repo.id)}
+                                      className={cn(
+                                        'flex items-center gap-2.5 flex-1 min-w-0 text-left py-0.5',
+                                        isReady ? 'cursor-pointer' : 'cursor-not-allowed'
+                                      )}
+                                    >
+                                      {/* Clean Checkbox */}
+                                      <span
+                                        className={cn(
+                                          'w-3.5 h-3.5 rounded-[4px] flex items-center justify-center border shrink-0 transition-colors duration-150',
+                                          isSelected
+                                            ? 'bg-primary border-primary text-primary-foreground'
+                                            : 'border-border bg-background'
+                                        )}
+                                      >
+                                        {isSelected && <Check className="w-2.5 h-2.5 stroke-[2.5]" />}
+                                      </span>
+
+                                      {/* Repo Info */}
+                                      <div className="flex flex-col min-w-0 flex-1">
+                                        <div className="flex items-center gap-1.5 min-w-0">
+                                          <span
+                                            className={cn(
+                                              'w-1.5 h-1.5 rounded-full shrink-0',
+                                              isReady
+                                                ? 'bg-emerald-500'
+                                                : repo.status !== 'failed'
+                                                ? 'bg-amber-500 animate-pulse'
+                                                : 'bg-destructive'
+                                            )}
+                                          />
+                                          <span className="truncate font-mono text-xs text-foreground">
+                                            {getRepoName(repo.repoUrl)}
+                                          </span>
+                                        </div>
+                                        {repo.ref && (
+                                          <span className="text-[11px] font-mono text-muted-foreground pl-3 truncate">
+                                            {repo.ref}
+                                          </span>
+                                        )}
+                                      </div>
+                                    </button>
+
+                                    {/* Fixed-slot Solo action (no layout shift) */}
+                                    {isReady && (
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          handleSelectOnlyRepo(repo.id);
+                                          setIsRepoPopoverOpen(false);
+                                        }}
+                                        className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-150 px-1.5 py-0.5 rounded text-[11px] font-medium text-primary hover:bg-primary/10 shrink-0 cursor-pointer"
+                                        title="Chỉ tìm trong repository này"
+                                      >
+                                        Chỉ chọn
+                                      </button>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right: Meta + Send Button */}
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <span className="hidden sm:inline text-[11px] font-mono text-muted-foreground/70 select-none">
+                      Enter ↵
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={!question.trim() || isSending || askMutation.isPending || !isRepoReady}
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-30 transition-all duration-150 motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none cursor-pointer disabled:cursor-not-allowed"
+                      title="Gửi câu hỏi (Enter)"
+                      aria-label="Gửi câu hỏi"
+                    >
+                      {isSending || askMutation.isPending ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Send className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  </div>
+                </div>
               </form>
 
               <div className="flex items-center justify-between text-[11px] text-muted-foreground px-1">

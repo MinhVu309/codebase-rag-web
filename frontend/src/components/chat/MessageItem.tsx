@@ -90,37 +90,39 @@ export const MessageItem: React.FC<MessageItemProps> = ({
             </>
           )}
 
-          {/* D40 Multi-repo Execution / Answer Badges (Contract v2 §5.2) */}
+          {/* Execution / Answer Status */}
           {message.executionStatus && (
-            <span
-              className={cn(
-                'ml-auto font-mono text-[9.5px] uppercase font-bold px-1.5 py-0.5 rounded border',
-                message.executionStatus === 'completed' && message.answerStatus === 'answered' &&
-                  'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
-                message.answerStatus === 'no_evidence' &&
-                  'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
-                message.executionStatus === 'partial' &&
-                  'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30'
-              )}
-            >
-              {message.executionStatus === 'completed' && message.answerStatus === 'answered'
-                ? 'Answered'
-                : message.answerStatus === 'no_evidence'
-                  ? 'No Evidence'
+            <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+              <span
+                className={cn(
+                  'w-1.5 h-1.5 rounded-full',
+                  message.executionStatus === 'completed' && message.answerStatus === 'answered'
+                    ? 'bg-emerald-500'
+                    : message.answerStatus === 'no_evidence'
+                    ? 'bg-amber-500'
+                    : 'bg-primary'
+                )}
+              />
+              <span>
+                {message.executionStatus === 'completed' && message.answerStatus === 'answered'
+                  ? 'Answered'
+                  : message.answerStatus === 'no_evidence'
+                  ? 'No evidence'
                   : 'Partial'}
+              </span>
             </span>
           )}
         </div>
 
         {/* Content Box */}
         <div className="p-4 rounded-lg rounded-tl-none bg-card text-foreground border border-border flex flex-col gap-3">
-          {/* Fallback Notice (D40) */}
+          {/* Fallback Notice */}
           {message.fallbackTriggered && (
-            <div className="p-2.5 rounded-md bg-sky-500/10 border border-sky-500/20 flex items-start gap-2 text-xs text-sky-600 dark:text-sky-400">
-              <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+            <div className="px-3 py-2 rounded-md bg-muted/50 border border-border flex items-start gap-2 text-xs text-muted-foreground">
+              <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-foreground/70" />
               <span>
                 {message.fallbackReason === 'focused_evidence_insufficient'
-                  ? 'Bằng chứng trong repo ưu tiên chưa đủ, RAG đã mở rộng tìm kiếm sang các repository khác trong hội thoại.'
+                  ? 'Bằng chứng trong repo ưu tiên chưa đủ, hệ thống đã mở rộng tìm kiếm sang các repository khác trong hội thoại.'
                   : 'Nguồn ưu tiên không khả dụng, hệ thống đã tự động chuyển sang các repository khác trong hội thoại.'}
               </span>
             </div>
@@ -171,51 +173,45 @@ export const MessageItem: React.FC<MessageItemProps> = ({
             </div>
           )}
 
-          {/* Multi-repo Sources Breakdown (D40) */}
+          {/* Multi-repo Sources Metadata */}
           {message.sources && message.sources.length > 0 && (
-            <div className="flex flex-col gap-1.5 pt-2 border-t border-border/70 text-xs">
-              <span className="text-[10px] uppercase font-mono font-semibold text-muted-foreground tracking-wider flex items-center gap-1 select-none">
-                <GitFork className="w-3 h-3 text-primary" />
-                <span>Nguồn tìm kiếm ({message.sources.length})</span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2.5 border-t border-border/60 text-[11px] font-mono text-muted-foreground">
+              <span className="inline-flex items-center gap-1 text-foreground/70 select-none">
+                <GitFork className="w-3 h-3" />
+                <span>Sources:</span>
               </span>
-              <div className="flex flex-wrap gap-1.5">
-                {message.sources.map((src) => {
-                  const hasEvidence = src.outcome === 'searched_with_evidence';
-                  const noEvidence = src.outcome === 'searched_no_evidence';
-                  const isUnavailable = src.outcome === 'unavailable';
-                  const isFailed = src.outcome === 'failed';
-                  const isNotSearched = src.outcome === 'not_searched';
+              {message.sources.map((src) => {
+                const hasEvidence = src.outcome === 'searched_with_evidence';
+                const isUnavailableOrFailed = src.outcome === 'unavailable' || src.outcome === 'failed';
 
-                  return (
-                    <div
-                      key={src.repositoryId}
+                return (
+                  <span
+                    key={src.repositoryId}
+                    className="inline-flex items-center gap-1.5"
+                    title={`Outcome: ${src.outcome}${src.latencyMs !== null ? ` · ${src.latencyMs}ms` : ''}${src.reason ? ` (${src.reason})` : ''}`}
+                  >
+                    <span
                       className={cn(
-                        'inline-flex items-center gap-1.5 px-2 py-1 rounded border text-[11px] font-mono select-none transition-colors',
-                        hasEvidence && 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400',
-                        noEvidence && 'bg-muted border-border text-muted-foreground',
-                        (isUnavailable || isFailed) && 'bg-destructive/10 border-destructive/30 text-destructive',
-                        isNotSearched && 'bg-muted/40 border-border/50 text-muted-foreground/60'
+                        'w-1.5 h-1.5 rounded-full shrink-0',
+                        hasEvidence
+                          ? 'bg-emerald-500'
+                          : isUnavailableOrFailed
+                          ? 'bg-destructive'
+                          : 'bg-muted-foreground/40'
                       )}
-                      title={`Outcome: ${src.outcome}${src.reason ? ` (${src.reason})` : ''}`}
-                    >
-                      <span className="font-medium truncate max-w-[140px]">{src.displayName}</span>
-                      {src.evidenceCount !== null && src.evidenceCount > 0 && (
-                        <span className="text-[9.5px] px-1 py-0.2 rounded bg-background/60 font-semibold border border-border/40">
-                          {src.evidenceCount} {src.evidenceCount === 1 ? 'chunk' : 'chunks'}
-                        </span>
-                      )}
-                      {src.latencyMs !== null && (
-                        <span className="text-[9.5px] text-muted-foreground/80">{src.latencyMs}ms</span>
-                      )}
-                      {src.usedAsFallback && (
-                        <span className="text-[9px] uppercase px-1 rounded bg-sky-500/20 text-sky-600 dark:text-sky-400 font-bold">
-                          Fallback
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                    />
+                    <span className={cn('truncate max-w-[150px]', hasEvidence && 'text-foreground')}>
+                      {src.displayName}
+                    </span>
+                    {src.evidenceCount !== null && src.evidenceCount > 0 && (
+                      <span className="text-muted-foreground/80">({src.evidenceCount})</span>
+                    )}
+                    {src.usedAsFallback && (
+                      <span className="text-primary">· fallback</span>
+                    )}
+                  </span>
+                );
+              })}
             </div>
           )}
 
@@ -252,14 +248,14 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                     >
                       <span className="font-semibold text-primary">[{c.refId}]</span>
                       {c.displayName && (
-                        <span className="text-[9.5px] px-1 py-0.2 rounded bg-background text-muted-foreground border border-border/60 font-medium">
-                          {c.displayName.split('/').pop()}
+                        <span className="text-muted-foreground truncate max-w-[100px]">
+                          {c.displayName.split('/').pop()}/
                         </span>
                       )}
                       <span className="truncate max-w-[150px]">
                         {c.filePath.split('/').pop()}
                       </span>
-                      <span className="text-muted-foreground text-[10px]">
+                      <span className="text-muted-foreground text-[11px]">
                         :{c.startLine}-{c.endLine}
                       </span>
                     </button>
