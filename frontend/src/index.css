@@ -329,7 +329,7 @@
   width: 360px;
   max-width: calc(100vw - 2rem);
   padding: 16px 18px 10px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: rgb(var(--popover));
   color: rgb(var(--popover-foreground));
   box-shadow:

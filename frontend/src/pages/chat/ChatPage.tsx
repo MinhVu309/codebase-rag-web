@@ -647,12 +647,48 @@ export const ChatPage: React.FC = () => {
             )}
           </div>
 
-          {/* Active Repo Info */}
-          {activeRepo && (
+          {/* Project Repositories Info */}
+          {allProjectRepos.length > 0 && (
             <div className="p-3 bg-card border-t border-border text-xs">
-              <span className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">Indexed Repo</span>
-              <div className="text-foreground font-medium truncate mt-0.5">{getRepoName(activeRepo.repoUrl)}</div>
-              <div className="text-muted-foreground text-[11px] font-mono">{activeRepo.ref || 'main'}</div>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">
+                  Indexed Repos
+                </span>
+                <span className="text-[10px] font-mono text-muted-foreground">
+                  {readyProjectRepos.length}/{allProjectRepos.length}
+                </span>
+              </div>
+              <div className="mt-2 flex flex-col gap-1.5 max-h-36 overflow-y-auto pr-0.5">
+                {allProjectRepos.map((repo) => {
+                  const isReady = repo.status === 'ready';
+                  return (
+                    <div
+                      key={repo.id}
+                      className="flex items-center justify-between gap-2 min-w-0"
+                      title={`${getRepoName(repo.repoUrl)} (${repo.ref || 'main'}) · ${repo.status}`}
+                    >
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span
+                          className={cn(
+                            'w-1.5 h-1.5 rounded-full shrink-0',
+                            isReady
+                              ? 'bg-emerald-500'
+                              : repo.status !== 'failed'
+                              ? 'bg-amber-500 animate-pulse'
+                              : 'bg-destructive'
+                          )}
+                        />
+                        <span className="text-foreground font-medium truncate text-xs">
+                          {getRepoName(repo.repoUrl)}
+                        </span>
+                      </div>
+                      <span className="text-muted-foreground text-[11px] font-mono shrink-0">
+                        {repo.ref || 'main'}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
         </aside>
