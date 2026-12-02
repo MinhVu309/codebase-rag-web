@@ -28,7 +28,7 @@ Frontend chỉ nói chuyện với Web Backend qua `/api`. Frontend **không** g
 
 **Frontend:** đã có trong `frontend/` (Phi Anh). **Chưa có giao diện cho chat nhiều repository** (chọn Scope, chọn Focus, hiển thị nguồn và fallback); giao diện hiện tại hỏi theo repository đang active.
 
-**Khi demo:** import sẵn repo từ trước. Trong `.env` đặt `RATE_LIMIT_AUTH_PER_MINUTE=60`: chạy local, mọi request qua proxy của dev server hoặc mạng Docker đều mang cùng một IP trong mắt backend, nên giới hạn mặc định 10 lần mỗi phút là chung cho cả nhóm. Nginx, TLS và deploy để sau (demo chạy local). Muốn thử chat nhiều repository thì đặt thêm `RAG_QUERY_API=multi` (lưu ý: `docker-compose.yml` trên `main` chưa chuyển biến này vào container, xem mục "Web cần sửa" của báo cáo E2E D40).
+**Khi demo:** import sẵn repo từ trước. Trong `.env` đặt `RATE_LIMIT_AUTH_PER_MINUTE=60`: chạy local, mọi request qua proxy của dev server hoặc mạng Docker đều mang cùng một IP trong mắt backend, nên giới hạn mặc định 10 lần mỗi phút là chung cho cả nhóm. Nginx, TLS và deploy để sau (demo chạy local). Muốn thử chat nhiều repository thì đặt `RAG_QUERY_API=multi` trong `.env` rồi `docker compose up -d --build api`. Lưu ý: ở chế độ `multi`, tạo hội thoại bắt buộc gửi `initialRepositoryId` (frontend hiện tại chưa gửi).
 
 ## Cấu trúc thư mục
 
