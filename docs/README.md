@@ -8,9 +8,11 @@ Mới nhất ở trên cùng.
 
 | Ngày | Báo cáo | Phạm vi |
 | --- | --- | --- |
+| 2026-11-29 | [Kiểm thử E2E D40 với RAG thật](reports/e2e-d40-2026-11-29.md) | Hỏi nhiều repository, Focus và fallback, lỗi, lịch sử bất biến; chạy lại sau PR #11 của RAG và với LLM thật (2026-12-02) |
+| 2026-11-23 | [Rà soát backend D40](reports/d40-web-backend-review-2026-11-23.md) | Phản hồi của Web Backend về đề xuất hợp đồng D40 (đã hợp nhất vào Contract v2, duyệt 25/11) |
 | 2026-11-21 | [Rà soát và tăng cường bảo mật](reports/security-review-2026-11.md) | Rate limit, CORS, security header, giới hạn body, rà log và quyền sở hữu; checklist D10/D11/D21/D22 |
 | 2026-11-21 | [E2E với RAG thật chạy local](reports/e2e-local-2026-11-21.md) | Chat, citation, lịch sử, lỗi, cách ly user; đo latency và chốt timeout 65s |
-| 2026-11-06 | [Tiến độ đến Phase E](reports/2026-11-06-progress-phase-a-e.md) | Phase A đến E |
+| 2026-11-06 | [Tiến độ giai đoạn đầu](reports/2026-11-06-progress-phase-a-e.md) | Các hạng mục đầu tiên của backend |
 
 ## Cách thêm báo cáo mới
 

@@ -2,23 +2,39 @@
 
 Ứng dụng web hỏi đáp về một codebase GitHub công khai: người dùng đăng nhập, import một repository, chờ hệ thống index xong rồi đặt câu hỏi bằng ngôn ngữ tự nhiên và nhận câu trả lời kèm trích dẫn (citation) trỏ tới file và dòng code.
 
-Repo này gồm **Web Backend** (đã có) và **Frontend** (do thành viên Web còn lại làm). Phần RAG (index và trả lời) là dịch vụ riêng, nằm ở repo `codebase-rag-service` do Giang phụ trách. Repo này không chứa và không sửa code RAG.
+Repo này gồm **Web Backend** (đã có) và **Frontend** (do Phi Anh phụ trách). Phần RAG (index và trả lời) là dịch vụ riêng, nằm ở repo `codebase-rag-service` do Giang phụ trách. Repo này không chứa và không sửa code RAG.
 
 ## Phân công
 
 | Phần | Thư mục | Người làm |
 | --- | --- | --- |
 | Web Backend (.NET 10) | `backend/` | MinhVu309 |
-| Frontend (React) | `frontend/` | Thành viên Web còn lại (điền tên) |
+| Frontend (React) | `frontend/` | Phi Anh |
 | RAG Service | repo `codebase-rag-service` | Giang |
 
 Frontend chỉ nói chuyện với Web Backend qua `/api`. Frontend **không** gọi RAG và không giữ `RAG_API_KEY`.
+
+## Trạng thái (cập nhật 2026-12-02)
+
+**Backend:** đã xong cho MVP và chạy được với RAG thật (RAG chạy local của Giang).
+
+- Đăng ký, đăng nhập, refresh, đăng xuất bằng cookie HttpOnly; refresh token xoay vòng.
+- Project, import repository GitHub công khai, theo dõi tiến độ index.
+- Chat có citation, lưu lịch sử kèm bản chụp citation; xem, đổi tên, xoá hội thoại; code viewer mở citation.
+- **Chat nhiều repository (D40):** mỗi hội thoại có một Conversation Scope (tập repository được tìm), hỏi có thể kèm Focus (repository ưu tiên, có fallback), lịch sử lưu bản chụp bất biến. **Bật bằng `RAG_QUERY_API=multi`; mặc định là `single`** (một repository đang active của project, như trước D40). Xem "D40" bên dưới.
+- Bảo mật: giới hạn tốc độ, giới hạn import đồng thời, giới hạn kích thước body, security header, kiểm quyền sở hữu mọi endpoint có id ([báo cáo bảo mật](docs/reports/security-review-2026-11.md)).
+- 769 test tự động (xUnit, Testcontainers): 169 ở `Application.Tests`, 600 ở `Api.Tests`.
+- Kiểm thử E2E với RAG thật: [báo cáo E2E D40](docs/reports/e2e-d40-2026-11-29.md).
+
+**Frontend:** đã có trong `frontend/` (Phi Anh). **Chưa có giao diện cho chat nhiều repository** (chọn Scope, chọn Focus, hiển thị nguồn và fallback); giao diện hiện tại hỏi theo repository đang active.
+
+**Khi demo:** import sẵn repo từ trước. Trong `.env` đặt `RATE_LIMIT_AUTH_PER_MINUTE=60`: chạy local, mọi request qua proxy của dev server hoặc mạng Docker đều mang cùng một IP trong mắt backend, nên giới hạn mặc định 10 lần mỗi phút là chung cho cả nhóm. Nginx, TLS và deploy để sau (demo chạy local). Muốn thử chat nhiều repository thì đặt thêm `RAG_QUERY_API=multi` (lưu ý: `docker-compose.yml` trên `main` chưa chuyển biến này vào container, xem mục "Web cần sửa" của báo cáo E2E D40).
 
 ## Cấu trúc thư mục
 
 ```
 backend/            Web API (Api, Application, Domain, Infrastructure) và test
-frontend/           Giao diện React (chưa có, dành cho thành viên FE)
+frontend/           Giao diện React (Phi Anh)
 docs/               Báo cáo tiến độ, xem docs/README.md
 contracts/          openapi.yaml của RAG (bản pin, không sửa) và README ghi nguồn/commit/sha256
 docker-compose.yml  api + postgres (+ mock-rag, profile "mock")
@@ -93,7 +109,7 @@ RAG_QUERY_RERANK=false                           # true chỉ hợp lệ khi mod
 
 ### D40: nhiều repository trong một hội thoại (đang làm)
 
-**D40: hỏi nhiều repository chỉ bật khi `RAG_QUERY_API=multi`; mặc định (`single`) mọi thứ chạy như cũ.** Đã có: phía gọi RAG (`IRagClient.QueryMultiAsync` gọi `POST /v1/query/multi`, hợp đồng v0.3 trong [contracts/](contracts/README.md)), bảng Scope (repository của một hội thoại) cùng ba endpoint quản lý Scope, và luồng hỏi theo Scope kèm Focus và bản chụp lịch sử bất biến (snapshot). Ở `single`, việc hỏi đáp vẫn dùng `POST /v1/query` trên repository đang active của project, `focusRepositoryIds` bị bỏ qua và các trường D40 của tin nhắn đều `null`. Xem "Hỏi nhiều repository (D40)" ở phần dành cho frontend. Chưa chạy với RAG thật (kiểm thử đang dùng fake và stub).
+**D40: hỏi nhiều repository chỉ bật khi `RAG_QUERY_API=multi`; mặc định (`single`) mọi thứ chạy như cũ.** Đã có: phía gọi RAG (`IRagClient.QueryMultiAsync` gọi `POST /v1/query/multi`, hợp đồng v0.3 trong [contracts/](contracts/README.md)), bảng Scope (repository của một hội thoại) cùng ba endpoint quản lý Scope, và luồng hỏi theo Scope kèm Focus và bản chụp lịch sử bất biến (snapshot). Ở `single`, việc hỏi đáp vẫn dùng `POST /v1/query` trên repository đang active của project, `focusRepositoryIds` bị bỏ qua và các trường D40 của tin nhắn đều `null`. Xem "Hỏi nhiều repository (D40)" ở phần dành cho frontend. Đã chạy thử đầu cuối với RAG thật, xem [báo cáo E2E D40](docs/reports/e2e-d40-2026-11-29.md).
 
 | Biến | Mặc định | Ý nghĩa |
 | --- | --- | --- |
@@ -174,7 +190,7 @@ Cần gì thêm thì báo để thống nhất trước khi backend làm.
 
 `repoUrl` chỉ nhận đúng dạng `https://github.com/<owner>/<repo>`. Backend chấp nhận thêm đuôi `.git` hoặc một dấu `/` cuối và lưu về dạng chuẩn không có chúng (`.../flask.git` thành `.../flask`).
 
-**Repository đang hoạt động (active)** (chỉ khi `RAG_QUERY_API=single`; ở `multi` việc hỏi dùng Scope của hội thoại và "active" không còn tác dụng): mỗi project chỉ hỏi được trên **một** repository, là repository **import sau cùng**; `isActive: true` đánh dấu nó. Import thêm repo thứ hai vào cùng project thì chat chuyển sang repo mới, repo cũ vẫn xem được nhưng chưa có API đổi lại. Xoá repo đang active thì repo mới nhất còn lại trở thành active. Muốn hỏi hai repo khác nhau thì tạo hai project.
+**Repository đang hoạt động (active)** (chỉ khi `RAG_QUERY_API=single`; ở `multi` việc hỏi dùng Scope của hội thoại và "active" không còn tác dụng): câu hỏi dùng repository **import sau cùng** của project; `isActive: true` đánh dấu nó. Import thêm repo vào cùng project thì chat chuyển sang repo mới, repo cũ vẫn xem được nhưng chưa có API đổi lại. Xoá repo đang active thì repo mới nhất còn lại trở thành active. Muốn hỏi trên nhiều repository trong một hội thoại thì bật `RAG_QUERY_API=multi` và dùng Conversation Scope.
 
 **Thay đổi so với trước (ảnh hưởng frontend):** `ref` là tuỳ chọn thật sự. Bỏ `ref` thì backend không gửi `ref` cho RAG, RAG dùng nhánh mặc định của repo (`master`, `develop`, ...; trước đây backend tự điền `main` nên repo dùng `master` bị lỗi). Vì vậy trường `ref` trong response của repository (`POST`/`GET /api/repositories/...`, `GET /api/projects/{id}`) **có thể là `null`**. Frontend nên hiển thị "nhánh mặc định" khi `ref` là `null`, đừng giả định luôn có chuỗi. Import cùng URL lần hai với cùng `ref` (kể cả cùng bỏ trống) trả 409; bỏ trống và `main` tường minh được tính là hai lần import khác nhau.
 
@@ -230,7 +246,7 @@ Giá trị mặc định (đổi bằng biến môi trường, xem `.env.example
 | Repository đang index cùng lúc | 1 | mỗi user (qua mọi project) |
 | Kích thước body | 64 KB | mọi request |
 
-Vượt giới hạn tốc độ: `429` kèm `code: "RATE_LIMITED"` và header `Retry-After`. Hiển thị "Bạn thao tác quá nhanh, thử lại sau N giây" và khoá nút gửi trong N giây. Nếu nhiều người dùng chung một IP (lớp học, văn phòng) và gặp giới hạn đăng nhập, tăng `RATE_LIMIT_AUTH_PER_MINUTE`.
+Vượt giới hạn tốc độ: `429` kèm `code: "RATE_LIMITED"` và header `Retry-After`. Hiển thị "Bạn thao tác quá nhanh, thử lại sau N giây" và khoá nút gửi trong N giây. Nếu nhiều người dùng chung một IP và gặp giới hạn đăng nhập thì tăng `RATE_LIMIT_AUTH_PER_MINUTE`. Chạy local, mọi request qua proxy của dev server hoặc qua mạng Docker đều mang cùng một IP trong mắt backend, nên giới hạn này là chung cho cả nhóm: khi demo đặt `RATE_LIMIT_AUTH_PER_MINUTE=60` trong `.env` (mặc định 10 giữ nguyên cho lúc không demo).
 
 **Chạy sau nginx:** đặt `TRUSTED_PROXIES` là địa chỉ hoặc dải mạng của nginx (ví dụ `172.18.0.0/16` trong mạng compose), nginx phải gửi `X-Forwarded-For`. Không đặt thì backend bỏ qua header đó và coi mọi client là địa chỉ của nginx, làm giới hạn theo IP áp lên tất cả người dùng cùng lúc.
 
@@ -271,7 +287,7 @@ Response (camelCase):
 
 Cả hai: hội thoại của người khác và hội thoại không tồn tại cho cùng một **404** (kiểm tra quyền trước khi validate body, nên body sai trên hội thoại của người khác vẫn là 404). Chưa đăng nhập thì 401.
 
-### Conversation Scope (D40, đang làm)
+### Conversation Scope (D40)
 
 Mỗi hội thoại có một **Scope**: tập repository mà hội thoại được phép tìm trong đó (tối đa `CONVERSATION_SCOPE_MAX`, mặc định 5). Phần này là **quản lý Scope**. Khi `RAG_QUERY_API=multi`, câu hỏi được trả lời từ chính Scope này (xem "Hỏi nhiều repository"); ở `single` (mặc định) câu hỏi vẫn được trả lời từ repository active của project (xem "Repository đang hoạt động"). Mọi response ở đây **không bao giờ có `indexId`/`index_id`**.
 
@@ -408,11 +424,17 @@ Với `RAG_MODE=fake`: index tự chuyển `cloning`, `parsing`, `embedding`, `r
 ## Quy trình làm việc chung
 
 - Nhánh `main` luôn ở trạng thái chạy được. Làm trên nhánh `feature/*` hoặc `fix/*`, mở PR, chờ CI xanh rồi merge. Không push thẳng vào `main`.
-- Frontend làm trong `frontend/`, nên dùng nhánh dạng `feature/fe-*` để tránh đụng nhánh backend.
+- Frontend (Phi Anh) làm trong `frontend/`, nên dùng nhánh dạng `feature/fe-*` để tránh đụng nhánh backend.
 - Không commit secret. Mọi cấu hình nhạy cảm nằm trong `.env` (đã được git bỏ qua), mẫu ở `.env.example`.
 - Thay đổi API (đường dẫn, field, mã lỗi) cần nêu rõ trong PR và cập nhật README này để hai bên không lệch nhau.
 - Không sửa `contracts/openapi.yaml` hay repo RAG. Cần đổi contract thì báo Giang (cách cập nhật bản pin: [contracts/README.md](contracts/README.md)).
 
 ## Tài liệu và tiến độ
 
-Báo cáo tiến độ nằm trong [docs/](docs/README.md). Báo cáo mới nhất: [Tiến độ đến Phase E](docs/reports/2026-11-06-progress-phase-a-e.md).
+Báo cáo nằm trong [docs/](docs/README.md). Mới nhất:
+
+- [Kiểm thử E2E D40 với RAG thật](docs/reports/e2e-d40-2026-11-29.md) (2026-11-29, chạy lại 2026-12-02)
+- [Rà soát backend D40](docs/reports/d40-web-backend-review-2026-11-23.md) (2026-11-23)
+- [Rà soát và tăng cường bảo mật](docs/reports/security-review-2026-11.md) (2026-11-21)
+- [E2E với RAG thật chạy local](docs/reports/e2e-local-2026-11-21.md) (2026-11-21)
+- [Tiến độ giai đoạn đầu](docs/reports/2026-11-06-progress-phase-a-e.md) (2026-11-06)
