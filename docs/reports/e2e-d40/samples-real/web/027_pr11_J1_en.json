@@ -1,0 +1,66 @@
+{
+  "step": "pr11_J1_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2347e-8dce-7d69-981e-2bc23710ca4c/messages",
+    "body": {
+      "question": "Which routers does the backend have and what is each router responsible for?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 22,
+  "response": {
+    "userMessage": {
+      "id": "01a2347e-8e0a-734e-8244-f8b1cbc71e74",
+      "conversationId": "01a2347e-8dce-7d69-981e-2bc23710ca4c",
+      "role": "user",
+      "content": "Which routers does the backend have and what is each router responsible for?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-02T02:03:58.8429877+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2347e-8e0a-77de-a706-cfd901fdf120",
+      "conversationId": "01a2347e-8dce-7d69-981e-2bc23710ca4c",
+      "role": "assistant",
+      "content": "The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories.",
+      "citations": [],
+      "latencyMs": 12,
+      "errorCode": null,
+      "createdAt": "2026-12-02T02:03:58.8583445+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2347d-2aac-7fac-a216-c829d7b2176a",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2347d-2aac-7fac-a216-c829d7b2176a",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_no_evidence",
+          "reason": null,
+          "evidenceCount": 0,
+          "latencyMs": 12
+        }
+      ]
+    }
+  }
+}

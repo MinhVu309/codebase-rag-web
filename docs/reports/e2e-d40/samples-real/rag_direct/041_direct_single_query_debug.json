@@ -1,0 +1,134 @@
+{
+  "step": "direct_single_query_debug",
+  "request": {
+    "method": "POST",
+    "path": "/v1/query",
+    "body": {
+      "index_id": "idx_2a1eb9708d53",
+      "question": "Backend có những router nào và mỗi router phụ trách việc gì?",
+      "top_k": 8,
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": true
+    }
+  },
+  "status": 200,
+  "elapsedMs": 7227,
+  "response": {
+    "answer": "Dựa trên các đoạn mã cung cấp, backend có 6 router được đăng ký trong `backend/app/main.py` [3]:\n\n1. **auth** — xử lý xác thực; ví dụ endpoint `GET /me` trả về thông tin người dùng hiện tại [7].\n2. **entries** — (được import nhưng không có chi tiết trách nhiệm trong đoạn mã cung cấp).\n3. **categories** — (được import nhưng không có chi tiết trách nhiệm trong đoạn mã cung cấp).\n4. **trends** — (được import nhưng không có chi tiết trách nhiệm trong đoạn mã cung cấp).\n4. **users** — (được import nhưng không có chi tiết trách nhiệm trong đoạn mã cung cấp).\n5. **admin** — (được import nhưng không có chi tiết trách nhiệm trong đoạn mã cung cấp).\n\nCác router `entries`, `categories`, `trends`, `users`, `admin` chỉ xuất hiện ở dòng `app.include_router(...)` trong [3] mà không có mô tả chức năng cụ thể trong các đoạn mã được cung cấp.",
+    "citations": [
+      {
+        "ref_id": 3,
+        "file_path": "backend/app/main.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 40,
+        "snippet": "import os\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.staticfiles import StaticFiles\n\nfrom .config import settings\nfrom .database import engine, Base\nfrom .routers import auth, entries, categories, trends, users, admin\n\n# Tạo bảng tự động (dùng cho dev)\n# Khi Alembic ổn định thì bỏ dòng này\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(\n    title=\"NhatKi API\",\n    description=\"Backend cho ứng dụng nhật ký\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:3001\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Static files cho uploads\nos.makedirs(os.path.join(settings.upload_dir, \"avatars\"), exist_ok=True)\napp.mount(\"/uploads\", StaticFiles(directory=settings.upload_dir), name=\"uploads\")\n\napp.include_router(auth.router)\napp.include_router(entries.router)\napp.include_router(categories.router)\napp.include_router(trends.router)\napp.include_router(users.router)\napp.include_router(admin.router)\n\n\n",
+        "score": 0.016129032258064516
+      },
+      {
+        "ref_id": 7,
+        "file_path": "backend/app/routers/auth.py",
+        "symbol": "get_me",
+        "symbol_kind": "function",
+        "start_line": 83,
+        "end_line": 85,
+        "snippet": "@router.get(\"/me\", response_model=UserResponse)\ndef get_me(current_user: User = Depends(get_current_user)):\n    return current_user\n",
+        "score": 0.015625
+      }
+    ],
+    "usage": {
+      "input_tokens": 5363,
+      "output_tokens": 451
+    },
+    "latency_ms": 7220,
+    "debug": {
+      "mode": "hybrid",
+      "retrieved": [
+        {
+          "chunk_id": "38e83d406dd7db6ef5df5c707264c1ea702f4a08824c71c4e210f275279e92a1",
+          "file_path": "Module/api/main.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 31,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "bc88a130914d949f5d7374504de89d3181efb577e13dbf711b3c7bc72514ec7c",
+          "file_path": "backend/app/seed.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 57,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "36fb0eacca94db7161cfbd63cb8ec6cfcd27c357659c2b5419399235c6890df1",
+          "file_path": "backend/app/main.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 40,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "f7e7ae4e702337c242e4051fd4e28eae220ad208b2603ae7f687b579d6282bf4",
+          "file_path": "backend/app/constants.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 78,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "2f7b119a21b054867192c17657b1646f877a71b95a0d92fed7218be0209de6d7",
+          "file_path": "Module/src/preprocess.py",
+          "symbol": "TextCleaner",
+          "symbol_kind": "class",
+          "start_line": 5,
+          "end_line": 33,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "6f38afac0679d798b8d92b8912fcfa510a917aa6852d5a1c9ce8915671a2c6aa",
+          "file_path": "Module/api/routes/assess.py",
+          "symbol": "assess_mental_health",
+          "symbol_kind": "function",
+          "start_line": 27,
+          "end_line": 38,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "0f195a2de2ee89d431f07d842b82747b5407e4a2cddb50a31f6d00729ea7da84",
+          "file_path": "backend/app/routers/auth.py",
+          "symbol": "get_me",
+          "symbol_kind": "function",
+          "start_line": 83,
+          "end_line": 85,
+          "score": 0.015625,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "9cdcf8d3ca674a35802ff0558e94734365c13c8d7ffa55a67b555a281d5e1ffb",
+          "file_path": "backend/seed_demo.py",
+          "symbol": "main",
+          "symbol_kind": "function",
+          "start_line": 110,
+          "end_line": 169,
+          "score": 0.015625,
+          "used_in_context": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "invalid_repo": {
+    "http": 202,
+    "status": "failed",
+    "seconds": 2,
+    "errorCode": "INVALID_REPO",
+    "errorMessage": null
+  },
+  "cold_start": {
+    "ragStartSeconds": 1.0,
+    "turns": [
+      {
+        "turn": 1,
+        "http": 201,
+        "webMs": 20296,
+        "ragLatencyMs": 7440,
+        "answerStatus": "answered"
+      },
+      {
+        "turn": 2,
+        "http": 201,
+        "webMs": 8470,
+        "ragLatencyMs": 8445,
+        "answerStatus": "answered"
+      }
+    ]
+  }
+}
