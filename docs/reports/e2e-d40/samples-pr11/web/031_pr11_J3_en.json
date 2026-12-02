@@ -1,0 +1,106 @@
+{
+  "step": "pr11_J3_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a226b9-99fd-790e-837b-8feb00a16124/messages",
+    "body": {
+      "question": "What steps does the backend take when POST /api/entries/{id}/analyze is called?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 14,
+  "response": {
+    "userMessage": {
+      "id": "01a226b9-9a59-7602-928c-4a7a780a283f",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "user",
+      "content": "What steps does the backend take when POST /api/entries/{id}/analyze is called?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.6003736+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a226b9-9a59-7107-ab32-5ab95f8d078d",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "assistant",
+      "content": "Câu trả lời mô phỏng (stub LLM), dựa trên các đoạn: [1] [2] [3]",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/entries.py",
+          "symbol": "analyze_entry",
+          "symbolKind": "function",
+          "startLine": 87,
+          "endLine": 96,
+          "snippet": "@router.post(\"/{entry_id}/analyze\", response_model=AnalysisResultResponse)\nasync def analyze_entry(\n    entry_id: UUID,\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    # Verify ownership first\n    entry_service.get_entry_by_id(db, current_user.id, entry_id)\n    result = await ai_service.analyze_entry(db, entry_id)\n    return result\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "Module/api/routes/assess.py",
+          "symbol": "assess_mental_health",
+          "symbolKind": "function",
+          "startLine": 27,
+          "endLine": 38,
+          "snippet": "@router.post(\"/assess\", response_model=AssessResponse)\nasync def assess_mental_health(body: AssessRequest):\n    \"\"\"\n    API 2: Nhận text đã qua filter Module-1, chạy Module-2 dự đoán sức khỏe tâm thần.\n    Endpoint này không nên gọi trực tiếp từ web — chỉ dùng nội bộ hoặc từ /api/analyze.\n    \"\"\"\n    result = await assess(\n        text=body.text,\n        emotions=body.emotions,\n        hate_speech=body.hate_speech,\n    )\n    return AssessResponse(**result)\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "Module/api/routes/analyze.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 14,
+          "snippet": "import asyncio\nimport logging\n\nfrom fastapi import APIRouter\nfrom pydantic import BaseModel, Field\n\nfrom api.services import module1\nfrom api.services.module2 import assess\n\nlogger = logging.getLogger(__name__)\n\nrouter = APIRouter(prefix=\"/api\", tags=[\"Analyze\"])\n\n\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 7,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.6091211+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 3,
+          "latencyMs": 6
+        }
+      ]
+    }
+  }
+}

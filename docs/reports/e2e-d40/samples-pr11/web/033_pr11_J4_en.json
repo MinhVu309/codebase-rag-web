@@ -1,0 +1,119 @@
+{
+  "step": "pr11_J4_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a226b9-99fd-790e-837b-8feb00a16124/messages",
+    "body": {
+      "question": "When is a user's mental health condition marked as confirmed?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 12,
+  "response": {
+    "userMessage": {
+      "id": "01a226b9-9a74-730a-8e5f-699161a26e30",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "user",
+      "content": "When is a user's mental health condition marked as confirmed?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.6281098+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a226b9-9a74-7692-9f4b-91fbc94c5616",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "assistant",
+      "content": "Câu trả lời mô phỏng (stub LLM), dựa trên các đoạn: [1] [2] [3] [4]",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": "mental_health_summary",
+          "symbolKind": "function",
+          "startLine": 70,
+          "endLine": 92,
+          "snippet": "@router.get(\"/mental-health\", response_model=MentalHealthSummaryResponse)\ndef mental_health_summary(\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    \"\"\"\n    Returns accumulated mental-health conditions with DSM-5/ICD-11 warning levels.\n\n    warning_level semantics (per [3] Reed et al. 2019 ICD-11 utility framework):\n      'watch'  — subthreshold, frequency/duration not yet at clinical threshold\n      'alert'  — approaching threshold, self-care resources recommended\n      'urgent' — meets / exceeds DSM-5 [1] or ICD-11 [2] threshold,\n                 professional evaluation strongly recommended\n\n    Response always includes a disclaimer confirming this is AI screening,\n    not a clinical diagnosis [1][2].\n    \"\"\"\n    conditions = get_user_conditions(db, current_user.id)\n    return MentalHealthSummaryResponse(\n        window_days=CONDITION_WINDOW_DAYS,\n        conditions=conditions,\n        disclaimer=_WARNING_DISCLAIMER,\n    )\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/schemas/trends.py",
+          "symbol": "MentalHealthSummaryResponse",
+          "symbolKind": "class",
+          "startLine": 86,
+          "endLine": 89,
+          "snippet": "class MentalHealthSummaryResponse(BaseModel):\n    window_days: int\n    conditions: List[UserConditionItem]\n    disclaimer: WarningDisclaimer\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/services/condition_service.py",
+          "symbol": "map_intensity_to_icd11_severity",
+          "symbolKind": "function",
+          "startLine": 183,
+          "endLine": 211,
+          "snippet": "def map_intensity_to_icd11_severity(intensity_score: float) -> str:\n    \"\"\"\n    Maps Module-2 mean confidence to ICD-11 4-point severity qualifiers.\n\n    Clinical rationale\n    ------------------\n    Per [4] Stein et al. (2020), Table 2 (PMC7801846), ICD-11 uses a\n    not-present / mild / moderate / severe scale. Module-2 confidence is\n    used here as a *proxy* for symptom load.\n\n    Thresholds\n    ----------\n    < 0.35  → not_present  (signal below noise floor)\n    0.35–0.54 → mild       (subthreshold, monitoring warranted)\n    0.55–0.74 → moderate   (clinically significant, self-care recommended)\n    ≥ 0.75  → severe       (meets ICD-11 severity criterion, see professional)\n\n    LIMITATION: This is a PROXY mapping only. Module-2 confidence is not a\n    validated clinical instrument. Final severity determination requires\n    assessment by a qualified clinician [1][2].\n    \"\"\"\n    if intensity_score < 0.35:\n        return \"not_present\"\n    elif intensity_score < 0.55:\n        return \"mild\"\n    elif intensity_score < 0.75:\n        return \"moderate\"\n    else:\n        return \"severe\"\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "backend/app/services/condition_service.py",
+          "symbol": "aggregate_user_conditions",
+          "symbolKind": "function",
+          "startLine": 333,
+          "endLine": 392,
+          "snippet": "def aggregate_user_conditions(db: Session, user_id: int) -> None:\n    \"\"\"\n    Scan the last 30 days of analysis_results for a user and upsert\n    DSM-5/ICD-11 compliant early-warning signals into user_conditions.\n\n    Algorithm (three-axis: Frequency × Intensity × Duration)\n    ---------------------------------------------------------\n    1. Fetch all AnalysisResult rows (with Module-2 conditions) for this user\n       within CONDITION_WINDOW_DAYS.\n    2. Per condition label:\n       a. Exclude entries whose Module-2 confidence < _CONFIDENCE_FLOOR.\n       b. Apply anchor_emotion filter (DSM-5 Criterion A proxy) [1].\n       c. Compute intensity_score (mean confidence).\n       d. Compute consecutive_days (most recent streak) [1][2].\n       e. Call evaluate_warning_level() to determine tier.\n    3. Check URGENT_OVERRIDE: hate_label == 'Hate' + emotion_score > 0.75 →\n       create a crisis-warning entry [2].\n    4. Upsert UserCondition rows; escalate last_warned_at when tier rises.\n    5. commit().\n\n    Called after every successful analyze_entry().\n\n    LIMITATION: This is AI-assisted screening, NOT a clinical diagnosis.\n    All warning levels are proxies. Diagnosis requires a clinician [1][2].\n    \"\"\"\n    from ..models.entry import Entry\n\n    now = datetime.now(timezone.utc)\n    cutoff = now - timedelta(days=CONDITION_WINDOW_DAYS)\n\n    rows = (\n        db.query(AnalysisResult, Entry.created_at)\n        .join(Entry, Entry.id == AnalysisResult.entry_id)\n        .filter(Entry.user_id == user_id)\n        .filter(Entry.created_at >= cutoff)\n        .filter(AnalysisResult.conditions.isnot(None))\n        .all()\n    )\n\n    # Build per-condition data bags\n    cond_dates:    dict[str, list[datetime]] = defaultdict(list)\n    cond_confs:    dict[str, list[float]]    = defaultdict(list)\n    cond_emotions: dict[str, list[str]]      = defaultdict(list)\n\n    # Separate bag for self-harm override check (per-entry, condition-agnostic)\n    crisis_dates: list[datetime] = []\n\n    for result, entry_date in rows:\n        # Make entry_date timezone-aware (PostgreSQL may return aware or naive)\n        if entry_date.tzinfo is None:\n            entry_date = entry_date.replace(tzinfo=timezone.utc)\n\n        # Self-harm override check — per [2] WHO ICD-11 CDDR functional severity\n        if (\n            result.hate_label == _URGENT_OVERRIDE[\"hate_label\"]\n            and result.emotion_score > _URGENT_OVERRIDE[\"emotion_score_floor\"]\n        ):\n            crisis_dates.append(entry_date)\n\n        for cond in (result.conditions or []):\n",
+          "score": 0.015625,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 6,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.6366033+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 5
+        }
+      ]
+    }
+  }
+}

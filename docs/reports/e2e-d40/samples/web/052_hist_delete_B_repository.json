@@ -1,0 +1,11 @@
+{
+  "step": "hist_delete_B_repository",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/repositories/01a22673-be76-7463-9770-e5c26b50306a",
+    "body": null
+  },
+  "status": 204,
+  "elapsedMs": 18,
+  "response": null
+}

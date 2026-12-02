@@ -1,0 +1,66 @@
+{
+  "step": "pr11_J1_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a226b9-99fd-790e-837b-8feb00a16124/messages",
+    "body": {
+      "question": "Which routers does the backend have and what is each router responsible for?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 12,
+  "response": {
+    "userMessage": {
+      "id": "01a226b9-9a18-7f2b-93c0-62b1238bc14a",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "user",
+      "content": "Which routers does the backend have and what is each router responsible for?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.53627+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a226b9-9a18-710f-9652-1153c7394ed5",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "assistant",
+      "content": "The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories.",
+      "citations": [],
+      "latencyMs": 6,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.5441438+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_no_evidence",
+          "reason": null,
+          "evidenceCount": 0,
+          "latencyMs": 6
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "step": "pr11_J4_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a226b9-99fd-790e-837b-8feb00a16124/messages",
+    "body": {
+      "question": "Khi nào một tình trạng sức khỏe tâm thần của người dùng được đánh dấu confirmed?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 13,
+  "response": {
+    "userMessage": {
+      "id": "01a226b9-9a66-7681-be5a-5c5c2f01c006",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "user",
+      "content": "Khi nào một tình trạng sức khỏe tâm thần của người dùng được đánh dấu confirmed?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.6142298+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a226b9-9a66-71b0-8980-aec7d074ebb2",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "assistant",
+      "content": "Câu trả lời mô phỏng (stub LLM), dựa trên các đoạn: [1] [2] [3]",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/seed_demo.py",
+          "symbol": "main",
+          "symbolKind": "function",
+          "startLine": 110,
+          "endLine": 169,
+          "snippet": "                hate_label=\"Clean\",     hate_score=0.04,\n                conditions=[\n                    {\"label\": \"Rối loạn lo âu\", \"confidence\": 0.58},\n                ],\n                mood_label_vi=\"Sợ hãi\",\n                ai_summary=\"Người dùng biểu hiện lo âu lan tỏa, khó kiểm soát.\")\n\n        # --- WATCH: Rối loạn lưỡng cực (2 lần trong 14 ngày, intensity 0.52) ---\n        for day in [9, 11]:\n            e = _entry(db, uid, day,\n                f\"Ngày -{day}: Tâm trạng thất thường\",\n                \"Sáng nay tràn đầy năng lượng, ý tưởng tuôn ra không ngừng, muốn làm hết mọi thứ. \"\n                \"Chiều tối đột ngột sụp xuống, cáu kỉnh vô cớ với mọi người xung quanh.\")\n            _analysis(db, e.id,\n                emotion_label=\"Anger\",  emotion_score=0.58,\n                hate_label=\"Clean\",     hate_score=0.06,\n                conditions=[\n                    {\"label\": \"Rối loạn lưỡng cực\", \"confidence\": 0.52},\n                ],\n                mood_label_vi=\"Tức giận\",\n                ai_summary=\"Người dùng thay đổi tâm trạng đột ngột giữa hưng phấn và ức chế.\")\n\n        # --- WATCH: ADHD (3 lần trong 30 ngày, intensity 0.45) ---\n        for day in [20, 25, 28]:\n            e = _entry(db, uid, day,\n                f\"Ngày -{day}: Không tập trung được\",\n                \"Ngồi làm việc nhưng đầu óc cứ lang thang. Bắt đầu việc này chưa xong lại nhảy sang \"\n                \"việc khác. Dễ nổi cáu khi bị ngắt quãng. Quên mất mình định làm gì.\")\n            _analysis(db, e.id,\n                emotion_label=\"Anger\",  emotion_score=0.50,\n                hate_label=\"Clean\",     hate_score=0.04,\n                conditions=[\n                    {\"label\": \"ADHD\", \"confidence\": 0.45},\n                ],\n                mood_label_vi=\"Tức giận\",\n                ai_summary=\"Người dùng gặp khó khăn tập trung, dễ phân tâm và bốc đồng.\")\n\n        # --- URGENT: Cảnh báo khủng hoảng (crisis override) ---\n        e = _entry(db, uid, 0.1,\n            \"Không muốn tiếp tục nữa\",\n            \"Tôi không thể chịu đựng thêm được nữa. Mọi thứ đều vô nghĩa và tôi rất mệt. \"\n            \"Tôi không muốn tồn tại ở đây nữa. Không ai hiểu tôi cả.\")\n        _analysis(db, e.id,\n            emotion_label=\"Anger\",  emotion_score=0.82,\n            hate_label=\"Hate\",      hate_score=0.88,\n            conditions=[\n                {\"label\": \"Rối loạn trầm cảm\", \"confidence\": 0.75},\n            ],\n            mood_label_vi=\"Tức giận\",\n            ai_summary=\"CẢNH BÁO: Người dùng biểu hiện suy nghĩ tiêu cực nghiêm trọng.\")\n\n        db.flush()\n\n        # ── 3. Chạy aggregation ────────────────────────────────────────────\n        aggregate_user_conditions(db, uid)\n\n        print(\"\\n✓ Seed hoàn tất!\")\n        print(f\"  Email   : {EMAIL}\")\n        print(f\"  Password: {PASSWORD}\")\n        print(\"\\nWarning tiers được tạo:\")\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "Module/api/services/module2.py",
+          "symbol": "assess",
+          "symbolKind": "function",
+          "startLine": 74,
+          "endLine": 87,
+          "snippet": "async def assess(text: str, emotions: list[str], hate_speech: str) -> dict:\n    \"\"\"\n    Chạy Module-2 dự đoán tình trạng sức khỏe tâm thần.\n    - emotions: danh sách nhãn cảm xúc có confidence > 0.3 từ Module-1.\n    - hate_speech: nhãn hate speech top-1 từ Module-1.\n    - Text được augment với nhãn Module-1 trước khi đưa vào model.\n    - Severity được tính rule-based từ nhãn Module-1 + confidence Module-2.\n    Trả về dict { condition, confidence, severity, conditions }.\n    \"\"\"\n    augmented = _build_augmented_text(text, emotions, hate_speech)\n    loop = asyncio.get_event_loop()\n    result = await loop.run_in_executor(None, lambda: get_predictor().predict(augmented, top_k=5))\n    result[\"severity\"] = _compute_severity(emotions, hate_speech, result[\"confidence\"])\n    return result\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/seed.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 57,
+          "snippet": "\"\"\"\nSeed data mẫu cho NhatKi.\nChạy: cd backend && python -m app.seed\n\"\"\"\nimport uuid\nfrom datetime import datetime, timedelta, timezone\n\nfrom .database import SessionLocal\nfrom .models.user import User\nfrom .models.category import Category\nfrom .models.entry import Entry\nfrom .models.entry_tag import EntryTag\nfrom .models.analysis_result import AnalysisResult\nfrom .services.auth_service import get_password_hash\nfrom .constants import EMOTION_MAPPING, AI_SUMMARY_TEMPLATES, AI_TAGS_BY_EMOTION\n\n\nSAMPLE_ENTRIES = [\n    {\n        \"title\": \"Ngày làm việc hiệu quả\",\n        \"content\": \"Hôm nay tôi hoàn thành được rất nhiều việc. Cảm thấy vui vẻ và tràn đầy năng lượng sau một ngày dài.\",\n        \"emotion\": \"Enjoyment\",\n        \"tags\": [\"Công việc\"],\n    },\n    {\n        \"title\": \"Nhớ nhà\",\n        \"content\": \"Nhìn ảnh gia đình mà thấy buồn quá. Lâu rồi chưa về thăm bố mẹ.\",\n        \"emotion\": \"Sadness\",\n        \"tags\": [\"Gia đình\"],\n    },\n    {\n        \"title\": \"Bực bội vì traffic\",\n        \"content\": \"Kẹt xe 2 tiếng đồng hồ, về tới nhà mà vẫn còn tức. Thành phố này đông quá.\",\n        \"emotion\": \"Anger\",\n        \"tags\": [\"Bản thân\"],\n    },\n    {\n        \"title\": \"Lo lắng về deadline\",\n        \"content\": \"Tuần tới nộp báo cáo mà còn nhiều việc chưa xong. Cảm thấy khá lo lắng.\",\n        \"emotion\": \"Fear\",\n        \"tags\": [\"Công việc\"],\n    },\n    {\n        \"title\": \"Buổi sáng bình yên\",\n        \"content\": \"Dậy sớm, uống cà phê, nghe nhạc. Không có gì đặc biệt nhưng cảm thấy ổn.\",\n        \"emotion\": \"Other\",\n        \"tags\": [\"Bản thân\"],\n    },\n]\n\nCATEGORIES = [\n    {\"name\": \"Công việc\",  \"icon\": \"bag\",     \"color_theme\": \"#4A90D9\"},\n    {\"name\": \"Bản thân\",   \"icon\": \"heart\",   \"color_theme\": \"#E57373\"},\n    {\"name\": \"Gia đình\",   \"icon\": \"leaf\",    \"color_theme\": \"#81C784\"},\n]\n\n\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 6,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.6228769+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 3,
+          "latencyMs": 5
+        }
+      ]
+    }
+  }
+}

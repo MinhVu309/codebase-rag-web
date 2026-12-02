@@ -1,0 +1,93 @@
+{
+  "step": "pr11_J2_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a226b9-99fd-790e-837b-8feb00a16124/messages",
+    "body": {
+      "question": "Hàm create_access_token tạo token như thế nào?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 20,
+  "response": {
+    "userMessage": {
+      "id": "01a226b9-9a2b-789b-84af-2be5d2cbeb27",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "user",
+      "content": "Hàm create_access_token tạo token như thế nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.553052+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a226b9-9a2b-7ade-9959-070d37d1a27e",
+      "conversationId": "01a226b9-99fd-790e-837b-8feb00a16124",
+      "role": "assistant",
+      "content": "Câu trả lời mô phỏng (stub LLM), dựa trên các đoạn: [1] [2]",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "create_access_token",
+          "symbolKind": "function",
+          "startLine": 21,
+          "endLine": 26,
+          "snippet": "def create_access_token(user_id: int, expires_delta: Optional[timedelta] = None) -> str:\n    expire = datetime.now(timezone.utc) + (\n        expires_delta or timedelta(minutes=settings.access_token_expire_minutes)\n    )\n    payload = {\"sub\": str(user_id), \"exp\": expire}\n    return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/seed_demo.py",
+          "symbol": "main",
+          "symbolKind": "function",
+          "startLine": 60,
+          "endLine": 119,
+          "snippet": "def main():\n    db = SessionLocal()\n    try:\n        # ── 1. Tạo / tìm user ──────────────────────────────────────────────\n        user = db.query(User).filter(User.email == EMAIL).first()\n        if not user:\n            user = User(\n                email=EMAIL,\n                username=USERNAME,\n                hashed_password=get_password_hash(PASSWORD),\n                display_name=\"Demo NhatKi\",\n                is_active=True,\n            )\n            db.add(user)\n            db.flush()\n            print(f\"[+] Tạo user: {EMAIL}\")\n        else:\n            print(f\"[~] User đã tồn tại: {EMAIL}\")\n\n        uid = user.id\n\n        # ── 2. Entries ─────────────────────────────────────────────────────\n\n        # --- URGENT: Rối loạn trầm cảm (7 ngày liên tiếp, intensity 0.70) ---\n        # --- ALERT : PTSD (7 lần trong 14 ngày, intensity 0.63)            ---\n        # --- WATCH : Mất ngủ (7 lần trong 7 ngày, intensity 0.40)          ---\n        for day in range(1, 8):\n            e = _entry(db, uid, day,\n                f\"Ngày {day}: Cảm giác không muốn làm gì\",\n                \"Hôm nay lại cảm thấy rất nặng nề. Không có động lực, chỉ muốn nằm im. \"\n                \"Đêm qua mãi không ngủ được, cứ nằm nhìn trần nhà. Mọi thứ đều vô nghĩa.\")\n            _analysis(db, e.id,\n                emotion_label=\"Sadness\", emotion_score=0.72,\n                hate_label=\"Clean\",     hate_score=0.05,\n                conditions=[\n                    {\"label\": \"Rối loạn trầm cảm\", \"confidence\": 0.70},\n                    {\"label\": \"PTSD\",               \"confidence\": 0.63},\n                    {\"label\": \"Mất ngủ\",             \"confidence\": 0.40},\n                ],\n                mood_label_vi=\"Buồn bã\",\n                ai_summary=\"Người dùng biểu hiện trạng thái trầm buồn kéo dài, mất ngủ.\")\n\n        # --- ALERT: Rối loạn lo âu (5 lần trong 21 ngày, intensity 0.58) ---\n        for day in [8, 10, 12, 14, 16]:\n            e = _entry(db, uid, day,\n                f\"Ngày -{day}: Lo lắng không rõ nguyên nhân\",\n                \"Tim đập nhanh, tay chân bứt rứt suốt từ sáng. Cứ lo sợ điều gì đó tệ sẽ xảy ra \"\n                \"dù không có lý do cụ thể. Khó thở, không tập trung được vào công việc.\")\n            _analysis(db, e.id,\n                emotion_label=\"Fear\",   emotion_score=0.62,\n                hate_label=\"Clean\",     hate_score=0.04,\n                conditions=[\n                    {\"label\": \"Rối loạn lo âu\", \"confidence\": 0.58},\n                ],\n                mood_label_vi=\"Sợ hãi\",\n                ai_summary=\"Người dùng biểu hiện lo âu lan tỏa, khó kiểm soát.\")\n\n        # --- WATCH: Rối loạn lưỡng cực (2 lần trong 14 ngày, intensity 0.52) ---\n        for day in [9, 11]:\n            e = _entry(db, uid, day,\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 7,
+      "errorCode": null,
+      "createdAt": "2026-11-29T09:53:47.5632664+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a226b9-8fa3-74cf-b39a-e202e73969c9",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 2,
+          "latencyMs": 6
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "step": "ask_1d_diag_topk1",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a22673-d6cc-77cc-bf49-84405fec2d0d/messages",
+    "body": {
+      "question": "Client Python lấy total_after_discount từ API như thế nào?",
+      "focusRepositoryIds": [
+        "01a22673-b62b-7eb4-b085-b03e2f71953f"
+      ],
+      "topK": 1
+    }
+  },
+  "status": 201,
+  "elapsedMs": 3672,
+  "response": {
+    "userMessage": {
+      "id": "01a22674-0998-7839-96a9-bccaf7165d46",
+      "conversationId": "01a22673-d6cc-77cc-bf49-84405fec2d0d",
+      "role": "user",
+      "content": "Client Python lấy total_after_discount từ API như thế nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-11-29T08:37:44.9119291+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [
+        "01a22673-b62b-7eb4-b085-b03e2f71953f"
+      ],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a22674-0999-71b3-afed-e03bc7f15e74",
+      "conversationId": "01a22673-d6cc-77cc-bf49-84405fec2d0d",
+      "role": "assistant",
+      "content": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+      "citations": [],
+      "latencyMs": 3651,
+      "errorCode": null,
+      "createdAt": "2026-11-29T08:37:48.5690128+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a22673-b62b-7eb4-b085-b03e2f71953f",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        },
+        {
+          "repositoryId": "01a22673-be76-7463-9770-e5c26b50306a",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+        }
+      ],
+      "focusRepositoryIds": [
+        "01a22673-b62b-7eb4-b085-b03e2f71953f"
+      ],
+      "sources": [
+        {
+          "repositoryId": "01a22673-b62b-7eb4-b085-b03e2f71953f",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": true,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 3
+        },
+        {
+          "repositoryId": "01a22673-be76-7463-9770-e5c26b50306a",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "not_searched",
+          "reason": "focus_evidence_sufficient",
+          "evidenceCount": 0,
+          "latencyMs": null
+        }
+      ]
+    }
+  }
+}

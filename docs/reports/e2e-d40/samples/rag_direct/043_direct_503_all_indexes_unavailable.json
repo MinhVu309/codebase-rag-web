@@ -1,0 +1,58 @@
+{
+  "step": "direct_503_all_indexes_unavailable",
+  "request": {
+    "method": "POST",
+    "path": "/v1/query/multi",
+    "body": {
+      "question": "Endpoint /api/orders/{order_id} trả về những trường nào?",
+      "scope": [
+        {
+          "repository_id": "01a22673-c688-728d-94d5-14df31dbf562",
+          "index_id": "idx_c59534ea4900",
+          "display_name": "MinhVu309/d40-orders-api"
+        },
+        {
+          "repository_id": "01a22673-ce93-7e14-b024-aa19b9532ef9",
+          "index_id": "idx_068f0b59794e",
+          "display_name": "MinhVu309/d40-orders-client"
+        }
+      ],
+      "top_k": 8,
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": false
+    }
+  },
+  "status": 503,
+  "elapsedMs": 1,
+  "response": {
+    "error": {
+      "code": "ALL_INDEXES_UNAVAILABLE",
+      "message": "No supplied index is available for querying",
+      "details": {
+        "repository_outcomes": [
+          {
+            "repository_id": "01a22673-c688-728d-94d5-14df31dbf562",
+            "index_id": "idx_c59534ea4900",
+            "commit_sha": null,
+            "outcome": "unavailable",
+            "reason": "index_not_found",
+            "evidence_count": 0,
+            "latency_ms": 0
+          },
+          {
+            "repository_id": "01a22673-ce93-7e14-b024-aa19b9532ef9",
+            "index_id": "idx_068f0b59794e",
+            "commit_sha": null,
+            "outcome": "unavailable",
+            "reason": "index_not_found",
+            "evidence_count": 0,
+            "latency_ms": 0
+          }
+        ]
+      }
+    }
+  }
+}

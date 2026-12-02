@@ -1,0 +1,247 @@
+{
+  "results": [
+    {
+      "case": "S-setup",
+      "step": "1a import A, B (project 1) và A2, B2 (project 2) tới ready",
+      "expected": "cả bốn ready",
+      "actual": "A=ready/2s, B=ready/2s, A2=ready/2s, B2=ready/2s",
+      "verdict": "Pass"
+    },
+    {
+      "case": "S01",
+      "step": "1b tạo hội thoại với initialRepositoryId=A",
+      "expected": "201, Scope = A",
+      "actual": "HTTP 201",
+      "verdict": "Pass"
+    },
+    {
+      "case": "S02",
+      "step": "1b thêm B vào Scope, GET Scope",
+      "expected": "2 repository (A, B)",
+      "actual": "POST 200, GET 200, 2 repo",
+      "verdict": "Pass"
+    },
+    {
+      "case": "F01",
+      "step": "1c không Focus: cả A và B được tìm",
+      "expected": "sources có A và B đều đã tìm",
+      "actual": "{\"http\": 201, \"ms\": 5121, \"executionStatus\": \"completed\", \"answerStatus\": \"answered\", \"sources\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"focused\": false, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 4, \"ms\": 4}, {\"repo\": \"MinhVu309/d40-orders-client\", \"focused\": false, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 2, \"ms\": 4}]}",
+      "verdict": "Pass"
+    },
+    {
+      "case": "F01-nd",
+      "step": "1c nội dung nhắc order_id và total_after_discount",
+      "expected": "đúng trường của OrderResponse",
+      "actual": "Endpoint `/api/orders/{order_id}` trả về một đối tượng `OrderResponse` gồm hai trường: - `order_id` (int) - `total_after_discount` (float)  [1] cho thấy endpoint này trả về `OrderResponse`; [3] định nghĩa `OrderResponse` với hai trường trên.",
+      "verdict": "Pass"
+    },
+    {
+      "case": "F05",
+      "step": "1d Focus=A, chỉ B có câu trả lời",
+      "expected": "fallbackTriggered=true, B dùng fallback, citation từ B",
+      "actual": "{\"http\": 201, \"ms\": 4149, \"fallbackTriggered\": false, \"fallbackReason\": null, \"sources\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"focused\": true, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 4, \"ms\": 3}, {\"repo\": \"MinhVu309/d40-orders-client\", \"focused\": false, \"fallback\": false, \"outcome\": \"not_searched\", \"reason\": \"focus_evidence_sufficient\", \"evidence\": 0, \"ms\": null}], \"citations\": []}",
+      "verdict": "Fail"
+    },
+    {
+      "case": "F05-topK1",
+      "step": "1d (chẩn đoán) Focus=A, topK=1, chỉ B có câu trả lời",
+      "expected": "fallbackTriggered=true, citation từ B (nhánh fallback thật)",
+      "actual": "{\"http\": 201, \"ms\": 3672, \"fallbackTriggered\": false, \"fallbackReason\": null, \"sources\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"focused\": true, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 4, \"ms\": 3}, {\"repo\": \"MinhVu309/d40-orders-client\", \"focused\": false, \"fallback\": false, \"outcome\": \"not_searched\", \"reason\": \"focus_evidence_sufficient\", \"evidence\": 0, \"ms\": null}], \"citations\": []}",
+      "verdict": "Fail"
+    },
+    {
+      "case": "R11",
+      "step": "1e câu hỏi cần cả hai repo",
+      "expected": "một câu trả lời, citation từ cả A và B",
+      "actual": "{\"http\": 201, \"ms\": 10464, \"executionStatus\": \"completed\", \"answerStatus\": \"answered\", \"citations\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"file\": \"api/main.py\", \"start\": 13, \"end\": 20}, {\"repo\": \"MinhVu309/d40-orders-api\", \"file\": \"api/main.py\", \"start\": 5, \"end\": 7}, {\"repo\": \"MinhVu309/d40-orders-client\", \"file\": \"client/orders.py\", \"start\": 4, \"end\": 9}]}",
+      "verdict": "Pass"
+    },
+    {
+      "case": "R02-nd",
+      "step": "1e câu trả lời phân biệt hai get_order",
+      "expected": "nêu được get_order của API và của client",
+      "actual": "Trường `total_after_discount` được truyền từ API đến client qua response JSON của endpoint `/api/orders/{order_id}`.  - **API (`api/main.py`)**: Hàm `get_order` tải đơn hàng bằng `load_order` và trả về một `OrderResponse` chứa `order_id` và `total_after_discount` [1]. Model `OrderResponse` định nghĩa trường `total_after_discount` kiểu `float` [3]. - **Client (`client/orders.py`)**: Hàm `get_order`",
+      "verdict": "Pass"
+    },
+    {
+      "case": "F02",
+      "step": "Focus=A, bằng chứng chỉ ở A",
+      "expected": "A được ưu tiên, trích dẫn từ A; B có thể không cần tìm",
+      "actual": "{\"http\": 201, \"ms\": 6139, \"fallbackTriggered\": false, \"sources\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"focused\": true, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 4, \"ms\": 3}, {\"repo\": \"MinhVu309/d40-orders-client\", \"focused\": false, \"fallback\": false, \"outcome\": \"not_searched\", \"reason\": \"focus_evidence_sufficient\", \"evidence\": 0, \"ms\": null}], \"citations\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"file\": \"api/main.py\", \"start\": 5, \"end\": 7}, {\"repo\": \"MinhVu309/d40-orders-api\", \"file\": \"api/main.py\", \"start\": 23, \"end\": 25}]}",
+      "verdict": "Pass"
+    },
+    {
+      "case": "F03",
+      "step": "Focus=B, bằng chứng chỉ ở B",
+      "expected": "B được ưu tiên, trích dẫn từ B",
+      "actual": "{\"http\": 201, \"ms\": 4059, \"fallbackTriggered\": false, \"sources\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"focused\": false, \"fallback\": false, \"outcome\": \"not_searched\", \"reason\": \"focus_evidence_sufficient\", \"evidence\": 0, \"ms\": null}, {\"repo\": \"MinhVu309/d40-orders-client\", \"focused\": true, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 2, \"ms\": 3}], \"citations\": [{\"repo\": \"MinhVu309/d40-orders-client\", \"file\": \"client/orders.py\", \"start\": 4, \"end\": 9}]}",
+      "verdict": "Pass"
+    },
+    {
+      "case": "F04",
+      "step": "Focus=A+B, câu hỏi xuyên repo",
+      "expected": "cả hai được tìm, trích dẫn từ cả hai",
+      "actual": "{\"http\": 201, \"ms\": 16297, \"fallbackTriggered\": false, \"sources\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"focused\": true, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 4, \"ms\": 4}, {\"repo\": \"MinhVu309/d40-orders-client\", \"focused\": true, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 2, \"ms\": 4}], \"citations\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"file\": \"api/main.py\", \"start\": 13, \"end\": 20}, {\"repo\": \"MinhVu309/d40-orders-api\", \"file\": \"api/main.py\", \"start\": 23, \"end\": 25}, {\"repo\": \"MinhVu309/d40-orders-api\", \"file\": \"api/main.py\", \"start\": 5, \"end\": 7}, {\"repo\": \"MinhVu309/d40-orders-client\", \"file\": \"client/orders.py\", \"start\": 4, \"end\": 9}]}",
+      "verdict": "Pass"
+    },
+    {
+      "case": "R02",
+      "step": "1f mở GET files cho mọi citation",
+      "expected": "đúng repo, file, dòng; displayName đúng",
+      "actual": "5 citation, 0 sai; r1c#1 MinhVu309/d40-orders-api:api/main.py:13-20 http=200 snippet_khớp=True; r1c#3 MinhVu309/d40-orders-api:api/main.py:5-7 http=200 snippet_khớp=True; r1e#1 MinhVu309/d40-orders-api:api/main.py:13-20 http=200 snippet_khớp=True; r1e#3 MinhVu309/d40-orders-api:api/main.py:5-7 http=200 snippet_khớp=True; r1e#2 MinhVu309/d40-orders-client:client/orders.py:4-9 http=200 snippet_khớp=True",
+      "verdict": "Pass"
+    },
+    {
+      "case": "S5-ok",
+      "step": "mục 5 gọi thẳng RAG /v1/query/multi (Focus=A)",
+      "expected": "200",
+      "actual": "HTTP 200, 2823 ms",
+      "verdict": "Pass"
+    },
+    {
+      "case": "F11",
+      "step": "2a Focus ngoài Scope (repo khác project) và Guid không tồn tại",
+      "expected": "400 FOCUS_NOT_IN_SCOPE giống nhau, RAG không nhận request",
+      "actual": "HTTP 400/400, code FOCUS_NOT_IN_SCOPE, POST /v1/query/multi trước=32 sau=32",
+      "verdict": "Pass"
+    },
+    {
+      "case": "R03",
+      "step": "2b câu chỉ liên quan A, không Focus",
+      "expected": "B = searched_no_evidence (ghi đúng thực tế)",
+      "actual": "{\"http\": 201, \"ms\": 5810, \"sources\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"focused\": false, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 4, \"ms\": 5}, {\"repo\": \"MinhVu309/d40-orders-client\", \"focused\": false, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 2, \"ms\": 5}], \"citations\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"file\": \"api/main.py\", \"start\": 5, \"end\": 7}, {\"repo\": \"MinhVu309/d40-orders-api\", \"file\": \"api/main.py\", \"start\": 23, \"end\": 25}]}",
+      "verdict": "Fail"
+    },
+    {
+      "case": "R10/F07",
+      "step": "2c câu ngoài phạm vi (VAT)",
+      "expected": "answerStatus no_evidence",
+      "actual": "{\"http\": 201, \"ms\": 3336, \"answerStatus\": \"no_evidence\", \"sources\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"focused\": false, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 4, \"ms\": 3}, {\"repo\": \"MinhVu309/d40-orders-client\", \"focused\": false, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 2, \"ms\": 3}], \"citations\": [], \"answer\": \"Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.\"}",
+      "verdict": "Pass"
+    },
+    {
+      "case": "Q04-timeout",
+      "step": "2d RAG_QUERY_TIMEOUT_SECONDS=1",
+      "expected": "504 TIMEOUT, lượt lỗi trong lịch sử, sources unknown/request_failed",
+      "actual": "HTTP 504 sau 1296 ms, code TIMEOUT, errorCode lưu TIMEOUT, sources [('unknown', 'request_failed'), ('unknown', 'request_failed')]",
+      "verdict": "Pass"
+    },
+    {
+      "case": "Q06-down",
+      "step": "2e RAG tắt",
+      "expected": "502 RAG_UNAVAILABLE, lượt lỗi unknown/request_failed",
+      "actual": "HTTP 502 sau 337 ms, code RAG_UNAVAILABLE, errorCode lưu RAG_UNAVAILABLE, sources [('unknown', 'request_failed'), ('unknown', 'request_failed')]",
+      "verdict": "Pass"
+    },
+    {
+      "case": "Q06-up",
+      "step": "2e RAG bật lại, hỏi lại",
+      "expected": "200 (index READY vẫn dùng được sau restart)",
+      "actual": "HTTP 201, 11969 ms, answerStatus no_evidence",
+      "verdict": "Pass"
+    },
+    {
+      "case": "R09",
+      "step": "2f xoá index của A2, B2 trực tiếp ở RAG rồi hỏi",
+      "expected": "503 ALL_SOURCES_UNAVAILABLE, sources unavailable/index_not_found, repo failed",
+      "actual": "RAG trực tiếp HTTP 503 (các khoá: ['error']); Web HTTP 503, code ALL_SOURCES_UNAVAILABLE, sources [('unavailable', 'index_not_found'), ('unavailable', 'index_not_found')], repo A2=failed/INDEX_NOT_FOUND, B2=failed/INDEX_NOT_FOUND",
+      "verdict": "Pass"
+    },
+    {
+      "case": "S07/R04",
+      "step": "2g hỏi lại khi cả hai repo đã failed",
+      "expected": "409 NO_REPOSITORY_IN_SCOPE, lịch sử unavailable/repository_not_ready",
+      "actual": "HTTP 409, code NO_REPOSITORY_IN_SCOPE, sources [('unavailable', 'repository_not_ready'), ('unavailable', 'repository_not_ready')], số tin nhắn 4",
+      "verdict": "Pass"
+    },
+    {
+      "case": "outcome_missing",
+      "step": "2h RAG thật luôn trả đủ outcome",
+      "expected": "kiểm bằng test tự động",
+      "actual": "Kiểm bằng test tự động MultiQueryTests.An_Outcome_That_Rag_Does_Not_Report_Is_Recorded_As_Unknown",
+      "verdict": "Không chạy được"
+    },
+    {
+      "case": "F13",
+      "step": "3 lịch sử hội thoại bước 1",
+      "expected": "mỗi tin nhắn có scopeSnapshot, focusRepositoryIds, sources; lượt lỗi vẫn có",
+      "actual": "12 user, 12 assistant, 2 lượt lỗi (['TIMEOUT', 'RAG_UNAVAILABLE']); focus các lượt: [[], ['01a22673-b62b-7eb4-b085-b03e2f71953f'], ['01a22673-b62b-7eb4-b085-b03e2f71953f'], [], ['01a22673-b62b-7eb4-b085-b03e2f71953f'], ['01a22673-be76-7463-9770-e5c26b50306a'], ['01a22673-b62b-7eb4-b085-b03e2f71953f', '01a22673-be76-7463-9770-e5c26b50306a'], [], [], [], [], []]",
+      "verdict": "Pass"
+    },
+    {
+      "case": "R06/R07/H2",
+      "step": "3 bỏ B khỏi Scope rồi xoá repository B, so JSON lịch sử",
+      "expected": "JSON trước và sau giống hệt",
+      "actual": "DELETE repository HTTP 204; JSON giống nhau = True",
+      "verdict": "Pass"
+    },
+    {
+      "case": "R07",
+      "step": "3 mở file của citation thuộc B đã xoá",
+      "expected": "404, snippet đã lưu vẫn có",
+      "actual": "HTTP 404, code None, snippet đã lưu 297 ký tự",
+      "verdict": "Pass"
+    },
+    {
+      "case": "S03",
+      "step": "3 hỏi câu chỉ B trả lời được sau khi B bị bỏ",
+      "expected": "B không được tìm (sources chỉ có A)",
+      "actual": "{\"http\": 201, \"ms\": 5100, \"sources\": [{\"repo\": \"MinhVu309/d40-orders-api\", \"focused\": false, \"fallback\": false, \"outcome\": \"searched_with_evidence\", \"reason\": null, \"evidence\": 4, \"ms\": 2}], \"answerStatus\": \"no_evidence\"}",
+      "verdict": "Pass"
+    },
+    {
+      "case": "2i-empty",
+      "step": "2i bỏ repository cuối của Scope",
+      "expected": "409 SCOPE_CANNOT_BE_EMPTY",
+      "actual": "HTTP 409, code SCOPE_CANNOT_BE_EMPTY",
+      "verdict": "Pass"
+    },
+    {
+      "case": "2i-cap",
+      "step": "2i thêm repo thứ 6 vào Scope (cap 5)",
+      "expected": "409 SCOPE_LIMIT_REACHED",
+      "actual": "Cần 6 repository ready; giới hạn import 5 lần/10 phút/người không cho đủ. Đã có test tự động ConversationScopeTests.The_Cap_Is_Enforced_And_Leaves_The_Scope_Untouched",
+      "verdict": "Không chạy được"
+    },
+    {
+      "case": "compat",
+      "step": "4 RAG_QUERY_API=single: hỏi như cũ",
+      "expected": "200, mọi trường D40 là null, citations không có displayName",
+      "actual": "HTTP 201, 4026 ms, trường D40 đều null=True, citations=2",
+      "verdict": "Pass"
+    },
+    {
+      "case": "D10/D11",
+      "step": "3 grep toàn bộ file response Web đã lưu",
+      "expected": "không có indexId, index_id hay index id thật",
+      "actual": "53 file, 18 index id thật được tìm; vi phạm: không",
+      "verdict": "Pass"
+    }
+  ],
+  "import": {
+    "A": {
+      "status": "ready",
+      "seconds": 2
+    },
+    "B": {
+      "status": "ready",
+      "seconds": 2
+    },
+    "A2": {
+      "status": "ready",
+      "seconds": 2
+    },
+    "B2": {
+      "status": "ready",
+      "seconds": 2
+    }
+  },
+  "rag503": {
+    "status": 503,
+    "top_keys": [
+      "error"
+    ]
+  },
+  "rag_direct_latency_ms": 2821,
+  "seconds": 133
+}

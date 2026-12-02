@@ -1,0 +1,23 @@
+{
+  "step": "err_2a_focus_outside_scope",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a22673-d6cc-77cc-bf49-84405fec2d0d/messages",
+    "body": {
+      "question": "Endpoint /api/orders/{order_id} trả về những trường nào?",
+      "focusRepositoryIds": [
+        "01a22673-c688-728d-94d5-14df31dbf562"
+      ]
+    }
+  },
+  "status": 400,
+  "elapsedMs": 31,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Bad request",
+    "status": 400,
+    "detail": "Một hoặc nhiều repository trong focus không thuộc phạm vi của hội thoại.",
+    "code": "FOCUS_NOT_IN_SCOPE",
+    "traceId": "00-776ac996e085267e533115bcda3d71b6-a7fd8a4ece1597e7-00"
+  }
+}

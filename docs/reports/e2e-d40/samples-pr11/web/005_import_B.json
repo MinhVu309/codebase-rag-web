@@ -1,0 +1,30 @@
+{
+  "step": "import_B",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects/01a226b9-5e49-7840-af9e-4b10ea61ecc7/repositories",
+    "body": {
+      "repoUrl": "https://github.com/MinhVu309/d40-orders-client"
+    }
+  },
+  "status": 202,
+  "elapsedMs": 17,
+  "response": {
+    "id": "01a226b9-878f-75cf-b60e-e8b0dff4b25f",
+    "projectId": "01a226b9-5e49-7840-af9e-4b10ea61ecc7",
+    "repoUrl": "https://github.com/MinhVu309/d40-orders-client",
+    "ref": null,
+    "status": "pending",
+    "stage": null,
+    "filesDone": 0,
+    "totalFiles": 0,
+    "commitSha": null,
+    "files": null,
+    "chunks": null,
+    "errorCode": null,
+    "isActive": true,
+    "stale": false,
+    "createdAt": "2026-11-29T09:53:42.7991048+00:00",
+    "updatedAt": "2026-11-29T09:53:42.8055445+00:00"
+  }
+}

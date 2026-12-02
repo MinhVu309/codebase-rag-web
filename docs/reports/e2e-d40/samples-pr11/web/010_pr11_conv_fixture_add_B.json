@@ -1,0 +1,30 @@
+{
+  "step": "pr11_conv_fixture_add_B",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a226b9-97d3-760b-bb45-782a08cc2e0f/repositories",
+    "body": {
+      "repositoryId": "01a226b9-878f-75cf-b60e-e8b0dff4b25f"
+    }
+  },
+  "status": 200,
+  "elapsedMs": 69,
+  "response": [
+    {
+      "repositoryId": "01a226b9-5e9c-7546-8d95-8ef1f9040975",
+      "displayName": "MinhVu309/d40-orders-api",
+      "repoUrl": "https://github.com/MinhVu309/d40-orders-api",
+      "status": "ready",
+      "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+      "addedAt": "2026-11-29T09:53:46.96366+00:00"
+    },
+    {
+      "repositoryId": "01a226b9-878f-75cf-b60e-e8b0dff4b25f",
+      "displayName": "MinhVu309/d40-orders-client",
+      "repoUrl": "https://github.com/MinhVu309/d40-orders-client",
+      "status": "ready",
+      "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+      "addedAt": "2026-11-29T09:53:47.011504+00:00"
+    }
+  ]
+}

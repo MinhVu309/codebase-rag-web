@@ -1,0 +1,76 @@
+{
+  "step": "direct_success_focus_A",
+  "request": {
+    "method": "POST",
+    "path": "/v1/query/multi",
+    "body": {
+      "question": "Client Python lấy total_after_discount từ API như thế nào?",
+      "scope": [
+        {
+          "repository_id": "01a22673-b62b-7eb4-b085-b03e2f71953f",
+          "index_id": "idx_31317f61c91f",
+          "display_name": "MinhVu309/d40-orders-api"
+        },
+        {
+          "repository_id": "01a22673-be76-7463-9770-e5c26b50306a",
+          "index_id": "idx_90bb31f89ef3",
+          "display_name": "MinhVu309/d40-orders-client"
+        }
+      ],
+      "focus_repository_ids": [
+        "01a22673-b62b-7eb4-b085-b03e2f71953f"
+      ],
+      "top_k": 8,
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": false
+    }
+  },
+  "status": 200,
+  "elapsedMs": 2823,
+  "response": {
+    "execution_status": "completed",
+    "answer_status": "no_evidence",
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+    "focus": {
+      "requested_repository_ids": [
+        "01a22673-b62b-7eb4-b085-b03e2f71953f"
+      ],
+      "searched_focus_repository_ids": [
+        "01a22673-b62b-7eb4-b085-b03e2f71953f"
+      ],
+      "fallback_repository_ids": [],
+      "fallback_triggered": false,
+      "fallback_reason": null
+    },
+    "repository_outcomes": [
+      {
+        "repository_id": "01a22673-b62b-7eb4-b085-b03e2f71953f",
+        "index_id": "idx_31317f61c91f",
+        "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence_count": 4,
+        "latency_ms": 1
+      },
+      {
+        "repository_id": "01a22673-be76-7463-9770-e5c26b50306a",
+        "index_id": "idx_90bb31f89ef3",
+        "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+        "outcome": "not_searched",
+        "reason": "focus_evidence_sufficient",
+        "evidence_count": 0,
+        "latency_ms": null
+      }
+    ],
+    "citations": [],
+    "usage": {
+      "input_tokens": 598,
+      "output_tokens": 218
+    },
+    "debug": null,
+    "latency_ms": 2821
+  }
+}

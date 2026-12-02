@@ -1,0 +1,23 @@
+{
+  "step": "err_2a_focus_unknown_guid",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a22673-d6cc-77cc-bf49-84405fec2d0d/messages",
+    "body": {
+      "question": "Endpoint /api/orders/{order_id} trả về những trường nào?",
+      "focusRepositoryIds": [
+        "00000000-0000-4000-8000-0000000000aa"
+      ]
+    }
+  },
+  "status": 400,
+  "elapsedMs": 5,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Bad request",
+    "status": 400,
+    "detail": "Một hoặc nhiều repository trong focus không thuộc phạm vi của hội thoại.",
+    "code": "FOCUS_NOT_IN_SCOPE",
+    "traceId": "00-54fb98d506b993b70423bd96e42610f3-74923400538a9a1b-00"
+  }
+}
