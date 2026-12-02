@@ -1,0 +1,80 @@
+{
+  "step": "pr11_J5_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2347e-8dce-7d69-981e-2bc23710ca4c/messages",
+    "body": {
+      "question": "How is the triggered_emotions list computed and which emotion labels are excluded?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 10768,
+  "response": {
+    "userMessage": {
+      "id": "01a2347f-b38d-7f5b-8bf9-fd3af49b8970",
+      "conversationId": "01a2347e-8dce-7d69-981e-2bc23710ca4c",
+      "role": "user",
+      "content": "How is the triggered_emotions list computed and which emotion labels are excluded?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-02T02:05:03.2682621+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2347f-b38f-75b9-9215-9d84a74f648e",
+      "conversationId": "01a2347e-8dce-7d69-981e-2bc23710ca4c",
+      "role": "assistant",
+      "content": "Based on the provided excerpts, the `triggered_emotions` list is computed in the `analyze` function by filtering the predicted emotions to exclude those in `SAFE_EMOTIONS`:\n\n```python\ntriggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\nresult['triggered_emotions'] = triggered\n```\n\nThe docstring explains: \"triggered_emotions: nhãn cảm xúc được dự đoán VÀ không thuộc SAFE_EMOTIONS — đây là tín hiệu cần chuyển sang Module-2\" (predicted emotion labels AND not belonging to SAFE_EMOTIONS — this is a signal to proceed to Module-2) [2].\n\nHowever, the actual contents of `SAFE_EMOTIONS` (which emotion labels are excluded) are **not defined in the supplied excerpts**. The constant is referenced but its value is not shown in any of the provided files [2].",
+      "citations": [
+        {
+          "refId": 2,
+          "filePath": "Module/api/services/module1.py",
+          "symbol": "analyze",
+          "symbolKind": "function",
+          "startLine": 43,
+          "endLine": 55,
+          "snippet": "def analyze(text: str) -> dict:\n    \"\"\"\n    Chạy Module-1, tính triggered_emotions và needs_assessment.\n\n    triggered_emotions: nhãn cảm xúc được dự đoán VÀ không thuộc SAFE_EMOTIONS\n                        — đây là tín hiệu cần chuyển sang Module-2.\n    needs_assessment:   True khi có triggered emotion HOẶC hate speech != Clean.\n    \"\"\"\n    result = get_predictor().predict(text)\n    triggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\n    result['triggered_emotions'] = triggered\n    result['needs_assessment'] = bool(triggered) or result['hate'] != SAFE_HATE_LABEL\n    return result\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a2347d-2aac-7fac-a216-c829d7b2176a",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 10717,
+      "errorCode": null,
+      "createdAt": "2026-12-02T02:05:13.9996535+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2347d-2aac-7fac-a216-c829d7b2176a",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2347d-2aac-7fac-a216-c829d7b2176a",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 5,
+          "latencyMs": 16
+        }
+      ]
+    }
+  }
+}

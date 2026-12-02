@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "seconds": 2,
+  "repository": {
+    "id": "01a23481-af98-76f1-8d11-75decea178f0",
+    "projectId": "01a23481-af2e-7b64-803a-48e8caf43841",
+    "repoUrl": "https://github.com/sindresorhus/is-plain-obj",
+    "ref": null,
+    "status": "failed",
+    "stage": "parsing",
+    "filesDone": 0,
+    "totalFiles": 0,
+    "commitSha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+    "files": null,
+    "chunks": null,
+    "errorCode": "INVALID_REPO",
+    "isActive": true,
+    "stale": false,
+    "createdAt": "2026-12-02T02:07:24.056286+00:00",
+    "updatedAt": "2026-12-02T02:07:26.195611+00:00"
+  }
+}

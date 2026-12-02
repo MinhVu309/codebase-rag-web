@@ -1,0 +1,48 @@
+{
+  "step": "pr11_single_ask1",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a23480-218a-73e0-96da-d32959a2fcd7/messages",
+    "body": {
+      "question": "Backend có những router nào và mỗi router phụ trách việc gì?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 8885,
+  "response": {
+    "userMessage": {
+      "id": "01a23480-4462-7283-a506-5d0aa167a05f",
+      "conversationId": "01a23480-218a-73e0-96da-d32959a2fcd7",
+      "role": "user",
+      "content": "Backend có những router nào và mỗi router phụ trách việc gì?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-02T02:05:42.3121135+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a23480-446f-73ac-b089-12747cb8d89f",
+      "conversationId": "01a23480-218a-73e0-96da-d32959a2fcd7",
+      "role": "assistant",
+      "content": "Tôi không tìm thấy đủ bằng chứng trong mã nguồn đã lập chỉ mục để trả lời câu hỏi này.",
+      "citations": [],
+      "latencyMs": 8704,
+      "errorCode": null,
+      "createdAt": "2026-12-02T02:05:51.0879072+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    }
+  }
+}

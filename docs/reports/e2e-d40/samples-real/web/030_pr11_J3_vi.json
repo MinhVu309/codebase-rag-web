@@ -1,0 +1,66 @@
+{
+  "step": "pr11_J3_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2347e-8dce-7d69-981e-2bc23710ca4c/messages",
+    "body": {
+      "question": "Khi gọi POST /api/entries/{id}/analyze thì backend xử lý những bước nào?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4236,
+  "response": {
+    "userMessage": {
+      "id": "01a2347e-dbc8-7c3c-a284-fecef04e6d68",
+      "conversationId": "01a2347e-8dce-7d69-981e-2bc23710ca4c",
+      "role": "user",
+      "content": "Khi gọi POST /api/entries/{id}/analyze thì backend xử lý những bước nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-02T02:04:14.5426056+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2347e-dbc8-7378-b037-dd4f472313c2",
+      "conversationId": "01a2347e-8dce-7d69-981e-2bc23710ca4c",
+      "role": "assistant",
+      "content": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+      "citations": [],
+      "latencyMs": 4202,
+      "errorCode": null,
+      "createdAt": "2026-12-02T02:04:18.7609765+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2347d-2aac-7fac-a216-c829d7b2176a",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2347d-2aac-7fac-a216-c829d7b2176a",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 17
+        }
+      ]
+    }
+  }
+}

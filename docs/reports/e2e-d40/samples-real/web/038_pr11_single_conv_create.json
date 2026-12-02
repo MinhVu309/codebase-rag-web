@@ -1,0 +1,16 @@
+{
+  "step": "pr11_single_conv_create",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects/01a2347c-e93e-7f52-87eb-426cbc37aaa4/conversations",
+    "body": {}
+  },
+  "status": 201,
+  "elapsedMs": 248,
+  "response": {
+    "id": "01a23480-218a-73e0-96da-d32959a2fcd7",
+    "projectId": "01a2347c-e93e-7f52-87eb-426cbc37aaa4",
+    "title": "New conversation",
+    "createdAt": "2026-12-02T02:05:42.154827+00:00"
+  }
+}
