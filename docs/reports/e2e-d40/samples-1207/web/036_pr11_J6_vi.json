@@ -1,0 +1,80 @@
+{
+  "step": "pr11_J6_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-7fad-75da-844c-c36a1e06ec1e/messages",
+    "body": {
+      "question": "Admin vô hiệu hóa một người dùng như thế nào, có chặn tự vô hiệu hóa chính mình không?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2092,
+  "response": {
+    "userMessage": {
+      "id": "01a250ea-c6b6-7f8b-9412-7ec137dfd597",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "user",
+      "content": "Admin vô hiệu hóa một người dùng như thế nào, có chặn tự vô hiệu hóa chính mình không?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:31.2248915+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250ea-c6b6-7b90-b30e-c60f7de031f6",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "assistant",
+      "content": "Admin vô hiệu hóa người dùng thông qua hàm `toggle_user_active(db, user_id, current_admin_id)`: hàm đảo trạng thái `user.is_active = not user.is_active`, sau đó `db.commit()` và `db.refresh(user)`, rồi trả về `AdminToggleActiveResponse` với thông báo `\"Đã {action} tài khoản {user.username}\"` (action là \"kích hoạt\" hoặc \"vô hiệu hóa\") [2].\n\nCó chặn tự vô hiệu hóa chính mình: nếu `user_id == current_admin_id`, hàm ném `HTTPException(status_code=400, detail=\"Không thể vô hiệu hóa chính mình\")` [2]. Nếu không tìm thấy người dùng, hàm ném `HTTPException(status_code=404, detail=\"Không tìm thấy người dùng\")` [2].\n\nKhông có repository fallback nào được sử dụng; toàn bộ bằng chứng đến từ repository trong Scope.",
+      "citations": [
+        {
+          "refId": 2,
+          "filePath": "backend/app/services/admin_service.py",
+          "symbol": "toggle_user_active",
+          "symbolKind": "function",
+          "startLine": 93,
+          "endLine": 114,
+          "snippet": "def toggle_user_active(\n    db: Session, user_id: int, current_admin_id: int\n) -> AdminToggleActiveResponse:\n    if user_id == current_admin_id:\n        from fastapi import HTTPException\n        raise HTTPException(status_code=400, detail=\"Không thể vô hiệu hóa chính mình\")\n\n    user = db.query(User).filter(User.id == user_id).first()\n    if not user:\n        from fastapi import HTTPException\n        raise HTTPException(status_code=404, detail=\"Không tìm thấy người dùng\")\n\n    user.is_active = not user.is_active\n    db.commit()\n    db.refresh(user)\n\n    action = \"kích hoạt\" if user.is_active else \"vô hiệu hóa\"\n    return AdminToggleActiveResponse(\n        id=user.id,\n        is_active=user.is_active,\n        message=f\"Đã {action} tài khoản {user.username}\",\n    )\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 2072,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:33.302529+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 3,
+          "latencyMs": 27
+        }
+      ]
+    }
+  }
+}

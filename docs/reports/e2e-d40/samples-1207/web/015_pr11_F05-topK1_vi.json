@@ -1,0 +1,104 @@
+{
+  "step": "pr11_F05-topK1_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-330a-7564-b315-808ff7bdef32/messages",
+    "body": {
+      "question": "Client Python lấy total_after_discount từ API như thế nào?",
+      "focusRepositoryIds": [
+        "01a250e9-f181-7420-a16e-a8ee418bd4a0"
+      ],
+      "topK": 1
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2214,
+  "response": {
+    "userMessage": {
+      "id": "01a250ea-4be4-722a-aca3-cb26af601622",
+      "conversationId": "01a250ea-330a-7564-b315-808ff7bdef32",
+      "role": "user",
+      "content": "Client Python lấy total_after_discount từ API như thế nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:30:59.6588772+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [
+        "01a250e9-f181-7420-a16e-a8ee418bd4a0"
+      ],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250ea-4be4-79db-bf32-05878fa0bf35",
+      "conversationId": "01a250ea-330a-7564-b315-808ff7bdef32",
+      "role": "assistant",
+      "content": "Repository trong Focus chưa cung cấp đủ bằng chứng; câu trả lời này có sử dụng thêm nguồn trong Scope: MinhVu309/d40-orders-client.\n\nBằng chứng đến từ repository fallback **MinhVu309/d40-orders-client** (không phải repo Focus d40-orders-api).\n\nClient Python lấy `total_after_discount` trong hàm `get_order(client, order_id)` như sau: gọi `client.get(f\"/api/orders/{order_id}\")`, sau đó `response.raise_for_status()`, phân tích JSON bằng `response.json()` và trả về `float(payload[\"total_after_discount\"])` [1].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "client/orders.py",
+          "symbol": "get_order",
+          "symbolKind": "function",
+          "startLine": 4,
+          "endLine": 9,
+          "snippet": "def get_order(client: httpx.Client, order_id: int) -> float:\n    \"\"\"Fetch an order and return the discounted total from the API.\"\"\"\n    response = client.get(f\"/api/orders/{order_id}\")\n    response.raise_for_status()\n    payload = response.json()\n    return float(payload[\"total_after_discount\"])\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a250ea-1ad8-7cee-823a-c920393e4d3e",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "displayName": "MinhVu309/d40-orders-client"
+        }
+      ],
+      "latencyMs": 2194,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:01.8605105+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": true,
+      "fallbackReason": "focused_evidence_insufficient",
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250e9-f181-7420-a16e-a8ee418bd4a0",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        },
+        {
+          "repositoryId": "01a250ea-1ad8-7cee-823a-c920393e4d3e",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+        }
+      ],
+      "focusRepositoryIds": [
+        "01a250e9-f181-7420-a16e-a8ee418bd4a0"
+      ],
+      "sources": [
+        {
+          "repositoryId": "01a250e9-f181-7420-a16e-a8ee418bd4a0",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": true,
+          "usedAsFallback": false,
+          "outcome": "searched_no_evidence",
+          "reason": null,
+          "evidenceCount": 0,
+          "latencyMs": 1
+        },
+        {
+          "repositoryId": "01a250ea-1ad8-7cee-823a-c920393e4d3e",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "focused": false,
+          "usedAsFallback": true,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 1,
+          "latencyMs": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "step": "pr11_J5_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-7fad-75da-844c-c36a1e06ec1e/messages",
+    "body": {
+      "question": "How is the triggered_emotions list computed and which emotion labels are excluded?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 3274,
+  "response": {
+    "userMessage": {
+      "id": "01a250ea-be82-7d36-aa6e-5804c3db2366",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "user",
+      "content": "How is the triggered_emotions list computed and which emotion labels are excluded?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:27.9484591+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250ea-be82-78a2-af12-8d449d48e509",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "assistant",
+      "content": "`triggered_emotions` is computed in `Module/api/services/module1.py` by taking the predicted `emotions` list and keeping only labels that are **not** in `SAFE_EMOTIONS` [2]:\n\n```python\ntriggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\nresult['triggered_emotions'] = triggered\n```\n\nThe same function also sets `needs_assessment` to `True` when `triggered` is non-empty or when `result['hate'] != SAFE_HATE_LABEL` [2].\n\nThe underlying `emotions` list comes from `EmotionHatePredictor.predict`, which keeps every label whose sigmoid probability exceeds its per-label threshold; if no label exceeds its threshold, it falls back to the single highest-probability label [4].\n\nNote: the excerpts do not enumerate the contents of `SAFE_EMOTIONS`, so the specific excluded labels cannot be determined from the supplied evidence — only that any label contained in `SAFE_EMOTIONS` is excluded [2].",
+      "citations": [
+        {
+          "refId": 2,
+          "filePath": "Module/api/services/module1.py",
+          "symbol": "analyze",
+          "symbolKind": "function",
+          "startLine": 43,
+          "endLine": 55,
+          "snippet": "def analyze(text: str) -> dict:\n    \"\"\"\n    Chạy Module-1, tính triggered_emotions và needs_assessment.\n\n    triggered_emotions: nhãn cảm xúc được dự đoán VÀ không thuộc SAFE_EMOTIONS\n                        — đây là tín hiệu cần chuyển sang Module-2.\n    needs_assessment:   True khi có triggered emotion HOẶC hate speech != Clean.\n    \"\"\"\n    result = get_predictor().predict(text)\n    triggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\n    result['triggered_emotions'] = triggered\n    result['needs_assessment'] = bool(triggered) or result['hate'] != SAFE_HATE_LABEL\n    return result\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "Module/inference.py",
+          "symbol": "EmotionHatePredictor",
+          "symbolKind": "class",
+          "startLine": 75,
+          "endLine": 117,
+          "snippet": "        with torch.no_grad():\n            emo_logits, hate_logits = self.model(input_ids, attention_mask)\n\n        # Emotion: sigmoid → so sánh với per-label threshold\n        emo_probs = torch.sigmoid(emo_logits).squeeze().cpu().numpy()\n\n        predicted_emotions = [\n            EMOTION_LABELS[j]\n            for j in range(NUM_EMOTION_LABELS)\n            if emo_probs[j] > self.thresholds[j]\n        ]\n        # Fallback: nếu không nhãn nào vượt threshold → lấy nhãn có prob cao nhất\n        if not predicted_emotions:\n            top_idx = int(np.argmax(emo_probs))\n            predicted_emotions = [EMOTION_LABELS[top_idx]]\n\n        # Tất cả 28 điểm, sắp xếp giảm dần — dùng bởi backend để lấy primary score\n        emotion_scores = sorted(\n            [\n                {\"label\": EMOTION_LABELS[j], \"confidence\": round(float(emo_probs[j]), 4)}\n                for j in range(NUM_EMOTION_LABELS)\n            ],\n            key=lambda x: x[\"confidence\"],\n            reverse=True,\n        )\n\n        # Hate: softmax → argmax\n        hate_probs = torch.softmax(hate_logits, dim=-1).squeeze().cpu().numpy()\n        hate_idx = int(np.argmax(hate_probs))\n        hate_label = HATE_LABELS[hate_idx]\n        hate_score = round(float(hate_probs[hate_idx]), 4)\n\n        return {\n            \"original_text\": text,\n            \"cleaned_text\": cleaned,\n            \"emotions\": predicted_emotions,\n            \"emotion_scores\": emotion_scores,\n            # backward-compat aliases cho backend hiện tại\n            \"hate\": hate_label,\n            \"hate_speech\": hate_label,\n            \"hate_score\": hate_score,\n            \"hate_confidence\": hate_score,\n        }\n",
+          "score": 0.015625,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 3248,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:31.2026913+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 5,
+          "latencyMs": 31
+        }
+      ]
+    }
+  }
+}

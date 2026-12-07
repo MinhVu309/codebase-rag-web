@@ -1,0 +1,82 @@
+{
+  "step": "pr11_VAT_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-330a-7564-b315-808ff7bdef32/messages",
+    "body": {
+      "question": "Hàm tính thuế VAT nằm ở đâu?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 52,
+  "response": {
+    "userMessage": {
+      "id": "01a250ea-64a9-7d0b-b0d0-71131f0e57a2",
+      "conversationId": "01a250ea-330a-7564-b315-808ff7bdef32",
+      "role": "user",
+      "content": "Hàm tính thuế VAT nằm ở đâu?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:08.1627902+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250ea-64a9-7322-ac29-7e0cd1e87092",
+      "conversationId": "01a250ea-330a-7564-b315-808ff7bdef32",
+      "role": "assistant",
+      "content": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+      "citations": [],
+      "latencyMs": 34,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:08.2014867+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250e9-f181-7420-a16e-a8ee418bd4a0",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        },
+        {
+          "repositoryId": "01a250ea-1ad8-7cee-823a-c920393e4d3e",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a250e9-f181-7420-a16e-a8ee418bd4a0",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_no_evidence",
+          "reason": null,
+          "evidenceCount": 0,
+          "latencyMs": 32
+        },
+        {
+          "repositoryId": "01a250ea-1ad8-7cee-823a-c920393e4d3e",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_no_evidence",
+          "reason": null,
+          "evidenceCount": 0,
+          "latencyMs": 33
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "step": "pr11_M3_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-7fad-75da-844c-c36a1e06ec1e/messages",
+    "body": {
+      "question": "What are the backend's default settings for the database, access token lifetime and the Module-1 address?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 1388,
+  "response": {
+    "userMessage": {
+      "id": "01a250eb-00a5-7dde-9508-675eb7ee4df5",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "user",
+      "content": "What are the backend's default settings for the database, access token lifetime and the Module-1 address?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:46.7586413+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250eb-00a5-778b-91c8-0e2d6e545931",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "assistant",
+      "content": "- Database default: `database_url = \"sqlite:///./nhatki.db\"` [1].\n- Access token lifetime default: `access_token_expire_minutes = 1440` (24 giờ) [1].\n- Module-1 address default: `module1_url = \"http://localhost:8001\"` [1].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/config.py",
+          "symbol": "Settings",
+          "symbolKind": "class",
+          "startLine": 4,
+          "endLine": 13,
+          "snippet": "class Settings(BaseSettings):\n    database_url: str = \"sqlite:///./nhatki.db\"\n    secret_key: str = \"change-this-to-a-real-secret-key\"\n    algorithm: str = \"HS256\"\n    access_token_expire_minutes: int = 1440  # 24 giờ\n    module1_url: str = \"http://localhost:8001\"\n    upload_dir: str = \"uploads\"\n    max_upload_size: int = 5 * 1024 * 1024  # 5MB\n\n    model_config = {\"env_file\": \".env\"}\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 1368,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:48.133525+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 22
+        }
+      ]
+    }
+  }
+}

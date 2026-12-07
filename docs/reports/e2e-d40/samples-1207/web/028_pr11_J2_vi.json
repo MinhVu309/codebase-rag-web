@@ -1,0 +1,80 @@
+{
+  "step": "pr11_J2_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-7fad-75da-844c-c36a1e06ec1e/messages",
+    "body": {
+      "question": "Hàm create_access_token tạo token như thế nào?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2154,
+  "response": {
+    "userMessage": {
+      "id": "01a250ea-885f-7b6d-a002-c8cf2dd1809c",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "user",
+      "content": "Hàm create_access_token tạo token như thế nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:15.2022317+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250ea-8860-735d-9127-7ad48c1768bb",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "assistant",
+      "content": "Hàm `create_access_token` tạo token như sau [1]:\n\n- Tính thời điểm hết hạn `expire = datetime.now(timezone.utc) + (expires_delta or timedelta(minutes=settings.access_token_expire_minutes))` — tức dùng `expires_delta` nếu được truyền vào, ngược lại dùng số phút cấu hình `settings.access_token_expire_minutes` [1].\n- Tạo payload gồm `\"sub\"` là `str(user_id)` và `\"exp\"` là thời điểm hết hạn [1].\n- Mã hóa payload bằng `jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)` và trả về chuỗi token [1].\n\nLưu ý: các đoạn mã được cung cấp không đến từ repository fallback (không có fallback nào được dùng) [1].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "create_access_token",
+          "symbolKind": "function",
+          "startLine": 21,
+          "endLine": 26,
+          "snippet": "def create_access_token(user_id: int, expires_delta: Optional[timedelta] = None) -> str:\n    expire = datetime.now(timezone.utc) + (\n        expires_delta or timedelta(minutes=settings.access_token_expire_minutes)\n    )\n    payload = {\"sub\": str(user_id), \"exp\": expire}\n    return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 2136,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:17.3443658+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 2,
+          "latencyMs": 13
+        }
+      ]
+    }
+  }
+}

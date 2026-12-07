@@ -1,0 +1,48 @@
+{
+  "step": "pr11_single_ask2",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250eb-4107-71bb-8588-6d928ae02fc8/messages",
+    "body": {
+      "question": "Đăng ký và đăng nhập hoạt động thế nào, JWT được tạo và kiểm tra ở đâu?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2137,
+  "response": {
+    "userMessage": {
+      "id": "01a250eb-5969-764e-915d-1144365da2c7",
+      "conversationId": "01a250eb-4107-71bb-8588-6d928ae02fc8",
+      "role": "user",
+      "content": "Đăng ký và đăng nhập hoạt động thế nào, JWT được tạo và kiểm tra ở đâu?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:32:08.7361464+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250eb-596a-7932-95fd-94fafae49b2e",
+      "conversationId": "01a250eb-4107-71bb-8588-6d928ae02fc8",
+      "role": "assistant",
+      "content": "Tôi không tìm thấy đủ bằng chứng trong mã nguồn đã lập chỉ mục để trả lời câu hỏi này.",
+      "citations": [],
+      "latencyMs": 2114,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:32:10.8582198+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    }
+  }
+}

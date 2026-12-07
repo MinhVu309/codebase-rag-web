@@ -1,0 +1,18 @@
+{
+  "step": "pr11_sjs_conv_create",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects/01a250e9-f14b-765b-8888-c502e1520607/conversations",
+    "body": {
+      "initialRepositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 11,
+  "response": {
+    "id": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+    "projectId": "01a250e9-f14b-765b-8888-c502e1520607",
+    "title": "New conversation",
+    "createdAt": "2026-12-07T14:31:15.1178118+00:00"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "step": "pr11_F02_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-330a-7564-b315-808ff7bdef32/messages",
+    "body": {
+      "question": "Model OrderResponse trong API định nghĩa những field nào và hàm load_order làm gì?",
+      "focusRepositoryIds": [
+        "01a250e9-f181-7420-a16e-a8ee418bd4a0"
+      ]
+    }
+  },
+  "status": 201,
+  "elapsedMs": 1485,
+  "response": {
+    "userMessage": {
+      "id": "01a250ea-6029-7082-b121-1b5d0a5a917e",
+      "conversationId": "01a250ea-330a-7564-b315-808ff7bdef32",
+      "role": "user",
+      "content": "Model OrderResponse trong API định nghĩa những field nào và hàm load_order làm gì?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:05.5845767+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [
+        "01a250e9-f181-7420-a16e-a8ee418bd4a0"
+      ],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250ea-602a-7a16-b0af-24cb479290cf",
+      "conversationId": "01a250ea-330a-7564-b315-808ff7bdef32",
+      "role": "assistant",
+      "content": "`OrderResponse` định nghĩa hai field: `order_id: int` và `total_after_discount: float` [2]. Hàm `load_order(order_id: int)` hiện chỉ là fixture implementation để tải một order và `raise NotImplementedError` [1].",
+      "citations": [
+        {
+          "refId": 2,
+          "filePath": "api/main.py",
+          "symbol": "OrderResponse",
+          "symbolKind": "class",
+          "startLine": 5,
+          "endLine": 7,
+          "snippet": "class OrderResponse(BaseModel):\n    order_id: int\n    total_after_discount: float\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a250e9-f181-7420-a16e-a8ee418bd4a0",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "displayName": "MinhVu309/d40-orders-api"
+        },
+        {
+          "refId": 1,
+          "filePath": "api/main.py",
+          "symbol": "load_order",
+          "symbolKind": "function",
+          "startLine": 23,
+          "endLine": 25,
+          "snippet": "def load_order(order_id: int):\n    \"\"\"Fixture implementation for loading an order.\"\"\"\n    raise NotImplementedError\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a250e9-f181-7420-a16e-a8ee418bd4a0",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "displayName": "MinhVu309/d40-orders-api"
+        }
+      ],
+      "latencyMs": 1459,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:07.0504117+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250e9-f181-7420-a16e-a8ee418bd4a0",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        },
+        {
+          "repositoryId": "01a250ea-1ad8-7cee-823a-c920393e4d3e",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+        }
+      ],
+      "focusRepositoryIds": [
+        "01a250e9-f181-7420-a16e-a8ee418bd4a0"
+      ],
+      "sources": [
+        {
+          "repositoryId": "01a250e9-f181-7420-a16e-a8ee418bd4a0",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": true,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 3,
+          "latencyMs": 2
+        },
+        {
+          "repositoryId": "01a250ea-1ad8-7cee-823a-c920393e4d3e",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "not_searched",
+          "reason": "focus_evidence_sufficient",
+          "evidenceCount": 0,
+          "latencyMs": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "step": "pr11_M4_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-7fad-75da-844c-c36a1e06ec1e/messages",
+    "body": {
+      "question": "Where is an uploaded user avatar stored and what limits apply to it?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2596,
+  "response": {
+    "userMessage": {
+      "id": "01a250eb-1124-7a0f-9ac8-1370881cc0b8",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "user",
+      "content": "Where is an uploaded user avatar stored and what limits apply to it?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:49.776583+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250eb-1124-770c-941f-2d8f0ba41871",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "assistant",
+      "content": "Uploaded avatars are saved under `settings.upload_dir/avatars`, with the filename `{user_id}.{ext}`; the returned URL path is `/uploads/avatars/{filename}`, which is also stored in the user's preference as `avatar_url` [2]. The `POST /me/avatar` endpoint returns this as `{\"avatar_url\": url}` [1].\n\nLimits applied in `update_avatar` [2]:\n- **Size:** if the file content exceeds `settings.max_upload_size`, it raises HTTP 413 with the message `File quá lớn. Tối đa {…} MB.`\n- **Format:** only extensions `jpg`, `jpeg`, `png`, and `webp` are accepted; anything else raises HTTP 400 with `Chỉ hỗ trợ JPG, PNG, WEBP.`\n\nDeletion removes the file referenced by `pref.avatar_url` and clears the field [3], via `DELETE /me/avatar` [4].",
+      "citations": [
+        {
+          "refId": 2,
+          "filePath": "backend/app/services/user_service.py",
+          "symbol": "update_avatar",
+          "symbolKind": "function",
+          "startLine": 37,
+          "endLine": 62,
+          "snippet": "async def update_avatar(db: Session, user_id: int, file: UploadFile) -> str:\n    \"\"\"Save uploaded avatar, return the URL path.\"\"\"\n    content = await file.read()\n    if len(content) > settings.max_upload_size:\n        raise HTTPException(\n            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,\n            detail=f\"File quá lớn. Tối đa {settings.max_upload_size // (1024 * 1024)} MB.\",\n        )\n\n    ext = (file.filename or \"avatar\").rsplit(\".\", 1)[-1].lower()\n    if ext not in (\"jpg\", \"jpeg\", \"png\", \"webp\"):\n        raise HTTPException(status_code=400, detail=\"Chỉ hỗ trợ JPG, PNG, WEBP.\")\n\n    avatars_dir = os.path.join(settings.upload_dir, \"avatars\")\n    os.makedirs(avatars_dir, exist_ok=True)\n    filename = f\"{user_id}.{ext}\"\n    filepath = os.path.join(avatars_dir, filename)\n\n    with open(filepath, \"wb\") as f:\n        f.write(content)\n\n    url_path = f\"/uploads/avatars/{filename}\"\n    pref = get_or_create_preference(db, user_id)\n    pref.avatar_url = url_path\n    db.commit()\n    return url_path\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/users.py",
+          "symbol": "upload_avatar",
+          "symbolKind": "function",
+          "startLine": 47,
+          "endLine": 54,
+          "snippet": "@router.post(\"/me/avatar\", status_code=status.HTTP_200_OK)\nasync def upload_avatar(\n    file: UploadFile = File(...),\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    url = await user_service.update_avatar(db, current_user.id, file)\n    return {\"avatar_url\": url}\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/services/user_service.py",
+          "symbol": "delete_avatar",
+          "symbolKind": "function",
+          "startLine": 65,
+          "endLine": 72,
+          "snippet": "def delete_avatar(db: Session, user_id: int) -> None:\n    pref = get_or_create_preference(db, user_id)\n    if pref.avatar_url:\n        filepath = pref.avatar_url.lstrip(\"/\")\n        if os.path.exists(filepath):\n            os.remove(filepath)\n        pref.avatar_url = None\n        db.commit()\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "backend/app/routers/users.py",
+          "symbol": "delete_avatar",
+          "symbolKind": "function",
+          "startLine": 57,
+          "endLine": 62,
+          "snippet": "@router.delete(\"/me/avatar\", status_code=status.HTTP_204_NO_CONTENT)\ndef delete_avatar(\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    user_service.delete_avatar(db, current_user.id)\n",
+          "score": 0.015625,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 2575,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:52.3568292+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 28
+        }
+      ]
+    }
+  }
+}

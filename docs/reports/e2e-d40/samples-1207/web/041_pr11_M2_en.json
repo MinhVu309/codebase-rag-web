@@ -1,0 +1,119 @@
+{
+  "step": "pr11_M2_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-7fad-75da-844c-c36a1e06ec1e/messages",
+    "body": {
+      "question": "How does the backend authenticate a user from the token on each request, and when does it return 401 or 403?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 7365,
+  "response": {
+    "userMessage": {
+      "id": "01a250ea-f494-73cb-bb6c-d1aa920c5eb2",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "user",
+      "content": "How does the backend authenticate a user from the token on each request, and when does it return 401 or 403?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:37.6937372+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250ea-f495-7fc2-82a8-fb3aaf7403fd",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "assistant",
+      "content": "The backend authenticates each request via the `get_current_user` dependency: it extracts the bearer token using `oauth2_scheme` and decodes it with `decode_token` [1][3]. If decoding fails (`token_data is None`), it returns **401** with detail `\"Token không hợp lệ hoặc đã hết hạn\"` and `WWW-Authenticate: Bearer` [1]. Otherwise it loads the user by `token_data.user_id`; if the user is missing or `not user.is_active`, it returns **401** with detail `\"Tài khoản không tồn tại hoặc đã bị vô hiệu hóa\"` [1].\n\nTokens are created with payload `{\"sub\": str(user_id), \"exp\": expire}` signed using `settings.secret_key` and `settings.algorithm` [4]. Login also returns **401** (`\"Email hoặc mật khẩu không đúng\"`) when authentication fails [2].\n\nThe supplied excerpts contain no **403** response path.",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "get_current_user",
+          "symbolKind": "function",
+          "startLine": 22,
+          "endLine": 39,
+          "snippet": "def get_current_user(\n    token: str = Depends(oauth2_scheme),\n    db: Session = Depends(get_db),\n) -> User:\n    token_data = decode_token(token)\n    if token_data is None:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Token không hợp lệ hoặc đã hết hạn\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    user = get_user_by_id(db, token_data.user_id)\n    if user is None or not user.is_active:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Tài khoản không tồn tại hoặc đã bị vô hiệu hóa\",\n        )\n    return user\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 21,
+          "snippet": "from fastapi import APIRouter, Depends, HTTPException, status\nfrom fastapi.security import OAuth2PasswordBearer\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..schemas.user import UserCreate, UserLogin, UserResponse, Token\nfrom ..services.auth_service import (\n    get_password_hash,\n    authenticate_user,\n    create_access_token,\n    get_user_by_email,\n    get_user_by_username,\n    get_user_by_id,\n    decode_token,\n)\n\nrouter = APIRouter(prefix=\"/api/auth\", tags=[\"Auth\"])\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"/api/auth/login\")\n\n\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "create_access_token",
+          "symbolKind": "function",
+          "startLine": 21,
+          "endLine": 26,
+          "snippet": "def create_access_token(user_id: int, expires_delta: Optional[timedelta] = None) -> str:\n    expire = datetime.now(timezone.utc) + (\n        expires_delta or timedelta(minutes=settings.access_token_expire_minutes)\n    )\n    payload = {\"sub\": str(user_id), \"exp\": expire}\n    return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)\n",
+          "score": 0.015625,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "login",
+          "symbolKind": "function",
+          "startLine": 70,
+          "endLine": 80,
+          "snippet": "@router.post(\"/login\", response_model=Token)\ndef login(credentials: UserLogin, db: Session = Depends(get_db)):\n    user = authenticate_user(db, credentials.email, credentials.password)\n    if not user:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Email hoặc mật khẩu không đúng\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    access_token = create_access_token(user.id)\n    return Token(access_token=access_token)\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 7344,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:45.0450803+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 28
+        }
+      ]
+    }
+  }
+}

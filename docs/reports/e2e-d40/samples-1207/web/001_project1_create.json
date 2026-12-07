@@ -1,0 +1,18 @@
+{
+  "step": "project1_create",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects",
+    "body": {
+      "name": "e2e-pr11-fixture"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 47,
+  "response": {
+    "id": "01a250e9-f12d-766a-a3b5-fa507e6c94ba",
+    "name": "e2e-pr11-fixture",
+    "createdAt": "2026-12-07T14:30:38.6378159+00:00",
+    "repositories": []
+  }
+}

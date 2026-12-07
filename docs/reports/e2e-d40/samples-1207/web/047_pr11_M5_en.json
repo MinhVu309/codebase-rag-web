@@ -1,0 +1,80 @@
+{
+  "step": "pr11_M5_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-7fad-75da-844c-c36a1e06ec1e/messages",
+    "body": {
+      "question": "How does the get_streak function compute the consecutive journaling day streak?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4645,
+  "response": {
+    "userMessage": {
+      "id": "01a250eb-2bd6-7a39-b07c-f77595fc7d31",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "user",
+      "content": "How does the get_streak function compute the consecutive journaling day streak?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:54.5608105+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250eb-2bd6-7a6a-936f-c2aa6d25b46e",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "assistant",
+      "content": "`get_streak` computes the streak as follows:\n\n- It queries distinct calendar dates from `Entry.created_at` for the user, ordered descending, and separately counts total entries [2].\n- If there are no dates, it returns `current_streak=0`, `longest_streak=0`, and `total_entries=0` [2].\n- It normalizes dates to `date` objects and sorts them descending [2].\n- For `current_streak`, it starts at `0` with `check = today`; it increments while each date equals `check`, decrementing `check` by one day each time. If the first date is yesterday and `current == 0`, it allows yesterday to start the streak; otherwise it breaks [2].\n- For `longest_streak`, it starts `longest = 1` and `run = 1`, then increments `run` when adjacent sorted dates differ by exactly one day, updating `longest`; otherwise it resets `run = 1` [2].\n- It returns `current_streak`, `longest_streak=max(longest, current)`, `total_entries`, and `last_entry_date=dates` [2].",
+      "citations": [
+        {
+          "refId": 2,
+          "filePath": "backend/app/services/trends_service.py",
+          "symbol": "get_streak",
+          "symbolKind": "function",
+          "startLine": 49,
+          "endLine": 104,
+          "snippet": "def get_streak(db: Session, user_id: int) -> StreakResponse:\n    rows = (\n        db.query(func.date(Entry.created_at).label(\"d\"))\n        .filter(Entry.user_id == user_id)\n        .distinct()\n        .order_by(func.date(Entry.created_at).desc())\n        .all()\n    )\n\n    total = db.query(func.count(Entry.id)).filter(Entry.user_id == user_id).scalar() or 0\n    dates = [r.d for r in rows]\n\n    if not dates:\n        return StreakResponse(current_streak=0, longest_streak=0, total_entries=0)\n\n    # Normalize to date objects\n    def to_date(d):\n        if isinstance(d, str):\n            return datetime.strptime(d, \"%Y-%m-%d\").date()\n        if isinstance(d, datetime):\n            return d.date()\n        return d\n\n    dates = sorted([to_date(d) for d in dates], reverse=True)\n    today = date.today()\n\n    # Current streak\n    current = 0\n    check = today\n    for d in dates:\n        if d == check:\n            current += 1\n            check -= timedelta(days=1)\n        elif d == today - timedelta(days=1) and current == 0:\n            # Allow yesterday to start streak\n            current += 1\n            check = d - timedelta(days=1)\n        else:\n            break\n\n    # Longest streak\n    longest = 1\n    run = 1\n    for i in range(1, len(dates)):\n        if (dates[i - 1] - dates[i]).days == 1:\n            run += 1\n            longest = max(longest, run)\n        else:\n            run = 1\n\n    return StreakResponse(\n        current_streak=current,\n        longest_streak=max(longest, current),\n        total_entries=total,\n        last_entry_date=dates[0],\n    )\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 4625,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:59.1906421+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 6,
+          "latencyMs": 30
+        }
+      ]
+    }
+  }
+}

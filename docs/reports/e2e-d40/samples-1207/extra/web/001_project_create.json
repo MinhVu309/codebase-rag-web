@@ -1,0 +1,18 @@
+{
+  "step": "project_create",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects",
+    "body": {
+      "name": "e2e-real-extra"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 48,
+  "response": {
+    "id": "01a250eb-f52b-78e2-86c2-4374e3e966d9",
+    "name": "e2e-real-extra",
+    "createdAt": "2026-12-07T14:32:50.7312612+00:00",
+    "repositories": []
+  }
+}

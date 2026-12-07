@@ -1,0 +1,134 @@
+{
+  "step": "direct_single_query_debug",
+  "request": {
+    "method": "POST",
+    "path": "/v1/query",
+    "body": {
+      "index_id": "idx_REDACTED",
+      "question": "Backend có những router nào và mỗi router phụ trách việc gì?",
+      "top_k": 8,
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": true
+    }
+  },
+  "status": 200,
+  "elapsedMs": 3331,
+  "response": {
+    "answer": "Backend khai báo và gắn các router sau [3]:\n\n- `auth` — xác thực/người dùng; có endpoint `GET /me` trả về `current_user` [7].\n- `entries`\n- `categories`\n- `trends`\n- `users`\n- `admin`\n\nNgoài `auth` (được thể hiện qua endpoint `/me` [7]), các excerpt được cung cấp không mô tả chi tiết nhiệm vụ của từng router `entries`, `categories`, `trends`, `users`, `admin`.",
+    "citations": [
+      {
+        "ref_id": 3,
+        "file_path": "backend/app/main.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 40,
+        "snippet": "import os\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.staticfiles import StaticFiles\n\nfrom .config import settings\nfrom .database import engine, Base\nfrom .routers import auth, entries, categories, trends, users, admin\n\n# Tạo bảng tự động (dùng cho dev)\n# Khi Alembic ổn định thì bỏ dòng này\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(\n    title=\"NhatKi API\",\n    description=\"Backend cho ứng dụng nhật ký\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:3001\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Static files cho uploads\nos.makedirs(os.path.join(settings.upload_dir, \"avatars\"), exist_ok=True)\napp.mount(\"/uploads\", StaticFiles(directory=settings.upload_dir), name=\"uploads\")\n\napp.include_router(auth.router)\napp.include_router(entries.router)\napp.include_router(categories.router)\napp.include_router(trends.router)\napp.include_router(users.router)\napp.include_router(admin.router)\n\n\n",
+        "score": 0.016129032258064516
+      },
+      {
+        "ref_id": 7,
+        "file_path": "backend/app/routers/auth.py",
+        "symbol": "get_me",
+        "symbol_kind": "function",
+        "start_line": 83,
+        "end_line": 85,
+        "snippet": "@router.get(\"/me\", response_model=UserResponse)\ndef get_me(current_user: User = Depends(get_current_user)):\n    return current_user\n",
+        "score": 0.015625
+      }
+    ],
+    "usage": {
+      "input_tokens": 5757,
+      "output_tokens": 382
+    },
+    "latency_ms": 3326,
+    "debug": {
+      "mode": "hybrid",
+      "retrieved": [
+        {
+          "chunk_id": "1fa6ac9396b6b77b893db6f3adb95aba867952f9fbe2431a04cb25cc34948bbb",
+          "file_path": "Module/api/main.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 31,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "507836f1650e75c204053ddab32260bb9ac670b48f9c7e2d46860abaa22ba398",
+          "file_path": "backend/app/seed.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 57,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "6d2a567f94f52e4936beca4a5d78d1414110f737064bae30bbeaff5722cbdf9b",
+          "file_path": "backend/app/main.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 40,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "b9e922a8eabc2940fed2854f48cb01b750815fc1c28a08a9243ceea30c9704cc",
+          "file_path": "backend/app/constants.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 78,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "24f8a49025e9fe1e197b01d617d49081eeeeaf098696298019a070ac20041695",
+          "file_path": "Module/src/preprocess.py",
+          "symbol": "TextCleaner",
+          "symbol_kind": "class",
+          "start_line": 5,
+          "end_line": 33,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "d7098090bf053143ac215a50c0a27a500071bf4cd03c9326c556bdb2a422844d",
+          "file_path": "Module/api/routes/assess.py",
+          "symbol": "assess_mental_health",
+          "symbol_kind": "function",
+          "start_line": 27,
+          "end_line": 38,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "142d0c9f63535af2d423550fd6dada602fcaed58d62b8a11df8e516075382b8e",
+          "file_path": "backend/app/routers/auth.py",
+          "symbol": "get_me",
+          "symbol_kind": "function",
+          "start_line": 83,
+          "end_line": 85,
+          "score": 0.015625,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "385a177e897193a52565749f12a9a783b59c795f0d20cf73690173d182cbf902",
+          "file_path": "backend/seed_demo.py",
+          "symbol": "main",
+          "symbol_kind": "function",
+          "start_line": 110,
+          "end_line": 169,
+          "score": 0.015625,
+          "used_in_context": true
+        }
+      ]
+    }
+  }
+}

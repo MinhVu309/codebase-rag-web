@@ -1,0 +1,88 @@
+{
+  "step": "pr11_single_ask1",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250eb-4107-71bb-8588-6d928ae02fc8/messages",
+    "body": {
+      "question": "Backend có những router nào và mỗi router phụ trách việc gì?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4047,
+  "response": {
+    "userMessage": {
+      "id": "01a250eb-50ed-7170-a977-965b7d475d82",
+      "conversationId": "01a250eb-4107-71bb-8588-6d928ae02fc8",
+      "role": "user",
+      "content": "Backend có những router nào và mỗi router phụ trách việc gì?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:32:04.7445403+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250eb-50f9-7f35-88ec-3845a2079bb9",
+      "conversationId": "01a250eb-4107-71bb-8588-6d928ae02fc8",
+      "role": "assistant",
+      "content": "Backend (`backend/app/main.py`) đăng ký 6 router: `auth`, `entries`, `categories`, `trends`, `users`, `admin` [3].\n\nTrong các excerpt, chỉ có hành vi của router `auth` được thể hiện rõ: có endpoint `GET /me` trả về người dùng hiện tại (`current_user`) [7]. Chức năng cụ thể của `entries`, `categories`, `trends`, `users`, `admin` không được mô tả trong các excerpt.\n\nNgoài ra, service Module-1 có 2 router riêng là `analyze` và `assess` [1], nhưng đây là API service khác, không thuộc `backend/app/main.py`.",
+      "citations": [
+        {
+          "refId": 3,
+          "filePath": "backend/app/main.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 40,
+          "snippet": "import os\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.staticfiles import StaticFiles\n\nfrom .config import settings\nfrom .database import engine, Base\nfrom .routers import auth, entries, categories, trends, users, admin\n\n# Tạo bảng tự động (dùng cho dev)\n# Khi Alembic ổn định thì bỏ dòng này\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(\n    title=\"NhatKi API\",\n    description=\"Backend cho ứng dụng nhật ký\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:3001\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Static files cho uploads\nos.makedirs(os.path.join(settings.upload_dir, \"avatars\"), exist_ok=True)\napp.mount(\"/uploads\", StaticFiles(directory=settings.upload_dir), name=\"uploads\")\n\napp.include_router(auth.router)\napp.include_router(entries.router)\napp.include_router(categories.router)\napp.include_router(trends.router)\napp.include_router(users.router)\napp.include_router(admin.router)\n\n\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 7,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "get_me",
+          "symbolKind": "function",
+          "startLine": 83,
+          "endLine": 85,
+          "snippet": "@router.get(\"/me\", response_model=UserResponse)\ndef get_me(current_user: User = Depends(get_current_user)):\n    return current_user\n",
+          "score": 0.015625,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 1,
+          "filePath": "Module/api/main.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 31,
+          "snippet": "import sys\nimport os\n\n# Đảm bảo import được src/ và inference.py từ thư mục Module-1/\nsys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\nfrom api.routes import analyze, assess\nfrom api.services.module1 import get_predictor\nfrom api.services.module2 import get_predictor as get_m2_predictor\n\napp = FastAPI(\n    title=\"NhatKi AI Service\",\n    description=\"Module-1: Emotion & Hate Speech Detection | Module-2: Mental Health Assessment\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:8000\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\napp.include_router(analyze.router)\napp.include_router(assess.router)\n\n\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        }
+      ],
+      "latencyMs": 3890,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:32:08.6974838+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    }
+  }
+}

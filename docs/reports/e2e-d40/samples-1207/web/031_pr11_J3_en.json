@@ -1,0 +1,80 @@
+{
+  "step": "pr11_J3_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-7fad-75da-844c-c36a1e06ec1e/messages",
+    "body": {
+      "question": "What steps does the backend take when POST /api/entries/{id}/analyze is called?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2359,
+  "response": {
+    "userMessage": {
+      "id": "01a250ea-9d58-762a-9eb0-22159dc7defc",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "user",
+      "content": "What steps does the backend take when POST /api/entries/{id}/analyze is called?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:20.3698328+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250ea-9d59-7b42-86c9-590b1841929d",
+      "conversationId": "01a250ea-7fad-75da-844c-c36a1e06ec1e",
+      "role": "assistant",
+      "content": "When `POST /api/entries/{entry_id}/analyze` is called, the handler `analyze_entry`:\n\n1. Resolves the authenticated user via `Depends(get_current_user)` and a database session via `Depends(get_db)` [1].\n2. Verifies ownership first by calling `entry_service.get_entry_by_id(db, current_user.id, entry_id)` [1].\n3. Runs the analysis by awaiting `ai_service.analyze_entry(db, entry_id)` [1].\n4. Returns the result, typed as `AnalysisResultResponse` [1].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/entries.py",
+          "symbol": "analyze_entry",
+          "symbolKind": "function",
+          "startLine": 87,
+          "endLine": 96,
+          "snippet": "@router.post(\"/{entry_id}/analyze\", response_model=AnalysisResultResponse)\nasync def analyze_entry(\n    entry_id: UUID,\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    # Verify ownership first\n    entry_service.get_entry_by_id(db, current_user.id, entry_id)\n    result = await ai_service.analyze_entry(db, entry_id)\n    return result\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 2336,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:22.713319+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a250ea-22e9-7ddd-9bc9-3666b451fbd8",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 3,
+          "latencyMs": 26
+        }
+      ]
+    }
+  }
+}

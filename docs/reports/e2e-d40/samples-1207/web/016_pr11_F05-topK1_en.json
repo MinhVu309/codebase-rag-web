@@ -1,0 +1,90 @@
+{
+  "step": "pr11_F05-topK1_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a250ea-330a-7564-b315-808ff7bdef32/messages",
+    "body": {
+      "question": "How does the Python client get total_after_discount from the API?",
+      "focusRepositoryIds": [
+        "01a250e9-f181-7420-a16e-a8ee418bd4a0"
+      ],
+      "topK": 1
+    }
+  },
+  "status": 201,
+  "elapsedMs": 769,
+  "response": {
+    "userMessage": {
+      "id": "01a250ea-4ee7-71a6-ad35-acbfd7f40c12",
+      "conversationId": "01a250ea-330a-7564-b315-808ff7bdef32",
+      "role": "user",
+      "content": "How does the Python client get total_after_discount from the API?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:01.8739275+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [
+        "01a250e9-f181-7420-a16e-a8ee418bd4a0"
+      ],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a250ea-4ee8-736d-96a0-c012d1172897",
+      "conversationId": "01a250ea-330a-7564-b315-808ff7bdef32",
+      "role": "assistant",
+      "content": "The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories.",
+      "citations": [],
+      "latencyMs": 754,
+      "errorCode": null,
+      "createdAt": "2026-12-07T14:31:02.6323553+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a250e9-f181-7420-a16e-a8ee418bd4a0",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        },
+        {
+          "repositoryId": "01a250ea-1ad8-7cee-823a-c920393e4d3e",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+        }
+      ],
+      "focusRepositoryIds": [
+        "01a250e9-f181-7420-a16e-a8ee418bd4a0"
+      ],
+      "sources": [
+        {
+          "repositoryId": "01a250e9-f181-7420-a16e-a8ee418bd4a0",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": true,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 1,
+          "latencyMs": 1
+        },
+        {
+          "repositoryId": "01a250ea-1ad8-7cee-823a-c920393e4d3e",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "not_searched",
+          "reason": "focus_evidence_sufficient",
+          "evidenceCount": 0,
+          "latencyMs": null
+        }
+      ]
+    }
+  }
+}
