@@ -7,7 +7,7 @@ relevance = 0.7 * dense + 0.3 * lexical (chuẩn hoá), ngưỡng 0.45. Cần D�
     RAG_DIR=/duong/dan/codebase-rag-service <RAG_DIR>/.venv/bin/python relevance_probe.py \
         --index A=idx_... --index B=idx_... --index SJS=idx_... --out relevance_probe.json
 
-Không đọc hay ghi khoá API nào; không gọi LLM.
+Không in hay ghi khoá API nào; không gọi LLM. Nếu RAG dùng embedding OpenRouter, câu hỏi chưa có trong cache sẽ gọi API.
 """
 import argparse
 import json
@@ -102,7 +102,13 @@ def main():
     idx = dict(x.split("=", 1) for x in args.index)
 
     settings = get_settings()
-    base = SentenceTransformerEmbedder(model_name=settings.embedding_model, device=settings.embedding_device)
+    try:  # RAG có factory (PR #17): đo bằng đúng embedder mà service dùng
+        from rag.embeddings.factory import build_embedder
+    except ImportError:
+        base = SentenceTransformerEmbedder(model_name=settings.embedding_model, device=settings.embedding_device)
+    else:
+        base = build_embedder(settings)
+    print(f"embedder={type(base).__name__} model={base.model_name} dim={base.dim}")
     cache = SQLiteEmbeddingCache(settings.embedding_cache_path, chunker_version=CHUNKER_VERSION, header_enabled=False)
     store = QdrantVectorStore(path=settings.qdrant_path)
     dense = DenseRetriever(CachedEmbedder(base, cache), store)
