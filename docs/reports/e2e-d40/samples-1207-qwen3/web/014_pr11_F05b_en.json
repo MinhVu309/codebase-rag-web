@@ -1,0 +1,116 @@
+{
+  "step": "pr11_F05b_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2511d-356e-7208-976e-2249675619e4/messages",
+    "body": {
+      "question": "Which HTTP library does the Python client use and how does it handle HTTP errors?",
+      "focusRepositoryIds": [
+        "01a2511c-4fea-7505-85c3-8262564c47a1"
+      ]
+    }
+  },
+  "status": 201,
+  "elapsedMs": 3279,
+  "response": {
+    "userMessage": {
+      "id": "01a2511e-041a-7483-a68a-60e61a99e693",
+      "conversationId": "01a2511d-356e-7208-976e-2249675619e4",
+      "role": "user",
+      "content": "Which HTTP library does the Python client use and how does it handle HTTP errors?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:27:28.0947218+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [
+        "01a2511c-4fea-7505-85c3-8262564c47a1"
+      ],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2511e-041a-7ff8-b022-cfd5ab1f11f9",
+      "conversationId": "01a2511d-356e-7208-976e-2249675619e4",
+      "role": "assistant",
+      "content": "The selected Focus did not provide enough evidence; this answer also uses in-Scope fallback source(s): MinhVu309/d40-orders-client.\n\nEvidence comes from the fallback repository `MinhVu309/d40-orders-client` (no excerpts from `MinhVu309/d40-orders-api` were supplied).\n\n- The client uses `httpx` [1].\n- In `get_order`, it calls `client.get(f\"/api/orders/{order_id}\")` and then `response.raise_for_status()`, so non-success HTTP statuses are raised as exceptions rather than handled explicitly [2].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "client/orders.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 3,
+          "snippet": "import httpx\n\n\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a2511c-682e-7aa7-8b8d-4267303dc367",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "displayName": "MinhVu309/d40-orders-client"
+        },
+        {
+          "refId": 2,
+          "filePath": "client/orders.py",
+          "symbol": "get_order",
+          "symbolKind": "function",
+          "startLine": 4,
+          "endLine": 9,
+          "snippet": "def get_order(client: httpx.Client, order_id: int) -> float:\n    \"\"\"Fetch an order and return the discounted total from the API.\"\"\"\n    response = client.get(f\"/api/orders/{order_id}\")\n    response.raise_for_status()\n    payload = response.json()\n    return float(payload[\"total_after_discount\"])\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a2511c-682e-7aa7-8b8d-4267303dc367",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "displayName": "MinhVu309/d40-orders-client"
+        }
+      ],
+      "latencyMs": 3248,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:27:31.354666+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": true,
+      "fallbackReason": "focused_evidence_insufficient",
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2511c-4fea-7505-85c3-8262564c47a1",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        },
+        {
+          "repositoryId": "01a2511c-682e-7aa7-8b8d-4267303dc367",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+        }
+      ],
+      "focusRepositoryIds": [
+        "01a2511c-4fea-7505-85c3-8262564c47a1"
+      ],
+      "sources": [
+        {
+          "repositoryId": "01a2511c-4fea-7505-85c3-8262564c47a1",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": true,
+          "usedAsFallback": false,
+          "outcome": "searched_no_evidence",
+          "reason": null,
+          "evidenceCount": 0,
+          "latencyMs": 1301
+        },
+        {
+          "repositoryId": "01a2511c-682e-7aa7-8b8d-4267303dc367",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "focused": false,
+          "usedAsFallback": true,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 2,
+          "latencyMs": 2
+        }
+      ]
+    }
+  }
+}

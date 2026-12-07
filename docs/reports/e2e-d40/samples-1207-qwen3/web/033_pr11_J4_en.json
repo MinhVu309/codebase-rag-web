@@ -1,0 +1,80 @@
+{
+  "step": "pr11_J4_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2511e-9021-79ce-9032-b74714bdd5ab/messages",
+    "body": {
+      "question": "When is a user's mental health condition marked as confirmed?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2457,
+  "response": {
+    "userMessage": {
+      "id": "01a2511f-36f9-712e-b98e-b50c07213a69",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "user",
+      "content": "When is a user's mental health condition marked as confirmed?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:28:47.4680357+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2511f-36f9-753b-a9e7-395f3d592edb",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "assistant",
+      "content": "A user's condition is marked as confirmed when its `warning_level` is in `{'alert', 'urgent'}` — the `confirmed` boolean column defaults to `False` and is documented as \"True khi warning_level in {'alert', 'urgent'}\" [3].",
+      "citations": [
+        {
+          "refId": 3,
+          "filePath": "backend/app/models/user_condition.py",
+          "symbol": "UserCondition",
+          "symbolKind": "class",
+          "startLine": 9,
+          "endLine": 51,
+          "snippet": "class UserCondition(Base):\n    __tablename__ = \"user_conditions\"\n    __table_args__ = (\n        UniqueConstraint(\"user_id\", \"condition_name\", name=\"uq_user_condition\"),\n    )\n\n    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)\n    user_id = Column(Integer, ForeignKey(\"users.id\", ondelete=\"CASCADE\"), nullable=False, index=True)\n    condition_name = Column(String(200), nullable=False)\n\n    # Tích lũy trong cửa sổ quan sát\n    occurrence_count = Column(Integer, nullable=False, default=0)\n    avg_confidence = Column(Float, nullable=False, default=0.0)\n\n    first_seen_at = Column(DateTime(timezone=True), nullable=False)\n    last_seen_at = Column(DateTime(timezone=True), nullable=False)\n\n    # True khi warning_level in {'alert', 'urgent'}\n    confirmed = Column(Boolean, nullable=False, default=False)\n\n    # --- DSM-5/ICD-11 Early Warning fields ---\n    # Per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024)\n\n    # 'watch' | 'alert' | 'urgent' | NULL — ICD-11 severity tiers [3] Reed et al. 2019\n    warning_level = Column(String(10), nullable=True)\n\n    # Weighted mean confidence (0.0–1.0) — proxy for symptom load [2] WHO ICD-11 CDDR\n    intensity_score = Column(Float, nullable=True)\n\n    # Most recent streak of consecutive days the condition appeared\n    consecutive_days = Column(Integer, nullable=True)\n\n    # Observation window (days) that triggered the current warning_level\n    within_window_days = Column(Integer, nullable=True)\n\n    # Timestamp when warning_level was last set or escalated — used for throttling\n    last_warned_at = Column(DateTime(timezone=True), nullable=True)\n\n    # Clinical coding per [1] DSM-5-TR and [2] ICD-11 CDDR\n    dsm5_code = Column(String(20), nullable=True)\n    icd11_code = Column(String(10), nullable=True)\n\n    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 2441,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:28:49.91356+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 933
+        }
+      ]
+    }
+  }
+}

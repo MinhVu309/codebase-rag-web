@@ -1,0 +1,82 @@
+{
+  "step": "pr11_VAT_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2511d-356e-7208-976e-2249675619e4/messages",
+    "body": {
+      "question": "Where is the VAT calculation function?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2931,
+  "response": {
+    "userMessage": {
+      "id": "01a2511e-5a2b-706a-92c5-181500c15b03",
+      "conversationId": "01a2511d-356e-7208-976e-2249675619e4",
+      "role": "user",
+      "content": "Where is the VAT calculation function?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:27:50.4688326+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2511e-5a2c-7130-8e35-9b14faada212",
+      "conversationId": "01a2511d-356e-7208-976e-2249675619e4",
+      "role": "assistant",
+      "content": "The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories.",
+      "citations": [],
+      "latencyMs": 2915,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:27:53.3883119+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2511c-4fea-7505-85c3-8262564c47a1",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        },
+        {
+          "repositoryId": "01a2511c-682e-7aa7-8b8d-4267303dc367",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2511c-4fea-7505-85c3-8262564c47a1",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_no_evidence",
+          "reason": null,
+          "evidenceCount": 0,
+          "latencyMs": 1827
+        },
+        {
+          "repositoryId": "01a2511c-682e-7aa7-8b8d-4267303dc367",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 1,
+          "latencyMs": 1140
+        }
+      ]
+    }
+  }
+}

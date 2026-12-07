@@ -1,0 +1,23 @@
+{
+  "step": "pr11_F05b_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2511d-356e-7208-976e-2249675619e4/messages",
+    "body": {
+      "question": "Client Python dùng thư viện HTTP nào và xử lý lỗi HTTP ra sao?",
+      "focusRepositoryIds": [
+        "01a2511c-4fea-7505-85c3-8262564c47a1"
+      ]
+    }
+  },
+  "status": 503,
+  "elapsedMs": 30063,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.6.4",
+    "title": "Không có nguồn nào khả dụng",
+    "status": 503,
+    "detail": "Không repository nào trong phạm vi hội thoại truy vấn được lúc này. Xem trạng thái từng nguồn trong lịch sử hội thoại rồi thử lại sau.",
+    "code": "ALL_SOURCES_UNAVAILABLE",
+    "traceId": "00-7e714c77768662cf4341ac61d80da6c6-b8932cbfd5923794-00"
+  }
+}

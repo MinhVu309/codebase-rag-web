@@ -1,0 +1,93 @@
+{
+  "step": "pr11_M2_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2511e-9021-79ce-9032-b74714bdd5ab/messages",
+    "body": {
+      "question": "How does the backend authenticate a user from the token on each request, and when does it return 401 or 403?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4456,
+  "response": {
+    "userMessage": {
+      "id": "01a2511f-fb63-77e1-bb42-6cbff86cee37",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "user",
+      "content": "How does the backend authenticate a user from the token on each request, and when does it return 401 or 403?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:29:35.7769358+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2511f-fb63-73e9-9ebc-1fe71547f234",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "assistant",
+      "content": "On each request, `get_current_user` extracts the bearer token via `oauth2_scheme` and calls `decode_token(token)` [1]. If decoding returns `None`, it raises **401 Unauthorized** with detail `\"Token không hợp lệ hoặc đã hết hạn\"` and `WWW-Authenticate: Bearer` [1]. Otherwise it loads the user by `token_data.user_id`; if the user is missing or `not user.is_active`, it raises **401 Unauthorized** with detail `\"Tài khoản không tồn tại hoặc đã bị vô hiệu hóa\"` [1]. The login endpoint also returns **401 Unauthorized** when `authenticate_user` fails, with detail `\"Email hoặc mật khẩu không đúng\"` [2].\n\nThe excerpts contain no **403 Forbidden** response; only 401 cases are shown [1][2].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "get_current_user",
+          "symbolKind": "function",
+          "startLine": 22,
+          "endLine": 39,
+          "snippet": "def get_current_user(\n    token: str = Depends(oauth2_scheme),\n    db: Session = Depends(get_db),\n) -> User:\n    token_data = decode_token(token)\n    if token_data is None:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Token không hợp lệ hoặc đã hết hạn\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    user = get_user_by_id(db, token_data.user_id)\n    if user is None or not user.is_active:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Tài khoản không tồn tại hoặc đã bị vô hiệu hóa\",\n        )\n    return user\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "login",
+          "symbolKind": "function",
+          "startLine": 70,
+          "endLine": 80,
+          "snippet": "@router.post(\"/login\", response_model=Token)\ndef login(credentials: UserLogin, db: Session = Depends(get_db)):\n    user = authenticate_user(db, credentials.email, credentials.password)\n    if not user:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Email hoặc mật khẩu không đúng\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    access_token = create_access_token(user.id)\n    return Token(access_token=access_token)\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 4414,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:29:40.1956915+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 3,
+          "latencyMs": 1415
+        }
+      ]
+    }
+  }
+}

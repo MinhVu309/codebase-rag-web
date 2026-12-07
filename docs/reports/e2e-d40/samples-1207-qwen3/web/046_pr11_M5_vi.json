@@ -1,0 +1,66 @@
+{
+  "step": "pr11_M5_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2511e-9021-79ce-9032-b74714bdd5ab/messages",
+    "body": {
+      "question": "Hàm get_streak tính chuỗi ngày viết nhật ký liên tiếp như thế nào?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2642,
+  "response": {
+    "userMessage": {
+      "id": "01a25120-4361-7edd-ab8a-da99003678b7",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "user",
+      "content": "Hàm get_streak tính chuỗi ngày viết nhật ký liên tiếp như thế nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:29:55.9926407+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a25120-4361-7324-8399-23b36aa12490",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "assistant",
+      "content": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+      "citations": [],
+      "latencyMs": 2629,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:29:58.6259323+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 5,
+          "latencyMs": 953
+        }
+      ]
+    }
+  }
+}

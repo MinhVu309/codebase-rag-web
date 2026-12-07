@@ -1,0 +1,18 @@
+{
+  "step": "project3_create",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects",
+    "body": {
+      "name": "e2e-pr11-sjs"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4,
+  "response": {
+    "id": "01a2511c-4fb0-7ed2-a755-bf492b8624d8",
+    "name": "e2e-pr11-sjs",
+    "createdAt": "2026-12-07T15:25:39.6324683+00:00",
+    "repositories": []
+  }
+}

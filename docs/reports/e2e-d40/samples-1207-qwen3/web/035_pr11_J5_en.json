@@ -1,0 +1,80 @@
+{
+  "step": "pr11_J5_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2511e-9021-79ce-9032-b74714bdd5ab/messages",
+    "body": {
+      "question": "How is the triggered_emotions list computed and which emotion labels are excluded?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 14924,
+  "response": {
+    "userMessage": {
+      "id": "01a2511f-a4bd-7f43-8543-3b0223fada5f",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "user",
+      "content": "How is the triggered_emotions list computed and which emotion labels are excluded?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:29:03.1082068+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2511f-a4be-716a-81cc-05dc45fac827",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "assistant",
+      "content": "`triggered_emotions` is computed in `analyze()` by taking the model's predicted `emotions` and keeping only those that are **not** in `SAFE_EMOTIONS`:\n\n```python\ntriggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\nresult['triggered_emotions'] = triggered\n```\n\n[1]\n\nThe same function also sets `needs_assessment` to `True` when there is at least one triggered emotion **or** when the hate-speech label differs from `SAFE_HATE_LABEL` [1].\n\nRegarding which labels are excluded: the excerpts show that exclusion is governed by the `SAFE_EMOTIONS` constant, but they do not include the definition or contents of `SAFE_EMOTIONS`, so the specific excluded labels cannot be determined from the supplied evidence [1].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "Module/api/services/module1.py",
+          "symbol": "analyze",
+          "symbolKind": "function",
+          "startLine": 43,
+          "endLine": 55,
+          "snippet": "def analyze(text: str) -> dict:\n    \"\"\"\n    Chạy Module-1, tính triggered_emotions và needs_assessment.\n\n    triggered_emotions: nhãn cảm xúc được dự đoán VÀ không thuộc SAFE_EMOTIONS\n                        — đây là tín hiệu cần chuyển sang Module-2.\n    needs_assessment:   True khi có triggered emotion HOẶC hate speech != Clean.\n    \"\"\"\n    result = get_predictor().predict(text)\n    triggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\n    result['triggered_emotions'] = triggered\n    result['needs_assessment'] = bool(triggered) or result['hate'] != SAFE_HATE_LABEL\n    return result\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 14897,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:29:18.0141785+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 5,
+          "latencyMs": 12396
+        }
+      ]
+    }
+  }
+}

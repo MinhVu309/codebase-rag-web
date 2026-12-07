@@ -1,0 +1,22 @@
+{
+  "status": "ready",
+  "seconds": 4,
+  "repository": {
+    "id": "01a2511c-682e-7aa7-8b8d-4267303dc367",
+    "projectId": "01a2511c-4f8d-7bee-98df-764738b248fb",
+    "repoUrl": "https://github.com/MinhVu309/d40-orders-client",
+    "ref": null,
+    "status": "ready",
+    "stage": null,
+    "filesDone": 1,
+    "totalFiles": 1,
+    "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+    "files": 1,
+    "chunks": 2,
+    "errorCode": null,
+    "isActive": true,
+    "stale": false,
+    "createdAt": "2026-12-07T15:25:45.902576+00:00",
+    "updatedAt": "2026-12-07T15:25:49.9602998+00:00"
+  }
+}

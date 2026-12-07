@@ -1,0 +1,93 @@
+{
+  "step": "pr11_J3_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2511e-9021-79ce-9032-b74714bdd5ab/messages",
+    "body": {
+      "question": "Khi gọi POST /api/entries/{id}/analyze thì backend xử lý những bước nào?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 8460,
+  "response": {
+    "userMessage": {
+      "id": "01a2511f-120d-71ab-92ed-48f5b50ad330",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "user",
+      "content": "Khi gọi POST /api/entries/{id}/analyze thì backend xử lý những bước nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:28:32.0226385+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2511f-120d-7455-ad3b-43de0b677498",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "assistant",
+      "content": "Khi gọi `POST /api/entries/{entry_id}/analyze`, backend thực hiện:\n\n1. **Router `analyze_entry`** nhận `entry_id`, `current_user` và `db`; trước tiên kiểm tra quyền sở hữu bằng `entry_service.get_entry_by_id(db, current_user.id, entry_id)`, sau đó gọi `ai_service.analyze_entry(db, entry_id)` và trả về kết quả [2].\n\n2. **`ai_service.analyze_entry`**:\n   - Truy vấn `Entry` theo `entry_id`; nếu không có thì raise `ValueError(f\"Entry {entry_id} not found\")` [3].\n   - Gọi Module-1 qua `httpx.AsyncClient(timeout=30.0)` tới `{settings.module1_url}/api/analyze` với body `{\"text\": entry.content}`, và `raise_for_status()` [3].\n   - Nếu gọi lỗi (Module-1 không khả dụng), trả về `_upsert_empty_analysis(db, entry_id)` để entry vẫn được lưu [3].\n   - Parse kết quả: `emotions` (list, lấy phần tử đầu làm `emotion_label`, mặc định `\"neutral\"`), `emotion_score` lấy từ `emotion_scores` theo label, `hate`/`hate_score` (nếu `hate_score < HATE_MIN_CONFIDENCE` thì gán `hate_label = \"Clean\"`), `needs_assessment`, và `assessment` gồm `condition`, `confidence`, `severity`, `conditions` [3].\n   - Ánh xạ emotion sang `summary_group`, `mood_label_vi`, `mood_color`, sinh `ai_summary` và `ai_tags` [3].\n   - **Upsert** `AnalysisResult`: nếu đã tồn tại thì `db.delete(existing)` + `db.flush()`, rồi tạo bản ghi mới [3].",
+      "citations": [
+        {
+          "refId": 2,
+          "filePath": "backend/app/routers/entries.py",
+          "symbol": "analyze_entry",
+          "symbolKind": "function",
+          "startLine": 87,
+          "endLine": 96,
+          "snippet": "@router.post(\"/{entry_id}/analyze\", response_model=AnalysisResultResponse)\nasync def analyze_entry(\n    entry_id: UUID,\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    # Verify ownership first\n    entry_service.get_entry_by_id(db, current_user.id, entry_id)\n    result = await ai_service.analyze_entry(db, entry_id)\n    return result\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/services/ai_service.py",
+          "symbol": "analyze_entry",
+          "symbolKind": "function",
+          "startLine": 30,
+          "endLine": 89,
+          "snippet": "async def analyze_entry(db: Session, entry_id: UUID) -> AnalysisResult:\n    \"\"\"Call Module-1, parse result, upsert AnalysisResult row, return it.\"\"\"\n    from ..models.entry import Entry  # avoid circular import\n\n    entry = db.query(Entry).filter(Entry.id == entry_id).first()\n    if entry is None:\n        raise ValueError(f\"Entry {entry_id} not found\")\n\n    raw: dict = {}\n    try:\n        async with httpx.AsyncClient(timeout=30.0) as client:\n            resp = await client.post(\n                f\"{settings.module1_url}/api/analyze\",\n                json={\"text\": entry.content},\n            )\n            resp.raise_for_status()\n            raw = resp.json()\n    except Exception:\n        # Module-1 unavailable — store empty result so entry is still saved\n        return _upsert_empty_analysis(db, entry_id)\n\n    # Module-1 ver 2.6: multi-label emotions (list), hate / hate_score\n    emotions: list = raw.get(\"emotions\", [])\n    emotion_label: str = emotions[0] if emotions else \"neutral\"\n\n    # Lay score cua primary emotion tu emotion_scores list\n    emotion_scores_list: list = raw.get(\"emotion_scores\", [])\n    emotion_score: float = next(\n        (s[\"confidence\"] for s in emotion_scores_list if s[\"label\"] == emotion_label),\n        0.0,\n    )\n\n    hate_label: str = raw.get(\"hate\", raw.get(\"hate_speech\", \"Clean\"))\n    hate_score: float = raw.get(\"hate_score\", raw.get(\"hate_confidence\", 0.0))\n\n    if hate_score < HATE_MIN_CONFIDENCE:\n        hate_label = \"Clean\"\n\n    needs_assessment: bool = raw.get(\"needs_assessment\", False)\n\n    assessment = raw.get(\"assessment\") or {}\n    condition = assessment.get(\"condition\")\n    condition_confidence = assessment.get(\"confidence\")\n    severity = assessment.get(\"severity\")\n    conditions = assessment.get(\"conditions\")  # top-5 list từ Module-2\n\n    summary_group = _EMOTION_TO_SUMMARY_GROUP.get(emotion_label, \"Other\")\n    mapping = EMOTION_MAPPING.get(summary_group, EMOTION_MAPPING[\"Other\"])\n    mood_label_vi = mapping[\"vi\"]\n    mood_color = mapping[\"color\"]\n    ai_summary = generate_ai_summary(summary_group, hate_label)\n    ai_tags = AI_TAGS_BY_EMOTION.get(summary_group, [])\n\n    # Upsert: delete existing if any, then insert\n    existing = db.query(AnalysisResult).filter(AnalysisResult.entry_id == entry_id).first()\n    if existing:\n        db.delete(existing)\n        db.flush()\n\n    result = AnalysisResult(\n",
+          "score": 0.015384615384615385,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 8432,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:28:40.4618553+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 2031
+        }
+      ]
+    }
+  }
+}

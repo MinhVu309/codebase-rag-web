@@ -1,0 +1,88 @@
+{
+  "step": "pr11_single_ask1",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25120-7124-740f-8fdb-64b162d3e5b8/messages",
+    "body": {
+      "question": "Backend có những router nào và mỗi router phụ trách việc gì?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 8281,
+  "response": {
+    "userMessage": {
+      "id": "01a25120-9194-76cb-a6f5-60eaba667873",
+      "conversationId": "01a25120-7124-740f-8fdb-64b162d3e5b8",
+      "role": "user",
+      "content": "Backend có những router nào và mỗi router phụ trách việc gì?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:30:10.4723245+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a25120-91a1-7372-9785-8c303170229f",
+      "conversationId": "01a25120-7124-740f-8fdb-64b162d3e5b8",
+      "role": "assistant",
+      "content": "Trong `backend/app/main.py`, ứng dụng FastAPI đăng ký các router sau [1]:\n\n- `auth.router`\n- `entries.router`\n- `categories.router`\n- `trends.router`\n- `users.router`\n- `admin.router`\n\nNgoài ra, ứng dụng mount thư mục tĩnh `/uploads` cho file upload (bao gồm thư mục `avatars`) [1], và có endpoint health `GET /` trả về `{\"status\": \"ok\", \"message\": \"NhatKi API đang hoạt động\"}` [3].\n\nTuy nhiên, các excerpt được cung cấp chỉ liệt kê tên router mà không mô tả chi tiết từng router phụ trách nghiệp vụ gì, nên không đủ căn cứ để trả lời phần \"mỗi router phụ trách việc gì\".\n\nRiêng service AI (`Module/api`) có một router `APIRouter(prefix=\"/api\", tags=[\"Analyze\"])` dùng `module1` và `assess` từ `module2` [8], nhưng đây là service AI, không phải các router của backend nêu trên.",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/main.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 40,
+          "snippet": "import os\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.staticfiles import StaticFiles\n\nfrom .config import settings\nfrom .database import engine, Base\nfrom .routers import auth, entries, categories, trends, users, admin\n\n# Tạo bảng tự động (dùng cho dev)\n# Khi Alembic ổn định thì bỏ dòng này\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(\n    title=\"NhatKi API\",\n    description=\"Backend cho ứng dụng nhật ký\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:3001\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Static files cho uploads\nos.makedirs(os.path.join(settings.upload_dir, \"avatars\"), exist_ok=True)\napp.mount(\"/uploads\", StaticFiles(directory=settings.upload_dir), name=\"uploads\")\n\napp.include_router(auth.router)\napp.include_router(entries.router)\napp.include_router(categories.router)\napp.include_router(trends.router)\napp.include_router(users.router)\napp.include_router(admin.router)\n\n\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/main.py",
+          "symbol": "root",
+          "symbolKind": "function",
+          "startLine": 41,
+          "endLine": 43,
+          "snippet": "@app.get(\"/\", tags=[\"Health\"])\ndef root():\n    return {\"status\": \"ok\", \"message\": \"NhatKi API đang hoạt động\"}\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 8,
+          "filePath": "Module/api/routes/analyze.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 14,
+          "snippet": "import asyncio\nimport logging\n\nfrom fastapi import APIRouter\nfrom pydantic import BaseModel, Field\n\nfrom api.services import module1\nfrom api.services.module2 import assess\n\nlogger = logging.getLogger(__name__)\n\nrouter = APIRouter(prefix=\"/api\", tags=[\"Analyze\"])\n\n\n",
+          "score": 0.015625,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        }
+      ],
+      "latencyMs": 8118,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:30:18.6574877+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    }
+  }
+}

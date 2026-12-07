@@ -1,0 +1,144 @@
+{
+  "step": "direct_single_query_debug",
+  "request": {
+    "method": "POST",
+    "path": "/v1/query",
+    "body": {
+      "index_id": "idx_REDACTED",
+      "question": "Backend có những router nào và mỗi router phụ trách việc gì?",
+      "top_k": 8,
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": true
+    }
+  },
+  "status": 200,
+  "elapsedMs": 5569,
+  "response": {
+    "answer": "Trong `backend/app/main.py`, ứng dụng FastAPI đăng ký 6 router: `auth`, `entries`, `categories`, `trends`, `users`, `admin` [1]. Ngoài ra file này còn định nghĩa endpoint health ở `/` trả về `{\"status\": \"ok\", ...}` [3].\n\nTuy nhiên, các excerpt được cung cấp **không mô tả chức năng của từng router** — chỉ có tên router và lệnh `include_router`, nên không đủ căn cứ để nói mỗi router phụ trách việc gì.\n\nRiêng phía AI service (`Module/api`) có thêm một router `Analyze` với `prefix=\"/api\"` [8], nhưng đây là service AI, không thuộc backend nêu trên.",
+    "citations": [
+      {
+        "ref_id": 1,
+        "file_path": "backend/app/main.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 40,
+        "snippet": "import os\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.staticfiles import StaticFiles\n\nfrom .config import settings\nfrom .database import engine, Base\nfrom .routers import auth, entries, categories, trends, users, admin\n\n# Tạo bảng tự động (dùng cho dev)\n# Khi Alembic ổn định thì bỏ dòng này\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(\n    title=\"NhatKi API\",\n    description=\"Backend cho ứng dụng nhật ký\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:3001\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Static files cho uploads\nos.makedirs(os.path.join(settings.upload_dir, \"avatars\"), exist_ok=True)\napp.mount(\"/uploads\", StaticFiles(directory=settings.upload_dir), name=\"uploads\")\n\napp.include_router(auth.router)\napp.include_router(entries.router)\napp.include_router(categories.router)\napp.include_router(trends.router)\napp.include_router(users.router)\napp.include_router(admin.router)\n\n\n",
+        "score": 0.01639344262295082
+      },
+      {
+        "ref_id": 3,
+        "file_path": "backend/app/main.py",
+        "symbol": "root",
+        "symbol_kind": "function",
+        "start_line": 41,
+        "end_line": 43,
+        "snippet": "@app.get(\"/\", tags=[\"Health\"])\ndef root():\n    return {\"status\": \"ok\", \"message\": \"NhatKi API đang hoạt động\"}\n",
+        "score": 0.016129032258064516
+      },
+      {
+        "ref_id": 8,
+        "file_path": "Module/api/routes/analyze.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 14,
+        "snippet": "import asyncio\nimport logging\n\nfrom fastapi import APIRouter\nfrom pydantic import BaseModel, Field\n\nfrom api.services import module1\nfrom api.services.module2 import assess\n\nlogger = logging.getLogger(__name__)\n\nrouter = APIRouter(prefix=\"/api\", tags=[\"Analyze\"])\n\n\n",
+        "score": 0.015625
+      }
+    ],
+    "usage": {
+      "input_tokens": 5450,
+      "output_tokens": 552
+    },
+    "latency_ms": 5565,
+    "debug": {
+      "mode": "hybrid",
+      "retrieved": [
+        {
+          "chunk_id": "2f5c9fa1fa521e81c8e88cc257edfa895f538bc976e56004cf888d953a30dea5",
+          "file_path": "backend/app/main.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 40,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "c6436f8ce5a0d9c852ef4e0474edd748b2c347fe6d48341993ce7d046175d1f9",
+          "file_path": "backend/app/seed.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 57,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "209dd93a434a867d049cb855a588ec9691a9ccc468df1eba0dc9ff7a1570aa08",
+          "file_path": "backend/app/main.py",
+          "symbol": "root",
+          "symbol_kind": "function",
+          "start_line": 41,
+          "end_line": 43,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "b74246072347545111130c827fb6fe8dacdb0fef4fbd907d86c570993df98b39",
+          "file_path": "backend/app/constants.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 78,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "371b8f55ad70d05e0cba2ef00509a92215bca53eb67153381203d1c4642670ab",
+          "file_path": "Module/src/preprocess.py",
+          "symbol": "TextCleaner",
+          "symbol_kind": "class",
+          "start_line": 5,
+          "end_line": 33,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "598b763271a939cf128f7aaf2038092746a8b416ecf1a01289f07314e53ec2a0",
+          "file_path": "Module/api/main.py",
+          "symbol": "root",
+          "symbol_kind": "function",
+          "start_line": 39,
+          "end_line": 41,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "17a04f5032764d6f55961d691a8f9d69cf38a4f00553425ab5eb0d1828c793bd",
+          "file_path": "backend/seed_demo.py",
+          "symbol": "main",
+          "symbol_kind": "function",
+          "start_line": 110,
+          "end_line": 169,
+          "score": 0.015625,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "182f3f96883aaac1f413cf806c8e05472bb7a23172e5ba65f7259cbedb8a63a1",
+          "file_path": "Module/api/routes/analyze.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 14,
+          "score": 0.015625,
+          "used_in_context": true
+        }
+      ]
+    }
+  }
+}

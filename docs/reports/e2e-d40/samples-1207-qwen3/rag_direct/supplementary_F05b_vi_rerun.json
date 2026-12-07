@@ -1,0 +1,92 @@
+{
+  "step": "supplementary_F05b_vi_rerun",
+  "request": {
+    "method": "POST",
+    "path": "/v1/query/multi",
+    "body": {
+      "question": "Client Python dùng thư viện HTTP nào và xử lý lỗi HTTP ra sao?",
+      "scope": [
+        {
+          "repository_id": "01a2511c-4fea-7505-85c3-8262564c47a1",
+          "index_id": "idx_REDACTED",
+          "display_name": "MinhVu309/d40-orders-api"
+        },
+        {
+          "repository_id": "01a2511c-682e-7aa7-8b8d-4267303dc367",
+          "index_id": "idx_REDACTED",
+          "display_name": "MinhVu309/d40-orders-client"
+        }
+      ],
+      "focus_repository_ids": [
+        "01a2511c-4fea-7505-85c3-8262564c47a1"
+      ],
+      "top_k": 8,
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": false
+    }
+  },
+  "status": 200,
+  "elapsedMs": 4999,
+  "response": {
+    "execution_status": "completed",
+    "answer_status": "answered",
+    "answer": "Repository trong Focus chưa cung cấp đủ bằng chứng; câu trả lời này có sử dụng thêm nguồn trong Scope: MinhVu309/d40-orders-client.\n\nBằng chứng dưới đây đến từ repository fallback **MinhVu309/d40-orders-client** (không phải repository Focus `MinhVu309/d40-orders-api`).\n\n- Client Python dùng thư viện HTTP **`httpx`**: `import httpx` [1].\n- Về cách xử lý lỗi HTTP: các đoạn mã được cung cấp không chứa thông tin nào về việc này, nên không thể kết luận từ nguồn hiện có.",
+    "focus": {
+      "requested_repository_ids": [
+        "01a2511c-4fea-7505-85c3-8262564c47a1"
+      ],
+      "searched_focus_repository_ids": [
+        "01a2511c-4fea-7505-85c3-8262564c47a1"
+      ],
+      "fallback_repository_ids": [
+        "01a2511c-682e-7aa7-8b8d-4267303dc367"
+      ],
+      "fallback_triggered": true,
+      "fallback_reason": "focused_evidence_insufficient"
+    },
+    "repository_outcomes": [
+      {
+        "repository_id": "01a2511c-4fea-7505-85c3-8262564c47a1",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence_count": 0,
+        "latency_ms": 4
+      },
+      {
+        "repository_id": "01a2511c-682e-7aa7-8b8d-4267303dc367",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence_count": 1,
+        "latency_ms": 1
+      }
+    ],
+    "citations": [
+      {
+        "ref_id": 1,
+        "file_path": "client/orders.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 3,
+        "snippet": "import httpx\n\n\n",
+        "score": 0.01639344262295082,
+        "repository_id": "01a2511c-682e-7aa7-8b8d-4267303dc367",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+      }
+    ],
+    "usage": {
+      "input_tokens": 352,
+      "output_tokens": 317
+    },
+    "debug": null,
+    "latency_ms": 4987
+  }
+}

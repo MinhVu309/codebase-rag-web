@@ -1,0 +1,106 @@
+{
+  "step": "pr11_J3_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2511e-9021-79ce-9032-b74714bdd5ab/messages",
+    "body": {
+      "question": "What steps does the backend take when POST /api/entries/{id}/analyze is called?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4368,
+  "response": {
+    "userMessage": {
+      "id": "01a2511f-231f-7dc5-a5a0-c4e25092f6a7",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "user",
+      "content": "What steps does the backend take when POST /api/entries/{id}/analyze is called?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:28:40.4807294+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2511f-231f-7f1d-a4ab-06001b849842",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "assistant",
+      "content": "When `POST /api/entries/{entry_id}/analyze` is called, the handler `analyze_entry` runs these steps:\n\n1. **Ownership check** — it calls `entry_service.get_entry_by_id(db, current_user.id, entry_id)` first, using the authenticated `current_user` from `get_current_user` and a DB session [1].\n2. **Delegate to the AI service** — it then awaits `ai_service.analyze_entry(db, entry_id)` and returns the result as an `AnalysisResultResponse` [1].\n3. **Inside `ai_service.analyze_entry`** — it loads the `Entry` by id and raises `ValueError(f\"Entry {entry_id} not found\")` if missing [5].\n4. **Call Module-1** — it POSTs `{\"text\": entry.content}` to `{settings.module1_url}/api/analyze` with a 30-second `httpx.AsyncClient` timeout and calls `raise_for_status()` [5].\n5. **Failure fallback** — if that call raises any exception, it returns `_upsert_empty_analysis(db, entry_id)` so the entry is still saved with an empty result [5].\n6. **Parse the response** — it reads `emotions` (multi-label list; primary label is the first element or `\"neutral\"`), looks up that label's `confidence` in `emotion_scores`, and reads `hate`/`hate_speech` plus `hate_score`/`hate_confidence` [5].\n7. **Hate-speech threshold** — if `hate_score < HATE_MIN_CONFIDENCE`, the hate label is forced to `\"Clean\"` [5].\n8. **Assessment fields** — it reads `needs_assessment` and the `assessment` object's `condition`, `confidence`, `severity`, and `conditions` (top-5 list from Module-2) [5].\n9. **Derive display fields** — it maps the emotion to a summary group, then to Vietnamese mood label and color via `EMOTION_MAPPING`, and generates `ai_summary` and `ai_tags` [5].\n10. **Upsert the result** — it deletes any existing `AnalysisResult` for the entry, flushes, and inserts a new `AnalysisResult` row [5].\n\nRelated endpoints: `GET /{entry_id}/analysis` returns `entry.analysis_result` after the same ownership check [6].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/entries.py",
+          "symbol": "analyze_entry",
+          "symbolKind": "function",
+          "startLine": 87,
+          "endLine": 96,
+          "snippet": "@router.post(\"/{entry_id}/analyze\", response_model=AnalysisResultResponse)\nasync def analyze_entry(\n    entry_id: UUID,\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    # Verify ownership first\n    entry_service.get_entry_by_id(db, current_user.id, entry_id)\n    result = await ai_service.analyze_entry(db, entry_id)\n    return result\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 5,
+          "filePath": "backend/app/services/ai_service.py",
+          "symbol": "analyze_entry",
+          "symbolKind": "function",
+          "startLine": 30,
+          "endLine": 89,
+          "snippet": "async def analyze_entry(db: Session, entry_id: UUID) -> AnalysisResult:\n    \"\"\"Call Module-1, parse result, upsert AnalysisResult row, return it.\"\"\"\n    from ..models.entry import Entry  # avoid circular import\n\n    entry = db.query(Entry).filter(Entry.id == entry_id).first()\n    if entry is None:\n        raise ValueError(f\"Entry {entry_id} not found\")\n\n    raw: dict = {}\n    try:\n        async with httpx.AsyncClient(timeout=30.0) as client:\n            resp = await client.post(\n                f\"{settings.module1_url}/api/analyze\",\n                json={\"text\": entry.content},\n            )\n            resp.raise_for_status()\n            raw = resp.json()\n    except Exception:\n        # Module-1 unavailable — store empty result so entry is still saved\n        return _upsert_empty_analysis(db, entry_id)\n\n    # Module-1 ver 2.6: multi-label emotions (list), hate / hate_score\n    emotions: list = raw.get(\"emotions\", [])\n    emotion_label: str = emotions[0] if emotions else \"neutral\"\n\n    # Lay score cua primary emotion tu emotion_scores list\n    emotion_scores_list: list = raw.get(\"emotion_scores\", [])\n    emotion_score: float = next(\n        (s[\"confidence\"] for s in emotion_scores_list if s[\"label\"] == emotion_label),\n        0.0,\n    )\n\n    hate_label: str = raw.get(\"hate\", raw.get(\"hate_speech\", \"Clean\"))\n    hate_score: float = raw.get(\"hate_score\", raw.get(\"hate_confidence\", 0.0))\n\n    if hate_score < HATE_MIN_CONFIDENCE:\n        hate_label = \"Clean\"\n\n    needs_assessment: bool = raw.get(\"needs_assessment\", False)\n\n    assessment = raw.get(\"assessment\") or {}\n    condition = assessment.get(\"condition\")\n    condition_confidence = assessment.get(\"confidence\")\n    severity = assessment.get(\"severity\")\n    conditions = assessment.get(\"conditions\")  # top-5 list từ Module-2\n\n    summary_group = _EMOTION_TO_SUMMARY_GROUP.get(emotion_label, \"Other\")\n    mapping = EMOTION_MAPPING.get(summary_group, EMOTION_MAPPING[\"Other\"])\n    mood_label_vi = mapping[\"vi\"]\n    mood_color = mapping[\"color\"]\n    ai_summary = generate_ai_summary(summary_group, hate_label)\n    ai_tags = AI_TAGS_BY_EMOTION.get(summary_group, [])\n\n    # Upsert: delete existing if any, then insert\n    existing = db.query(AnalysisResult).filter(AnalysisResult.entry_id == entry_id).first()\n    if existing:\n        db.delete(existing)\n        db.flush()\n\n    result = AnalysisResult(\n",
+          "score": 0.015151515151515152,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 6,
+          "filePath": "backend/app/routers/entries.py",
+          "symbol": "get_entry_analysis",
+          "symbolKind": "function",
+          "startLine": 99,
+          "endLine": 106,
+          "snippet": "@router.get(\"/{entry_id}/analysis\", response_model=Optional[AnalysisResultResponse])\ndef get_entry_analysis(\n    entry_id: UUID,\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    entry = entry_service.get_entry_by_id(db, current_user.id, entry_id)\n    return entry.analysis_result\n",
+          "score": 0.014925373134328358,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 4344,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:28:44.8317768+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 6,
+          "latencyMs": 1067
+        }
+      ]
+    }
+  }
+}

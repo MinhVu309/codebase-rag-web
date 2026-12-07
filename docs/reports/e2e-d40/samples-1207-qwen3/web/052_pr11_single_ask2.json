@@ -1,0 +1,101 @@
+{
+  "step": "pr11_single_ask2",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25120-7124-740f-8fdb-64b162d3e5b8/messages",
+    "body": {
+      "question": "Đăng ký và đăng nhập hoạt động thế nào, JWT được tạo và kiểm tra ở đâu?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 5282,
+  "response": {
+    "userMessage": {
+      "id": "01a25120-a653-7c74-afdf-d66a416f585b",
+      "conversationId": "01a25120-7124-740f-8fdb-64b162d3e5b8",
+      "role": "user",
+      "content": "Đăng ký và đăng nhập hoạt động thế nào, JWT được tạo và kiểm tra ở đâu?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:30:18.6953467+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a25120-a654-797b-8565-dd708546e02c",
+      "conversationId": "01a25120-7124-740f-8fdb-64b162d3e5b8",
+      "role": "assistant",
+      "content": "**Đăng ký** — `POST /register` [8]:\n- Kiểm tra trùng `email` và `username`; nếu trùng trả `400` với detail `\"Email đã được sử dụng\"` / `\"Username đã được sử dụng\"` [8].\n- Tạo `User` với `hashed_password=get_password_hash(user_data.password)`, `display_name` mặc định là `username` nếu không truyền [8].\n- `db.add` → `commit` → `refresh` rồi trả về user, status `201` [8].\n\n**Đăng nhập** — `POST /login` [2]:\n- Gọi `authenticate_user(db, credentials.email, credentials.password)`; nếu không có user thì trả `401` với detail `\"Email hoặc mật khẩu không đúng\"` và header `WWW-Authenticate: Bearer` [2].\n- Nếu hợp lệ: `access_token = create_access_token(user.id)` và trả `Token(access_token=access_token)` [2].\n\n**JWT được tạo** trong `create_access_token` ở `backend/app/services/auth_service.py` [3]:\n- `expire = datetime.now(timezone.utc) + (expires_delta or timedelta(minutes=settings.access_token_expire_minutes))` [3].\n- Payload `{\"sub\": str(user_id), \"exp\": expire}` [3].\n- Ký bằng `jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)` [3].\n\n**JWT được kiểm tra ở đâu**: các excerpt không chứa phần decode/verify. Chỉ thấy `auth_service.py` import `JWTError, jwt` và `TokenData` [6], cùng việc dùng `bcrypt` và `get_password_hash` [6][8] — không đủ để xác định hàm kiểm tra token.",
+      "citations": [
+        {
+          "refId": 8,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "register",
+          "symbolKind": "function",
+          "startLine": 51,
+          "endLine": 67,
+          "snippet": "@router.post(\"/register\", response_model=UserResponse, status_code=status.HTTP_201_CREATED)\ndef register(user_data: UserCreate, db: Session = Depends(get_db)):\n    if get_user_by_email(db, user_data.email):\n        raise HTTPException(status_code=400, detail=\"Email đã được sử dụng\")\n    if get_user_by_username(db, user_data.username):\n        raise HTTPException(status_code=400, detail=\"Username đã được sử dụng\")\n\n    user = User(\n        email=user_data.email,\n        username=user_data.username,\n        hashed_password=get_password_hash(user_data.password),\n        display_name=user_data.display_name or user_data.username,\n    )\n    db.add(user)\n    db.commit()\n    db.refresh(user)\n    return user\n",
+          "score": 0.015625,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "login",
+          "symbolKind": "function",
+          "startLine": 70,
+          "endLine": 80,
+          "snippet": "@router.post(\"/login\", response_model=Token)\ndef login(credentials: UserLogin, db: Session = Depends(get_db)):\n    user = authenticate_user(db, credentials.email, credentials.password)\n    if not user:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Email hoặc mật khẩu không đúng\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    access_token = create_access_token(user.id)\n    return Token(access_token=access_token)\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "create_access_token",
+          "symbolKind": "function",
+          "startLine": 21,
+          "endLine": 26,
+          "snippet": "def create_access_token(user_id: int, expires_delta: Optional[timedelta] = None) -> str:\n    expire = datetime.now(timezone.utc) + (\n        expires_delta or timedelta(minutes=settings.access_token_expire_minutes)\n    )\n    payload = {\"sub\": str(user_id), \"exp\": expire}\n    return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 6,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 12,
+          "snippet": "from datetime import datetime, timedelta, timezone\nfrom typing import Optional\n\nimport bcrypt\nfrom jose import JWTError, jwt\nfrom sqlalchemy.orm import Session\n\nfrom ..config import settings\nfrom ..models.user import User\nfrom ..schemas.user import TokenData\n\n\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        }
+      ],
+      "latencyMs": 5250,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:30:23.9565477+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "step": "pr11_M1_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2511e-9021-79ce-9032-b74714bdd5ab/messages",
+    "body": {
+      "question": "What are the trends endpoints and what data does each one return?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 5186,
+  "response": {
+    "userMessage": {
+      "id": "01a2511f-e62c-7c08-b5bf-727b6c63a7c3",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "user",
+      "content": "What are the trends endpoints and what data does each one return?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:29:29.5919386+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2511f-e62d-7689-86ac-480ccc910f7f",
+      "conversationId": "01a2511e-9021-79ce-9032-b74714bdd5ab",
+      "role": "assistant",
+      "content": "The excerpts only partially cover this. What they support:\n\n- The trends router is defined with `prefix=\"/api/trends\"` and `tags=[\"Trends\"]` [1].\n- It imports response schemas indicating the kinds of data returned: `MoodChartResponse`, `StreakResponse`, `MentalIndexResponse`, `TopEmotionsResponse`, `MentalHealthSummaryResponse`, and `WarningDisclaimer` [1].\n- `MoodChartResponse` returns a `period: str` and `data_points: List[MoodChartPoint]` [2].\n- Responses carrying `warning_level` fields must include a mandatory `_WARNING_DISCLAIMER` (Vietnamese text plus an English `source` note stating results are AI-generated and not a clinical diagnosis) [1].\n\nThe excerpts do not show the individual route decorators, their paths, or the handler bodies, so the specific list of endpoints and the full payload of each response cannot be determined from the supplied evidence.",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 34,
+          "snippet": "from fastapi import APIRouter, Depends, Query\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..routers.auth import get_current_user\nfrom ..schemas.trends import (\n    MoodChartResponse, StreakResponse,\n    MentalIndexResponse, TopEmotionsResponse,\n    MentalHealthSummaryResponse, WarningDisclaimer,\n)\nfrom ..services import trends_service\nfrom ..services.condition_service import (\n    get_user_conditions,\n    CONDITION_WINDOW_DAYS,\n)\n\nrouter = APIRouter(prefix=\"/api/trends\", tags=[\"Trends\"])\n\n# Mandatory disclaimer per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024).\n# Must accompany every response that carries warning_level fields.\n_WARNING_DISCLAIMER = WarningDisclaimer(\n    vi=(\n        \"Kết quả này được tạo bởi AI dựa trên tín hiệu từ nhật ký của bạn. \"\n        \"Đây KHÔNG phải chẩn đoán lâm sàng. Chẩn đoán chính thức yêu cầu \"\n        \"đánh giá bởi chuyên gia tâm lý hoặc bác sĩ tâm thần có chuyên môn.\"\n    ),\n    source=(\n        \"Per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024): \"\n        \"diagnosis requires clinician evaluation, not AI screening alone.\"\n    ),\n)\n\n\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/schemas/trends.py",
+          "symbol": "MoodChartResponse",
+          "symbolKind": "class",
+          "startLine": 12,
+          "endLine": 14,
+          "snippet": "class MoodChartResponse(BaseModel):\n    period: str\n    data_points: List[MoodChartPoint]\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 5168,
+      "errorCode": null,
+      "createdAt": "2026-12-07T15:29:34.7653012+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a2511c-7816-70c1-a9df-0813d7914ead",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 2,
+          "latencyMs": 936
+        }
+      ]
+    }
+  }
+}
