@@ -41,4 +41,4 @@ print(f"LLM provider={settings.llm_provider} models={settings.openrouter_model_l
 
 import uvicorn  # noqa: E402
 
-uvicorn.run("api.main:app", host="127.0.0.1", port=8000)
+uvicorn.run("api.main:app", host="127.0.0.1", port=int(os.environ.get("RAG_PORT", "8000")))

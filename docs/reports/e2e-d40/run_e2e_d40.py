@@ -25,12 +25,14 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from sjs_new_questions import SJS_NEW_QUESTIONS
 
 WEB = os.environ.get("WEB_URL", "http://localhost:8080")
 RAG = os.environ.get("RAG_URL", "http://127.0.0.1:8000")
+RAG_PORT = str(urllib.parse.urlsplit(RAG).port or 8000)
 WEB_ROOT = pathlib.Path(__file__).resolve().parents[3]
 RAG_DIR = pathlib.Path(os.environ.get("RAG_DIR", WEB_ROOT.parent / "codebase-rag-service"))
 RAG_LOG = os.environ.get("RAG_LOG", "/tmp/e2e-d40-uvicorn.log")
@@ -113,7 +115,7 @@ def rag_up():
 
 
 def rag_stop():
-    sh("lsof -ti tcp:8000 -sTCP:LISTEN | xargs kill")
+    sh(f"lsof -ti tcp:{RAG_PORT} -sTCP:LISTEN | xargs kill")
     for _ in range(20):
         if not rag_up():
             return
@@ -123,8 +125,8 @@ def rag_stop():
 def rag_start():
     py = RAG_DIR / ".venv" / "bin" / "python"
     launcher = os.environ.get("RAG_LAUNCHER")  # ví dụ run_rag_with_stub_llm.py khi OpenRouter hết hạn mức ngày
-    cmd = [str(py), launcher] if launcher else [str(py), "-m", "uvicorn", "api.main:app", "--host", "127.0.0.1", "--port", "8000"]
-    subprocess.Popen(cmd, cwd=RAG_DIR, env=dict(os.environ, RAG_DIR=str(RAG_DIR)), stdout=open(RAG_LOG, "a"), stderr=subprocess.STDOUT, start_new_session=True)
+    cmd = [str(py), launcher] if launcher else [str(py), "-m", "uvicorn", "api.main:app", "--host", "127.0.0.1", "--port", RAG_PORT]
+    subprocess.Popen(cmd, cwd=RAG_DIR, env=dict(os.environ, RAG_DIR=str(RAG_DIR), RAG_PORT=RAG_PORT), stdout=open(RAG_LOG, "a"), stderr=subprocess.STDOUT, start_new_session=True)
     for _ in range(60):
         if rag_up():
             return
