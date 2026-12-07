@@ -27,6 +27,8 @@ import time
 import urllib.error
 import urllib.request
 
+from sjs_new_questions import SJS_NEW_QUESTIONS
+
 WEB = os.environ.get("WEB_URL", "http://localhost:8080")
 RAG = os.environ.get("RAG_URL", "http://127.0.0.1:8000")
 WEB_ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -678,13 +680,17 @@ def stage_pr11_sjs():
     p3, sjs = state["p3"], state["SJS"]
     s, c, _ = web("pr11_sjs_conv_create", "POST", f"/api/projects/{p3}/conversations", {"initialRepositoryId": sjs})
     state["conv_sjs"] = conv = c["id"]
-    for cid, vi, en, expected in SJS_QUESTIONS:
+    for cid, vi, en, expected in SJS_QUESTIONS + [q[:4] for q in SJS_NEW_QUESTIONS]:
         for lang, q in (("vi", vi), ("en", en)):
             s, r, ms = ask(f"pr11_{cid.split()[0]}_{lang}", conv, q)
             d = digest(r) if s in (200, 201) else digest(None)
             good = [c for c in d["citations"] if overlaps(c, expected)]
-            ok = s in (200, 201) and d["answerStatus"] == "answered" and bool(good)
-            note = f"{cid}: " + ("citation đúng" if good else ("không có citation đúng" if s in (200, 201) else f"HTTP {s}"))
+            if expected:
+                ok = s in (200, 201) and d["answerStatus"] == "answered" and bool(good)
+                note = f"{cid}: " + ("citation đúng" if good else ("không có citation đúng" if s in (200, 201) else f"HTTP {s}"))
+            else:  # câu ngoài phạm vi
+                ok = s in (200, 201) and d["answerStatus"] == "no_evidence" and not d["citations"]
+                note = f"{cid}: mong đợi no_evidence"
             pr11_row(cid.split()[0], lang, s, d, ok, note)
 
 

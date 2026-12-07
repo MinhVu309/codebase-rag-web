@@ -28,6 +28,9 @@ from rag.retrieval.dense import DenseRetriever  # noqa: E402
 from rag.retrieval.hybrid import HybridRetriever  # noqa: E402
 from rag.vectorstore.qdrant_store import QdrantVectorStore  # noqa: E402
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sjs_new_questions import SJS_NEW_QUESTIONS  # noqa: E402
+
 GATE = 0.45
 TOP_K = 8
 
@@ -78,6 +81,9 @@ CASES = [
 ]
 
 
+CASES += [(cid, "SJS", vi, en, {"SJS": exp}) for cid, vi, en, exp, _ in SJS_NEW_QUESTIONS]
+
+
 def is_correct(chunk, expected):
     path, s, e = chunk["file_path"], int(chunk["start_line"]), int(chunk["end_line"])
     for p, lo, hi in expected:
@@ -91,6 +97,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", action="append", required=True, help="NHÃN=index_id (A, B, SJS)")
     ap.add_argument("--out", default="relevance_probe.json")
+    ap.add_argument("--deep-out", help="ghi thêm điểm của MỌI chunk đúng, kể cả chunk không lọt top-8")
     args = ap.parse_args()
     idx = dict(x.split("=", 1) for x in args.index)
 
@@ -101,7 +108,7 @@ def main():
     dense = DenseRetriever(CachedEmbedder(base, cache), store)
     root = settings.index_storage_path
 
-    rows = []
+    rows, deep = [], []
     for label, group, vi, en, expected in CASES:
         for lang, q in (("vi", vi), ("en", en)):
             for ilabel, exp in expected.items():
@@ -111,6 +118,27 @@ def main():
                 hybrid = HybridRetriever(dense, bm25)
                 d = {r.chunk["chunk_id"]: r.relevance_score for r in dense.retrieve(idx[ilabel], q, top_k=TOP_K)}
                 l = {r.chunk["chunk_id"]: r.relevance_score for r in bm25.retrieve(idx[ilabel], q, top_k=TOP_K)}
+                if args.deep_out and exp:
+                    # Điểm riêng của từng chunk đúng khi không cắt top-8. relevance_if_candidate chỉ là giả định:
+                    # trong hệ thống thật, điểm dense/lexical của chunk ngoài top-8 danh sách đó được tính là 0.
+                    every_d = dense.retrieve(idx[ilabel], q, top_k=1000)
+                    every_l = {r.chunk["chunk_id"]: r for r in bm25.retrieve(idx[ilabel], q, top_k=1000)}
+                    served = {r.chunk["chunk_id"]: r for r in hybrid.retrieve(idx[ilabel], q, top_k=TOP_K)}
+                    for r in every_d:
+                        if not is_correct(r.chunk, exp):
+                            continue
+                        cid = r.chunk["chunk_id"]
+                        lx = every_l.get(cid)
+                        deep.append({
+                            "case": label, "lang": lang,
+                            "file": f'{r.chunk["file_path"]}:{r.chunk["start_line"]}-{r.chunk["end_line"]}',
+                            "dense": round(r.relevance_score, 4), "dense_rank": r.rank,
+                            "lexical": round(lx.relevance_score, 4) if lx else 0.0, "lexical_rank": lx.rank if lx else None,
+                            "relevance_if_candidate": round(0.7 * r.relevance_score + 0.3 * (lx.relevance_score if lx else 0.0), 4),
+                            "in_top8": cid in served,
+                            "served_rank": served[cid].rank if cid in served else None,
+                            "served_relevance": round(served[cid].relevance_score, 4) if cid in served else None,
+                        })
                 for r in hybrid.retrieve(idx[ilabel], q, top_k=TOP_K):
                     cid = r.chunk["chunk_id"]
                     rows.append({
@@ -123,6 +151,10 @@ def main():
     with open(os.path.join(ORIG_CWD, args.out), "w") as f:
         json.dump(rows, f, ensure_ascii=False, indent=1)
     print(f"{len(rows)} dòng -> {args.out}")
+    if args.deep_out:
+        with open(os.path.join(ORIG_CWD, args.deep_out), "w") as f:
+            json.dump(deep, f, ensure_ascii=False, indent=1)
+        print(f"{len(deep)} dòng -> {args.deep_out}")
 
 
 if __name__ == "__main__":
