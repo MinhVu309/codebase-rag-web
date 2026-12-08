@@ -1,0 +1,306 @@
+{
+  "results": [
+    {
+      "case": "S-setup",
+      "step": "import A, B, Smart-Journaling-System",
+      "expected": "cả ba ready",
+      "actual": "A=ready/4s, B=ready/4s, SJS=ready/32s",
+      "verdict": "Pass"
+    },
+    {
+      "case": "F05/vi",
+      "step": "F05 (vi)",
+      "expected": "Focus=A, chỉ B trả lời được: fallback sang B, B có bằng chứng, citation từ B",
+      "actual": "fallback=False answer=no_evidence d40-orders-api=searched_with_evidence(4) d40-orders-client=not_searched(0) cited=[]",
+      "verdict": "Fail"
+    },
+    {
+      "case": "F05/en",
+      "step": "F05 (en)",
+      "expected": "Focus=A, chỉ B trả lời được: fallback sang B, B có bằng chứng, citation từ B",
+      "actual": "fallback=False answer=no_evidence d40-orders-api=searched_with_evidence(4) d40-orders-client=not_searched(0) cited=[]",
+      "verdict": "Fail"
+    },
+    {
+      "case": "F05b/vi",
+      "step": "F05b (vi)",
+      "expected": "Focus=A, câu chỉ B trả lời được và KHÔNG chứa token trùng với A (total_after_discount): fallback sang B",
+      "actual": "fallback=False answer=no_evidence d40-orders-api=searched_with_evidence(4) d40-orders-client=not_searched(0) cited=[]",
+      "verdict": "Fail"
+    },
+    {
+      "case": "F05b/en",
+      "step": "F05b (en)",
+      "expected": "Focus=A, câu chỉ B trả lời được và KHÔNG chứa token trùng với A (total_after_discount): fallback sang B",
+      "actual": "fallback=False answer=no_evidence d40-orders-api=searched_with_evidence(4) d40-orders-client=not_searched(0) cited=[]",
+      "verdict": "Fail"
+    },
+    {
+      "case": "F05-topK1/vi",
+      "step": "F05-topK1 (vi)",
+      "expected": "như F05 với topK=1",
+      "actual": "fallback=False answer=no_evidence d40-orders-api=searched_with_evidence(1) d40-orders-client=not_searched(0) cited=[]",
+      "verdict": "Fail"
+    },
+    {
+      "case": "F05-topK1/en",
+      "step": "F05-topK1 (en)",
+      "expected": "như F05 với topK=1",
+      "actual": "fallback=False answer=no_evidence d40-orders-api=searched_with_evidence(1) d40-orders-client=not_searched(0) cited=[]",
+      "verdict": "Fail"
+    },
+    {
+      "case": "R03/vi",
+      "step": "R03 (vi)",
+      "expected": "câu chỉ liên quan A, không Focus: B searched_no_evidence",
+      "actual": "fallback=False answer=answered d40-orders-api=searched_with_evidence(4) d40-orders-client=searched_with_evidence(2) cited=['d40-orders-api']",
+      "verdict": "Fail"
+    },
+    {
+      "case": "R03/en",
+      "step": "R03 (en)",
+      "expected": "câu chỉ liên quan A, không Focus: B searched_no_evidence",
+      "actual": "fallback=False answer=answered d40-orders-api=searched_with_evidence(4) d40-orders-client=searched_with_evidence(2) cited=['d40-orders-api']",
+      "verdict": "Fail"
+    },
+    {
+      "case": "F02/vi",
+      "step": "F02 (vi)",
+      "expected": "Focus=A, A trả lời được: không fallback",
+      "actual": "fallback=False answer=answered d40-orders-api=searched_with_evidence(4) d40-orders-client=not_searched(0) cited=['d40-orders-api']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "F02/en",
+      "step": "F02 (en)",
+      "expected": "Focus=A, A trả lời được: không fallback",
+      "actual": "fallback=False answer=answered d40-orders-api=searched_with_evidence(4) d40-orders-client=not_searched(0) cited=['d40-orders-api']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "VAT/vi",
+      "step": "VAT (vi)",
+      "expected": "ngoài phạm vi: cả hai searched_no_evidence, no_evidence",
+      "actual": "fallback=False answer=no_evidence d40-orders-api=searched_with_evidence(4) d40-orders-client=searched_with_evidence(2) cited=[]",
+      "verdict": "Fail"
+    },
+    {
+      "case": "VAT/en",
+      "step": "VAT (en)",
+      "expected": "ngoài phạm vi: cả hai searched_no_evidence, no_evidence",
+      "actual": "fallback=False answer=no_evidence d40-orders-api=searched_with_evidence(4) d40-orders-client=searched_with_evidence(2) cited=[]",
+      "verdict": "Fail"
+    },
+    {
+      "case": "BOTH/vi",
+      "step": "BOTH (vi)",
+      "expected": "cần cả hai repo: citation từ A và B",
+      "actual": "fallback=False answer=answered d40-orders-api=searched_with_evidence(4) d40-orders-client=searched_with_evidence(2) cited=['d40-orders-api', 'd40-orders-client']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "BOTH/en",
+      "step": "BOTH (en)",
+      "expected": "cần cả hai repo: citation từ A và B",
+      "actual": "fallback=False answer=answered d40-orders-api=searched_with_evidence(4) d40-orders-client=searched_with_evidence(2) cited=['d40-orders-api', 'd40-orders-client']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J1/vi",
+      "step": "J1 (vi)",
+      "expected": "J1 routers: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J1/en",
+      "step": "J1 (en)",
+      "expected": "J1 routers: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J2/vi",
+      "step": "J2 (vi)",
+      "expected": "J2 create_access_token: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J2/en",
+      "step": "J2 (en)",
+      "expected": "J2 create_access_token: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J3/vi",
+      "step": "J3 (vi)",
+      "expected": "J3 analyze flow: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J3/en",
+      "step": "J3 (en)",
+      "expected": "J3 analyze flow: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J4/vi",
+      "step": "J4 (vi)",
+      "expected": "J4 confirmed: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J4/en",
+      "step": "J4 (en)",
+      "expected": "J4 confirmed: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J5/vi",
+      "step": "J5 (vi)",
+      "expected": "J5 triggered_emotions: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J5/en",
+      "step": "J5 (en)",
+      "expected": "J5 triggered_emotions: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J6/vi",
+      "step": "J6 (vi)",
+      "expected": "J6 admin toggle: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "J6/en",
+      "step": "J6 (en)",
+      "expected": "J6 admin toggle: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M1/vi",
+      "step": "M1 (vi)",
+      "expected": "M1 trends endpoints: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M1/en",
+      "step": "M1 (en)",
+      "expected": "M1 trends endpoints: HTTP 502",
+      "actual": "fallback=None answer=None  cited=[]",
+      "verdict": "Fail"
+    },
+    {
+      "case": "M2/vi",
+      "step": "M2 (vi)",
+      "expected": "M2 token auth: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M2/en",
+      "step": "M2 (en)",
+      "expected": "M2 token auth: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M3/vi",
+      "step": "M3 (vi)",
+      "expected": "M3 default config: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M3/en",
+      "step": "M3 (en)",
+      "expected": "M3 default config: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M4/vi",
+      "step": "M4 (vi)",
+      "expected": "M4 avatar storage: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M4/en",
+      "step": "M4 (en)",
+      "expected": "M4 avatar storage: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M5/vi",
+      "step": "M5 (vi)",
+      "expected": "M5 get_streak: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M5/en",
+      "step": "M5 (en)",
+      "expected": "M5 get_streak: citation đúng",
+      "actual": "fallback=False answer=answered Smart-Journaling-System=searched_with_evidence(8) cited=['Smart-Journaling-System']",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M6/vi",
+      "step": "M6 (vi)",
+      "expected": "M6 password reset (ngoài phạm vi): mong đợi no_evidence",
+      "actual": "fallback=False answer=no_evidence Smart-Journaling-System=searched_with_evidence(8) cited=[]",
+      "verdict": "Pass"
+    },
+    {
+      "case": "M6/en",
+      "step": "M6 (en)",
+      "expected": "M6 password reset (ngoài phạm vi): mong đợi no_evidence",
+      "actual": "fallback=False answer=no_evidence Smart-Journaling-System=searched_with_evidence(8) cited=[]",
+      "verdict": "Pass"
+    },
+    {
+      "case": "single-1",
+      "step": "RAG_QUERY_API=single, câu tiếng Việt cũ",
+      "expected": "200, trường D40 đều null",
+      "actual": "HTTP 201, 3216 ms, citations=7, D40 null=True",
+      "verdict": "Pass"
+    },
+    {
+      "case": "single-2",
+      "step": "RAG_QUERY_API=single, câu tiếng Việt cũ",
+      "expected": "200, trường D40 đều null",
+      "actual": "HTTP 201, 9091 ms, citations=7, D40 null=True",
+      "verdict": "Pass"
+    },
+    {
+      "case": "single-retrieval",
+      "step": "/v1/query debug, câu tiếng Việt router",
+      "expected": "top chunk như trước PR (Module/api/main.py, backend/app/seed.py, backend/app/main.py...)",
+      "actual": "top5=['backend/app/seed.py', 'backend/app/main.py', 'backend/app/main.py', 'backend/app/constants.py', 'Module/api/main.py']",
+      "verdict": "Ghi nhận"
+    },
+    {
+      "case": "D10/D11",
+      "step": "3 grep toàn bộ file response Web đã lưu",
+      "expected": "không có indexId, index_id hay index id thật",
+      "actual": "52 file, 49 index id thật được tìm; vi phạm: không",
+      "verdict": "Pass"
+    }
+  ],
+  "seconds": 308
+}

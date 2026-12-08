@@ -1,0 +1,93 @@
+{
+  "step": "pr11_M3_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "Cấu hình mặc định của backend dùng cơ sở dữ liệu nào, access token hết hạn sau bao lâu và gọi Module-1 ở địa chỉ nào?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 5411,
+  "response": {
+    "userMessage": {
+      "id": "01a2552c-b9e8-73e3-8953-c3655f78ec7b",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "user",
+      "content": "Cấu hình mặc định của backend dùng cơ sở dữ liệu nào, access token hết hạn sau bao lâu và gọi Module-1 ở địa chỉ nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:21:58.8678948+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552c-b9e9-7b53-81f1-e254bed7ef61",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "assistant",
+      "content": "Cấu hình mặc định của backend:\n- Cơ sở dữ liệu: `sqlite:///./nhatki.db` [1].\n- Access token hết hạn sau `1440` phút (24 giờ) [1]; thời hạn này được dùng khi tạo token [2].\n- Module-1 được gọi tại `http://localhost:8001` [1].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/config.py",
+          "symbol": "Settings",
+          "symbolKind": "class",
+          "startLine": 4,
+          "endLine": 13,
+          "snippet": "class Settings(BaseSettings):\n    database_url: str = \"sqlite:///./nhatki.db\"\n    secret_key: str = \"change-this-to-a-real-secret-key\"\n    algorithm: str = \"HS256\"\n    access_token_expire_minutes: int = 1440  # 24 giờ\n    module1_url: str = \"http://localhost:8001\"\n    upload_dir: str = \"uploads\"\n    max_upload_size: int = 5 * 1024 * 1024  # 5MB\n\n    model_config = {\"env_file\": \".env\"}\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "create_access_token",
+          "symbolKind": "function",
+          "startLine": 21,
+          "endLine": 26,
+          "snippet": "def create_access_token(user_id: int, expires_delta: Optional[timedelta] = None) -> str:\n    expire = datetime.now(timezone.utc) + (\n        expires_delta or timedelta(minutes=settings.access_token_expire_minutes)\n    )\n    payload = {\"sub\": str(user_id), \"exp\": expire}\n    return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 5389,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:22:04.2655237+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 1463
+        }
+      ]
+    }
+  }
+}

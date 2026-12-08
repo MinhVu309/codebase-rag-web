@@ -1,0 +1,93 @@
+{
+  "step": "pr11_J4_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "Khi nào một tình trạng sức khỏe tâm thần của người dùng được đánh dấu confirmed?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 6635,
+  "response": {
+    "userMessage": {
+      "id": "01a2552b-91a4-78ec-9532-0edace0dffcf",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "user",
+      "content": "Khi nào một tình trạng sức khỏe tâm thần của người dùng được đánh dấu confirmed?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:20:41.8017502+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552b-91a4-7bcf-a7ea-18f06dc79317",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "assistant",
+      "content": "Một tình trạng được đánh dấu `confirmed = True` khi `warning_level` thuộc nhóm `{'alert', 'urgent'}` — trường `confirmed` mặc định là `False` và được ghi chú rõ điều kiện này [1]. Trong quá trình upsert, giá trị `confirmed` được tính toán rồi gán vào cả bản ghi mới lẫn bản ghi đã tồn tại [3].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/models/user_condition.py",
+          "symbol": "UserCondition",
+          "symbolKind": "class",
+          "startLine": 9,
+          "endLine": 51,
+          "snippet": "class UserCondition(Base):\n    __tablename__ = \"user_conditions\"\n    __table_args__ = (\n        UniqueConstraint(\"user_id\", \"condition_name\", name=\"uq_user_condition\"),\n    )\n\n    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)\n    user_id = Column(Integer, ForeignKey(\"users.id\", ondelete=\"CASCADE\"), nullable=False, index=True)\n    condition_name = Column(String(200), nullable=False)\n\n    # Tích lũy trong cửa sổ quan sát\n    occurrence_count = Column(Integer, nullable=False, default=0)\n    avg_confidence = Column(Float, nullable=False, default=0.0)\n\n    first_seen_at = Column(DateTime(timezone=True), nullable=False)\n    last_seen_at = Column(DateTime(timezone=True), nullable=False)\n\n    # True khi warning_level in {'alert', 'urgent'}\n    confirmed = Column(Boolean, nullable=False, default=False)\n\n    # --- DSM-5/ICD-11 Early Warning fields ---\n    # Per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024)\n\n    # 'watch' | 'alert' | 'urgent' | NULL — ICD-11 severity tiers [3] Reed et al. 2019\n    warning_level = Column(String(10), nullable=True)\n\n    # Weighted mean confidence (0.0–1.0) — proxy for symptom load [2] WHO ICD-11 CDDR\n    intensity_score = Column(Float, nullable=True)\n\n    # Most recent streak of consecutive days the condition appeared\n    consecutive_days = Column(Integer, nullable=True)\n\n    # Observation window (days) that triggered the current warning_level\n    within_window_days = Column(Integer, nullable=True)\n\n    # Timestamp when warning_level was last set or escalated — used for throttling\n    last_warned_at = Column(DateTime(timezone=True), nullable=True)\n\n    # Clinical coding per [1] DSM-5-TR and [2] ICD-11 CDDR\n    dsm5_code = Column(String(20), nullable=True)\n    icd11_code = Column(String(10), nullable=True)\n\n    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/services/condition_service.py",
+          "symbol": "aggregate_user_conditions",
+          "symbolKind": "function",
+          "startLine": 433,
+          "endLine": 492,
+          "snippet": "\n        first_seen = min(qualifying_dates)\n        last_seen  = max(qualifying_dates)\n\n        existing: Optional[UserCondition] = (\n            db.query(UserCondition)\n            .filter(\n                UserCondition.user_id == user_id,\n                UserCondition.condition_name == name,\n            )\n            .first()\n        )\n\n        # last_warned_at: set when level is newly assigned or escalates\n        if existing:\n            old_level = existing.warning_level\n            escalated = _LEVEL_ORDER.get(warning_level, 0) > _LEVEL_ORDER.get(old_level, 0)\n            last_warned_at = now if (warning_level and escalated) else existing.last_warned_at\n        else:\n            last_warned_at = now if warning_level else None\n\n        if existing:\n            existing.occurrence_count  = occurrence_count\n            existing.avg_confidence    = round(sum(cond_confs[name]) / len(cond_confs[name]), 4)\n            existing.last_seen_at      = last_seen\n            existing.confirmed         = confirmed\n            existing.warning_level     = warning_level\n            existing.intensity_score   = intensity_score\n            existing.consecutive_days  = consec_days\n            existing.within_window_days = within_window\n            existing.last_warned_at    = last_warned_at\n            existing.dsm5_code         = dsm5_code\n            existing.icd11_code        = icd11_code\n        else:\n            db.add(UserCondition(\n                user_id=user_id,\n                condition_name=name,\n                occurrence_count=occurrence_count,\n                avg_confidence=round(sum(cond_confs[name]) / len(cond_confs[name]), 4),\n                first_seen_at=first_seen,\n                last_seen_at=last_seen,\n                confirmed=confirmed,\n                warning_level=warning_level,\n                intensity_score=intensity_score,\n                consecutive_days=consec_days,\n                within_window_days=within_window,\n                last_warned_at=last_warned_at,\n                dsm5_code=dsm5_code,\n                icd11_code=icd11_code,\n            ))\n\n    # -----------------------------------------------------------------------\n    # Self-harm / crisis URGENT override\n    # Per [2] WHO ICD-11 CDDR functional severity criterion\n    # -----------------------------------------------------------------------\n    if crisis_dates:\n        crisis_count = len(crisis_dates)\n        existing_crisis: Optional[UserCondition] = (\n            db.query(UserCondition)\n            .filter(\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 6614,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:20:48.4207918+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 4506
+        }
+      ]
+    }
+  }
+}

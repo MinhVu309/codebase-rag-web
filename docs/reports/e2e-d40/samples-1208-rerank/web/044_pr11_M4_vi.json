@@ -1,0 +1,106 @@
+{
+  "step": "pr11_M4_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "Ảnh đại diện người dùng tải lên được lưu ở đâu và bị giới hạn những gì?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 5030,
+  "response": {
+    "userMessage": {
+      "id": "01a2552c-db1b-7ae0-be2e-69f46893a293",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "user",
+      "content": "Ảnh đại diện người dùng tải lên được lưu ở đâu và bị giới hạn những gì?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:22:07.7478214+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552c-db1b-7ea8-b2b7-5f1d00b75405",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "assistant",
+      "content": "**Nơi lưu ảnh đại diện**\n\n- Ảnh được ghi vào thư mục con `avatars` bên trong `settings.upload_dir` (mặc định `upload_dir = \"uploads\"`), tức `uploads/avatars/` [1][2].\n- Tên file được đặt theo `user_id` kèm phần mở rộng: `f\"{user_id}.{ext}\"`, và thư mục được tạo tự động bằng `os.makedirs(..., exist_ok=True)` [1].\n- Đường dẫn URL trả về có dạng `/uploads/avatars/{filename}`, được lưu vào `pref.avatar_url` [1]. Thư mục `uploads` được mount tĩnh tại `/uploads` trong ứng dụng [4].\n\n**Các giới hạn**\n\n- Kích thước: nếu nội dung file vượt `settings.max_upload_size` thì trả lỗi `413 REQUEST_ENTITY_TOO_LARGE`; giá trị mặc định là `5 * 1024 * 1024` (5MB) [1][2].\n- Định dạng: chỉ chấp nhận `jpg`, `jpeg`, `png`, `webp`; phần mở rộng khác trả lỗi `400` với thông báo \"Chỉ hỗ trợ JPG, PNG, WEBP.\" [1].\n\nTất cả bằng chứng đều đến từ repository trong Scope; không có repository fallback nào được sử dụng.",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/user_service.py",
+          "symbol": "update_avatar",
+          "symbolKind": "function",
+          "startLine": 37,
+          "endLine": 62,
+          "snippet": "async def update_avatar(db: Session, user_id: int, file: UploadFile) -> str:\n    \"\"\"Save uploaded avatar, return the URL path.\"\"\"\n    content = await file.read()\n    if len(content) > settings.max_upload_size:\n        raise HTTPException(\n            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,\n            detail=f\"File quá lớn. Tối đa {settings.max_upload_size // (1024 * 1024)} MB.\",\n        )\n\n    ext = (file.filename or \"avatar\").rsplit(\".\", 1)[-1].lower()\n    if ext not in (\"jpg\", \"jpeg\", \"png\", \"webp\"):\n        raise HTTPException(status_code=400, detail=\"Chỉ hỗ trợ JPG, PNG, WEBP.\")\n\n    avatars_dir = os.path.join(settings.upload_dir, \"avatars\")\n    os.makedirs(avatars_dir, exist_ok=True)\n    filename = f\"{user_id}.{ext}\"\n    filepath = os.path.join(avatars_dir, filename)\n\n    with open(filepath, \"wb\") as f:\n        f.write(content)\n\n    url_path = f\"/uploads/avatars/{filename}\"\n    pref = get_or_create_preference(db, user_id)\n    pref.avatar_url = url_path\n    db.commit()\n    return url_path\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/config.py",
+          "symbol": "Settings",
+          "symbolKind": "class",
+          "startLine": 4,
+          "endLine": 13,
+          "snippet": "class Settings(BaseSettings):\n    database_url: str = \"sqlite:///./nhatki.db\"\n    secret_key: str = \"change-this-to-a-real-secret-key\"\n    algorithm: str = \"HS256\"\n    access_token_expire_minutes: int = 1440  # 24 giờ\n    module1_url: str = \"http://localhost:8001\"\n    upload_dir: str = \"uploads\"\n    max_upload_size: int = 5 * 1024 * 1024  # 5MB\n\n    model_config = {\"env_file\": \".env\"}\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "backend/app/main.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 40,
+          "snippet": "import os\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.staticfiles import StaticFiles\n\nfrom .config import settings\nfrom .database import engine, Base\nfrom .routers import auth, entries, categories, trends, users, admin\n\n# Tạo bảng tự động (dùng cho dev)\n# Khi Alembic ổn định thì bỏ dòng này\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(\n    title=\"NhatKi API\",\n    description=\"Backend cho ứng dụng nhật ký\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:3001\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Static files cho uploads\nos.makedirs(os.path.join(settings.upload_dir, \"avatars\"), exist_ok=True)\napp.mount(\"/uploads\", StaticFiles(directory=settings.upload_dir), name=\"uploads\")\n\napp.include_router(auth.router)\napp.include_router(entries.router)\napp.include_router(categories.router)\napp.include_router(trends.router)\napp.include_router(users.router)\napp.include_router(admin.router)\n\n\n",
+          "score": 0.015625,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 5008,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:22:12.763942+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 1834
+        }
+      ]
+    }
+  }
+}

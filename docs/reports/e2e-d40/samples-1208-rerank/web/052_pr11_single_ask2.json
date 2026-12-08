@@ -1,0 +1,140 @@
+{
+  "step": "pr11_single_ask2",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552d-5ca3-7a3e-959f-f74fdf14d8bb/messages",
+    "body": {
+      "question": "Đăng ký và đăng nhập hoạt động thế nào, JWT được tạo và kiểm tra ở đâu?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 9091,
+  "response": {
+    "userMessage": {
+      "id": "01a2552d-8ceb-7311-82d7-c5c4d58a72ff",
+      "conversationId": "01a2552d-5ca3-7a3e-959f-f74fdf14d8bb",
+      "role": "user",
+      "content": "Đăng ký và đăng nhập hoạt động thế nào, JWT được tạo và kiểm tra ở đâu?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:22:49.2185232+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552d-8cec-7f57-b624-5c921b2c9031",
+      "conversationId": "01a2552d-5ca3-7a3e-959f-f74fdf14d8bb",
+      "role": "assistant",
+      "content": "**Đăng ký** — `POST /api/auth/register` (status 201): kiểm tra trùng `email` và `username` (trả 400 nếu đã dùng), tạo `User` với `hashed_password=get_password_hash(...)`, `display_name` mặc định lấy `username` nếu không truyền, rồi `db.add/commit/refresh` và trả về user [4].\n\n**Đăng nhập** — `POST /api/auth/login`: gọi `authenticate_user(db, email, password)`; nếu không có user thì trả 401 với detail \"Email hoặc mật khẩu không đúng\" và header `WWW-Authenticate: Bearer` [1]. Trong `authenticate_user`, user được tra theo email; nếu không tồn tại vẫn chạy một lần `bcrypt.checkpw` với dữ liệu dummy để tránh timing attack, sau đó `verify_password` với `user.hashed_password` [8]. Thành công thì tạo token bằng `create_access_token(user.id)` và trả `Token(access_token=...)` [1].\n\n**Tạo JWT** — `create_access_token` trong `auth_service.py`: hạn `expire = now(timezone.utc) + (expires_delta hoặc settings.access_token_expire_minutes)`, payload `{\"sub\": str(user_id), \"exp\": expire}`, ký bằng `jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)` [2].\n\n**Kiểm tra JWT** — `decode_token` trong `auth_service.py`: `jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])`, lấy `sub`, trả `TokenData(user_id=int(user_id))`; trả `None` nếu thiếu `sub` hoặc gặp `JWTError` [6]. Hàm `get_current_user` dùng `OAuth2PasswordBearer(tokenUrl=\"/api/auth/login\")` [3], gọi `decode_token` (401 \"Token không hợp lệ hoặc đã hết hạn\" nếu `None`), sau đó `get_user_by_id` và kiểm tra `user.is_active` (401 \"Tài khoản không tồn tại hoặc đã bị vô hiệu hóa\" nếu không hợp lệ) [5].",
+      "citations": [
+        {
+          "refId": 4,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "register",
+          "symbolKind": "function",
+          "startLine": 51,
+          "endLine": 67,
+          "snippet": "@router.post(\"/register\", response_model=UserResponse, status_code=status.HTTP_201_CREATED)\ndef register(user_data: UserCreate, db: Session = Depends(get_db)):\n    if get_user_by_email(db, user_data.email):\n        raise HTTPException(status_code=400, detail=\"Email đã được sử dụng\")\n    if get_user_by_username(db, user_data.username):\n        raise HTTPException(status_code=400, detail=\"Username đã được sử dụng\")\n\n    user = User(\n        email=user_data.email,\n        username=user_data.username,\n        hashed_password=get_password_hash(user_data.password),\n        display_name=user_data.display_name or user_data.username,\n    )\n    db.add(user)\n    db.commit()\n    db.refresh(user)\n    return user\n",
+          "score": 0.5065223574638367,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "login",
+          "symbolKind": "function",
+          "startLine": 70,
+          "endLine": 80,
+          "snippet": "@router.post(\"/login\", response_model=Token)\ndef login(credentials: UserLogin, db: Session = Depends(get_db)):\n    user = authenticate_user(db, credentials.email, credentials.password)\n    if not user:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Email hoặc mật khẩu không đúng\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    access_token = create_access_token(user.id)\n    return Token(access_token=access_token)\n",
+          "score": 0.6244062185287476,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 8,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "authenticate_user",
+          "symbolKind": "function",
+          "startLine": 52,
+          "endLine": 60,
+          "snippet": "def authenticate_user(db: Session, email: str, password: str) -> Optional[User]:\n    user = get_user_by_email(db, email)\n    if not user:\n        # Vẫn chạy verify để tránh timing attack\n        bcrypt.checkpw(b\"dummy\", bcrypt.hashpw(b\"dummy\", bcrypt.gensalt()))\n        return None\n    if not verify_password(password, user.hashed_password):\n        return None\n    return user\n",
+          "score": 0.4319123327732086,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "create_access_token",
+          "symbolKind": "function",
+          "startLine": 21,
+          "endLine": 26,
+          "snippet": "def create_access_token(user_id: int, expires_delta: Optional[timedelta] = None) -> str:\n    expire = datetime.now(timezone.utc) + (\n        expires_delta or timedelta(minutes=settings.access_token_expire_minutes)\n    )\n    payload = {\"sub\": str(user_id), \"exp\": expire}\n    return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)\n",
+          "score": 0.5212966203689575,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 6,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "decode_token",
+          "symbolKind": "function",
+          "startLine": 29,
+          "endLine": 37,
+          "snippet": "def decode_token(token: str) -> Optional[TokenData]:\n    try:\n        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])\n        user_id = payload.get(\"sub\")\n        if user_id is None:\n            return None\n        return TokenData(user_id=int(user_id))\n    except JWTError:\n        return None\n",
+          "score": 0.49063223600387573,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 21,
+          "snippet": "from fastapi import APIRouter, Depends, HTTPException, status\nfrom fastapi.security import OAuth2PasswordBearer\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..schemas.user import UserCreate, UserLogin, UserResponse, Token\nfrom ..services.auth_service import (\n    get_password_hash,\n    authenticate_user,\n    create_access_token,\n    get_user_by_email,\n    get_user_by_username,\n    get_user_by_id,\n    decode_token,\n)\n\nrouter = APIRouter(prefix=\"/api/auth\", tags=[\"Auth\"])\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"/api/auth/login\")\n\n\n",
+          "score": 0.5065810084342957,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        },
+        {
+          "refId": 5,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "get_current_user",
+          "symbolKind": "function",
+          "startLine": 22,
+          "endLine": 39,
+          "snippet": "def get_current_user(\n    token: str = Depends(oauth2_scheme),\n    db: Session = Depends(get_db),\n) -> User:\n    token_data = decode_token(token)\n    if token_data is None:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Token không hợp lệ hoặc đã hết hạn\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    user = get_user_by_id(db, token_data.user_id)\n    if user is None or not user.is_active:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Tài khoản không tồn tại hoặc đã bị vô hiệu hóa\",\n        )\n    return user\n",
+          "score": 0.4945272207260132,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": null
+        }
+      ],
+      "latencyMs": 9054,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:22:58.2846353+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": null,
+      "sources": null
+    }
+  }
+}

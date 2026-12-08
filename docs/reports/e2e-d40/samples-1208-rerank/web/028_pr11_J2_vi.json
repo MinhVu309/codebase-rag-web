@@ -1,0 +1,119 @@
+{
+  "step": "pr11_J2_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "Hàm create_access_token tạo token như thế nào?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4344,
+  "response": {
+    "userMessage": {
+      "id": "01a2552a-deb3-76cd-a882-be2622dfde3f",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "user",
+      "content": "Hàm create_access_token tạo token như thế nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:19:58.2763095+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552a-deb3-7cc4-b8b1-2f02db2f5c55",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "assistant",
+      "content": "Hàm `create_access_token` tạo token theo các bước sau [1]:\n\n- Tính thời điểm hết hạn: `expire = datetime.now(timezone.utc) + (expires_delta or timedelta(minutes=settings.access_token_expire_minutes))` — tức là dùng `expires_delta` nếu được truyền vào, nếu không thì mặc định theo `settings.access_token_expire_minutes` [1]. Giá trị mặc định của cấu hình này là `1440` phút (24 giờ) [7].\n- Tạo payload JWT gồm `\"sub\"` là `str(user_id)` và `\"exp\"` là thời điểm hết hạn [1].\n- Mã hóa payload bằng `jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)` và trả về chuỗi token [1]. `jwt` được import từ thư viện `jose`, và `settings` lấy từ `..config` [5]. Cấu hình mặc định dùng thuật toán `HS256` [7].\n\nLiên quan: khi giải mã, `decode_token` đọc `payload.get(\"sub\")` và trả về `TokenData(user_id=int(user_id))` [8].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "create_access_token",
+          "symbolKind": "function",
+          "startLine": 21,
+          "endLine": 26,
+          "snippet": "def create_access_token(user_id: int, expires_delta: Optional[timedelta] = None) -> str:\n    expire = datetime.now(timezone.utc) + (\n        expires_delta or timedelta(minutes=settings.access_token_expire_minutes)\n    )\n    payload = {\"sub\": str(user_id), \"exp\": expire}\n    return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 7,
+          "filePath": "backend/app/config.py",
+          "symbol": "Settings",
+          "symbolKind": "class",
+          "startLine": 4,
+          "endLine": 13,
+          "snippet": "class Settings(BaseSettings):\n    database_url: str = \"sqlite:///./nhatki.db\"\n    secret_key: str = \"change-this-to-a-real-secret-key\"\n    algorithm: str = \"HS256\"\n    access_token_expire_minutes: int = 1440  # 24 giờ\n    module1_url: str = \"http://localhost:8001\"\n    upload_dir: str = \"uploads\"\n    max_upload_size: int = 5 * 1024 * 1024  # 5MB\n\n    model_config = {\"env_file\": \".env\"}\n",
+          "score": 0.014925373134328358,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 5,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 12,
+          "snippet": "from datetime import datetime, timedelta, timezone\nfrom typing import Optional\n\nimport bcrypt\nfrom jose import JWTError, jwt\nfrom sqlalchemy.orm import Session\n\nfrom ..config import settings\nfrom ..models.user import User\nfrom ..schemas.user import TokenData\n\n\n",
+          "score": 0.015384615384615385,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 8,
+          "filePath": "backend/app/services/auth_service.py",
+          "symbol": "decode_token",
+          "symbolKind": "function",
+          "startLine": 29,
+          "endLine": 37,
+          "snippet": "def decode_token(token: str) -> Optional[TokenData]:\n    try:\n        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])\n        user_id = payload.get(\"sub\")\n        if user_id is None:\n            return None\n        return TokenData(user_id=int(user_id))\n    except JWTError:\n        return None\n",
+          "score": 0.014705882352941176,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 4332,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:20:02.6119775+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 2145
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "step": "direct_single_query_debug",
+  "request": {
+    "method": "POST",
+    "path": "/v1/query",
+    "body": {
+      "index_id": "idx_REDACTED",
+      "question": "Backend có những router nào và mỗi router phụ trách việc gì?",
+      "top_k": 8,
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": true
+    }
+  },
+  "status": 200,
+  "elapsedMs": 3801,
+  "response": {
+    "answer": "Tôi không tìm thấy đủ bằng chứng trong mã nguồn đã lập chỉ mục để trả lời câu hỏi này.",
+    "citations": [],
+    "usage": {
+      "input_tokens": 5402,
+      "output_tokens": 324
+    },
+    "latency_ms": 3797,
+    "debug": {
+      "mode": "hybrid",
+      "retrieved": [
+        {
+          "chunk_id": "95b499bf99b80002ec635fa790593a37ad5968ff7dcf91ccaea9d508b04801be",
+          "file_path": "backend/app/seed.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 57,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "b82703e3bf4046e5a28884874301d34becdd2cf5bb9190d6608fec291f9034a9",
+          "file_path": "backend/app/main.py",
+          "symbol": "root",
+          "symbol_kind": "function",
+          "start_line": 41,
+          "end_line": 43,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "915eb27c8e7cfddfdeb8e6b025e1a3cce9387f86788c69d16d3036125806a2ef",
+          "file_path": "backend/app/main.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 40,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "b5126b01b88f38743ad33491e945be87d384055205573d9e93ca38acd1232069",
+          "file_path": "backend/app/constants.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 78,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "36fa9de6bcdd2e4b6d124cad927d955c7cd9ee88f028c9761b75f6c66b7146b1",
+          "file_path": "Module/api/main.py",
+          "symbol": "root",
+          "symbol_kind": "function",
+          "start_line": 39,
+          "end_line": 41,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "77042a6b506fbc2b8a53c91950903e05a9f542846377057ed1e495f163b80c93",
+          "file_path": "Module/src/preprocess.py",
+          "symbol": "TextCleaner",
+          "symbol_kind": "class",
+          "start_line": 5,
+          "end_line": 33,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "690a906e2cd57281399cf82ffe07646d6f9246ee2fa6bd6071a9670feb608f8b",
+          "file_path": "backend/seed_demo.py",
+          "symbol": "main",
+          "symbol_kind": "function",
+          "start_line": 110,
+          "end_line": 169,
+          "score": 0.015625,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "8f66bc45e3f10cd544bd518f50c357417d011a861d0dcc3689c651bb499200bb",
+          "file_path": "Module/api/routes/assess.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 8,
+          "score": 0.015625,
+          "used_in_context": true
+        }
+      ]
+    }
+  }
+}

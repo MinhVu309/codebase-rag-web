@@ -1,0 +1,147 @@
+{
+  "step": "supplementary_M1_en_rerun",
+  "request": {
+    "method": "POST",
+    "path": "/v1/query/multi",
+    "body": {
+      "question": "What are the trends endpoints and what data does each one return?",
+      "scope": [
+        {
+          "repository_id": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "index_id": "idx_REDACTED",
+          "display_name": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "top_k": 8,
+      "options": {
+        "mode": "hybrid",
+        "rerank": true
+      },
+      "debug": false
+    }
+  },
+  "status": 200,
+  "elapsedMs": 6027,
+  "response": {
+    "execution_status": "completed",
+    "answer_status": "answered",
+    "answer": "The trends router is prefixed `/api/trends` [1]. Its endpoints are:\n\n| Endpoint | Returns |\n|---|---|\n| `GET /api/trends/mood-chart` | `MoodChartResponse`; accepts `period` as `week` or `month`, default `week` [3]. The service returns `period` plus `data_points`, each containing `date`, `mood_score` derived from `EMOTION_MAPPING`, and `emotion_label` [8]. |\n| `GET /api/trends/streak` | `StreakResponse` via `trends_service.get_streak` [5]. |\n| `GET /api/trends/mental-index` | `MentalIndexResponse`; accepts `period` as `week` or `month`, default `month` [6]. |\n| `GET /api/trends/top-emotions` | `TopEmotionsResponse`; accepts `period` as `week` or `month`, default `week` [2]. |\n| `GET /api/trends/mental-health` | `MentalHealthSummaryResponse` containing `window_days=CONDITION_WINDOW_DAYS`, accumulated `conditions`, and a `disclaimer` [7]. It returns mental-health conditions with DSM-5/ICD-11 warning levels: `watch`, `alert`, and `urgent` [7]. |",
+    "focus": {
+      "requested_repository_ids": [],
+      "searched_focus_repository_ids": [],
+      "fallback_repository_ids": [],
+      "fallback_triggered": false,
+      "fallback_reason": null
+    },
+    "repository_outcomes": [
+      {
+        "repository_id": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence_count": 8,
+        "latency_ms": 845
+      }
+    ],
+    "citations": [
+      {
+        "ref_id": 1,
+        "file_path": "backend/app/routers/trends.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 34,
+        "snippet": "from fastapi import APIRouter, Depends, Query\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..routers.auth import get_current_user\nfrom ..schemas.trends import (\n    MoodChartResponse, StreakResponse,\n    MentalIndexResponse, TopEmotionsResponse,\n    MentalHealthSummaryResponse, WarningDisclaimer,\n)\nfrom ..services import trends_service\nfrom ..services.condition_service import (\n    get_user_conditions,\n    CONDITION_WINDOW_DAYS,\n)\n\nrouter = APIRouter(prefix=\"/api/trends\", tags=[\"Trends\"])\n\n# Mandatory disclaimer per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024).\n# Must accompany every response that carries warning_level fields.\n_WARNING_DISCLAIMER = WarningDisclaimer(\n    vi=(\n        \"Kết quả này được tạo bởi AI dựa trên tín hiệu từ nhật ký của bạn. \"\n        \"Đây KHÔNG phải chẩn đoán lâm sàng. Chẩn đoán chính thức yêu cầu \"\n        \"đánh giá bởi chuyên gia tâm lý hoặc bác sĩ tâm thần có chuyên môn.\"\n    ),\n    source=(\n        \"Per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024): \"\n        \"diagnosis requires clinician evaluation, not AI screening alone.\"\n    ),\n)\n\n\n",
+        "score": 0.01639344262295082,
+        "repository_id": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+      },
+      {
+        "ref_id": 3,
+        "file_path": "backend/app/routers/trends.py",
+        "symbol": "mood_chart",
+        "symbol_kind": "function",
+        "start_line": 35,
+        "end_line": 41,
+        "snippet": "@router.get(\"/mood-chart\", response_model=MoodChartResponse)\ndef mood_chart(\n    period: str = Query(\"week\", pattern=\"^(week|month)$\"),\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_mood_chart(db, current_user.id, period)\n",
+        "score": 0.015873015873015872,
+        "repository_id": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+      },
+      {
+        "ref_id": 8,
+        "file_path": "backend/app/services/trends_service.py",
+        "symbol": "get_mood_chart",
+        "symbol_kind": "function",
+        "start_line": 26,
+        "end_line": 46,
+        "snippet": "def get_mood_chart(db: Session, user_id: int, period: str = \"week\") -> MoodChartResponse:\n    start = _period_start(period)\n\n    rows = (\n        db.query(Entry.created_at, AnalysisResult.emotion_label, AnalysisResult.emotion_score)\n        .join(AnalysisResult, AnalysisResult.entry_id == Entry.id)\n        .filter(Entry.user_id == user_id, func.date(Entry.created_at) >= start)\n        .order_by(Entry.created_at)\n        .all()\n    )\n\n    data_points = []\n    for created_at, emotion_label, _ in rows:\n        mapping = EMOTION_MAPPING.get(emotion_label, EMOTION_MAPPING[\"Other\"])\n        data_points.append(MoodChartPoint(\n            date=created_at.date() if hasattr(created_at, \"date\") else created_at,\n            mood_score=mapping[\"mood_score\"],\n            emotion_label=emotion_label,\n        ))\n\n    return MoodChartResponse(period=period, data_points=data_points)\n",
+        "score": 0.014705882352941176,
+        "repository_id": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+      },
+      {
+        "ref_id": 5,
+        "file_path": "backend/app/routers/trends.py",
+        "symbol": "streak",
+        "symbol_kind": "function",
+        "start_line": 44,
+        "end_line": 49,
+        "snippet": "@router.get(\"/streak\", response_model=StreakResponse)\ndef streak(\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_streak(db, current_user.id)\n",
+        "score": 0.015384615384615385,
+        "repository_id": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+      },
+      {
+        "ref_id": 6,
+        "file_path": "backend/app/routers/trends.py",
+        "symbol": "mental_index",
+        "symbol_kind": "function",
+        "start_line": 52,
+        "end_line": 58,
+        "snippet": "@router.get(\"/mental-index\", response_model=MentalIndexResponse)\ndef mental_index(\n    period: str = Query(\"month\", pattern=\"^(week|month)$\"),\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_mental_index(db, current_user.id, period)\n",
+        "score": 0.015151515151515152,
+        "repository_id": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+      },
+      {
+        "ref_id": 2,
+        "file_path": "backend/app/routers/trends.py",
+        "symbol": "top_emotions",
+        "symbol_kind": "function",
+        "start_line": 61,
+        "end_line": 67,
+        "snippet": "@router.get(\"/top-emotions\", response_model=TopEmotionsResponse)\ndef top_emotions(\n    period: str = Query(\"week\", pattern=\"^(week|month)$\"),\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_top_emotions(db, current_user.id, period)\n",
+        "score": 0.016129032258064516,
+        "repository_id": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+      },
+      {
+        "ref_id": 7,
+        "file_path": "backend/app/routers/trends.py",
+        "symbol": "mental_health_summary",
+        "symbol_kind": "function",
+        "start_line": 70,
+        "end_line": 92,
+        "snippet": "@router.get(\"/mental-health\", response_model=MentalHealthSummaryResponse)\ndef mental_health_summary(\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    \"\"\"\n    Returns accumulated mental-health conditions with DSM-5/ICD-11 warning levels.\n\n    warning_level semantics (per [3] Reed et al. 2019 ICD-11 utility framework):\n      'watch'  — subthreshold, frequency/duration not yet at clinical threshold\n      'alert'  — approaching threshold, self-care resources recommended\n      'urgent' — meets / exceeds DSM-5 [1] or ICD-11 [2] threshold,\n                 professional evaluation strongly recommended\n\n    Response always includes a disclaimer confirming this is AI screening,\n    not a clinical diagnosis [1][2].\n    \"\"\"\n    conditions = get_user_conditions(db, current_user.id)\n    return MentalHealthSummaryResponse(\n        window_days=CONDITION_WINDOW_DAYS,\n        conditions=conditions,\n        disclaimer=_WARNING_DISCLAIMER,\n    )\n",
+        "score": 0.014925373134328358,
+        "repository_id": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+        "index_id": "idx_REDACTED",
+        "commit_sha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+      }
+    ],
+    "usage": {
+      "input_tokens": 1792,
+      "output_tokens": 1108
+    },
+    "debug": null,
+    "latency_ms": 6016
+  }
+}

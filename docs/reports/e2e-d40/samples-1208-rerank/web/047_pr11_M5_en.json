@@ -1,0 +1,93 @@
+{
+  "step": "pr11_M5_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "How does the get_streak function compute the consecutive journaling day streak?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 6247,
+  "response": {
+    "userMessage": {
+      "id": "01a2552d-29c4-7a16-ae26-2365e5f8c77f",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "user",
+      "content": "How does the get_streak function compute the consecutive journaling day streak?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:22:26.666037+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552d-29c4-78e9-89f2-c7bef21b040c",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "assistant",
+      "content": "`get_streak` computes the streak as follows [1]:\n\n1. It queries the user's entries, takes the **distinct calendar dates** of `Entry.created_at`, orders them descending, and separately counts total entries [1].\n2. If there are no dates, it returns `current_streak=0`, `longest_streak=0`, `total_entries=0` [1].\n3. Dates are normalized to `date` objects and sorted descending; `today = date.today()` [1].\n4. **Current streak**: starting with `check = today`, it walks the dates:\n - if a date equals `check`, increment `current` and decrement `check` by one day;\n - otherwise, if the date equals yesterday and `current == 0`, it allows yesterday to start the streak, increments `current`, and sets `check = d - 1 day`;\n - otherwise it breaks [1].\n5. **Longest streak**: initialized to `1` with `run = 1`; for each consecutive pair in the descending date list, if the difference is exactly one day it increments `run` and updates `longest = max(longest, run)`, otherwise resets `run = 1` [1].\n6. It returns `current_streak=current`, `longest_streak=max(longest, current)`, `total_entries=total`, and `last_entry_date=dates` [1].\n\nThe `/streak` endpoint simply calls `trends_service.get_streak(db, current_user.id)` [3].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/trends_service.py",
+          "symbol": "get_streak",
+          "symbolKind": "function",
+          "startLine": 49,
+          "endLine": 104,
+          "snippet": "def get_streak(db: Session, user_id: int) -> StreakResponse:\n    rows = (\n        db.query(func.date(Entry.created_at).label(\"d\"))\n        .filter(Entry.user_id == user_id)\n        .distinct()\n        .order_by(func.date(Entry.created_at).desc())\n        .all()\n    )\n\n    total = db.query(func.count(Entry.id)).filter(Entry.user_id == user_id).scalar() or 0\n    dates = [r.d for r in rows]\n\n    if not dates:\n        return StreakResponse(current_streak=0, longest_streak=0, total_entries=0)\n\n    # Normalize to date objects\n    def to_date(d):\n        if isinstance(d, str):\n            return datetime.strptime(d, \"%Y-%m-%d\").date()\n        if isinstance(d, datetime):\n            return d.date()\n        return d\n\n    dates = sorted([to_date(d) for d in dates], reverse=True)\n    today = date.today()\n\n    # Current streak\n    current = 0\n    check = today\n    for d in dates:\n        if d == check:\n            current += 1\n            check -= timedelta(days=1)\n        elif d == today - timedelta(days=1) and current == 0:\n            # Allow yesterday to start streak\n            current += 1\n            check = d - timedelta(days=1)\n        else:\n            break\n\n    # Longest streak\n    longest = 1\n    run = 1\n    for i in range(1, len(dates)):\n        if (dates[i - 1] - dates[i]).days == 1:\n            run += 1\n            longest = max(longest, run)\n        else:\n            run = 1\n\n    return StreakResponse(\n        current_streak=current,\n        longest_streak=max(longest, current),\n        total_entries=total,\n        last_entry_date=dates[0],\n    )\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": "streak",
+          "symbolKind": "function",
+          "startLine": 44,
+          "endLine": 49,
+          "snippet": "@router.get(\"/streak\", response_model=StreakResponse)\ndef streak(\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_streak(db, current_user.id)\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 6229,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:22:32.9007564+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 2474
+        }
+      ]
+    }
+  }
+}

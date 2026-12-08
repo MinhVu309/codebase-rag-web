@@ -1,0 +1,145 @@
+{
+  "step": "pr11_J1_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "Which routers does the backend have and what is each router responsible for?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 7742,
+  "response": {
+    "userMessage": {
+      "id": "01a2552a-cdba-7710-8dc8-6c46099703b4",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "user",
+      "content": "Which routers does the backend have and what is each router responsible for?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:19:50.5348222+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552a-cdba-7836-816a-5cbcc4e4f814",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "assistant",
+      "content": "The backend registers six routers in `main.py`: `auth`, `entries`, `categories`, `trends`, `users`, and `admin` [1].\n\n- **Entries** — prefix `/api/entries`, tag `Entries`; uses `entry_service` and `ai_service`, with entry and analysis schemas [2].\n- **Admin** — prefix `/api/admin`, tag `Admin`; uses `admin_service` functions for platform stats, listing all users, and toggling user active status [3].\n- **Users** — prefix `/api/users`, tag `Users`; uses `user_service` with profile and preferences schemas [4].\n- **Categories** — prefix `/api/categories`, tag `Categories`; uses `category_service` with category schemas [5].\n- **Trends** — prefix `/api/trends`, tag `Trends`; uses `trends_service` and `condition_service`, covering mood charts, streaks, mental index, top emotions, mental-health summaries, and a mandatory warning disclaimer [6].\n- **Auth** — included in the app [1], but the excerpts do not show its prefix or responsibilities.",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/main.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 40,
+          "snippet": "import os\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.staticfiles import StaticFiles\n\nfrom .config import settings\nfrom .database import engine, Base\nfrom .routers import auth, entries, categories, trends, users, admin\n\n# Tạo bảng tự động (dùng cho dev)\n# Khi Alembic ổn định thì bỏ dòng này\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(\n    title=\"NhatKi API\",\n    description=\"Backend cho ứng dụng nhật ký\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:3001\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Static files cho uploads\nos.makedirs(os.path.join(settings.upload_dir, \"avatars\"), exist_ok=True)\napp.mount(\"/uploads\", StaticFiles(directory=settings.upload_dir), name=\"uploads\")\n\napp.include_router(auth.router)\napp.include_router(entries.router)\napp.include_router(categories.router)\napp.include_router(trends.router)\napp.include_router(users.router)\napp.include_router(admin.router)\n\n\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/routers/entries.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 17,
+          "snippet": "from typing import List, Optional, Union\nfrom uuid import UUID\nfrom datetime import date\n\nfrom fastapi import APIRouter, Depends, Query, status\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..routers.auth import get_current_user\nfrom ..schemas.entry import EntryCreate, EntryUpdate, EntryResponse, EntryGroupedByMonth\nfrom ..schemas.analysis import AnalysisResultResponse\nfrom ..services import entry_service, ai_service\n\nrouter = APIRouter(prefix=\"/api/entries\", tags=[\"Entries\"])\n\n\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/routers/admin.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 21,
+          "snippet": "from fastapi import APIRouter, Depends, Query\nfrom sqlalchemy.orm import Session\nfrom typing import Optional\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..routers.auth import get_current_admin\nfrom ..schemas.admin import (\n    PlatformStatsResponse,\n    AdminUserListResponse,\n    AdminToggleActiveResponse,\n)\nfrom ..services.admin_service import (\n    get_platform_stats,\n    list_all_users,\n    toggle_user_active,\n)\n\nrouter = APIRouter(prefix=\"/api/admin\", tags=[\"Admin\"])\n\n\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "backend/app/routers/users.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 15,
+          "snippet": "from fastapi import APIRouter, Depends, UploadFile, File, status\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..routers.auth import get_current_user\nfrom ..schemas.user import (\n    UserProfileUpdate, UserProfileResponse,\n    UserPreferencesUpdate, UserPreferencesResponse,\n)\nfrom ..services import user_service\n\nrouter = APIRouter(prefix=\"/api/users\", tags=[\"Users\"])\n\n\n",
+          "score": 0.015625,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 5,
+          "filePath": "backend/app/routers/categories.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 15,
+          "snippet": "from typing import List\nfrom uuid import UUID\n\nfrom fastapi import APIRouter, Depends, status\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..routers.auth import get_current_user\nfrom ..schemas.category import CategoryCreate, CategoryUpdate, CategoryResponse\nfrom ..services import category_service\n\nrouter = APIRouter(prefix=\"/api/categories\", tags=[\"Categories\"])\n\n\n",
+          "score": 0.015384615384615385,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 6,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 34,
+          "snippet": "from fastapi import APIRouter, Depends, Query\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..routers.auth import get_current_user\nfrom ..schemas.trends import (\n    MoodChartResponse, StreakResponse,\n    MentalIndexResponse, TopEmotionsResponse,\n    MentalHealthSummaryResponse, WarningDisclaimer,\n)\nfrom ..services import trends_service\nfrom ..services.condition_service import (\n    get_user_conditions,\n    CONDITION_WINDOW_DAYS,\n)\n\nrouter = APIRouter(prefix=\"/api/trends\", tags=[\"Trends\"])\n\n# Mandatory disclaimer per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024).\n# Must accompany every response that carries warning_level fields.\n_WARNING_DISCLAIMER = WarningDisclaimer(\n    vi=(\n        \"Kết quả này được tạo bởi AI dựa trên tín hiệu từ nhật ký của bạn. \"\n        \"Đây KHÔNG phải chẩn đoán lâm sàng. Chẩn đoán chính thức yêu cầu \"\n        \"đánh giá bởi chuyên gia tâm lý hoặc bác sĩ tâm thần có chuyên môn.\"\n    ),\n    source=(\n        \"Per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024): \"\n        \"diagnosis requires clinician evaluation, not AI screening alone.\"\n    ),\n)\n\n\n",
+          "score": 0.015151515151515152,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 7728,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:19:58.266627+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 3467
+        }
+      ]
+    }
+  }
+}

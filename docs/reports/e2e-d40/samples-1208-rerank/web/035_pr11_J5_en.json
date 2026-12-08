@@ -1,0 +1,119 @@
+{
+  "step": "pr11_J5_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "How is the triggered_emotions list computed and which emotion labels are excluded?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 7509,
+  "response": {
+    "userMessage": {
+      "id": "01a2552b-d448-769e-b0a2-252f895be515",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "user",
+      "content": "How is the triggered_emotions list computed and which emotion labels are excluded?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:20:57.9882416+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552b-d449-7490-8a16-46595307c09f",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "assistant",
+      "content": "`triggered_emotions` is computed in `analyze()` by taking the predicted emotion labels and keeping only those that are **not** in `SAFE_EMOTIONS`:\n\n```python\ntriggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\nresult['triggered_emotions'] = triggered\n```\n\n[1]\n\nThe excluded (safe) labels defined in `SAFE_EMOTIONS` are [4]:\n\n- **Positive:** `amusement`, `excitement`, `joy`, `love`, `desire`, `optimism`, `caring`, `pride`, `admiration`, `gratitude`, `relief`, `approval`\n- **Cognitive:** `realization`, `surprise`, `curiosity`, `confusion`\n- **Neutral:** `neutral`\n\nSo only the negative group (`fear`, `nervousness`, `remorse`, `embarrassment`, `disappointment`, `sadness`, `grief`, `disgust`, `anger`, `annoyance`, `disapproval`) ends up in `triggered_emotions` [4]. The same function also sets `needs_assessment = bool(triggered) or result['hate'] != SAFE_HATE_LABEL`, where `SAFE_HATE_LABEL = 'Clean'` [1][4].\n\nThe input `result['emotions']` comes from the predictor, which selects labels whose sigmoid probability exceeds their per-label threshold, falling back to the single highest-probability label if none exceed it [3][6].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "Module/api/services/module1.py",
+          "symbol": "analyze",
+          "symbolKind": "function",
+          "startLine": 43,
+          "endLine": 55,
+          "snippet": "def analyze(text: str) -> dict:\n    \"\"\"\n    Chạy Module-1, tính triggered_emotions và needs_assessment.\n\n    triggered_emotions: nhãn cảm xúc được dự đoán VÀ không thuộc SAFE_EMOTIONS\n                        — đây là tín hiệu cần chuyển sang Module-2.\n    needs_assessment:   True khi có triggered emotion HOẶC hate speech != Clean.\n    \"\"\"\n    result = get_predictor().predict(text)\n    triggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\n    result['triggered_emotions'] = triggered\n    result['needs_assessment'] = bool(triggered) or result['hate'] != SAFE_HATE_LABEL\n    return result\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "Module/api/services/module1.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 32,
+          "snippet": "\"\"\"\nSingleton wrapper cho EmotionHatePredictor (Module-1 ver 2.6 — 28 nhãn ViGoEmotions).\nLoad model một lần duy nhất khi startup, tái sử dụng cho mọi request.\n\"\"\"\n\nimport os\nfrom functools import lru_cache\n\nfrom inference import EmotionHatePredictor\n\nBASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))  # Module/\n\nMODEL_PATH     = os.path.join(BASE_DIR, 'Model', 'best_multitask_model.pth')\nTHRESHOLD_PATH = os.path.join(BASE_DIR, 'Model', 'emotion_thresholds.json')\nDICT_PATH      = os.path.join(BASE_DIR, 'data', 'Xử lý teencode.xlsx')\n\n# Tích cực + Nhận thức + Trung lập — không trigger Module-2\n# Chỉ nhóm Tiêu cực (fear, nervousness, remorse, embarrassment,\n# disappointment, sadness, grief, disgust, anger, annoyance, disapproval)\n# mới gọi Module-2 (theo Bảng 3 ViGoEmotions).\nSAFE_EMOTIONS = {\n    # Tích cực\n    'amusement', 'excitement', 'joy', 'love', 'desire', 'optimism',\n    'caring', 'pride', 'admiration', 'gratitude', 'relief', 'approval',\n    # Nhận thức\n    'realization', 'surprise', 'curiosity', 'confusion',\n    # Trung lập\n    'neutral',\n}\nSAFE_HATE_LABEL = 'Clean'\n\n\n",
+          "score": 0.015625,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "Module/inference.py",
+          "symbol": "EmotionHatePredictor",
+          "symbolKind": "class",
+          "startLine": 75,
+          "endLine": 117,
+          "snippet": "        with torch.no_grad():\n            emo_logits, hate_logits = self.model(input_ids, attention_mask)\n\n        # Emotion: sigmoid → so sánh với per-label threshold\n        emo_probs = torch.sigmoid(emo_logits).squeeze().cpu().numpy()\n\n        predicted_emotions = [\n            EMOTION_LABELS[j]\n            for j in range(NUM_EMOTION_LABELS)\n            if emo_probs[j] > self.thresholds[j]\n        ]\n        # Fallback: nếu không nhãn nào vượt threshold → lấy nhãn có prob cao nhất\n        if not predicted_emotions:\n            top_idx = int(np.argmax(emo_probs))\n            predicted_emotions = [EMOTION_LABELS[top_idx]]\n\n        # Tất cả 28 điểm, sắp xếp giảm dần — dùng bởi backend để lấy primary score\n        emotion_scores = sorted(\n            [\n                {\"label\": EMOTION_LABELS[j], \"confidence\": round(float(emo_probs[j]), 4)}\n                for j in range(NUM_EMOTION_LABELS)\n            ],\n            key=lambda x: x[\"confidence\"],\n            reverse=True,\n        )\n\n        # Hate: softmax → argmax\n        hate_probs = torch.softmax(hate_logits, dim=-1).squeeze().cpu().numpy()\n        hate_idx = int(np.argmax(hate_probs))\n        hate_label = HATE_LABELS[hate_idx]\n        hate_score = round(float(hate_probs[hate_idx]), 4)\n\n        return {\n            \"original_text\": text,\n            \"cleaned_text\": cleaned,\n            \"emotions\": predicted_emotions,\n            \"emotion_scores\": emotion_scores,\n            # backward-compat aliases cho backend hiện tại\n            \"hate\": hate_label,\n            \"hate_speech\": hate_label,\n            \"hate_score\": hate_score,\n            \"hate_confidence\": hate_score,\n        }\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 6,
+          "filePath": "Module/inference.py",
+          "symbol": "EmotionHatePredictor",
+          "symbolKind": "class",
+          "startLine": 25,
+          "endLine": 84,
+          "snippet": "class EmotionHatePredictor:\n\n    def __init__(\n        self,\n        model_path: str,\n        dict_path: str,\n        threshold_path: str = None,\n        device=None,\n        default_threshold: float = 0.5,\n    ):\n        self.device = device or torch.device('cuda' if torch.cuda.is_available() else 'cpu')\n\n        self.cleaner = TextCleaner(dict_path)\n\n        self.tokenizer = AutoTokenizer.from_pretrained(\"vinai/phobert-base-v2\")\n        self.max_len = 192\n\n        self.model = PhoBERTMultiTask(\n            num_hate_labels=3,\n            num_emotion_labels=NUM_EMOTION_LABELS,\n        )\n        self.model.load_state_dict(torch.load(model_path, map_location=self.device))\n        self.model.to(self.device)\n        self.model.eval()\n\n        # Per-label threshold — load từ JSON nếu có\n        self.thresholds = np.full(NUM_EMOTION_LABELS, default_threshold)\n        if threshold_path and os.path.exists(threshold_path):\n            with open(threshold_path, 'r', encoding='utf-8') as f:\n                thresh_data = json.load(f)\n            if isinstance(thresh_data, dict):\n                for i, label in enumerate(EMOTION_LABELS):\n                    if label in thresh_data:\n                        self.thresholds[i] = thresh_data[label]\n            elif isinstance(thresh_data, list):\n                self.thresholds = np.array(thresh_data[:NUM_EMOTION_LABELS])\n\n    def predict(self, text: str) -> dict:\n        cleaned = self.cleaner.clean(text)\n\n        encoding = self.tokenizer(\n            cleaned,\n            max_length=self.max_len,\n            padding=True,\n            truncation=True,\n            return_tensors='pt',\n        )\n        input_ids = encoding['input_ids'].to(self.device)\n        attention_mask = encoding['attention_mask'].to(self.device)\n\n        with torch.no_grad():\n            emo_logits, hate_logits = self.model(input_ids, attention_mask)\n\n        # Emotion: sigmoid → so sánh với per-label threshold\n        emo_probs = torch.sigmoid(emo_logits).squeeze().cpu().numpy()\n\n        predicted_emotions = [\n            EMOTION_LABELS[j]\n            for j in range(NUM_EMOTION_LABELS)\n            if emo_probs[j] > self.thresholds[j]\n",
+          "score": 0.015151515151515152,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 7488,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:21:05.4816496+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 4063
+        }
+      ]
+    }
+  }
+}

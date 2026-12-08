@@ -1,0 +1,132 @@
+{
+  "step": "pr11_J3_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "What steps does the backend take when POST /api/entries/{id}/analyze is called?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 13567,
+  "response": {
+    "userMessage": {
+      "id": "01a2552b-77a1-7e16-8b29-7fcbb149a51a",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "user",
+      "content": "What steps does the backend take when POST /api/entries/{id}/analyze is called?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:20:28.2269337+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552b-77a7-7008-a277-47861d7eaad3",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "assistant",
+      "content": "When `POST /api/entries/{entry_id}/analyze` is called, the backend:\n\n1. **Verifies ownership** — the route handler calls `entry_service.get_entry_by_id(db, current_user.id, entry_id)` before doing any analysis [1].\n2. **Delegates to the AI service** — it then awaits `ai_service.analyze_entry(db, entry_id)` and returns the result [1].\n3. **Loads the entry** — `ai_service.analyze_entry` queries the `Entry` by id and raises `ValueError` if it does not exist [2].\n4. **Calls Module-1** — it POSTs `{\"text\": entry.content}` to `{settings.module1_url}/api/analyze` with a 30-second timeout, calls `raise_for_status()`, and parses the JSON response [2]. On the Module side, `/analyze` runs `module1.analyze` in an executor and, if `needs_assessment` is set, calls Module-2's `assess(...)` [3].\n5. **Handles Module-1 failure** — any exception causes an early return of `_upsert_empty_analysis`, which returns the existing `AnalysisResult` if present, otherwise stores a neutral/Clean result with score 0.0 and a \"Module AI chưa sẵn sàng…\" summary, then commits [2][5].\n6. **Parses the response** — it takes the first entry of `emotions` as the primary label (or `\"neutral\"`), looks up its confidence in `emotion_scores`, reads `hate`/`hate_score` (falling back to `hate_speech`/`hate_confidence`) and forces the label to `\"Clean\"` when the score is below `HATE_MIN_CONFIDENCE`, and reads `needs_assessment` plus the `assessment` fields (`condition`, `confidence`, `severity`, `conditions`) [2].\n7. **Derives display fields** — it maps the emotion to a summary group, then to the Vietnamese mood label, mood color, generated AI summary, and AI tags [2].\n8. **Upserts the `AnalysisResult`** — it deletes any existing row for the entry, flushes, and inserts a new `AnalysisResult` [2].\n9. **Aggregates conditions** — `aggregate_user_conditions` is documented as being called after every successful `analyze_entry()`, scanning the last 30 days of analysis results and upserting `user_conditions` [8].",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/entries.py",
+          "symbol": "analyze_entry",
+          "symbolKind": "function",
+          "startLine": 87,
+          "endLine": 96,
+          "snippet": "@router.post(\"/{entry_id}/analyze\", response_model=AnalysisResultResponse)\nasync def analyze_entry(\n    entry_id: UUID,\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    # Verify ownership first\n    entry_service.get_entry_by_id(db, current_user.id, entry_id)\n    result = await ai_service.analyze_entry(db, entry_id)\n    return result\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/services/ai_service.py",
+          "symbol": "analyze_entry",
+          "symbolKind": "function",
+          "startLine": 30,
+          "endLine": 89,
+          "snippet": "async def analyze_entry(db: Session, entry_id: UUID) -> AnalysisResult:\n    \"\"\"Call Module-1, parse result, upsert AnalysisResult row, return it.\"\"\"\n    from ..models.entry import Entry  # avoid circular import\n\n    entry = db.query(Entry).filter(Entry.id == entry_id).first()\n    if entry is None:\n        raise ValueError(f\"Entry {entry_id} not found\")\n\n    raw: dict = {}\n    try:\n        async with httpx.AsyncClient(timeout=30.0) as client:\n            resp = await client.post(\n                f\"{settings.module1_url}/api/analyze\",\n                json={\"text\": entry.content},\n            )\n            resp.raise_for_status()\n            raw = resp.json()\n    except Exception:\n        # Module-1 unavailable — store empty result so entry is still saved\n        return _upsert_empty_analysis(db, entry_id)\n\n    # Module-1 ver 2.6: multi-label emotions (list), hate / hate_score\n    emotions: list = raw.get(\"emotions\", [])\n    emotion_label: str = emotions[0] if emotions else \"neutral\"\n\n    # Lay score cua primary emotion tu emotion_scores list\n    emotion_scores_list: list = raw.get(\"emotion_scores\", [])\n    emotion_score: float = next(\n        (s[\"confidence\"] for s in emotion_scores_list if s[\"label\"] == emotion_label),\n        0.0,\n    )\n\n    hate_label: str = raw.get(\"hate\", raw.get(\"hate_speech\", \"Clean\"))\n    hate_score: float = raw.get(\"hate_score\", raw.get(\"hate_confidence\", 0.0))\n\n    if hate_score < HATE_MIN_CONFIDENCE:\n        hate_label = \"Clean\"\n\n    needs_assessment: bool = raw.get(\"needs_assessment\", False)\n\n    assessment = raw.get(\"assessment\") or {}\n    condition = assessment.get(\"condition\")\n    condition_confidence = assessment.get(\"confidence\")\n    severity = assessment.get(\"severity\")\n    conditions = assessment.get(\"conditions\")  # top-5 list từ Module-2\n\n    summary_group = _EMOTION_TO_SUMMARY_GROUP.get(emotion_label, \"Other\")\n    mapping = EMOTION_MAPPING.get(summary_group, EMOTION_MAPPING[\"Other\"])\n    mood_label_vi = mapping[\"vi\"]\n    mood_color = mapping[\"color\"]\n    ai_summary = generate_ai_summary(summary_group, hate_label)\n    ai_tags = AI_TAGS_BY_EMOTION.get(summary_group, [])\n\n    # Upsert: delete existing if any, then insert\n    existing = db.query(AnalysisResult).filter(AnalysisResult.entry_id == entry_id).first()\n    if existing:\n        db.delete(existing)\n        db.flush()\n\n    result = AnalysisResult(\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "Module/api/routes/analyze.py",
+          "symbol": "analyze_text",
+          "symbolKind": "function",
+          "startLine": 54,
+          "endLine": 74,
+          "snippet": "@router.post(\"/analyze\", response_model=AnalyzeResponse)\nasync def analyze_text(body: AnalyzeRequest):\n    \"\"\"\n    Nhan text, chay Module-1 phan tich emotion (28 nhan, multi-label) + hate speech.\n    Neu co nhan cam xuc ngoai safe set hoac hate != Clean -> goi Module-2.\n    \"\"\"\n    loop = asyncio.get_event_loop()\n    result = await loop.run_in_executor(None, module1.analyze, body.text)\n\n    assessment = None\n    if result['needs_assessment']:\n        try:\n            assessment = await assess(\n                text=result['original_text'],\n                emotions=result['triggered_emotions'],\n                hate_speech=result['hate'],\n            )\n        except Exception as e:\n            logger.warning(\"Module-2 assessment failed: %s\", e)\n\n    return AnalyzeResponse(**result, assessment=assessment)\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 5,
+          "filePath": "backend/app/services/ai_service.py",
+          "symbol": "_upsert_empty_analysis",
+          "symbolKind": "function",
+          "startLine": 121,
+          "endLine": 142,
+          "snippet": "def _upsert_empty_analysis(db: Session, entry_id: UUID) -> AnalysisResult:\n    existing = db.query(AnalysisResult).filter(AnalysisResult.entry_id == entry_id).first()\n    if existing:\n        return existing\n\n    mapping = EMOTION_MAPPING[\"Other\"]\n    result = AnalysisResult(\n        entry_id=entry_id,\n        emotion_label=\"neutral\",\n        emotion_score=0.0,\n        hate_label=\"Clean\",\n        hate_score=0.0,\n        needs_assessment=False,\n        mood_label_vi=mapping[\"vi\"],\n        mood_color=mapping[\"color\"],\n        ai_summary=\"Module AI chưa sẵn sàng, kết quả sẽ được cập nhật sau.\",\n        ai_tags=[],\n    )\n    db.add(result)\n    db.commit()\n    db.refresh(result)\n    return result\n",
+          "score": 0.015384615384615385,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 8,
+          "filePath": "backend/app/services/condition_service.py",
+          "symbol": "aggregate_user_conditions",
+          "symbolKind": "function",
+          "startLine": 333,
+          "endLine": 392,
+          "snippet": "def aggregate_user_conditions(db: Session, user_id: int) -> None:\n    \"\"\"\n    Scan the last 30 days of analysis_results for a user and upsert\n    DSM-5/ICD-11 compliant early-warning signals into user_conditions.\n\n    Algorithm (three-axis: Frequency × Intensity × Duration)\n    ---------------------------------------------------------\n    1. Fetch all AnalysisResult rows (with Module-2 conditions) for this user\n       within CONDITION_WINDOW_DAYS.\n    2. Per condition label:\n       a. Exclude entries whose Module-2 confidence < _CONFIDENCE_FLOOR.\n       b. Apply anchor_emotion filter (DSM-5 Criterion A proxy) [1].\n       c. Compute intensity_score (mean confidence).\n       d. Compute consecutive_days (most recent streak) [1][2].\n       e. Call evaluate_warning_level() to determine tier.\n    3. Check URGENT_OVERRIDE: hate_label == 'Hate' + emotion_score > 0.75 →\n       create a crisis-warning entry [2].\n    4. Upsert UserCondition rows; escalate last_warned_at when tier rises.\n    5. commit().\n\n    Called after every successful analyze_entry().\n\n    LIMITATION: This is AI-assisted screening, NOT a clinical diagnosis.\n    All warning levels are proxies. Diagnosis requires a clinician [1][2].\n    \"\"\"\n    from ..models.entry import Entry\n\n    now = datetime.now(timezone.utc)\n    cutoff = now - timedelta(days=CONDITION_WINDOW_DAYS)\n\n    rows = (\n        db.query(AnalysisResult, Entry.created_at)\n        .join(Entry, Entry.id == AnalysisResult.entry_id)\n        .filter(Entry.user_id == user_id)\n        .filter(Entry.created_at >= cutoff)\n        .filter(AnalysisResult.conditions.isnot(None))\n        .all()\n    )\n\n    # Build per-condition data bags\n    cond_dates:    dict[str, list[datetime]] = defaultdict(list)\n    cond_confs:    dict[str, list[float]]    = defaultdict(list)\n    cond_emotions: dict[str, list[str]]      = defaultdict(list)\n\n    # Separate bag for self-harm override check (per-entry, condition-agnostic)\n    crisis_dates: list[datetime] = []\n\n    for result, entry_date in rows:\n        # Make entry_date timezone-aware (PostgreSQL may return aware or naive)\n        if entry_date.tzinfo is None:\n            entry_date = entry_date.replace(tzinfo=timezone.utc)\n\n        # Self-harm override check — per [2] WHO ICD-11 CDDR functional severity\n        if (\n            result.hate_label == _URGENT_OVERRIDE[\"hate_label\"]\n            and result.emotion_score > _URGENT_OVERRIDE[\"emotion_score_floor\"]\n        ):\n            crisis_dates.append(entry_date)\n\n        for cond in (result.conditions or []):\n",
+          "score": 0.014705882352941176,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 13522,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:20:41.7670457+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 5508
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "step": "pr11_M5_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "Hàm get_streak tính chuỗi ngày viết nhật ký liên tiếp như thế nào?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 8870,
+  "response": {
+    "userMessage": {
+      "id": "01a2552d-114c-7cff-be3f-82186ea4827b",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "user",
+      "content": "Hàm get_streak tính chuỗi ngày viết nhật ký liên tiếp như thế nào?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:22:17.7958404+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552d-114c-7792-8277-08231238e545",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "assistant",
+      "content": "Hàm `get_streak` hoạt động như sau:\n\n- Truy vấn các **ngày viết nhật ký khác nhau** từ `Entry.created_at` theo `Entry.user_id == user_id`, sắp xếp giảm dần; đồng thời đếm tổng số entry [1].\n- Nếu không có ngày nào, trả về `current_streak=0`, `longest_streak=0`, `total_entries=0` [1].\n- Chuẩn hóa các giá trị ngày thành `date`, sắp xếp giảm dần, rồi lấy `today = date.today()` [1].\n\n**Chuỗi hiện tại (`current_streak`):**\n- Bắt đầu với `current = 0`, `check = today` [1].\n- Duyệt các ngày:\n  - Nếu ngày bằng `check`, tăng `current` và lùi `check` đi 1 ngày [1].\n  - Nếu `current == 0` và ngày bằng hôm qua, cho phép bắt đầu chuỗi từ hôm qua [1].\n  - Ngược lại, dừng vòng lặp [1].\n\n**Chuỗi dài nhất (`longest_streak`):**\n- Khởi tạo `longest = 1`, `run = 1` [1].\n- Duyệt các cặp ngày liền kề trong danh sách đã sắp xếp giả",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/trends_service.py",
+          "symbol": "get_streak",
+          "symbolKind": "function",
+          "startLine": 49,
+          "endLine": 104,
+          "snippet": "def get_streak(db: Session, user_id: int) -> StreakResponse:\n    rows = (\n        db.query(func.date(Entry.created_at).label(\"d\"))\n        .filter(Entry.user_id == user_id)\n        .distinct()\n        .order_by(func.date(Entry.created_at).desc())\n        .all()\n    )\n\n    total = db.query(func.count(Entry.id)).filter(Entry.user_id == user_id).scalar() or 0\n    dates = [r.d for r in rows]\n\n    if not dates:\n        return StreakResponse(current_streak=0, longest_streak=0, total_entries=0)\n\n    # Normalize to date objects\n    def to_date(d):\n        if isinstance(d, str):\n            return datetime.strptime(d, \"%Y-%m-%d\").date()\n        if isinstance(d, datetime):\n            return d.date()\n        return d\n\n    dates = sorted([to_date(d) for d in dates], reverse=True)\n    today = date.today()\n\n    # Current streak\n    current = 0\n    check = today\n    for d in dates:\n        if d == check:\n            current += 1\n            check -= timedelta(days=1)\n        elif d == today - timedelta(days=1) and current == 0:\n            # Allow yesterday to start streak\n            current += 1\n            check = d - timedelta(days=1)\n        else:\n            break\n\n    # Longest streak\n    longest = 1\n    run = 1\n    for i in range(1, len(dates)):\n        if (dates[i - 1] - dates[i]).days == 1:\n            run += 1\n            longest = max(longest, run)\n        else:\n            run = 1\n\n    return StreakResponse(\n        current_streak=current,\n        longest_streak=max(longest, current),\n        total_entries=total,\n        last_entry_date=dates[0],\n    )\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 8835,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:22:26.6365958+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 2075
+        }
+      ]
+    }
+  }
+}

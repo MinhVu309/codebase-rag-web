@@ -1,0 +1,911 @@
+[
+  {
+    "case": "F05",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Fail",
+    "note": "Focus=A, chỉ B trả lời được: fallback sang B, B có bằng chứng, citation từ B",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "not_searched",
+        "focus_evidence_sufficient",
+        0
+      ]
+    },
+    "cited": [],
+    "latencyMs": 5832
+  },
+  {
+    "case": "F05",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Fail",
+    "note": "Focus=A, chỉ B trả lời được: fallback sang B, B có bằng chứng, citation từ B",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "not_searched",
+        "focus_evidence_sufficient",
+        0
+      ]
+    },
+    "cited": [],
+    "latencyMs": 4593
+  },
+  {
+    "case": "F05b",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Fail",
+    "note": "Focus=A, câu chỉ B trả lời được và KHÔNG chứa token trùng với A (total_after_discount): fallback sang B",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "not_searched",
+        "focus_evidence_sufficient",
+        0
+      ]
+    },
+    "cited": [],
+    "latencyMs": 4948
+  },
+  {
+    "case": "F05b",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Fail",
+    "note": "Focus=A, câu chỉ B trả lời được và KHÔNG chứa token trùng với A (total_after_discount): fallback sang B",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "not_searched",
+        "focus_evidence_sufficient",
+        0
+      ]
+    },
+    "cited": [],
+    "latencyMs": 3477
+  },
+  {
+    "case": "F05-topK1",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Fail",
+    "note": "như F05 với topK=1",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        1
+      ],
+      "d40-orders-client": [
+        "not_searched",
+        "focus_evidence_sufficient",
+        0
+      ]
+    },
+    "cited": [],
+    "latencyMs": 5189
+  },
+  {
+    "case": "F05-topK1",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Fail",
+    "note": "như F05 với topK=1",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        1
+      ],
+      "d40-orders-client": [
+        "not_searched",
+        "focus_evidence_sufficient",
+        0
+      ]
+    },
+    "cited": [],
+    "latencyMs": 2520
+  },
+  {
+    "case": "R03",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Fail",
+    "note": "câu chỉ liên quan A, không Focus: B searched_no_evidence",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "searched_with_evidence",
+        null,
+        2
+      ]
+    },
+    "cited": [
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:23-25"
+    ],
+    "latencyMs": 3494
+  },
+  {
+    "case": "R03",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Fail",
+    "note": "câu chỉ liên quan A, không Focus: B searched_no_evidence",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "searched_with_evidence",
+        null,
+        2
+      ]
+    },
+    "cited": [
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:23-25"
+    ],
+    "latencyMs": 4086
+  },
+  {
+    "case": "F02",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "Focus=A, A trả lời được: không fallback",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "not_searched",
+        "focus_evidence_sufficient",
+        0
+      ]
+    },
+    "cited": [
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:23-25"
+    ],
+    "latencyMs": 2280
+  },
+  {
+    "case": "F02",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "Focus=A, A trả lời được: không fallback",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "not_searched",
+        "focus_evidence_sufficient",
+        0
+      ]
+    },
+    "cited": [
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:23-25"
+    ],
+    "latencyMs": 2197
+  },
+  {
+    "case": "VAT",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Fail",
+    "note": "ngoài phạm vi: cả hai searched_no_evidence, no_evidence",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "searched_with_evidence",
+        null,
+        2
+      ]
+    },
+    "cited": [],
+    "latencyMs": 5422
+  },
+  {
+    "case": "VAT",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Fail",
+    "note": "ngoài phạm vi: cả hai searched_no_evidence, no_evidence",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "searched_with_evidence",
+        null,
+        2
+      ]
+    },
+    "cited": [],
+    "latencyMs": 4323
+  },
+  {
+    "case": "BOTH",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "cần cả hai repo: citation từ A và B",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "searched_with_evidence",
+        null,
+        2
+      ]
+    },
+    "cited": [
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:13-20",
+      "d40-orders-client:client/orders.py:4-9",
+      "d40-orders-api:api/main.py:23-25"
+    ],
+    "latencyMs": 6384
+  },
+  {
+    "case": "BOTH",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "cần cả hai repo: citation từ A và B",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "d40-orders-api": [
+        "searched_with_evidence",
+        null,
+        4
+      ],
+      "d40-orders-client": [
+        "searched_with_evidence",
+        null,
+        2
+      ]
+    },
+    "cited": [
+      "d40-orders-api:api/main.py:13-20",
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:23-25",
+      "d40-orders-client:client/orders.py:4-9",
+      "d40-orders-client:client/orders.py:1-3"
+    ],
+    "latencyMs": 10771
+  },
+  {
+    "case": "J1",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J1 routers: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/main.py:1-40",
+      "Smart-Journaling-System:backend/app/routers/auth.py:70-80",
+      "Smart-Journaling-System:backend/app/routers/auth.py:83-85",
+      "Smart-Journaling-System:backend/app/routers/auth.py:42-48",
+      "Smart-Journaling-System:backend/app/routers/categories.py:1-15",
+      "Smart-Journaling-System:backend/app/routers/trends.py:1-34",
+      "Smart-Journaling-System:backend/app/routers/admin.py:1-21"
+    ],
+    "latencyMs": 6896
+  },
+  {
+    "case": "J1",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J1 routers: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/main.py:1-40",
+      "Smart-Journaling-System:backend/app/routers/entries.py:1-17",
+      "Smart-Journaling-System:backend/app/routers/admin.py:1-21",
+      "Smart-Journaling-System:backend/app/routers/users.py:1-15",
+      "Smart-Journaling-System:backend/app/routers/categories.py:1-15",
+      "Smart-Journaling-System:backend/app/routers/trends.py:1-34"
+    ],
+    "latencyMs": 7728
+  },
+  {
+    "case": "J2",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J2 create_access_token: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/services/auth_service.py:21-26",
+      "Smart-Journaling-System:backend/app/config.py:4-13",
+      "Smart-Journaling-System:backend/app/services/auth_service.py:1-12",
+      "Smart-Journaling-System:backend/app/services/auth_service.py:29-37"
+    ],
+    "latencyMs": 4332
+  },
+  {
+    "case": "J2",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J2 create_access_token: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/services/auth_service.py:21-26",
+      "Smart-Journaling-System:backend/app/config.py:4-13",
+      "Smart-Journaling-System:backend/app/routers/auth.py:70-80",
+      "Smart-Journaling-System:backend/app/schemas/user.py:41-43"
+    ],
+    "latencyMs": 4904
+  },
+  {
+    "case": "J3",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J3 analyze flow: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/routers/entries.py:87-96",
+      "Smart-Journaling-System:backend/app/services/ai_service.py:30-89",
+      "Smart-Journaling-System:backend/app/services/ai_service.py:121-142",
+      "Smart-Journaling-System:Module/api/routes/analyze.py:54-74"
+    ],
+    "latencyMs": 20653
+  },
+  {
+    "case": "J3",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J3 analyze flow: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/routers/entries.py:87-96",
+      "Smart-Journaling-System:backend/app/services/ai_service.py:30-89",
+      "Smart-Journaling-System:Module/api/routes/analyze.py:54-74",
+      "Smart-Journaling-System:backend/app/services/ai_service.py:121-142",
+      "Smart-Journaling-System:backend/app/services/condition_service.py:333-392"
+    ],
+    "latencyMs": 13522
+  },
+  {
+    "case": "J4",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J4 confirmed: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/models/user_condition.py:9-51",
+      "Smart-Journaling-System:backend/app/services/condition_service.py:433-492"
+    ],
+    "latencyMs": 6614
+  },
+  {
+    "case": "J4",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J4 confirmed: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/models/user_condition.py:9-51",
+      "Smart-Journaling-System:backend/app/services/condition_service.py:383-442",
+      "Smart-Journaling-System:backend/app/services/condition_service.py:433-492",
+      "Smart-Journaling-System:backend/app/services/condition_service.py:483-527"
+    ],
+    "latencyMs": 3527
+  },
+  {
+    "case": "J5",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J5 triggered_emotions: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:Module/api/services/module1.py:43-55",
+      "Smart-Journaling-System:Module/api/services/module1.py:1-32",
+      "Smart-Journaling-System:Module/api/routes/analyze.py:54-74"
+    ],
+    "latencyMs": 5989
+  },
+  {
+    "case": "J5",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J5 triggered_emotions: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:Module/api/services/module1.py:43-55",
+      "Smart-Journaling-System:Module/api/services/module1.py:1-32",
+      "Smart-Journaling-System:Module/inference.py:75-117",
+      "Smart-Journaling-System:Module/inference.py:25-84"
+    ],
+    "latencyMs": 7488
+  },
+  {
+    "case": "J6",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J6 admin toggle: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/routers/admin.py:41-47",
+      "Smart-Journaling-System:backend/app/routers/auth.py:42-48",
+      "Smart-Journaling-System:backend/app/services/admin_service.py:93-114",
+      "Smart-Journaling-System:backend/app/schemas/admin.py:36-39"
+    ],
+    "latencyMs": 6576
+  },
+  {
+    "case": "J6",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "J6 admin toggle: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/routers/admin.py:41-47",
+      "Smart-Journaling-System:backend/app/services/admin_service.py:93-114",
+      "Smart-Journaling-System:backend/app/schemas/admin.py:36-39",
+      "Smart-Journaling-System:backend/app/routers/auth.py:22-39"
+    ],
+    "latencyMs": 5230
+  },
+  {
+    "case": "M1",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M1 trends endpoints: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/routers/trends.py:1-34",
+      "Smart-Journaling-System:backend/app/routers/trends.py:44-49",
+      "Smart-Journaling-System:backend/app/routers/trends.py:52-58",
+      "Smart-Journaling-System:backend/app/routers/trends.py:61-67",
+      "Smart-Journaling-System:backend/app/routers/trends.py:35-41",
+      "Smart-Journaling-System:backend/app/services/trends_service.py:115-143",
+      "Smart-Journaling-System:backend/app/services/trends_service.py:146-169"
+    ],
+    "latencyMs": 10544
+  },
+  {
+    "case": "M1",
+    "lang": "en",
+    "http": 502,
+    "verdict": "Fail",
+    "note": "M1 trends endpoints: HTTP 502",
+    "answerStatus": null,
+    "fallbackTriggered": null,
+    "fallbackReason": null,
+    "sources": {},
+    "cited": [],
+    "latencyMs": null
+  },
+  {
+    "case": "M2",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M2 token auth: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/routers/auth.py:1-21",
+      "Smart-Journaling-System:backend/app/services/auth_service.py:29-37",
+      "Smart-Journaling-System:backend/app/routers/auth.py:22-39",
+      "Smart-Journaling-System:backend/app/routers/auth.py:42-48",
+      "Smart-Journaling-System:backend/app/routers/auth.py:70-80"
+    ],
+    "latencyMs": 10720
+  },
+  {
+    "case": "M2",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M2 token auth: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/routers/auth.py:22-39",
+      "Smart-Journaling-System:backend/app/services/auth_service.py:29-37",
+      "Smart-Journaling-System:backend/app/routers/auth.py:42-48",
+      "Smart-Journaling-System:backend/app/routers/auth.py:70-80"
+    ],
+    "latencyMs": 5951
+  },
+  {
+    "case": "M3",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M3 default config: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/config.py:4-13",
+      "Smart-Journaling-System:backend/app/services/auth_service.py:21-26"
+    ],
+    "latencyMs": 5389
+  },
+  {
+    "case": "M3",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M3 default config: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/config.py:4-13"
+    ],
+    "latencyMs": 3445
+  },
+  {
+    "case": "M4",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M4 avatar storage: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/services/user_service.py:37-62",
+      "Smart-Journaling-System:backend/app/config.py:4-13",
+      "Smart-Journaling-System:backend/app/main.py:1-40"
+    ],
+    "latencyMs": 5008
+  },
+  {
+    "case": "M4",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M4 avatar storage: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/services/user_service.py:37-62",
+      "Smart-Journaling-System:backend/app/config.py:4-13",
+      "Smart-Journaling-System:backend/app/main.py:1-40"
+    ],
+    "latencyMs": 4988
+  },
+  {
+    "case": "M5",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M5 get_streak: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/services/trends_service.py:49-104"
+    ],
+    "latencyMs": 8835
+  },
+  {
+    "case": "M5",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M5 get_streak: citation đúng",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [
+      "Smart-Journaling-System:backend/app/services/trends_service.py:49-104",
+      "Smart-Journaling-System:backend/app/routers/trends.py:44-49"
+    ],
+    "latencyMs": 6229
+  },
+  {
+    "case": "M6",
+    "lang": "vi",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M6 password reset (ngoài phạm vi): mong đợi no_evidence",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [],
+    "latencyMs": 4209
+  },
+  {
+    "case": "M6",
+    "lang": "en",
+    "http": 201,
+    "verdict": "Pass",
+    "note": "M6 password reset (ngoài phạm vi): mong đợi no_evidence",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "sources": {
+      "Smart-Journaling-System": [
+        "searched_with_evidence",
+        null,
+        8
+      ]
+    },
+    "cited": [],
+    "latencyMs": 5444
+  }
+]

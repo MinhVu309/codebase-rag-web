@@ -1,0 +1,20 @@
+{
+  "step": "pr11_M1_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "What are the trends endpoints and what data does each one return?"
+    }
+  },
+  "status": 502,
+  "elapsedMs": 14238,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.6.3",
+    "title": "Hệ thống AI gặp lỗi",
+    "status": 502,
+    "detail": "Hệ thống AI tạm thời gặp lỗi. Vui lòng thử lại.",
+    "code": "LLM_ERROR",
+    "traceId": "00-0642de922a66d1562ad44e2879486066-6ecf6304615b876f-00"
+  }
+}

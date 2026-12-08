@@ -1,0 +1,106 @@
+{
+  "step": "pr11_J5_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a2552a-947b-71df-bbc0-8cdf4a23fb73/messages",
+    "body": {
+      "question": "Danh sách triggered_emotions được tính như thế nào và những nhãn cảm xúc nào bị loại?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 6008,
+  "response": {
+    "userMessage": {
+      "id": "01a2552b-b6f7-7014-8845-2057205b9109",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "user",
+      "content": "Danh sách triggered_emotions được tính như thế nào và những nhãn cảm xúc nào bị loại?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:20:51.979306+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2552b-b6f7-79a1-9a74-dee5c6c6bb83",
+      "conversationId": "01a2552a-947b-71df-bbc0-8cdf4a23fb73",
+      "role": "assistant",
+      "content": "**Cách tính `triggered_emotions`**\n\nModule-1 lấy danh sách cảm xúc đã dự đoán (`result['emotions']`), rồi giữ lại những nhãn **không** thuộc tập `SAFE_EMOTIONS`:\n\n```python\ntriggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\nresult['triggered_emotions'] = triggered\n```\n\n[1]\n\n**Các nhãn bị loại (nằm trong `SAFE_EMOTIONS`, không trigger Module-2)** [3]:\n\n- Tích cực: `amusement`, `excitement`, `joy`, `love`, `desire`, `optimism`, `caring`, `pride`, `admiration`, `gratitude`, `relief`, `approval`\n- Nhận thức: `realization`, `surprise`, `curiosity`, `confusion`\n- Trung lập: `neutral`\n\nDo đó các nhãn **được giữ lại** (thuộc nhóm Tiêu cực theo Bảng 3 ViGoEmotions) là: `fear`, `nervousness`, `remorse`, `embarrassment`, `disappointment`, `sadness`, `grief`, `disgust`, `anger`, `annoyance`, `disapproval` [3].\n\n**Liên quan:** `needs_assessment` là `True` khi có triggered emotion **hoặc** `hate != SAFE_HATE_LABEL` (`'Clean'`) [1][3]. Khi đó route `/analyze` mới gọi Module-2 với `triggered_emotions` [7].\n\n*Lưu ý: không có repository fallback nào được sử dụng; toàn bộ bằng chứng đến từ các đoạn mã trong Scope đã cung cấp.*",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "Module/api/services/module1.py",
+          "symbol": "analyze",
+          "symbolKind": "function",
+          "startLine": 43,
+          "endLine": 55,
+          "snippet": "def analyze(text: str) -> dict:\n    \"\"\"\n    Chạy Module-1, tính triggered_emotions và needs_assessment.\n\n    triggered_emotions: nhãn cảm xúc được dự đoán VÀ không thuộc SAFE_EMOTIONS\n                        — đây là tín hiệu cần chuyển sang Module-2.\n    needs_assessment:   True khi có triggered emotion HOẶC hate speech != Clean.\n    \"\"\"\n    result = get_predictor().predict(text)\n    triggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\n    result['triggered_emotions'] = triggered\n    result['needs_assessment'] = bool(triggered) or result['hate'] != SAFE_HATE_LABEL\n    return result\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "Module/api/services/module1.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 32,
+          "snippet": "\"\"\"\nSingleton wrapper cho EmotionHatePredictor (Module-1 ver 2.6 — 28 nhãn ViGoEmotions).\nLoad model một lần duy nhất khi startup, tái sử dụng cho mọi request.\n\"\"\"\n\nimport os\nfrom functools import lru_cache\n\nfrom inference import EmotionHatePredictor\n\nBASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))  # Module/\n\nMODEL_PATH     = os.path.join(BASE_DIR, 'Model', 'best_multitask_model.pth')\nTHRESHOLD_PATH = os.path.join(BASE_DIR, 'Model', 'emotion_thresholds.json')\nDICT_PATH      = os.path.join(BASE_DIR, 'data', 'Xử lý teencode.xlsx')\n\n# Tích cực + Nhận thức + Trung lập — không trigger Module-2\n# Chỉ nhóm Tiêu cực (fear, nervousness, remorse, embarrassment,\n# disappointment, sadness, grief, disgust, anger, annoyance, disapproval)\n# mới gọi Module-2 (theo Bảng 3 ViGoEmotions).\nSAFE_EMOTIONS = {\n    # Tích cực\n    'amusement', 'excitement', 'joy', 'love', 'desire', 'optimism',\n    'caring', 'pride', 'admiration', 'gratitude', 'relief', 'approval',\n    # Nhận thức\n    'realization', 'surprise', 'curiosity', 'confusion',\n    # Trung lập\n    'neutral',\n}\nSAFE_HATE_LABEL = 'Clean'\n\n\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 7,
+          "filePath": "Module/api/routes/analyze.py",
+          "symbol": "analyze_text",
+          "symbolKind": "function",
+          "startLine": 54,
+          "endLine": 74,
+          "snippet": "@router.post(\"/analyze\", response_model=AnalyzeResponse)\nasync def analyze_text(body: AnalyzeRequest):\n    \"\"\"\n    Nhan text, chay Module-1 phan tich emotion (28 nhan, multi-label) + hate speech.\n    Neu co nhan cam xuc ngoai safe set hoac hate != Clean -> goi Module-2.\n    \"\"\"\n    loop = asyncio.get_event_loop()\n    result = await loop.run_in_executor(None, module1.analyze, body.text)\n\n    assessment = None\n    if result['needs_assessment']:\n        try:\n            assessment = await assess(\n                text=result['original_text'],\n                emotions=result['triggered_emotions'],\n                hate_speech=result['hate'],\n            )\n        except Exception as e:\n            logger.warning(\"Module-2 assessment failed: %s\", e)\n\n    return AnalyzeResponse(**result, assessment=assessment)\n",
+          "score": 0.014925373134328358,
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 5989,
+      "errorCode": null,
+      "createdAt": "2026-12-08T10:20:57.9759734+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25529-1468-75e8-a55d-cc842a1e40ee",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 1820
+        }
+      ]
+    }
+  }
+}
