@@ -10,6 +10,11 @@ Nếu RAG có reranker (nhánh feat/openrouter-reranker-service):
 - mỗi lượt rerank ghi một dòng vào RERANK_TRACE: mã băm câu hỏi, các đoạn trước (hybrid) và sau rerank (file, dòng, điểm);
 - mỗi lần gọi HTTP /rerank ghi một dòng vào RERANK_HTTP: thời gian, mã HTTP, provider, usage.
 
+Mỗi lần gọi OpenRouter chat/completions ghi một dòng vào LLM_HTTP (mặc định <LLM_TRACE>.llm_http): model, mã HTTP, tên
+exception khi gửi hoặc đọc body, các khoá của body, số choices, finish_reason, error.code/message, model/provider trả về,
+độ dài (không phải nội dung) của câu trả lời. Khi code RAG ghi cảnh báo "failed"/"timed out", dòng riêng ghi tên
+exception mà nó đang bắt. Không ghi prompt hay câu trả lời. Đặt LLM_TRACE_RAW=0 để LLM_TRACE cũng bỏ đầu ra thô.
+
 Nếu RAG dùng embedding qua OpenRouter, mỗi lần gọi HTTP /embeddings (kể cả lần retry) ghi một dòng vào EMB_TRACE
 (mặc định <LLM_TRACE>.embeddings): thời gian, mã HTTP, số đầu vào, token, sha256 của từng đầu vào (không ghi nội dung).
 Log INFO được bật để thấy request của httpx và việc nạp model sentence-transformers (nếu có).
@@ -30,6 +35,8 @@ emb_trace_path = os.path.abspath(os.environ.get("EMB_TRACE", trace_path + ".embe
 rerank_log_path = os.path.abspath(os.environ.get("RERANK_LOG", trace_path + ".rerank.log"))
 rerank_trace_path = os.path.abspath(os.environ.get("RERANK_TRACE", trace_path + ".rerank"))
 rerank_http_path = os.path.abspath(os.environ.get("RERANK_HTTP", trace_path + ".rerank_http"))
+llm_http_path = os.path.abspath(os.environ.get("LLM_HTTP", trace_path + ".llm_http"))
+keep_raw = os.environ.get("LLM_TRACE_RAW", "1") != "0"
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s: %(message)s")
 os.chdir(rag_dir)
 sys.path.insert(0, rag_dir)
@@ -54,7 +61,7 @@ def traced(path_name, original):
     def wrapper(answer, sources, *, question=""):
         clean, citations = original(answer, sources, question=question)
         append(trace_path, {
-            "at": time.time(), "path": path_name, "question_sha256": digest(question), "raw": answer,
+            "at": time.time(), "path": path_name, "question_sha256": digest(question), "raw": answer if keep_raw else None,
             "citations_kept": len(citations), "llm_ms": getattr(llm_ms, "value", None),
             "context": [[s.ref_id, s.chunk.get("file_path"), s.chunk.get("start_line"), s.chunk.get("end_line")]
                         for s in sources],
@@ -79,6 +86,83 @@ def trace_llm_latency():
             llm_ms.value = int((time.perf_counter() - started) * 1000)
 
     OpenRouterLanguageModel.generate_with_timeout = generate_with_timeout
+
+
+def body_shape(response):
+    """Hình dạng của body chat/completions, không lấy nội dung."""
+    row = {"body_bytes": len(response.content), "content_type": response.headers.get("content-type")}
+    try:
+        body = response.json()
+    except Exception as exc:
+        row.update(json_error=type(exc).__name__, blank_body=not response.content.strip())
+        return row
+    if not isinstance(body, dict):
+        row["body_type"] = type(body).__name__
+        return row
+    choices = body.get("choices")
+    row.update(keys=sorted(body), model=body.get("model"), provider=body.get("provider"),
+               choices=len(choices) if isinstance(choices, list) else None)
+    error = body.get("error")
+    if isinstance(error, dict):
+        row["error_code"], row["error_message"] = error.get("code"), str(error.get("message"))[:300]
+    if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+        first = choices[0]
+        message = first.get("message") if isinstance(first.get("message"), dict) else {}
+        content = message.get("content")
+        row.update(finish_reason=first.get("finish_reason"), native_finish_reason=first.get("native_finish_reason"),
+                   message_keys=sorted(message), content_type_py=type(content).__name__,
+                   content_chars=len(content) if isinstance(content, str) else None,
+                   reasoning_chars=len(message["reasoning"]) if isinstance(message.get("reasoning"), str) else None)
+        if isinstance(first.get("error"), dict):
+            row["choice_error_code"] = first["error"].get("code")
+            row["choice_error_message"] = str(first["error"].get("message"))[:300]
+    usage = body.get("usage") if isinstance(body.get("usage"), dict) else {}
+    details = usage.get("completion_tokens_details") or {}
+    row.update(prompt_tokens=usage.get("prompt_tokens"), completion_tokens=usage.get("completion_tokens"),
+               reasoning_tokens=details.get("reasoning_tokens"))
+    return row
+
+
+def trace_openrouter_chat():
+    try:
+        from rag.generation import openrouter
+    except ImportError:
+        return
+    original_init = openrouter.OpenRouterLanguageModel.__init__
+
+    def init(self, *args, **kwargs):
+        original_init(self, *args, **kwargs)
+        post = self._client.post
+
+        def traced_post(url, **kw):
+            payload = kw.get("json") or {}
+            row = {"at": time.time(), "model_requested": payload.get("model"), "max_tokens": payload.get("max_tokens")}
+            started = time.perf_counter()
+            try:
+                response = post(url, **kw)
+                row["status"] = response.status_code
+                row.update(body_shape(response))
+                return response
+            except Exception as exc:  # gồm cả lỗi đứt kết nối khi đang đọc body
+                row["exception"] = type(exc).__name__
+                row["exception_message"] = str(exc)[:300]
+                raise
+            finally:
+                row["ms"] = int((time.perf_counter() - started) * 1000)
+                append(llm_http_path, row)
+
+        self._client.post = traced_post
+
+    openrouter.OpenRouterLanguageModel.__init__ = init
+
+    class Caught(logging.Handler):
+        def emit(self, record):
+            exc = sys.exc_info()[1]  # cảnh báo được ghi ngay trong khối except của code RAG
+            if record.levelno >= logging.WARNING and exc is not None:
+                append(llm_http_path, {"at": time.time(), "rag_caught": type(exc).__name__,
+                                       "detail": str(exc)[:300], "log": record.getMessage()})
+
+    openrouter.logger.addHandler(Caught())
 
 
 def trace_reranking():
@@ -209,6 +293,7 @@ def trace_openrouter_embeddings():
 trace_openrouter_embeddings()
 trace_reranking()
 trace_llm_latency()
+trace_openrouter_chat()
 multi_query.validate_citations = traced("multi", multi_query.validate_citations)
 service.validate_citations = traced("single", service.validate_citations)
 settings = get_settings()
