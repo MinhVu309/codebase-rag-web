@@ -54,19 +54,28 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
         aria-label={copied ? successLabel : title}
         title={title}
         className={cn(
-          'relative inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-mono transition-all duration-200 select-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none',
+          'relative inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-mono transition-all duration-200 active:scale-[0.96] select-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none cursor-pointer',
           copied
-            ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
+            ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/30'
             : 'text-muted-foreground hover:text-foreground hover:bg-muted/60 border border-transparent',
           className
         )}
       >
-        <span className="relative flex items-center justify-center transition-transform duration-200">
-          {copied ? (
-            <Check className={cn(iconSizes[size], 'text-emerald-500 animate-in zoom-in-75 duration-200')} />
-          ) : (
-            <Copy className={cn(iconSizes[size], 'transition-transform hover:scale-105 duration-150')} />
-          )}
+        <span className="relative flex items-center justify-center w-3.5 h-3.5">
+          <Check
+            className={cn(
+              iconSizes[size],
+              'text-emerald-500 absolute transition-all duration-200 ease-out',
+              copied ? 'scale-100 opacity-100 rotate-0' : 'scale-50 opacity-0 -rotate-45 pointer-events-none'
+            )}
+          />
+          <Copy
+            className={cn(
+              iconSizes[size],
+              'absolute transition-all duration-200 ease-out',
+              copied ? 'scale-50 opacity-0 rotate-45 pointer-events-none' : 'scale-100 opacity-100 rotate-0'
+            )}
+          />
         </span>
 
         {showLabel && (

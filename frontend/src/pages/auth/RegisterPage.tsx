@@ -65,25 +65,25 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <main id="main-content" className="w-full min-h-screen flex items-center justify-center bg-background px-4 py-12 text-on-surface">
-      <div className="w-full max-w-[400px] flex flex-col items-center">
+    <main id="main-content" className="w-full min-h-screen flex items-center justify-center bg-background px-4 py-12 text-foreground">
+      <div className="w-full max-w-[400px] flex flex-col items-center animate-page-enter">
         {/* Brand Logo & Title */}
         <div className="flex flex-col items-center text-center mb-8">
-          <div className="w-10 h-10 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary mb-4 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-card border border-border flex items-center justify-center text-primary mb-4 shadow-sm">
             <Code2 className="w-5 h-5" />
           </div>
-          <h1 className="text-xl font-semibold text-on-surface tracking-tight">
+          <h1 className="text-xl font-semibold text-foreground tracking-tight">
             Create an account
           </h1>
-          <p className="text-xs text-on-surface-variant mt-1.5">
+          <p className="text-xs text-muted-foreground mt-1.5">
             Start indexing repositories and querying code with AI
           </p>
         </div>
 
         {/* Main Card */}
-        <div className="w-full bg-surface rounded-xl border border-outline-variant p-6 shadow-sm">
+        <div className="w-full bg-card rounded-xl border border-border p-6 shadow-sm">
           {error && (
-            <div className="mb-4 p-3 rounded-lg bg-error-container/15 border border-error/30 flex items-start gap-2.5 text-error text-xs">
+            <div className="mb-4 p-3 rounded-lg bg-destructive/10 border border-destructive/30 flex items-start gap-2.5 text-destructive text-xs animate-message-enter">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="flex-1 leading-relaxed">{error}</div>
             </div>
@@ -92,7 +92,7 @@ export const RegisterPage: React.FC = () => {
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             {/* Email Field */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-on-surface" htmlFor="email">
+              <label className="text-xs font-medium text-foreground" htmlFor="email">
                 Email
               </label>
               <input
@@ -104,13 +104,13 @@ export const RegisterPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full h-9 px-3 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline text-xs border border-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                className="w-full h-9 px-3 rounded-lg bg-background text-foreground placeholder:text-muted-foreground text-xs border border-border focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
               />
             </div>
 
             {/* Password Field */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-on-surface" htmlFor="password">
+              <label className="text-xs font-medium text-foreground" htmlFor="password">
                 Password
               </label>
               <div className="relative flex items-center">
@@ -123,13 +123,13 @@ export const RegisterPage: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full h-9 pl-3 pr-9 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline text-xs border border-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                  className="w-full h-9 pl-3 pr-9 rounded-lg bg-background text-foreground placeholder:text-muted-foreground text-xs border border-border focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                 />
                 <button
                   type="button"
                   aria-label="Toggle password visibility"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2.5 p-1 rounded text-outline hover:text-on-surface transition-colors"
+                  className="absolute right-2.5 p-1 rounded text-muted-foreground hover:text-foreground transition-colors motion-press cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
@@ -137,20 +137,20 @@ export const RegisterPage: React.FC = () => {
 
               {/* Password Checklist (Clean 2-column) */}
               {password.length > 0 && (
-                <div className="grid grid-cols-2 gap-1.5 pt-1.5 text-[11px] text-outline">
-                  <div className={`flex items-center gap-1.5 ${hasLength ? 'text-secondary font-medium' : ''}`}>
+                <div className="grid grid-cols-2 gap-1.5 pt-1.5 text-[11px] text-muted-foreground animate-message-enter">
+                  <div className={`flex items-center gap-1.5 transition-colors duration-200 ${hasLength ? 'text-emerald-500 font-medium' : ''}`}>
                     {hasLength ? <CheckCircle2 className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
                     <span>8+ characters</span>
                   </div>
-                  <div className={`flex items-center gap-1.5 ${hasUpper ? 'text-secondary font-medium' : ''}`}>
+                  <div className={`flex items-center gap-1.5 transition-colors duration-200 ${hasUpper ? 'text-emerald-500 font-medium' : ''}`}>
                     {hasUpper ? <CheckCircle2 className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
                     <span>1+ uppercase</span>
                   </div>
-                  <div className={`flex items-center gap-1.5 ${hasNum ? 'text-secondary font-medium' : ''}`}>
+                  <div className={`flex items-center gap-1.5 transition-colors duration-200 ${hasNum ? 'text-emerald-500 font-medium' : ''}`}>
                     {hasNum ? <CheckCircle2 className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
                     <span>1+ number</span>
                   </div>
-                  <div className={`flex items-center gap-1.5 ${hasSym ? 'text-secondary font-medium' : ''}`}>
+                  <div className={`flex items-center gap-1.5 transition-colors duration-200 ${hasSym ? 'text-emerald-500 font-medium' : ''}`}>
                     {hasSym ? <CheckCircle2 className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
                     <span>1+ symbol</span>
                   </div>
@@ -161,11 +161,11 @@ export const RegisterPage: React.FC = () => {
             {/* Confirm Password Field */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between text-xs">
-                <label className="text-on-surface font-medium" htmlFor="confirmPassword">
+                <label className="text-foreground font-medium" htmlFor="confirmPassword">
                   Confirm Password
                 </label>
-                {isMatched && <span className="text-[11px] text-secondary">Match</span>}
-                {isMismatch && <span className="text-[11px] text-error">Passwords must match</span>}
+                {isMatched && <span className="text-[11px] text-emerald-500">Match</span>}
+                {isMismatch && <span className="text-[11px] text-destructive">Passwords must match</span>}
               </div>
               <div className="relative flex items-center">
                 <input
@@ -177,13 +177,13 @@ export const RegisterPage: React.FC = () => {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full h-9 pl-3 pr-9 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline text-xs border border-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                  className="w-full h-9 pl-3 pr-9 rounded-lg bg-background text-foreground placeholder:text-muted-foreground text-xs border border-border focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                 />
                 <button
                   type="button"
                   aria-label="Toggle confirm password visibility"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-2.5 p-1 rounded text-outline hover:text-on-surface transition-colors"
+                  className="absolute right-2.5 p-1 rounded text-muted-foreground hover:text-foreground transition-colors motion-press cursor-pointer"
                 >
                   {showConfirmPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
@@ -191,13 +191,13 @@ export const RegisterPage: React.FC = () => {
             </div>
 
             {/* Terms notice */}
-            <p className="text-[11px] text-on-surface-variant leading-relaxed">
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
               By creating an account, you agree to our{' '}
-              <a href="#terms" className="text-on-surface hover:text-primary underline">
+              <a href="#terms" className="text-foreground hover:text-primary underline">
                 Terms of Service
               </a>{' '}
               and{' '}
-              <a href="#privacy" className="text-on-surface hover:text-primary underline">
+              <a href="#privacy" className="text-foreground hover:text-primary underline">
                 Privacy Policy
               </a>
               .
@@ -207,7 +207,7 @@ export const RegisterPage: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-9 mt-1 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs font-medium flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60 shadow-sm"
+              className="group w-full h-9 mt-1 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium flex items-center justify-center gap-2 transition-colors motion-press disabled:opacity-60 shadow-sm cursor-pointer"
             >
               {loading ? (
                 <>
@@ -217,7 +217,7 @@ export const RegisterPage: React.FC = () => {
               ) : (
                 <>
                   <span>Create account</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </>
               )}
             </button>
@@ -225,9 +225,9 @@ export const RegisterPage: React.FC = () => {
         </div>
 
         {/* Switcher */}
-        <p className="text-xs text-on-surface-variant mt-6 text-center">
+        <p className="text-xs text-muted-foreground mt-6 text-center">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-on-surface hover:text-primary transition-colors">
+          <Link to="/login" className="font-medium text-foreground hover:text-primary transition-colors">
             Sign in
           </Link>
         </p>

@@ -29,6 +29,7 @@ import {
 import { toast } from 'sonner';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { LucianProjectEmptyState } from '@/components/dashboard/LucianProjectEmptyState';
+import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
 
 export const DashboardPage: React.FC = () => {
   const { user } = useAuthStore();
@@ -45,6 +46,19 @@ export const DashboardPage: React.FC = () => {
   // Modal & Menu states
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
+  const {
+    containerRef: layoutContainerRef,
+    indicatorStyle: layoutIndicatorStyle,
+  } = useSlidingIndicator(layoutMode, 'horizontal');
+
+  useEffect(() => {
+    if (!isCreateOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsCreateOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isCreateOpen]);
 
   // Fetch Projects List
   const { data: projects = [], isLoading } = useQuery({
@@ -191,7 +205,7 @@ export const DashboardPage: React.FC = () => {
           {/* Controls Bar: Search, Filters, Sorters, View Switcher */}
           <section className="p-2 sm:p-2.5 rounded-xl bg-card border border-border shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-6">
             {/* Search Bar */}
-            <div className="relative flex-1 min-w-[240px]">
+            <div className="relative flex-1 min-w-0 w-full md:w-auto">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
               <input
                 id="project-search-input"
@@ -248,30 +262,42 @@ export const DashboardPage: React.FC = () => {
                 <ArrowUpDown className="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
               </div>
 
-              {/* Layout Toggle (Grid/List) */}
-              <div className="flex items-center p-0.5 rounded-lg bg-background border border-border/60 shadow-inner">
+              {/* Layout Toggle (Grid/List) with Animate UI Sliding Indicator */}
+              <div
+                ref={layoutContainerRef}
+                className="relative flex items-center p-0.5 rounded-lg bg-background border border-border/60 shadow-xs isolate"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0.5 bottom-0.5 left-0 rounded-md bg-accent shadow-xs z-[1]"
+                  style={layoutIndicatorStyle}
+                />
                 <button
+                  data-indicator-id="grid"
                   type="button"
                   onClick={() => setLayoutMode('grid')}
                   aria-label="Grid layout view"
                   aria-pressed={layoutMode === 'grid'}
-                  className={`p-1.5 rounded-md transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center ${layoutMode === 'grid'
-                    ? 'bg-accent text-accent-foreground shadow-xs font-semibold'
-                    : 'text-muted-foreground hover:text-foreground'
-                    }`}
+                  className={`relative z-[2] p-1.5 rounded-md transition-colors duration-150 motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center cursor-pointer ${
+                    layoutMode === 'grid'
+                      ? 'text-accent-foreground font-semibold'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
                   title="Grid view"
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
                 </button>
                 <button
+                  data-indicator-id="list"
                   type="button"
                   onClick={() => setLayoutMode('list')}
                   aria-label="List layout view"
                   aria-pressed={layoutMode === 'list'}
-                  className={`p-1.5 rounded-md transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center ${layoutMode === 'list'
-                    ? 'bg-accent text-accent-foreground shadow-xs font-semibold'
-                    : 'text-muted-foreground hover:text-foreground'
-                    }`}
+                  className={`relative z-[2] p-1.5 rounded-md transition-colors duration-150 motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center cursor-pointer ${
+                    layoutMode === 'list'
+                      ? 'text-accent-foreground font-semibold'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
                   title="List view"
                 >
                   <List className="w-3.5 h-3.5" />
@@ -313,7 +339,7 @@ export const DashboardPage: React.FC = () => {
                     <article
                       key={p.id}
                       onClick={() => navigate(`/projects/${p.id}`)}
-                      className="group relative flex flex-col justify-between rounded-xl bg-card hover:bg-accent/30 border border-border hover:border-border/80 transition-all duration-200 shadow-xs hover:shadow-md p-4 cursor-pointer"
+                      className="group relative flex flex-col justify-between rounded-xl bg-card hover:bg-accent/25 border border-border hover:border-border/80 shadow-xs hover:shadow-md [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 motion-card-press p-4 cursor-pointer"
                     >
                       <div className="flex flex-col gap-3">
                         {/* Top row: badge & options */}
@@ -354,11 +380,11 @@ export const DashboardPage: React.FC = () => {
                             </button>
 
                             {isMenuOpen && (
-                              <div className="absolute right-0 top-full mt-1.5 w-44 rounded-lg bg-popover shadow-xl py-1 z-30 border border-border text-xs">
+                              <div className="absolute right-0 top-full mt-1.5 w-44 rounded-lg bg-popover shadow-xl py-1 z-30 border border-border text-xs animate-popover-enter origin-top-right">
                                 <button
                                   type="button"
                                   onClick={() => navigate(`/projects/${p.id}`)}
-                                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-foreground hover:bg-accent transition-colors"
+                                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-foreground hover:bg-accent transition-colors duration-100 motion-press"
                                 >
                                   <GitFork className="w-3.5 h-3.5 text-muted-foreground" />
                                   <span>Repositories</span>
@@ -366,7 +392,7 @@ export const DashboardPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => navigate(`/projects/${p.id}/chat`)}
-                                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-foreground hover:bg-accent transition-colors"
+                                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-foreground hover:bg-accent transition-colors duration-100 motion-press"
                                 >
                                   <MessageSquareCode className="w-3.5 h-3.5 text-muted-foreground" />
                                   <span>AI Chat</span>
@@ -374,7 +400,7 @@ export const DashboardPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => navigate(`/projects/${p.id}/explorer`)}
-                                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-foreground hover:bg-accent transition-colors"
+                                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-foreground hover:bg-accent transition-colors duration-100 motion-press"
                                 >
                                   <Code2 className="w-3.5 h-3.5 text-muted-foreground" />
                                   <span>Code Explorer</span>
@@ -395,7 +421,7 @@ export const DashboardPage: React.FC = () => {
                                       deleteMutation.mutate(p.id);
                                     }
                                   }}
-                                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-destructive hover:bg-destructive/10 transition-colors"
+                                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-destructive hover:bg-destructive/10 transition-colors duration-100 motion-press"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                   <span>Delete Project</span>
@@ -479,7 +505,7 @@ export const DashboardPage: React.FC = () => {
                   <div
                     key={p.id}
                     onClick={() => navigate(`/projects/${p.id}`)}
-                    className="flex items-center justify-between p-4 hover:bg-accent/40 transition-colors cursor-pointer group"
+                    className="flex items-center justify-between p-4 hover:bg-accent/30 transition-all duration-150 active:scale-[0.99] cursor-pointer group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
@@ -572,15 +598,24 @@ export const DashboardPage: React.FC = () => {
 
         {/* Create Project Modal with Lucian #440 Experience */}
         {isCreateOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-in fade-in duration-150">
-            <div className="relative w-full max-w-md rounded-xl bg-card border border-border shadow-2xl p-6 animate-in zoom-in-95 duration-150">
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[3px] animate-overlay-enter"
+            onClick={() => setIsCreateOpen(false)}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Create New Project"
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md rounded-xl bg-card border border-border shadow-2xl p-6 animate-modal-enter"
+            >
               <button
                 type="button"
                 onClick={() => setIsCreateOpen(false)}
                 aria-label="Close dialog"
-                className="absolute right-4 top-4 p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none z-10"
+                className="group absolute right-4 top-4 p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors motion-press focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none z-10 cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 group-hover:rotate-90 transition-transform duration-200" />
               </button>
 
               <LucianProjectEmptyState

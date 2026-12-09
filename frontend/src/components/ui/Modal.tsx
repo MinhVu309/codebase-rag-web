@@ -46,7 +46,7 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[3px] animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
@@ -57,7 +57,7 @@ export const Modal: React.FC<ModalProps> = ({
         aria-describedby={description ? 'modal-dialog-description' : undefined}
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          'w-full bg-card border border-border rounded-lg shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-150',
+          'w-full bg-card border border-border rounded-xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 fade-in duration-200 ease-[cubic-bezier(0.215,0.61,0.355,1)]',
           widthClasses[maxWidth]
         )}
       >
@@ -76,9 +76,9 @@ export const Modal: React.FC<ModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center"
+            className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-150 active:scale-90 focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center group cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4 group-hover:rotate-90 transition-transform duration-200" />
           </button>
         </div>
         <div className="p-5">{children}</div>

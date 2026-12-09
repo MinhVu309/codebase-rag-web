@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
+import { Modal } from '@/components/ui/Modal';
 import { useNotificationStore } from '@/stores/notificationStore';
 
 export const ProjectsPage: React.FC = () => {
@@ -97,7 +98,7 @@ export const ProjectsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsCreateOpen(true)}
-              className="inline-flex items-center gap-2 h-8 px-3.5 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold shadow-xs transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 h-8 px-3.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold shadow-xs transition-all duration-150 active:scale-[0.97] cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create Project</span>
@@ -145,7 +146,7 @@ export const ProjectsPage: React.FC = () => {
                 <div
                   key={project.id}
                   onClick={() => navigate(`/projects/${project.id}`)}
-                  className="p-4 rounded-lg bg-card border border-border hover:border-border/80 hover:bg-accent/40 transition-all flex flex-col justify-between group cursor-pointer"
+                  className="p-4 rounded-xl bg-card border border-border hover:border-border/80 hover:bg-accent/25 shadow-xs hover:shadow-md [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 motion-card-press flex flex-col justify-between group cursor-pointer"
                 >
                   <div>
                     <div className="flex items-center justify-between">
@@ -218,56 +219,47 @@ export const ProjectsPage: React.FC = () => {
           )}
         </div>
 
-        {/* Modal */}
-        {isCreateOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-in fade-in duration-150">
-            <div className="w-full max-w-md rounded-lg bg-card border border-border shadow-2xl p-5 flex flex-col gap-4 animate-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between pb-3 border-b border-border">
-                <h3 className="text-sm font-semibold text-foreground">Create New Project</h3>
-                <button
-                  type="button"
-                  onClick={() => setIsCreateOpen(false)}
-                  aria-label="Close dialog"
-                  className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-accent transition-colors focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              <form onSubmit={handleCreateSubmit} className="flex flex-col gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-foreground">Project Name</label>
-                  <input
-                    type="text"
-                    required
-                    autoFocus
-                    value={newProjectName}
-                    onChange={(e) => setNewProjectName(e.target.value)}
-                    placeholder="e.g. backend-services"
-                    className="w-full px-3 py-1.5 rounded-md bg-muted text-foreground text-xs border border-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary transition-colors"
-                  />
-                </div>
-
-                <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
-                  <button
-                    type="button"
-                    onClick={() => setIsCreateOpen(false)}
-                    className="px-3 py-1.5 rounded-md text-foreground hover:bg-accent text-xs transition-colors"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={createMutation.isPending || !newProjectName.trim()}
-                    className="px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-all disabled:opacity-50"
-                  >
-                    {createMutation.isPending ? 'Creating...' : 'Create'}
-                  </button>
-                </div>
-              </form>
+        <Modal
+          isOpen={isCreateOpen}
+          onClose={() => setIsCreateOpen(false)}
+          title="Create New Project"
+          maxWidth="md"
+        >
+          <form onSubmit={handleCreateSubmit} className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-medium text-foreground" htmlFor="projects-new-name">
+                Project Name
+              </label>
+              <input
+                id="projects-new-name"
+                type="text"
+                required
+                autoFocus
+                value={newProjectName}
+                onChange={(e) => setNewProjectName(e.target.value)}
+                placeholder="e.g. backend-services"
+                className="w-full px-3 py-1.5 rounded-md bg-muted text-foreground text-xs border border-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary transition-colors"
+              />
             </div>
-          </div>
-        )}
+
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
+              <button
+                type="button"
+                onClick={() => setIsCreateOpen(false)}
+                className="px-3 py-1.5 rounded-md text-foreground hover:bg-accent text-xs transition-colors motion-press cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={createMutation.isPending || !newProjectName.trim()}
+                className="px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors motion-press disabled:opacity-50 cursor-pointer"
+              >
+                {createMutation.isPending ? 'Creating...' : 'Create'}
+              </button>
+            </div>
+          </form>
+        </Modal>
       </main>
     </>
   );

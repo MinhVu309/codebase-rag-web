@@ -7,6 +7,7 @@ import type {
   MessageDto,
   AskRequest,
   AskResultDto,
+  ScopeRepositoryDto,
 } from '@/types/api';
 
 export const chatService = {
@@ -40,5 +41,22 @@ export const chatService = {
       timeout: 75000,
     });
     return res.data;
+  },
+
+  // Conversation Scope (D40: Multi-repository in one conversation)
+  async getScope(conversationId: string): Promise<ScopeRepositoryDto[]> {
+    const res = await api.get<ScopeRepositoryDto[]>(`/conversations/${conversationId}/repositories`);
+    return res.data;
+  },
+
+  async addRepoToScope(conversationId: string, repositoryId: string): Promise<ScopeRepositoryDto[]> {
+    const res = await api.post<ScopeRepositoryDto[]>(`/conversations/${conversationId}/repositories`, {
+      repositoryId,
+    });
+    return res.data;
+  },
+
+  async removeRepoFromScope(conversationId: string, repositoryId: string): Promise<void> {
+    await api.delete(`/conversations/${conversationId}/repositories/${repositoryId}`);
   },
 };
