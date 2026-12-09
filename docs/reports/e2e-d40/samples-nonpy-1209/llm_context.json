@@ -1,0 +1,347 @@
+[
+  {
+    "id": "q1-requirements",
+    "context_files": [
+      [
+        "backend/app/main.py",
+        1,
+        40
+      ],
+      [
+        "Module/api/main.py",
+        1,
+        31
+      ],
+      [
+        "backend/app/schemas/admin.py",
+        1,
+        5
+      ],
+      [
+        "backend/alembic/env.py",
+        1,
+        24
+      ],
+      [
+        "backend/app/config.py",
+        4,
+        13
+      ],
+      [
+        "backend/app/config.py",
+        1,
+        3
+      ],
+      [
+        "backend/app/seed.py",
+        1,
+        57
+      ],
+      [
+        "backend/app/routers/trends.py",
+        1,
+        34
+      ]
+    ],
+    "first_run": {
+      "finish_reason": "stop",
+      "content_chars": 15,
+      "citations_kept": 0
+    },
+    "second_run": {
+      "model_returned_refusal_token": true,
+      "raw_chars": 15,
+      "raw_sha256_16": "ef39c90113024327",
+      "cited_ref_ids_in_raw": [],
+      "citations_kept": 0
+    }
+  },
+  {
+    "id": "q2-readme-run",
+    "context_files": [
+      [
+        "backend/app/main.py",
+        1,
+        40
+      ],
+      [
+        "Module/api/main.py",
+        1,
+        31
+      ],
+      [
+        "backend/seed_demo.py",
+        60,
+        119
+      ],
+      [
+        "backend/seed_demo.py",
+        160,
+        178
+      ],
+      [
+        "backend/app/seed.py",
+        1,
+        57
+      ],
+      [
+        "Module/api/services/module2.py",
+        1,
+        40
+      ],
+      [
+        "Module/api/services/module1.py",
+        1,
+        32
+      ],
+      [
+        "backend/seed_demo.py",
+        1,
+        24
+      ]
+    ],
+    "first_run": {
+      "finish_reason": "stop",
+      "content_chars": 15,
+      "citations_kept": 0
+    },
+    "second_run": {
+      "model_returned_refusal_token": true,
+      "raw_chars": 15,
+      "raw_sha256_16": "ef39c90113024327",
+      "cited_ref_ids_in_raw": [],
+      "citations_kept": 0
+    }
+  },
+  {
+    "id": "q3-compose",
+    "context_files": [
+      [
+        "backend/app/database.py",
+        1,
+        10
+      ],
+      [
+        "backend/app/main.py",
+        1,
+        40
+      ],
+      [
+        "backend/app/config.py",
+        4,
+        13
+      ],
+      [
+        "backend/alembic/env.py",
+        1,
+        24
+      ],
+      [
+        "backend/app/models/entry.py",
+        1,
+        9
+      ],
+      [
+        "backend/app/models/analysis_result.py",
+        1,
+        9
+      ],
+      [
+        "backend/app/models/user_condition.py",
+        1,
+        8
+      ],
+      [
+        "backend/app/models/category.py",
+        1,
+        9
+      ]
+    ],
+    "first_run": {
+      "finish_reason": "stop",
+      "content_chars": 15,
+      "citations_kept": 0
+    },
+    "second_run": {
+      "model_returned_refusal_token": true,
+      "raw_chars": 15,
+      "raw_sha256_16": "ef39c90113024327",
+      "cited_ref_ids_in_raw": [],
+      "citations_kept": 0
+    }
+  },
+  {
+    "id": "q4-frontend-401",
+    "context_files": [
+      [
+        "backend/app/routers/auth.py",
+        70,
+        80
+      ],
+      [
+        "backend/app/routers/auth.py",
+        22,
+        39
+      ],
+      [
+        "backend/app/routers/auth.py",
+        1,
+        21
+      ],
+      [
+        "Module/api/main.py",
+        1,
+        31
+      ],
+      [
+        "backend/app/main.py",
+        1,
+        40
+      ],
+      [
+        "backend/app/services/auth_service.py",
+        1,
+        12
+      ],
+      [
+        "backend/app/services/auth_service.py",
+        29,
+        37
+      ],
+      [
+        "backend/app/services/auth_service.py",
+        21,
+        26
+      ]
+    ],
+    "first_run": {
+      "finish_reason": "stop",
+      "content_chars": 15,
+      "citations_kept": 0
+    },
+    "second_run": {
+      "model_returned_refusal_token": true,
+      "raw_chars": 15,
+      "raw_sha256_16": "ef39c90113024327",
+      "cited_ref_ids_in_raw": [],
+      "citations_kept": 0
+    }
+  },
+  {
+    "id": "q5-env-example",
+    "context_files": [
+      [
+        "backend/app/config.py",
+        4,
+        13
+      ],
+      [
+        "backend/alembic/env.py",
+        1,
+        24
+      ],
+      [
+        "backend/app/database.py",
+        1,
+        10
+      ],
+      [
+        "backend/app/main.py",
+        1,
+        40
+      ],
+      [
+        "backend/seed_demo.py",
+        1,
+        24
+      ],
+      [
+        "backend/app/database.py",
+        15,
+        20
+      ],
+      [
+        "backend/app/seed.py",
+        1,
+        57
+      ],
+      [
+        "backend/app/seed.py",
+        58,
+        117
+      ]
+    ],
+    "first_run": {
+      "finish_reason": "stop",
+      "content_chars": 15,
+      "citations_kept": 0
+    },
+    "second_run": {
+      "model_returned_refusal_token": true,
+      "raw_chars": 15,
+      "raw_sha256_16": "ef39c90113024327",
+      "cited_ref_ids_in_raw": [],
+      "citations_kept": 0
+    }
+  },
+  {
+    "id": "q6-model-files",
+    "context_files": [
+      [
+        "Module/api/services/module1.py",
+        1,
+        32
+      ],
+      [
+        "Module/api/services/module2.py",
+        1,
+        40
+      ],
+      [
+        "Module/api/main.py",
+        32,
+        36
+      ],
+      [
+        "Module/src/models.py",
+        6,
+        44
+      ],
+      [
+        "Module/src/models.py",
+        1,
+        5
+      ],
+      [
+        "Module/inference.py",
+        1,
+        24
+      ],
+      [
+        "Module/api/services/module1.py",
+        33,
+        40
+      ],
+      [
+        "Module/api/main.py",
+        1,
+        31
+      ]
+    ],
+    "first_run": {
+      "finish_reason": "stop",
+      "content_chars": 674,
+      "citations_kept": 0
+    },
+    "second_run": {
+      "model_returned_refusal_token": false,
+      "raw_chars": 678,
+      "raw_sha256_16": "5dd0d4869a0a2aae",
+      "cited_ref_ids_in_raw": [
+        1,
+        2
+      ],
+      "citations_kept": 0
+    }
+  }
+]

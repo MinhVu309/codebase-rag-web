@@ -1,0 +1,18 @@
+{
+  "step": "sjs_view_backend_app_config.py",
+  "request": {
+    "method": "GET",
+    "path": "/api/repositories/01a258d1-6dc7-75ed-80b9-0bd04e1eb35f/files?path=backend%2Fapp%2Fconfig.py&start=1&end=5",
+    "body": null
+  },
+  "status": 200,
+  "elapsedMs": 4,
+  "response": {
+    "path": "backend/app/config.py",
+    "start": 1,
+    "end": 5,
+    "content": "from pydantic_settings import BaseSettings\n\n\nclass Settings(BaseSettings):\n    database_url: str = \"sqlite:///./nhatki.db\"\n",
+    "language": "python",
+    "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+  }
+}

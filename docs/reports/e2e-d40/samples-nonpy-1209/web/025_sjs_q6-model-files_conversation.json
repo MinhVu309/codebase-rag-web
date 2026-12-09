@@ -1,0 +1,18 @@
+{
+  "step": "sjs_q6-model-files_conversation",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects/01a258d1-6dbe-7407-85c9-0f6492b6f91f/conversations",
+    "body": {
+      "initialRepositoryId": "01a258d1-6dc7-75ed-80b9-0bd04e1eb35f"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 8,
+  "response": {
+    "id": "01a258d5-5d8c-7e8e-ba0c-f56473602066",
+    "projectId": "01a258d1-6dbe-7407-85c9-0f6492b6f91f",
+    "title": "New conversation",
+    "createdAt": "2026-12-09T03:25:07.8528087+00:00"
+  }
+}

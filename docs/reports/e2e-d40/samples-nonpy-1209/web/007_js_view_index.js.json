@@ -1,0 +1,18 @@
+{
+  "step": "js_view_index.js",
+  "request": {
+    "method": "GET",
+    "path": "/api/repositories/01a258d1-5e27-733e-ac39-2627a877da26/files?path=index.js&start=1&end=5",
+    "body": null
+  },
+  "status": 409,
+  "elapsedMs": 18,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Conflict",
+    "status": 409,
+    "detail": "Repository đã index thất bại. Hãy xoá và import lại.",
+    "code": "REPOSITORY_FAILED",
+    "traceId": "00-8a7c36b0f765922ce08947318cc23d16-118d7bcc97653be4-00"
+  }
+}

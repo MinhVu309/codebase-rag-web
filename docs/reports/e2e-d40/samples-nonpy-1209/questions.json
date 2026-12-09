@@ -1,0 +1,120 @@
+[
+  {
+    "id": "q1-requirements",
+    "question": "Backend chạy cần cài những thư viện nào và phiên bản nào?",
+    "expected": [
+      [
+        "backend/requirements.txt",
+        1,
+        16
+      ]
+    ],
+    "points": "fastapi>=0.115.0, uvicorn[standard]>=0.30.6, sqlalchemy>=2.0.35, alembic>=1.13.3, python-dotenv>=1.0.1, psycopg2-binary>=2.9.9, pydantic[email]>=2.10.0, pydantic-settings>=2.6.0, python-jose[cryptography]==3.3.0, bcrypt>=4.2.0, python-multipart==0.0.12, httpx>=0.27.0",
+    "http": 201,
+    "ms": 9883,
+    "answerStatus": "no_evidence",
+    "errorCode": null,
+    "cited": [],
+    "cited_expected_file": false
+  },
+  {
+    "id": "q2-readme-run",
+    "question": "Hướng dẫn cài đặt và chạy dự án trong README gồm những bước nào?",
+    "expected": [
+      [
+        "README.md",
+        106,
+        177
+      ]
+    ],
+    "points": "1) docker-compose up -d cho PostgreSQL; 2) backend: venv, pip install, tạo backend/.env, alembic upgrade head, uvicorn app.main:app; 3) Module AI: venv, pip install, uvicorn api.main:app --port 8001; 4) client: npm install, npm start",
+    "http": 201,
+    "ms": 3361,
+    "answerStatus": "no_evidence",
+    "errorCode": null,
+    "cited": [],
+    "cited_expected_file": false
+  },
+  {
+    "id": "q3-compose",
+    "question": "Trong docker-compose, PostgreSQL dùng image nào, tên database là gì và mở cổng nào?",
+    "expected": [
+      [
+        "docker-compose.yml",
+        1,
+        16
+      ]
+    ],
+    "points": "postgres:16-alpine, database nhatki, cổng 5432:5432, container nhatki_db",
+    "http": 201,
+    "ms": 2892,
+    "answerStatus": "no_evidence",
+    "errorCode": null,
+    "cited": [],
+    "cited_expected_file": false
+  },
+  {
+    "id": "q4-frontend-401",
+    "question": "Frontend dùng thư viện gì để gọi API, token đăng nhập lưu ở đâu và xử lý thế nào khi gặp lỗi 401?",
+    "expected": [
+      [
+        "client/src/api/client.js",
+        1,
+        24
+      ],
+      [
+        "client/src/context/AuthContext.jsx",
+        8,
+        35
+      ],
+      [
+        "README.md",
+        63,
+        67
+      ]
+    ],
+    "points": "axios; localStorage khoá nhatki_token; gặp 401 và không ở /login thì xoá token và chuyển về /login",
+    "http": 201,
+    "ms": 5307,
+    "answerStatus": "no_evidence",
+    "errorCode": null,
+    "cited": [],
+    "cited_expected_file": false
+  },
+  {
+    "id": "q5-env-example",
+    "question": "File .env.example của backend khai báo những biến môi trường nào, DATABASE_URL mẫu là gì?",
+    "expected": [
+      [
+        "backend/.env.example",
+        1,
+        8
+      ]
+    ],
+    "points": "DATABASE_URL=sqlite:///./nhatki.db (có chú thích dạng PostgreSQL), SECRET_KEY, ALGORITHM=HS256, ACCESS_TOKEN_EXPIRE_MINUTES=1440",
+    "http": 201,
+    "ms": 4049,
+    "answerStatus": "no_evidence",
+    "errorCode": null,
+    "cited": [],
+    "cited_expected_file": false
+  },
+  {
+    "id": "q6-model-files",
+    "question": "Trước khi chạy Module AI cần đặt những file model nào vào Module/Model và mỗi file nặng khoảng bao nhiêu?",
+    "expected": [
+      [
+        "README.md",
+        93,
+        102
+      ]
+    ],
+    "points": "best_multitask_model.pth (~517MB), best_mental_health_multilabel.pth (~516MB), label_names.pkl, emotion_thresholds.json",
+    "http": 201,
+    "ms": 4221,
+    "answerStatus": "no_evidence",
+    "errorCode": null,
+    "cited": [],
+    "cited_expected_file": false
+  }
+]

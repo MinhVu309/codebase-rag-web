@@ -1,0 +1,26 @@
+[
+  {
+    "t": 0.1,
+    "status": "pending",
+    "stage": null,
+    "errorCode": null,
+    "filesDone": 0,
+    "totalFiles": 0
+  },
+  {
+    "t": 0.6,
+    "status": "cloning",
+    "stage": "cloning",
+    "errorCode": null,
+    "filesDone": 0,
+    "totalFiles": 0
+  },
+  {
+    "t": 1.6,
+    "status": "failed",
+    "stage": "parsing",
+    "errorCode": "INVALID_REPO",
+    "filesDone": 0,
+    "totalFiles": 0
+  }
+]

@@ -1,0 +1,70 @@
+api-1  | 2026-12-09T03:25:14.228021509Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:25:14.228040051Z       Start processing HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.228042551Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:25:14.228043968Z       Sending HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.229692218Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:25:14.229699968Z       Received HTTP response headers after 1.8423ms - 404
+api-1  | 2026-12-09T03:25:14.229701176Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:25:14.229702009Z       End processing HTTP request after 1.9017ms - 404
+api-1  | 2026-12-09T03:25:14.229702718Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:25:14.229703468Z       RAG GET v1/indexes/{id}/files -> 404 in 1ms [c2ffc7e3927741b5954eb04e7dce0d47]
+api-1  | 2026-12-09T03:25:14.231588634Z warn: Api.Middleware.ApiExceptionHandler[0]
+api-1  | 2026-12-09T03:25:14.231598676Z       RAG call failed: NotFound FILE_NOT_FOUND (upstream 404)
+api-1  | 2026-12-09T03:25:14.235252176Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:25:14.235265593Z       Start processing HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.235268051Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:25:14.235269718Z       Sending HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.236298676Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:25:14.236304509Z       Received HTTP response headers after 1.0888ms - 404
+api-1  | 2026-12-09T03:25:14.236305634Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:25:14.236306384Z       End processing HTTP request after 1.1177ms - 404
+api-1  | 2026-12-09T03:25:14.236307093Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:25:14.236307801Z       RAG GET v1/indexes/{id}/files -> 404 in 1ms [15aa5ba9beb14d6b93730dcc848b63b7]
+api-1  | 2026-12-09T03:25:14.236438718Z warn: Api.Middleware.ApiExceptionHandler[0]
+api-1  | 2026-12-09T03:25:14.236442343Z       RAG call failed: NotFound FILE_NOT_FOUND (upstream 404)
+api-1  | 2026-12-09T03:25:14.238430551Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:25:14.238441343Z       Start processing HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.238443468Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:25:14.238444843Z       Sending HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.239234134Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:25:14.239238176Z       Received HTTP response headers after 0.8257ms - 404
+api-1  | 2026-12-09T03:25:14.239238968Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:25:14.239239676Z       End processing HTTP request after 0.8599ms - 404
+api-1  | 2026-12-09T03:25:14.239240259Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:25:14.239240884Z       RAG GET v1/indexes/{id}/files -> 404 in 0ms [f0874d5a7a414460907108c2dafc45bc]
+api-1  | 2026-12-09T03:25:14.239348426Z warn: Api.Middleware.ApiExceptionHandler[0]
+api-1  | 2026-12-09T03:25:14.239350259Z       RAG call failed: NotFound FILE_NOT_FOUND (upstream 404)
+api-1  | 2026-12-09T03:25:14.241196509Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:25:14.241202259Z       Start processing HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.241203884Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:25:14.241205093Z       Sending HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.242025759Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:25:14.242030093Z       Received HTTP response headers after 0.8664ms - 404
+api-1  | 2026-12-09T03:25:14.242030968Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:25:14.242031676Z       End processing HTTP request after 0.8932ms - 404
+api-1  | 2026-12-09T03:25:14.242032343Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:25:14.242032968Z       RAG GET v1/indexes/{id}/files -> 404 in 0ms [e0d146559f984d109021592283833d59]
+api-1  | 2026-12-09T03:25:14.242113093Z warn: Api.Middleware.ApiExceptionHandler[0]
+api-1  | 2026-12-09T03:25:14.242114968Z       RAG call failed: NotFound FILE_NOT_FOUND (upstream 404)
+api-1  | 2026-12-09T03:25:14.243956218Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:25:14.243964051Z       Start processing HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.243965718Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:25:14.243966926Z       Sending HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.244703301Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:25:14.244705801Z       Received HTTP response headers after 0.8073ms - 404
+api-1  | 2026-12-09T03:25:14.244706593Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:25:14.244707343Z       End processing HTTP request after 0.8362ms - 404
+api-1  | 2026-12-09T03:25:14.244708051Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:25:14.244708676Z       RAG GET v1/indexes/{id}/files -> 404 in 0ms [b43af81e9f33499a8cd931cc7313da40]
+api-1  | 2026-12-09T03:25:14.244803343Z warn: Api.Middleware.ApiExceptionHandler[0]
+api-1  | 2026-12-09T03:25:14.244805093Z       RAG call failed: NotFound FILE_NOT_FOUND (upstream 404)
+api-1  | 2026-12-09T03:25:14.247525384Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:25:14.247531634Z       Start processing HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.247533259Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:25:14.247534593Z       Sending HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED/files?*
+api-1  | 2026-12-09T03:25:14.248626968Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:25:14.248632051Z       Received HTTP response headers after 1.1533ms - 200
+api-1  | 2026-12-09T03:25:14.248633176Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:25:14.248633968Z       End processing HTTP request after 1.1779ms - 200
+api-1  | 2026-12-09T03:25:14.248634634Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:25:14.248635301Z       RAG GET v1/indexes/{id}/files -> 200 in 1ms [8cd7e0c838354c77a446d3f96069c5ea]

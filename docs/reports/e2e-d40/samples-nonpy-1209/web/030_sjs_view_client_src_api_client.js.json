@@ -1,0 +1,18 @@
+{
+  "step": "sjs_view_client_src_api_client.js",
+  "request": {
+    "method": "GET",
+    "path": "/api/repositories/01a258d1-6dc7-75ed-80b9-0bd04e1eb35f/files?path=client%2Fsrc%2Fapi%2Fclient.js&start=1&end=5",
+    "body": null
+  },
+  "status": 404,
+  "elapsedMs": 2,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Không tìm thấy file",
+    "status": 404,
+    "detail": "File không còn tồn tại trong phiên bản đã index.",
+    "code": "FILE_NOT_FOUND",
+    "traceId": "00-ac27bcd8d383f6cd50af9fa1c27d53d0-1a82b1d4eec474b3-00"
+  }
+}

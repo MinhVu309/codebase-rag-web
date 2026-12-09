@@ -1,0 +1,18 @@
+{
+  "step": "sjs_project",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects",
+    "body": {
+      "name": "nonpy-sjs"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 8,
+  "response": {
+    "id": "01a258d1-6dbe-7407-85c9-0f6492b6f91f",
+    "name": "nonpy-sjs",
+    "createdAt": "2026-12-09T03:20:49.8542656+00:00",
+    "repositories": []
+  }
+}

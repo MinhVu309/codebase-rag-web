@@ -1,0 +1,937 @@
+{
+  "N1": {
+    "title": "chỉ có .js, .ts, package.json",
+    "files": {
+      "index.js": "extension",
+      "src/app.ts": "extension",
+      "package.json": "extension"
+    },
+    "direct": {
+      "status": "failed",
+      "stage": "parsing",
+      "error_code": "INVALID_REPO",
+      "error_message": "Repository contains no supported source files (.py)",
+      "files": null,
+      "chunks": null,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "failed"
+      ],
+      "exception": {
+        "class": "UnsupportedRepositoryError",
+        "message": "Repository contains no supported source files (.py)",
+        "cause": null
+      },
+      "log": [],
+      "manifest_skipped": null,
+      "manifest_files": null,
+      "chunk_files": [],
+      "chunk_count_on_disk": 0,
+      "chunk_first_chars": {},
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "failed",
+        "stage": "parsing",
+        "progress": null,
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": null,
+        "error": {
+          "code": "INVALID_REPO",
+          "message": "Repository contains no supported source files (.py)"
+        }
+      },
+      "log_during_indexing": [],
+      "file_viewer": {
+        "index.js": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "src/app.ts": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "package.json": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        }
+      }
+    }
+  },
+  "N2": {
+    "title": "chỉ có .md, .yaml, Dockerfile, .sql",
+    "files": {
+      "README.md": "extension",
+      "config.yaml": "extension",
+      "Dockerfile": "extension",
+      "schema.sql": "extension"
+    },
+    "direct": {
+      "status": "failed",
+      "stage": "parsing",
+      "error_code": "INVALID_REPO",
+      "error_message": "Repository contains no supported source files (.py)",
+      "files": null,
+      "chunks": null,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "failed"
+      ],
+      "exception": {
+        "class": "UnsupportedRepositoryError",
+        "message": "Repository contains no supported source files (.py)",
+        "cause": null
+      },
+      "log": [],
+      "manifest_skipped": null,
+      "manifest_files": null,
+      "chunk_files": [],
+      "chunk_count_on_disk": 0,
+      "chunk_first_chars": {},
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "failed",
+        "stage": "parsing",
+        "progress": null,
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": null,
+        "error": {
+          "code": "INVALID_REPO",
+          "message": "Repository contains no supported source files (.py)"
+        }
+      },
+      "log_during_indexing": [],
+      "file_viewer": {
+        "README.md": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "config.yaml": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "Dockerfile": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "schema.sql": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        }
+      }
+    }
+  },
+  "N3": {
+    "title": "chỉ có .ipynb và .pyi",
+    "files": {
+      "analysis.ipynb": "extension",
+      "types.pyi": "extension"
+    },
+    "direct": {
+      "status": "failed",
+      "stage": "parsing",
+      "error_code": "INVALID_REPO",
+      "error_message": "Repository contains no supported source files (.py)",
+      "files": null,
+      "chunks": null,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "failed"
+      ],
+      "exception": {
+        "class": "UnsupportedRepositoryError",
+        "message": "Repository contains no supported source files (.py)",
+        "cause": null
+      },
+      "log": [],
+      "manifest_skipped": null,
+      "manifest_files": null,
+      "chunk_files": [],
+      "chunk_count_on_disk": 0,
+      "chunk_first_chars": {},
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "failed",
+        "stage": "parsing",
+        "progress": null,
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": null,
+        "error": {
+          "code": "INVALID_REPO",
+          "message": "Repository contains no supported source files (.py)"
+        }
+      },
+      "log_during_indexing": [],
+      "file_viewer": {
+        "analysis.ipynb": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "types.pyi": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        }
+      }
+    }
+  },
+  "N4": {
+    "title": "có .py nhưng mọi file > 256 KB",
+    "files": {
+      "big_one.py": "file_too_large",
+      "pkg/big_two.py": "file_too_large",
+      "README.md": "extension"
+    },
+    "direct": {
+      "status": "failed",
+      "stage": "parsing",
+      "error_code": "INVALID_REPO",
+      "error_message": "Repository contains no supported source files (.py)",
+      "files": null,
+      "chunks": null,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "failed"
+      ],
+      "exception": {
+        "class": "UnsupportedRepositoryError",
+        "message": "Repository contains no supported source files (.py)",
+        "cause": null
+      },
+      "log": [],
+      "manifest_skipped": null,
+      "manifest_files": null,
+      "chunk_files": [],
+      "chunk_count_on_disk": 0,
+      "chunk_first_chars": {},
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "failed",
+        "stage": "parsing",
+        "progress": null,
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": null,
+        "error": {
+          "code": "INVALID_REPO",
+          "message": "Repository contains no supported source files (.py)"
+        }
+      },
+      "log_during_indexing": [],
+      "file_viewer": {
+        "big_one.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "pkg/big_two.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "README.md": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        }
+      }
+    }
+  },
+  "N5a": {
+    "title": "chỉ có .py rỗng",
+    "files": {
+      "__init__.py": "vào index",
+      "pkg/__init__.py": "vào index"
+    },
+    "direct": {
+      "status": "failed",
+      "stage": "embedding",
+      "error_code": "INTERNAL_ERROR",
+      "error_message": "Indexing failed due to an internal processing error",
+      "files": null,
+      "chunks": null,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "embedding",
+        "failed"
+      ],
+      "exception": {
+        "class": "ValueError",
+        "message": "Repository contains no indexable Python chunks",
+        "cause": null
+      },
+      "log": [],
+      "manifest_skipped": {},
+      "manifest_files": [
+        "__init__.py",
+        "pkg/__init__.py"
+      ],
+      "chunk_files": [],
+      "chunk_count_on_disk": 0,
+      "chunk_first_chars": {},
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "failed",
+        "stage": "embedding",
+        "progress": {
+          "files_done": 2,
+          "total_files": 2
+        },
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": null,
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "Indexing failed due to an internal processing error"
+        }
+      },
+      "log_during_indexing": [],
+      "file_viewer": {
+        "__init__.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "pkg/__init__.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        }
+      }
+    }
+  },
+  "N5b": {
+    "title": "chỉ có .py gồm comment hoặc docstring",
+    "files": {
+      "comment.py": "vào index",
+      "doc.py": "vào index"
+    },
+    "direct": {
+      "status": "ready",
+      "stage": null,
+      "error_code": null,
+      "error_message": null,
+      "files": 2,
+      "chunks": 2,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "embedding",
+        "ready"
+      ],
+      "exception": null,
+      "log": [
+        "INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/embeddings \"HTTP/1.1 200 OK\""
+      ],
+      "manifest_skipped": {},
+      "manifest_files": [
+        "comment.py",
+        "doc.py"
+      ],
+      "chunk_files": [
+        "comment.py",
+        "doc.py"
+      ],
+      "chunk_count_on_disk": 2,
+      "chunk_first_chars": {
+        "comment.py": "'# only a com'",
+        "doc.py": "'\"\"\"Only a do'"
+      },
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "ready",
+        "stage": null,
+        "progress": {
+          "files_done": 2,
+          "total_files": 2
+        },
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": {
+          "files": 2,
+          "chunks": 2
+        },
+        "error": null
+      },
+      "log_during_indexing": [
+        "INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/embeddings \"HTTP/1.1 200 OK\""
+      ],
+      "file_viewer": {
+        "comment.py": {
+          "http": 200,
+          "first_chars": "'# only a com'",
+          "language": "python"
+        },
+        "doc.py": {
+          "http": 200,
+          "first_chars": "'\"\"\"Only a do'",
+          "language": "python"
+        }
+      }
+    }
+  },
+  "N6": {
+    "title": "1 .py hợp lệ + 1 .py cú pháp Python 2",
+    "files": {
+      "ok.py": "vào index",
+      "legacy.py": "vào index"
+    },
+    "direct": {
+      "status": "failed",
+      "stage": "embedding",
+      "error_code": "INTERNAL_ERROR",
+      "error_message": "Indexing failed due to an internal processing error",
+      "files": null,
+      "chunks": null,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "failed"
+      ],
+      "exception": {
+        "class": "SourceError",
+        "message": "legacy.py: cannot parse Python source: Missing parentheses in call to 'print'. Did you mean print(...)? (legacy.py, line 1)",
+        "cause": "SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)? (legacy.py, line 1)"
+      },
+      "log": [],
+      "manifest_skipped": {},
+      "manifest_files": [
+        "legacy.py",
+        "ok.py"
+      ],
+      "chunk_files": [],
+      "chunk_count_on_disk": 0,
+      "chunk_first_chars": {},
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "failed",
+        "stage": "embedding",
+        "progress": {
+          "files_done": 0,
+          "total_files": 2
+        },
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": null,
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "Indexing failed due to an internal processing error"
+        }
+      },
+      "log_during_indexing": [],
+      "file_viewer": {
+        "ok.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "legacy.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        }
+      }
+    }
+  },
+  "N7": {
+    "title": "1 .py hợp lệ + 1 .py latin-1 không khai báo coding",
+    "files": {
+      "ok.py": "vào index",
+      "latin.py": "vào index"
+    },
+    "direct": {
+      "status": "failed",
+      "stage": "embedding",
+      "error_code": "INTERNAL_ERROR",
+      "error_message": "Indexing failed due to an internal processing error",
+      "files": null,
+      "chunks": null,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "failed"
+      ],
+      "exception": {
+        "class": "SourceError",
+        "message": "latin.py: cannot decode Python source: invalid or missing encoding declaration",
+        "cause": "SyntaxError: invalid or missing encoding declaration"
+      },
+      "log": [],
+      "manifest_skipped": {},
+      "manifest_files": [
+        "latin.py",
+        "ok.py"
+      ],
+      "chunk_files": [],
+      "chunk_count_on_disk": 0,
+      "chunk_first_chars": {},
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "failed",
+        "stage": "embedding",
+        "progress": {
+          "files_done": 0,
+          "total_files": 2
+        },
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": null,
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "Indexing failed due to an internal processing error"
+        }
+      },
+      "log_during_indexing": [],
+      "file_viewer": {
+        "ok.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "latin.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        }
+      }
+    }
+  },
+  "N8": {
+    "title": "1 .py hợp lệ + 1 .py có byte null",
+    "files": {
+      "ok.py": "vào index",
+      "nul.py": "vào index"
+    },
+    "direct": {
+      "status": "failed",
+      "stage": "embedding",
+      "error_code": "INTERNAL_ERROR",
+      "error_message": "Indexing failed due to an internal processing error",
+      "files": null,
+      "chunks": null,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "failed"
+      ],
+      "exception": {
+        "class": "SourceError",
+        "message": "nul.py: cannot parse Python source: source code string cannot contain null bytes",
+        "cause": "SyntaxError: source code string cannot contain null bytes"
+      },
+      "log": [],
+      "manifest_skipped": {},
+      "manifest_files": [
+        "nul.py",
+        "ok.py"
+      ],
+      "chunk_files": [],
+      "chunk_count_on_disk": 0,
+      "chunk_first_chars": {},
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "failed",
+        "stage": "embedding",
+        "progress": {
+          "files_done": 0,
+          "total_files": 2
+        },
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": null,
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "Indexing failed due to an internal processing error"
+        }
+      },
+      "log_during_indexing": [],
+      "file_viewer": {
+        "ok.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "nul.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        }
+      }
+    }
+  },
+  "N9": {
+    "title": "hỗn hợp hợp lệ, có file nhạy cảm",
+    "files": {
+      "app/main.py": "vào index",
+      "app/service.py": "vào index",
+      "app/config.py": "vào index",
+      "tests/test_main.py": "excluded_dir (không được đếm trong skipped)",
+      "docs/conf.py": "excluded_dir (không được đếm trong skipped)",
+      "examples/demo.py": "excluded_dir (không được đếm trong skipped)",
+      "README.md": "extension",
+      "config.yaml": "extension",
+      "Dockerfile": "extension",
+      "web/app.js": "extension",
+      "db/schema.sql": "extension",
+      ".env.example": "sensitive_name",
+      ".env": "sensitive_name",
+      "secrets.yaml": "sensitive_name",
+      "id_rsa": "sensitive_name"
+    },
+    "direct": {
+      "status": "ready",
+      "stage": null,
+      "error_code": null,
+      "error_message": null,
+      "files": 3,
+      "chunks": 3,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "embedding",
+        "ready"
+      ],
+      "exception": null,
+      "log": [
+        "INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/embeddings \"HTTP/1.1 200 OK\""
+      ],
+      "manifest_skipped": {
+        "sensitive_name": 4,
+        "extension": 5
+      },
+      "manifest_files": [
+        "app/config.py",
+        "app/main.py",
+        "app/service.py"
+      ],
+      "chunk_files": [
+        "app/config.py",
+        "app/main.py",
+        "app/service.py"
+      ],
+      "chunk_count_on_disk": 3,
+      "chunk_first_chars": {
+        "app/config.py": "'DEBUG = Fals'",
+        "app/main.py": "'def add(a, b'",
+        "app/service.py": "'class Servic'"
+      },
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "ready",
+        "stage": null,
+        "progress": {
+          "files_done": 3,
+          "total_files": 3
+        },
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": {
+          "files": 3,
+          "chunks": 3
+        },
+        "error": null
+      },
+      "log_during_indexing": [
+        "INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/embeddings \"HTTP/1.1 200 OK\""
+      ],
+      "file_viewer": {
+        "app/main.py": {
+          "http": 200,
+          "first_chars": "'def add(a, b'",
+          "language": "python"
+        },
+        "app/service.py": {
+          "http": 200,
+          "first_chars": "'class Servic'",
+          "language": "python"
+        },
+        "app/config.py": {
+          "http": 200,
+          "first_chars": "'DEBUG = Fals'",
+          "language": "python"
+        },
+        "tests/test_main.py": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        "docs/conf.py": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        "examples/demo.py": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        "README.md": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        "config.yaml": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        "Dockerfile": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        "web/app.js": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        "db/schema.sql": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        ".env.example": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        ".env": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        "secrets.yaml": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        },
+        "id_rsa": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        }
+      }
+    }
+  },
+  "N10": {
+    "title": ".py có BOM UTF-8 và .py dùng CRLF",
+    "files": {
+      "bom.py": "vào index",
+      "crlf.py": "vào index"
+    },
+    "direct": {
+      "status": "ready",
+      "stage": null,
+      "error_code": null,
+      "error_message": null,
+      "files": 2,
+      "chunks": 2,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "embedding",
+        "ready"
+      ],
+      "exception": null,
+      "log": [
+        "INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/embeddings \"HTTP/1.1 200 OK\""
+      ],
+      "manifest_skipped": {},
+      "manifest_files": [
+        "bom.py",
+        "crlf.py"
+      ],
+      "chunk_files": [
+        "bom.py",
+        "crlf.py"
+      ],
+      "chunk_count_on_disk": 2,
+      "chunk_first_chars": {
+        "bom.py": "'def add(a, b'",
+        "crlf.py": "'def add(a, b'"
+      },
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "ready",
+        "stage": null,
+        "progress": {
+          "files_done": 2,
+          "total_files": 2
+        },
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": {
+          "files": 2,
+          "chunks": 2
+        },
+        "error": null
+      },
+      "log_during_indexing": [
+        "INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/embeddings \"HTTP/1.1 200 OK\""
+      ],
+      "file_viewer": {
+        "bom.py": {
+          "http": 200,
+          "first_chars": "'\\ufeffdef add(a, '",
+          "language": "python"
+        },
+        "crlf.py": {
+          "http": 200,
+          "first_chars": "'def add(a, b'",
+          "language": "python"
+        }
+      }
+    }
+  },
+  "X1": {
+    "title": "bổ sung: mọi .py nằm trong tests/, docs/, examples/",
+    "files": {
+      "tests/test_a.py": "excluded_dir (không được đếm trong skipped)",
+      "docs/conf.py": "excluded_dir (không được đếm trong skipped)",
+      "examples/demo.py": "excluded_dir (không được đếm trong skipped)"
+    },
+    "direct": {
+      "status": "failed",
+      "stage": "parsing",
+      "error_code": "INVALID_REPO",
+      "error_message": "Repository contains no supported source files (.py)",
+      "files": null,
+      "chunks": null,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "failed"
+      ],
+      "exception": {
+        "class": "UnsupportedRepositoryError",
+        "message": "Repository contains no supported source files (.py)",
+        "cause": null
+      },
+      "log": [],
+      "manifest_skipped": null,
+      "manifest_files": null,
+      "chunk_files": [],
+      "chunk_count_on_disk": 0,
+      "chunk_first_chars": {},
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "failed",
+        "stage": "parsing",
+        "progress": null,
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": null,
+        "error": {
+          "code": "INVALID_REPO",
+          "message": "Repository contains no supported source files (.py)"
+        }
+      },
+      "log_during_indexing": [],
+      "file_viewer": {
+        "tests/test_a.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "docs/conf.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        },
+        "examples/demo.py": {
+          "http": 409,
+          "code": "INDEX_NOT_READY"
+        }
+      }
+    }
+  },
+  "X2": {
+    "title": "bổ sung: 1 .py hợp lệ + 1 .py latin-1 CÓ khai báo coding",
+    "files": {
+      "ok.py": "vào index",
+      "latin_declared.py": "vào index"
+    },
+    "direct": {
+      "status": "ready",
+      "stage": null,
+      "error_code": null,
+      "error_message": null,
+      "files": 2,
+      "chunks": 2,
+      "status_history": [
+        "cloning",
+        "parsing",
+        "embedding",
+        "ready"
+      ],
+      "exception": null,
+      "log": [
+        "INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/embeddings \"HTTP/1.1 200 OK\""
+      ],
+      "manifest_skipped": {},
+      "manifest_files": [
+        "latin_declared.py",
+        "ok.py"
+      ],
+      "chunk_files": [
+        "latin_declared.py",
+        "ok.py"
+      ],
+      "chunk_count_on_disk": 2,
+      "chunk_first_chars": {
+        "latin_declared.py": "'# -*- coding'",
+        "ok.py": "'def add(a, b'"
+      },
+      "canaries_in_index_dir": []
+    },
+    "service": {
+      "create_http": 202,
+      "index": {
+        "index_id": "idx_REDACTED",
+        "status": "ready",
+        "stage": null,
+        "progress": {
+          "files_done": 2,
+          "total_files": 2
+        },
+        "commit_sha": "0000000000000000000000000000000000000000",
+        "stats": {
+          "files": 2,
+          "chunks": 2
+        },
+        "error": null
+      },
+      "log_during_indexing": [
+        "INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/embeddings \"HTTP/1.1 200 OK\""
+      ],
+      "file_viewer": {
+        "ok.py": {
+          "http": 200,
+          "first_chars": "'def add(a, b'",
+          "language": "python"
+        },
+        "latin_declared.py": {
+          "http": 404,
+          "code": "FILE_NOT_FOUND"
+        }
+      }
+    }
+  }
+}

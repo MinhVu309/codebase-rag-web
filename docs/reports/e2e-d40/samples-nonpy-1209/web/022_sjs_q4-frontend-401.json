@@ -1,0 +1,66 @@
+{
+  "step": "sjs_q4-frontend-401",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a258d5-38e6-783f-9751-0cc354e70164/messages",
+    "body": {
+      "question": "Frontend dùng thư viện gì để gọi API, token đăng nhập lưu ở đâu và xử lý thế nào khi gặp lỗi 401?"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 5307,
+  "response": {
+    "userMessage": {
+      "id": "01a258d5-4d9f-7b48-89ce-65f6a83b6f28",
+      "conversationId": "01a258d5-38e6-783f-9751-0cc354e70164",
+      "role": "user",
+      "content": "Frontend dùng thư viện gì để gọi API, token đăng nhập lưu ở đâu và xử lý thế nào khi gặp lỗi 401?",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T03:24:58.4819698+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a258d5-4da0-7053-a07f-3977ead8ab19",
+      "conversationId": "01a258d5-38e6-783f-9751-0cc354e70164",
+      "role": "assistant",
+      "content": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+      "citations": [],
+      "latencyMs": 5289,
+      "errorCode": null,
+      "createdAt": "2026-12-09T03:25:03.7762619+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a258d1-6dc7-75ed-80b9-0bd04e1eb35f",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a258d1-6dc7-75ed-80b9-0bd04e1eb35f",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 4147
+        }
+      ]
+    }
+  }
+}

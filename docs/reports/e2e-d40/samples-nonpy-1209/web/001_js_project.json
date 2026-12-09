@@ -1,0 +1,18 @@
+{
+  "step": "js_project",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects",
+    "body": {
+      "name": "nonpy-js"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 62,
+  "response": {
+    "id": "01a258d1-5dcd-77bf-95f8-5baea72631ab",
+    "name": "nonpy-js",
+    "createdAt": "2026-12-09T03:20:45.7738063+00:00",
+    "repositories": []
+  }
+}

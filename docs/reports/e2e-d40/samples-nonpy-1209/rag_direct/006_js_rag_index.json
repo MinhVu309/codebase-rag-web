@@ -1,0 +1,22 @@
+{
+  "step": "js_rag_index",
+  "request": {
+    "method": "GET",
+    "path": "/v1/indexes/idx_REDACTED",
+    "body": null
+  },
+  "status": 200,
+  "elapsedMs": 2,
+  "response": {
+    "index_id": "idx_REDACTED",
+    "status": "failed",
+    "stage": "parsing",
+    "progress": null,
+    "commit_sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+    "stats": null,
+    "error": {
+      "code": "INVALID_REPO",
+      "message": "Repository contains no supported source files (.py)"
+    }
+  }
+}

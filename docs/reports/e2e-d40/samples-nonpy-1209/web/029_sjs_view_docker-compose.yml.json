@@ -1,0 +1,18 @@
+{
+  "step": "sjs_view_docker-compose.yml",
+  "request": {
+    "method": "GET",
+    "path": "/api/repositories/01a258d1-6dc7-75ed-80b9-0bd04e1eb35f/files?path=docker-compose.yml&start=1&end=5",
+    "body": null
+  },
+  "status": 404,
+  "elapsedMs": 2,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Không tìm thấy file",
+    "status": 404,
+    "detail": "File không còn tồn tại trong phiên bản đã index.",
+    "code": "FILE_NOT_FOUND",
+    "traceId": "00-c2aad6c1f5bab2f02c08643efd1b02df-540ebe25a555903a-00"
+  }
+}

@@ -1,0 +1,72 @@
+api-1  | 2026-12-09T03:24:42.334247175Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:24:42.334272008Z       Start processing HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:24:42.334273342Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:24:42.334274133Z       Sending HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:24:52.154141930Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:24:52.154242138Z       Received HTTP response headers after 9819.666ms - 200
+api-1  | 2026-12-09T03:24:52.154250596Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:24:52.154291305Z       End processing HTTP request after 9819.78ms - 200
+api-1  | 2026-12-09T03:24:52.154606388Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:24:52.154622055Z       RAG POST v1/query/multi -> 200 in 9822ms [a5c7647f4bc848f397c905f03fbbc3fd]
+api-1  | 2026-12-09T03:24:52.191046013Z info: Application.Chat.ChatService[0]
+api-1  | 2026-12-09T03:24:52.191059346Z       Answered conversation 01a258d4-f9a8-7506-8fcf-c2c4c0fcc73d over 1 repositories (completed/no_evidence) with 0 citations in 9806ms
+api-1  | 2026-12-09T03:24:52.201935180Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:24:52.201949346Z       Start processing HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:24:52.201950721Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:24:52.201951680Z       Sending HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:24:55.551679834Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:24:55.551755125Z       Received HTTP response headers after 3349.5327ms - 200
+api-1  | 2026-12-09T03:24:55.551760292Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:24:55.551763542Z       End processing HTTP request after 3349.6117ms - 200
+api-1  | 2026-12-09T03:24:55.551766250Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:24:55.551769417Z       RAG POST v1/query/multi -> 200 in 3349ms [7b3d57929a044f689f8e74144323b3b6]
+api-1  | 2026-12-09T03:24:55.557499000Z info: Application.Chat.ChatService[0]
+api-1  | 2026-12-09T03:24:55.557527375Z       Answered conversation 01a258d5-2064-7664-b33b-e936482c6a60 over 1 repositories (completed/no_evidence) with 0 citations in 3342ms
+api-1  | 2026-12-09T03:24:55.579743375Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:24:55.579800250Z       Start processing HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:24:55.579802417Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:24:55.579803667Z       Sending HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:24:58.458251960Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:24:58.458330835Z       Received HTTP response headers after 2878.4136ms - 200
+api-1  | 2026-12-09T03:24:58.458340918Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:24:58.458344127Z       End processing HTTP request after 2878.5396ms - 200
+api-1  | 2026-12-09T03:24:58.458346835Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:24:58.458352085Z       RAG POST v1/query/multi -> 200 in 2878ms [1fde7657074440ca9c6ce518c45e3607]
+api-1  | 2026-12-09T03:24:58.462675585Z info: Application.Chat.ChatService[0]
+api-1  | 2026-12-09T03:24:58.462701752Z       Answered conversation 01a258d5-2d8e-7956-8c72-bd46782a5c5f over 1 repositories (completed/no_evidence) with 0 citations in 2874ms
+api-1  | 2026-12-09T03:24:58.482442543Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:24:58.482473793Z       Start processing HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:24:58.482476668Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:24:58.482478627Z       Sending HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:25:03.775092004Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:25:03.775155338Z       Received HTTP response headers after 5292.5855ms - 200
+api-1  | 2026-12-09T03:25:03.775158129Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:25:03.775159838Z       End processing HTTP request after 5292.6829ms - 200
+api-1  | 2026-12-09T03:25:03.775161421Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:25:03.775162713Z       RAG POST v1/query/multi -> 200 in 5292ms [7d4f2bab92fe4abe9b49f533c7617943]
+api-1  | 2026-12-09T03:25:03.780383588Z info: Application.Chat.ChatService[0]
+api-1  | 2026-12-09T03:25:03.780423504Z       Answered conversation 01a258d5-38e6-783f-9751-0cc354e70164 over 1 repositories (completed/no_evidence) with 0 citations in 5289ms
+api-1  | 2026-12-09T03:25:03.802204379Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:25:03.802242796Z       Start processing HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:25:03.802245171Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:25:03.802246629Z       Sending HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:25:07.840265256Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:25:07.840327839Z       Received HTTP response headers after 4037.915ms - 200
+api-1  | 2026-12-09T03:25:07.840330089Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:25:07.840332256Z       End processing HTTP request after 4038.0084ms - 200
+api-1  | 2026-12-09T03:25:07.840333673Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:25:07.840335131Z       RAG POST v1/query/multi -> 200 in 4038ms [536fa0b9245e49fe93e887c8daa0d009]
+api-1  | 2026-12-09T03:25:07.844795381Z info: Application.Chat.ChatService[0]
+api-1  | 2026-12-09T03:25:07.844830798Z       Answered conversation 01a258d5-4daf-7380-949c-48ab1baaf570 over 1 repositories (completed/no_evidence) with 0 citations in 4034ms
+api-1  | 2026-12-09T03:25:07.863374506Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:25:07.863404256Z       Start processing HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:25:07.863406548Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:25:07.863408173Z       Sending HTTP request POST http://host.docker.internal:8002/v1/query/multi
+api-1  | 2026-12-09T03:25:12.072452717Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:25:12.072557217Z       Received HTTP response headers after 4209.0433ms - 200
+api-1  | 2026-12-09T03:25:12.072565217Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:25:12.072568550Z       End processing HTTP request after 4209.1165ms - 200
+api-1  | 2026-12-09T03:25:12.072571967Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:25:12.072574758Z       RAG POST v1/query/multi -> 200 in 4209ms [63fa2ee83edf4c1bb9390e541a449ffd]
+api-1  | 2026-12-09T03:25:12.076443217Z info: Application.Chat.ChatService[0]
+api-1  | 2026-12-09T03:25:12.076470467Z       Answered conversation 01a258d5-5d8c-7e8e-ba0c-f56473602066 over 1 repositories (completed/no_evidence) with 0 citations in 4206ms

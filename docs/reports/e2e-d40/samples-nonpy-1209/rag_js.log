@@ -1,0 +1,6 @@
+INFO:     127.0.0.1:54559 - "POST /v1/indexes HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54559 - "GET /v1/indexes/idx_REDACTED HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54559 - "GET /v1/indexes/idx_REDACTED HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54559 - "GET /v1/indexes/idx_REDACTED HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54559 - "GET /v1/indexes/idx_REDACTED HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54567 - "GET /v1/indexes/idx_REDACTED HTTP/1.1" 200 OK

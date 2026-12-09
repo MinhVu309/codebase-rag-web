@@ -1,0 +1,25 @@
+{
+  "step": "sjs_rag_index",
+  "request": {
+    "method": "GET",
+    "path": "/v1/indexes/idx_REDACTED",
+    "body": null
+  },
+  "status": 200,
+  "elapsedMs": 1,
+  "response": {
+    "index_id": "idx_REDACTED",
+    "status": "ready",
+    "stage": null,
+    "progress": {
+      "files_done": 59,
+      "total_files": 59
+    },
+    "commit_sha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+    "stats": {
+      "files": 59,
+      "chunks": 218
+    },
+    "error": null
+  }
+}

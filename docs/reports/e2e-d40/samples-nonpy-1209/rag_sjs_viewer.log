@@ -1,0 +1,6 @@
+INFO:     127.0.0.1:55094 - "GET /v1/indexes/idx_REDACTED/files?path=README.md&start=1&end=5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55094 - "GET /v1/indexes/idx_REDACTED/files?path=backend%2Frequirements.txt&start=1&end=5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55094 - "GET /v1/indexes/idx_REDACTED/files?path=docker-compose.yml&start=1&end=5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55094 - "GET /v1/indexes/idx_REDACTED/files?path=client%2Fsrc%2Fapi%2Fclient.js&start=1&end=5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55094 - "GET /v1/indexes/idx_REDACTED/files?path=backend%2F.env.example&start=1&end=5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55094 - "GET /v1/indexes/idx_REDACTED/files?path=backend%2Fapp%2Fconfig.py&start=1&end=5 HTTP/1.1" 200 OK

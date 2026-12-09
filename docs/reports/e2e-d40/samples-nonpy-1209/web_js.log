@@ -1,0 +1,50 @@
+api-1  | 2026-12-09T03:20:45.879224552Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:20:45.879261510Z       Start processing HTTP request POST http://host.docker.internal:8002/v1/indexes
+api-1  | 2026-12-09T03:20:45.879463468Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:20:45.879467218Z       Sending HTTP request POST http://host.docker.internal:8002/v1/indexes
+api-1  | 2026-12-09T03:20:45.898462343Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:20:45.898480718Z       Received HTTP response headers after 17.3242ms - 202
+api-1  | 2026-12-09T03:20:45.898769260Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:20:45.898772010Z       End processing HTTP request after 20.5406ms - 202
+api-1  | 2026-12-09T03:20:45.899472010Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:20:45.899484093Z       RAG POST v1/indexes -> 202 in 23ms [911b81c5c13f4d45ac64669453ee4788]
+api-1  | 2026-12-09T03:20:45.921483635Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:20:45.921502218Z       Start processing HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED
+api-1  | 2026-12-09T03:20:45.921503302Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:20:45.921504010Z       Sending HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED
+api-1  | 2026-12-09T03:20:45.952938927Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:20:45.952967968Z       Received HTTP response headers after 31.3275ms - 200
+api-1  | 2026-12-09T03:20:45.952970010Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:20:45.952971468Z       End processing HTTP request after 31.4504ms - 200
+api-1  | 2026-12-09T03:20:45.952982218Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:20:45.952985468Z       RAG GET v1/indexes/{id} -> 200 in 31ms [d3cbb3de3a7f4f469a4e368e66fefc75]
+api-1  | 2026-12-09T03:20:46.467399969Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:20:46.467425344Z       Start processing HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED
+api-1  | 2026-12-09T03:20:46.467427219Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:20:46.467428219Z       Sending HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED
+api-1  | 2026-12-09T03:20:46.472111552Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:20:46.472119344Z       Received HTTP response headers after 4.7511ms - 200
+api-1  | 2026-12-09T03:20:46.472120302Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:20:46.472121219Z       End processing HTTP request after 4.8437ms - 200
+api-1  | 2026-12-09T03:20:46.472180052Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:20:46.472184552Z       RAG GET v1/indexes/{id} -> 200 in 4ms [d6ed2bf61e6b47418f07bf6ae7ba2b90]
+api-1  | 2026-12-09T03:20:46.988851594Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:20:46.988891927Z       Start processing HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED
+api-1  | 2026-12-09T03:20:46.988895344Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:20:46.988897052Z       Sending HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED
+api-1  | 2026-12-09T03:20:46.991979677Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:20:46.992008344Z       Received HTTP response headers after 3.1137ms - 200
+api-1  | 2026-12-09T03:20:46.992010344Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:20:46.992011802Z       End processing HTTP request after 3.336ms - 200
+api-1  | 2026-12-09T03:20:46.992061052Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:20:46.992097511Z       RAG GET v1/indexes/{id} -> 200 in 3ms [abea1d97c0a34362b241c5c45f8b609e]
+api-1  | 2026-12-09T03:20:47.510942219Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[100]
+api-1  | 2026-12-09T03:20:47.511010719Z       Start processing HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED
+api-1  | 2026-12-09T03:20:47.511016052Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[100]
+api-1  | 2026-12-09T03:20:47.511017886Z       Sending HTTP request GET http://host.docker.internal:8002/v1/indexes/idx_REDACTED
+api-1  | 2026-12-09T03:20:47.515527261Z info: System.Net.Http.HttpClient.HttpRagClient.ClientHandler[101]
+api-1  | 2026-12-09T03:20:47.515562427Z       Received HTTP response headers after 4.5287ms - 200
+api-1  | 2026-12-09T03:20:47.515564302Z info: System.Net.Http.HttpClient.HttpRagClient.LogicalHandler[101]
+api-1  | 2026-12-09T03:20:47.515565511Z       End processing HTTP request after 4.7245ms - 200
+api-1  | 2026-12-09T03:20:47.515568469Z info: Infrastructure.Rag.HttpRagClient[0]
+api-1  | 2026-12-09T03:20:47.515569719Z       RAG GET v1/indexes/{id} -> 200 in 4ms [a64b125397f44e9d8eb94c51bcbe38fa]

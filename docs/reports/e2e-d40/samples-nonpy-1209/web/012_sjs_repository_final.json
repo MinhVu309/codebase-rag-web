@@ -1,0 +1,28 @@
+{
+  "step": "sjs_repository_final",
+  "request": {
+    "method": "GET",
+    "path": "/api/repositories/01a258d1-6dc7-75ed-80b9-0bd04e1eb35f",
+    "body": null
+  },
+  "status": 200,
+  "elapsedMs": 3,
+  "response": {
+    "id": "01a258d1-6dc7-75ed-80b9-0bd04e1eb35f",
+    "projectId": "01a258d1-6dbe-7407-85c9-0f6492b6f91f",
+    "repoUrl": "https://github.com/MinhVu309/Smart-Journaling-System",
+    "ref": null,
+    "status": "ready",
+    "stage": null,
+    "filesDone": 59,
+    "totalFiles": 59,
+    "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+    "files": 59,
+    "chunks": 218,
+    "errorCode": null,
+    "isActive": true,
+    "stale": false,
+    "createdAt": "2026-12-09T03:20:49.863461+00:00",
+    "updatedAt": "2026-12-09T03:24:39.921482+00:00"
+  }
+}

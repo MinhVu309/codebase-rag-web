@@ -1,0 +1,20 @@
+{
+  "step": "js_create_conversation",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects/01a258d1-5dcd-77bf-95f8-5baea72631ab/conversations",
+    "body": {
+      "initialRepositoryId": "01a258d1-5e27-733e-ac39-2627a877da26"
+    }
+  },
+  "status": 409,
+  "elapsedMs": 23,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Conflict",
+    "status": 409,
+    "detail": "Repository chưa sẵn sàng. Chờ trạng thái 'ready' rồi tạo hội thoại.",
+    "code": "REPOSITORY_NOT_READY",
+    "traceId": "00-83407c3cd303e63a03a858474e115a0d-e2b5332c6f3ccd48-00"
+  }
+}

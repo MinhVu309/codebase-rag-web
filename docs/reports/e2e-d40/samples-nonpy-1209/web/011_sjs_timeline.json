@@ -1,0 +1,26 @@
+[
+  {
+    "t": 0.0,
+    "status": "cloning",
+    "stage": "cloning",
+    "errorCode": null,
+    "filesDone": 0,
+    "totalFiles": 0
+  },
+  {
+    "t": 2.1,
+    "status": "embedding",
+    "stage": "embedding",
+    "errorCode": null,
+    "filesDone": 59,
+    "totalFiles": 59
+  },
+  {
+    "t": 230.1,
+    "status": "ready",
+    "stage": null,
+    "errorCode": null,
+    "filesDone": 59,
+    "totalFiles": 59
+  }
+]

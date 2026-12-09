@@ -1,0 +1,30 @@
+{
+  "step": "js_import",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects/01a258d1-5dcd-77bf-95f8-5baea72631ab/repositories",
+    "body": {
+      "repoUrl": "https://github.com/sindresorhus/is-plain-obj"
+    }
+  },
+  "status": 202,
+  "elapsedMs": 97,
+  "response": {
+    "id": "01a258d1-5e27-733e-ac39-2627a877da26",
+    "projectId": "01a258d1-5dcd-77bf-95f8-5baea72631ab",
+    "repoUrl": "https://github.com/sindresorhus/is-plain-obj",
+    "ref": null,
+    "status": "pending",
+    "stage": null,
+    "filesDone": 0,
+    "totalFiles": 0,
+    "commitSha": null,
+    "files": null,
+    "chunks": null,
+    "errorCode": null,
+    "isActive": true,
+    "stale": false,
+    "createdAt": "2026-12-09T03:20:45.8630064+00:00",
+    "updatedAt": "2026-12-09T03:20:45.9002566+00:00"
+  }
+}
