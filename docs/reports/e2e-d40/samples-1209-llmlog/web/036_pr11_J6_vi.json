@@ -1,0 +1,132 @@
+{
+  "step": "pr11_J6_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25888-f775-786b-81b1-f9d1f244da00/messages",
+    "body": {
+      "question": "sha256:f4c5b7803b6ebfbd87809dd61f73efd941e7f6fe47ecfa135862b02c17dd6405"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4625,
+  "response": {
+    "userMessage": {
+      "id": "01a2588a-3b53-706b-b03c-0a6c36c28c4b",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "user",
+      "content": "sha256:f4c5b7803b6ebfbd87809dd61f73efd941e7f6fe47ecfa135862b02c17dd6405",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:02:59.2849157+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2588a-3b53-79b3-8267-d7b95841aa20",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "assistant",
+      "content": "sha256:f888a15c3c7a7963f92e055978a03a0b93796668873f61a9c84ecfbeeb1bd3b2",
+      "citations": [
+        {
+          "refId": 2,
+          "filePath": "backend/app/routers/admin.py",
+          "symbol": "admin_toggle_user",
+          "symbolKind": "function",
+          "startLine": 41,
+          "endLine": 47,
+          "snippet": "@router.patch(\"/users/{user_id}/toggle-active\", response_model=AdminToggleActiveResponse)\ndef admin_toggle_user(\n    user_id: int,\n    db: Session = Depends(get_db),\n    current_admin: User = Depends(get_current_admin),\n):\n    return toggle_user_active(db, user_id=user_id, current_admin_id=current_admin.id)\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 8,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "get_current_admin",
+          "symbolKind": "function",
+          "startLine": 42,
+          "endLine": 48,
+          "snippet": "def get_current_admin(current_user: User = Depends(get_current_user)) -> User:\n    if current_user.role != \"admin\":\n        raise HTTPException(\n            status_code=status.HTTP_403_FORBIDDEN,\n            detail=\"Không có quyền truy cập\",\n        )\n    return current_user\n",
+          "score": 0.014705882352941176,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/admin_service.py",
+          "symbol": "toggle_user_active",
+          "symbolKind": "function",
+          "startLine": 93,
+          "endLine": 114,
+          "snippet": "def toggle_user_active(\n    db: Session, user_id: int, current_admin_id: int\n) -> AdminToggleActiveResponse:\n    if user_id == current_admin_id:\n        from fastapi import HTTPException\n        raise HTTPException(status_code=400, detail=\"Không thể vô hiệu hóa chính mình\")\n\n    user = db.query(User).filter(User.id == user_id).first()\n    if not user:\n        from fastapi import HTTPException\n        raise HTTPException(status_code=404, detail=\"Không tìm thấy người dùng\")\n\n    user.is_active = not user.is_active\n    db.commit()\n    db.refresh(user)\n\n    action = \"kích hoạt\" if user.is_active else \"vô hiệu hóa\"\n    return AdminToggleActiveResponse(\n        id=user.id,\n        is_active=user.is_active,\n        message=f\"Đã {action} tài khoản {user.username}\",\n    )\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 7,
+          "filePath": "backend/app/schemas/admin.py",
+          "symbol": "AdminToggleActiveResponse",
+          "symbolKind": "class",
+          "startLine": 36,
+          "endLine": 39,
+          "snippet": "class AdminToggleActiveResponse(BaseModel):\n    id: int\n    is_active: bool\n    message: str\n",
+          "score": 0.014925373134328358,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/routers/auth.py",
+          "symbol": "get_current_user",
+          "symbolKind": "function",
+          "startLine": 22,
+          "endLine": 39,
+          "snippet": "def get_current_user(\n    token: str = Depends(oauth2_scheme),\n    db: Session = Depends(get_db),\n) -> User:\n    token_data = decode_token(token)\n    if token_data is None:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Token không hợp lệ hoặc đã hết hạn\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    user = get_user_by_id(db, token_data.user_id)\n    if user is None or not user.is_active:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Tài khoản không tồn tại hoặc đã bị vô hiệu hóa\",\n        )\n    return user\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 4597,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:03:03.8914137+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 1753
+        }
+      ]
+    }
+  }
+}

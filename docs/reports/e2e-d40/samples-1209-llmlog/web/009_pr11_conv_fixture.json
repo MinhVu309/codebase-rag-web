@@ -1,0 +1,18 @@
+{
+  "step": "pr11_conv_fixture",
+  "request": {
+    "method": "POST",
+    "path": "/api/projects/01a25887-2cb6-7322-863b-c3438597f0d9/conversations",
+    "body": {
+      "initialRepositoryId": "01a25887-2d07-7af4-b81c-36ad29523a89"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 63,
+  "response": {
+    "id": "01a25887-cbff-766b-8e1a-d10f96b90333",
+    "projectId": "01a25887-2cb6-7322-863b-c3438597f0d9",
+    "title": "New conversation",
+    "createdAt": "2026-12-09T02:00:24.3191069+00:00"
+  }
+}

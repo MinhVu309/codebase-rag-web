@@ -1,0 +1,109 @@
+{
+  "step": "pr11_R03_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25887-cbff-766b-8e1a-d10f96b90333/messages",
+    "body": {
+      "question": "sha256:67ee3fbc1a9cabc075bfef313ae57a3c58bc7389dfacf0a604d885a786cf3496"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4835,
+  "response": {
+    "userMessage": {
+      "id": "01a25888-7ef9-7305-a145-fe3b7e8cc450",
+      "conversationId": "01a25887-cbff-766b-8e1a-d10f96b90333",
+      "role": "user",
+      "content": "sha256:67ee3fbc1a9cabc075bfef313ae57a3c58bc7389dfacf0a604d885a786cf3496",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:01:05.315887+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a25888-7ef9-7ce4-a16e-5c05dfb36625",
+      "conversationId": "01a25887-cbff-766b-8e1a-d10f96b90333",
+      "role": "assistant",
+      "content": "sha256:6b993bfb9214a311a373269756dfc7ec61c34a3f18d0ce164558a95c95ca1ef6",
+      "citations": [
+        {
+          "refId": 3,
+          "filePath": "api/main.py",
+          "symbol": "OrderResponse",
+          "symbolKind": "class",
+          "startLine": 5,
+          "endLine": 7,
+          "snippet": "class OrderResponse(BaseModel):\n    order_id: int\n    total_after_discount: float\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a25887-2d07-7af4-b81c-36ad29523a89",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "displayName": "MinhVu309/d40-orders-api"
+        },
+        {
+          "refId": 5,
+          "filePath": "api/main.py",
+          "symbol": "load_order",
+          "symbolKind": "function",
+          "startLine": 23,
+          "endLine": 25,
+          "snippet": "def load_order(order_id: int):\n    \"\"\"Fixture implementation for loading an order.\"\"\"\n    raise NotImplementedError\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25887-2d07-7af4-b81c-36ad29523a89",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "displayName": "MinhVu309/d40-orders-api"
+        }
+      ],
+      "latencyMs": 4815,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:01:10.1375773+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25887-2d07-7af4-b81c-36ad29523a89",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        },
+        {
+          "repositoryId": "01a25887-3d4f-797f-86de-8c1d3d42a8c4",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25887-2d07-7af4-b81c-36ad29523a89",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 2551
+        },
+        {
+          "repositoryId": "01a25887-3d4f-797f-86de-8c1d3d42a8c4",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 2,
+          "latencyMs": 3456
+        }
+      ]
+    }
+  }
+}

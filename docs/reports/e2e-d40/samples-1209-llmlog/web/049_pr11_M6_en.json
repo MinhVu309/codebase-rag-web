@@ -1,0 +1,66 @@
+{
+  "step": "pr11_M6_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25888-f775-786b-81b1-f9d1f244da00/messages",
+    "body": {
+      "question": "sha256:23ad4062cec6b977ff6fec299a7986d06e8d2d7312f948204ffeea12fa5a3aa7"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4133,
+  "response": {
+    "userMessage": {
+      "id": "01a2588b-8709-7e98-a444-bab9d59de379",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "user",
+      "content": "sha256:23ad4062cec6b977ff6fec299a7986d06e8d2d7312f948204ffeea12fa5a3aa7",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:04:24.6900589+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2588b-870a-7192-948f-d9a41eab81a0",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "assistant",
+      "content": "sha256:6a4ae13ca311424eb4b363f8d8da068cba34bb2a04196e240674db09b69f9687",
+      "citations": [],
+      "latencyMs": 4115,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:04:28.8101649+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 2244
+        }
+      ]
+    }
+  }
+}

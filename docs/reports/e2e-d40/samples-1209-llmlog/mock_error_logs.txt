@@ -1,0 +1,71 @@
+Prompt trong request body mock nhận được: 6 chuỗi \n nguyên văn (hai ký tự), 0 ký tự xuống dòng thật.
+
+## Ca 1: 200, body có error, không có choices
+# kết cục: ném LLMError; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=prov-A status=200 exception=KeyError error={"code": 502, "message": "Provider returned error", "metadata": {"provider_name": "prov-A"}}; trying next configured model
+
+## Ca 2: 200, content rỗng
+# kết cục: ném LLMError; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=prov-A status=200 exception=ValueError error=Response JSON had no error field; keys=['choices', 'model', 'provider', 'usage']; trying next configured model
+
+## Ca 3: 200, choices=[]
+# kết cục: ném LLMError; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=prov-A status=200 exception=IndexError error=Response JSON had no error field; keys=['choices', 'model', 'provider']; trying next configured model
+
+## Ca 4a: 200, body không phải JSON: toàn khoảng trắng
+# kết cục: ném LLMError; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=unknown status=200 exception=JSONDecodeError error=
+
+   
+; trying next configured model
+
+## Ca 4b: 200, body không phải JSON: trang HTML nhiều dòng
+# kết cục: ném LLMError; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=unknown status=200 exception=JSONDecodeError error=<html>
+<body>
+Bad gateway
+</body>
+</html>
+; trying next configured model
+
+## Ca 5: đứt kết nối khi đọc body (ReadError)
+# kết cục: ném LLMError; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=unknown status=None exception=ReadError error=connection reset by peer; trying next configured model
+
+## Ca 6: 429 rồi 500 (hai model)
+# kết cục: ném LLMError; số lần gọi: 2; dòng log có traceback: 2; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=prov-A status=429 exception=HTTPStatusError error={"code": 429, "message": "Rate limit exceeded", "metadata": {"provider_name": "prov-A"}}; trying next configured model
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=backup/model provider=unknown status=500 exception=HTTPStatusError error={"code": 500, "message": "Internal Server Error"}; trying next configured model
+
+## Ca 7a: timeout trước khi có header
+# kết cục: ném ReadTimeout; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=unknown status=None exception=ReadTimeout error=timed out; trying next configured model
+
+## Ca 7b: timeout khi đang đọc body
+# kết cục: ném ReadTimeout; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=unknown status=None exception=ReadTimeout error=timed out; trying next configured model
+
+## Ca 8: hai model: model 1 lỗi 503, model 2 thành công
+# kết cục: trả kết quả; số lần gọi: 2; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=prov-A status=503 exception=HTTPStatusError error={"code": 503, "message": "No instances available", "metadata": {"provider_name": "prov-A"}}; trying next configured model
+INFO rag.generation.openrouter: OpenRouter generation succeeded model=backup/model provider=prov-B fallback=2/2
+
+## Ca X1: bổ sung: content=null, finish_reason=length
+# kết cục: ném LLMError; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=prov-A status=200 exception=ValueError error=Response JSON had no error field; keys=['choices', 'model', 'provider', 'usage']; trying next configured model
+
+## Ca X2: bổ sung: lỗi nằm trong choices[0].error, content rỗng
+# kết cục: ném LLMError; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: không
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=prov-A status=200 exception=ValueError error=Response JSON had no error field; keys=['choices', 'model', 'provider']; trying next configured model
+
+## Ca X3: bổ sung: choices[0].error nhưng content có một phần
+# kết cục: trả kết quả; số lần gọi: 1; dòng log có traceback: 0; canary lọt vào log: không
+INFO rag.generation.openrouter: OpenRouter generation succeeded model=primary/model provider=prov-ok fallback=1/1
+
+## Ca X4: bổ sung: JSON bị cắt giữa câu trả lời
+# kết cục: ném LLMError; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: ANSWER
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=unknown status=200 exception=JSONDecodeError error={"id":"gen-1","choices":[{"message":{"content":"<ANSWER>; trying next configured model
+
+## Ca X5: bổ sung: 403 moderation, metadata.flagged_input lặp lại một đoạn đầu vào
+# kết cục: ném LLMError; số lần gọi: 1; dòng log có traceback: 1; canary lọt vào log: QUESTION
+WARNING rag.generation.openrouter: OpenRouter generation attempt failed model=primary/model provider=prov-A status=403 exception=HTTPStatusError error={"code": 403, "message": "Input was flagged", "metadata": {"provider_name": "prov-A", "reasons": ["x"], "flagged_input": "<QUESTION>"}}; trying next configured model

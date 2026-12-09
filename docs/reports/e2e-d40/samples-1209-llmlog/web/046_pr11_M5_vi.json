@@ -1,0 +1,106 @@
+{
+  "step": "pr11_M5_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25888-f775-786b-81b1-f9d1f244da00/messages",
+    "body": {
+      "question": "sha256:4cb6c2e44a95757e0518069fc0a89bb7b0190c400eba6408d28cca08612f588a"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 6065,
+  "response": {
+    "userMessage": {
+      "id": "01a2588b-5271-7aad-a322-1a59a0b6434b",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "user",
+      "content": "sha256:4cb6c2e44a95757e0518069fc0a89bb7b0190c400eba6408d28cca08612f588a",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:04:09.2936776+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2588b-5271-73c6-b885-d3b46628c582",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "assistant",
+      "content": "sha256:8e56d9cd30ee58df7816ceca86315b080fd5fede5fa4fefc52851e19cad97c3e",
+      "citations": [
+        {
+          "refId": 2,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": "streak",
+          "symbolKind": "function",
+          "startLine": 44,
+          "endLine": 49,
+          "snippet": "@router.get(\"/streak\", response_model=StreakResponse)\ndef streak(\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_streak(db, current_user.id)\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/trends_service.py",
+          "symbol": "get_streak",
+          "symbolKind": "function",
+          "startLine": 49,
+          "endLine": 104,
+          "snippet": "def get_streak(db: Session, user_id: int) -> StreakResponse:\n    rows = (\n        db.query(func.date(Entry.created_at).label(\"d\"))\n        .filter(Entry.user_id == user_id)\n        .distinct()\n        .order_by(func.date(Entry.created_at).desc())\n        .all()\n    )\n\n    total = db.query(func.count(Entry.id)).filter(Entry.user_id == user_id).scalar() or 0\n    dates = [r.d for r in rows]\n\n    if not dates:\n        return StreakResponse(current_streak=0, longest_streak=0, total_entries=0)\n\n    # Normalize to date objects\n    def to_date(d):\n        if isinstance(d, str):\n            return datetime.strptime(d, \"%Y-%m-%d\").date()\n        if isinstance(d, datetime):\n            return d.date()\n        return d\n\n    dates = sorted([to_date(d) for d in dates], reverse=True)\n    today = date.today()\n\n    # Current streak\n    current = 0\n    check = today\n    for d in dates:\n        if d == check:\n            current += 1\n            check -= timedelta(days=1)\n        elif d == today - timedelta(days=1) and current == 0:\n            # Allow yesterday to start streak\n            current += 1\n            check = d - timedelta(days=1)\n        else:\n            break\n\n    # Longest streak\n    longest = 1\n    run = 1\n    for i in range(1, len(dates)):\n        if (dates[i - 1] - dates[i]).days == 1:\n            run += 1\n            longest = max(longest, run)\n        else:\n            run = 1\n\n    return StreakResponse(\n        current_streak=current,\n        longest_streak=max(longest, current),\n        total_entries=total,\n        last_entry_date=dates[0],\n    )\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "backend/app/schemas/trends.py",
+          "symbol": "StreakResponse",
+          "symbolKind": "class",
+          "startLine": 17,
+          "endLine": 21,
+          "snippet": "class StreakResponse(BaseModel):\n    current_streak: int\n    longest_streak: int\n    total_entries: int\n    last_entry_date: Optional[date] = None\n",
+          "score": 0.015625,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 6045,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:04:15.3454175+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 1784
+        }
+      ]
+    }
+  }
+}

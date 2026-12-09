@@ -1,0 +1,113 @@
+{
+  "step": "direct_single_query_debug",
+  "request": {
+    "method": "POST",
+    "path": "/v1/query",
+    "body": {
+      "index_id": "idx_REDACTED",
+      "question": "sha256:03b76acfe58c15eff0bbc6dbe2cf6b06fdd55bbe243430b986be28bd49478c06",
+      "top_k": 8,
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": true
+    }
+  },
+  "status": 200,
+  "elapsedMs": 3199,
+  "response": {
+    "answer": "sha256:313b2fc7905eaf98506b3fb380f1054aeabd99569a1c1d029f4ec434d8bb78a7",
+    "citations": [],
+    "usage": {
+      "input_tokens": 5433,
+      "output_tokens": 412
+    },
+    "latency_ms": 3196,
+    "debug": {
+      "mode": "hybrid",
+      "retrieved": [
+        {
+          "chunk_id": "7e8f6a91648698d84452172b882663a3a6c0d46fbc7a922f07c409c065ad6085",
+          "file_path": "backend/app/main.py",
+          "symbol": "root",
+          "symbol_kind": "function",
+          "start_line": 41,
+          "end_line": 43,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "8bd611f4f9726fcefd8086c516e8532ca94b9f7ec5174fe7f1bae0dc4a333edb",
+          "file_path": "backend/app/seed.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 57,
+          "score": 0.01639344262295082,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "52c94dc3c60787ad773ad7677d5aeed0f9cd413a30cb8767db83d5d8d60407ff",
+          "file_path": "backend/app/constants.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 78,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "ef1d30bc664dfc40f8a81bf4dbc0d65ef2eb47eac7d75d865c0cd00c25ba0ae1",
+          "file_path": "backend/app/main.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 40,
+          "score": 0.016129032258064516,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "209dceb6e71a753f1ab99dca68c32aca1268fa6b4a685f396862b7f21485bbdf",
+          "file_path": "Module/api/main.py",
+          "symbol": "root",
+          "symbol_kind": "function",
+          "start_line": 39,
+          "end_line": 41,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "50330600a299c0ed936876deacffefd304025f819def8937dc6a34cd6a058bb6",
+          "file_path": "Module/src/preprocess.py",
+          "symbol": "TextCleaner",
+          "symbol_kind": "class",
+          "start_line": 5,
+          "end_line": 33,
+          "score": 0.015873015873015872,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "223d010c288b3b5c42e8e71cb91de12b64058018b677e153109d712ffc3c3dfd",
+          "file_path": "Module/api/routes/assess.py",
+          "symbol": null,
+          "symbol_kind": "module",
+          "start_line": 1,
+          "end_line": 8,
+          "score": 0.015625,
+          "used_in_context": true
+        },
+        {
+          "chunk_id": "9284224a96b5e64f716115e9491de03a287332a165c53107c34625d62199b7d6",
+          "file_path": "backend/seed_demo.py",
+          "symbol": "main",
+          "symbol_kind": "function",
+          "start_line": 110,
+          "end_line": 169,
+          "score": 0.015625,
+          "used_in_context": true
+        }
+      ]
+    }
+  }
+}

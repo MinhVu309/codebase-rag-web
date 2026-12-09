@@ -1,0 +1,24 @@
+# Lượt 502 LLM_ERROR: câu luồng analyze tiếng Việt, lần chạy 09/12/2026. Câu hỏi không ghi ở đây.
+# RAG fix/openrouter-generation-error-logging@d8a93c1, cổng 8001. Giờ địa phương.
+
+## 1. stdout/stderr của RAG, dòng 164-173, nguyên văn
+2026-12-09 09:02:08,844 httpx: HTTP Request: POST https://openrouter.ai/api/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-09 09:02:09,529 httpx: HTTP Request: POST https://openrouter.ai/api/v1/rerank "HTTP/1.1 200 OK"
+2026-12-09 09:02:09,530 rag.retrieval.reranker: Reranking status=success provider=openrouter model=mongodb/rerank-2.5-lite candidates=32 latency_ms=655.8 hybrid_scores=[0.03036576949620428, 0.029726775956284153, 0.02967032967032967, 0.028083267871170464, 0.027972027972027972, 0.02699859747545582, 0.02661064425770308, 0.026547116736990152, 0.025603864734299518, 0.025035205758097326, 0.024868705591597158, 0.024827586206896554, 0.024146905725853096, 0.0231841329402305, 0.01639344262295082, 0.016129032258064516, 0.015873015873015872, 0.015625, 0.015625, 0.015384615384615385, 0.015151515151515152, 0.014925373134328358, 0.014705882352941176, 0.014285714285714285, 0.014084507042253521, 0.014084507042253521, 0.013888888888888888, 0.0136986301369863, 0.0136986301369863, 0.013513513513513514, 0.013513513513513514, 0.012987012987012988] rerank_scores=[0.7986970543861389, 0.7722553014755249, 0.5562063455581665, 0.5525898933410645, 0.5196695923805237, 0.5062787532806396, 0.4883069694042206, 0.4838302433490753]
+2026-12-09 09:02:12,642 httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-09 09:02:17,508 rag.generation.openrouter: OpenRouter generation attempt failed model=deepseek/deepseek-v4.1-flash-1017 provider=River status=200 exception=ValueError error=Response JSON had no error field; keys=['choices', 'created', 'id', 'model', 'object', 'provider', 'service_tier', 'system_fingerprint', 'usage']; trying next configured model
+Traceback (most recent call last):
+  File "/Users/phamminhvu/specialized project/codebase-rag-service/rag/generation/openrouter.py", line 143, in generate_with_timeout
+    raise ValueError(
+ValueError: OpenRouter returned an empty or non-text response
+INFO:     127.0.0.1:52402 - "POST /v1/query/multi HTTP/1.1" 502 Bad Gateway
+
+## 2. Hình dạng body của lượt lỗi (script bọc RAG ghi, không có nội dung)
+{"at": 1796781729.5314932, "model_requested": "deepseek/deepseek-v4.1-flash-1017", "max_tokens": 1200, "status": 200, "body_bytes": 10918, "content_type": "application/json", "keys": ["choices", "created", "id", "model", "object", "provider", "service_tier", "system_fingerprint", "usage"], "model": "deepseek/deepseek-v4.1-flash-1017", "provider": "River", "choices": 1, "finish_reason": "length", "native_finish_reason": "length", "message_keys": ["content", "reasoning", "reasoning_details", "refusal", "role"], "content_type_py": "NoneType", "content_chars": null, "reasoning_chars": 4877, "prompt_tokens": 2168, "completion_tokens": 1200, "reasoning_tokens": 1200, "ms": 7975}
+
+## 3. Exception code RAG đang bắt
+{"rag_caught": "ValueError", "detail": "OpenRouter returned an empty or non-text response"}
+
+## 4. Response Web nhận về
+HTTP 502, elapsedMs 11475
+{"type": "https://tools.ietf.org/html/rfc9110#section-15.6.3", "title": "Hệ thống AI gặp lỗi", "status": 502, "detail": "Hệ thống AI tạm thời gặp lỗi. Vui lòng thử lại.", "code": "LLM_ERROR", "traceId": "00-39979bbf2f9d68d50b7cd8a57f81c514-2e6f578c3ec05d74-00"}

@@ -1,0 +1,93 @@
+{
+  "step": "pr11_M5_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25888-f775-786b-81b1-f9d1f244da00/messages",
+    "body": {
+      "question": "sha256:29ce11d66facebb982d781f385b467f049da23bf9d22c1d35319e56aa1b1f803"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 5708,
+  "response": {
+    "userMessage": {
+      "id": "01a2588b-68be-79a9-8619-1249a584fcc4",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "user",
+      "content": "sha256:29ce11d66facebb982d781f385b467f049da23bf9d22c1d35319e56aa1b1f803",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:04:15.3601593+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2588b-68be-7ac0-a846-e10207107848",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "assistant",
+      "content": "sha256:9fc9ee16158944649ffcd2c07a2166338bbc12fe5b26a85df160845336a8804e",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/trends_service.py",
+          "symbol": "get_streak",
+          "symbolKind": "function",
+          "startLine": 49,
+          "endLine": 104,
+          "snippet": "def get_streak(db: Session, user_id: int) -> StreakResponse:\n    rows = (\n        db.query(func.date(Entry.created_at).label(\"d\"))\n        .filter(Entry.user_id == user_id)\n        .distinct()\n        .order_by(func.date(Entry.created_at).desc())\n        .all()\n    )\n\n    total = db.query(func.count(Entry.id)).filter(Entry.user_id == user_id).scalar() or 0\n    dates = [r.d for r in rows]\n\n    if not dates:\n        return StreakResponse(current_streak=0, longest_streak=0, total_entries=0)\n\n    # Normalize to date objects\n    def to_date(d):\n        if isinstance(d, str):\n            return datetime.strptime(d, \"%Y-%m-%d\").date()\n        if isinstance(d, datetime):\n            return d.date()\n        return d\n\n    dates = sorted([to_date(d) for d in dates], reverse=True)\n    today = date.today()\n\n    # Current streak\n    current = 0\n    check = today\n    for d in dates:\n        if d == check:\n            current += 1\n            check -= timedelta(days=1)\n        elif d == today - timedelta(days=1) and current == 0:\n            # Allow yesterday to start streak\n            current += 1\n            check = d - timedelta(days=1)\n        else:\n            break\n\n    # Longest streak\n    longest = 1\n    run = 1\n    for i in range(1, len(dates)):\n        if (dates[i - 1] - dates[i]).days == 1:\n            run += 1\n            longest = max(longest, run)\n        else:\n            run = 1\n\n    return StreakResponse(\n        current_streak=current,\n        longest_streak=max(longest, current),\n        total_entries=total,\n        last_entry_date=dates[0],\n    )\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": "streak",
+          "symbolKind": "function",
+          "startLine": 44,
+          "endLine": 49,
+          "snippet": "@router.get(\"/streak\", response_model=StreakResponse)\ndef streak(\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_streak(db, current_user.id)\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 5689,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:04:21.0544409+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 1482
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+2026-12-09 09:00:42,425 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Ambient fallback=1/1
+2026-12-09 09:00:49,463 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Ionstream fallback=1/1
+2026-12-09 09:00:54,642 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Pearl Research fallback=1/1
+2026-12-09 09:00:57,267 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Wafer fallback=1/1
+2026-12-09 09:00:59,173 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Relace fallback=1/1
+2026-12-09 09:01:00,885 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Relace fallback=1/1
+2026-12-09 09:01:05,298 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Relace fallback=1/1
+2026-12-09 09:01:10,134 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Fireworks fallback=1/1
+2026-12-09 09:01:13,450 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Cloudflare fallback=1/1
+2026-12-09 09:01:15,273 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Venice fallback=1/1
+2026-12-09 09:01:18,770 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=DigitalOcean fallback=1/1
+2026-12-09 09:01:26,365 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=PrimeIntellect fallback=1/1
+2026-12-09 09:01:34,660 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Wafer fallback=1/1
+2026-12-09 09:01:40,950 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Pearl Research fallback=1/1
+2026-12-09 09:01:48,384 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Relace fallback=1/1
+2026-12-09 09:01:55,482 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Pearl Research fallback=1/1
+2026-12-09 09:02:01,217 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Nebius fallback=1/1
+2026-12-09 09:02:06,052 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Parasail fallback=1/1
+2026-12-09 09:02:17,508 rag.generation.openrouter: OpenRouter generation attempt failed model=deepseek/deepseek-v4.1-flash-1017 provider=River status=200 exception=ValueError error=Response JSON had no error field; keys=['choices', 'created', 'id', 'model', 'object', 'provider', 'service_tier', 'system_fingerprint', 'usage']; trying next configured model
+2026-12-09 09:02:31,196 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Cloudflare fallback=1/1
+2026-12-09 09:02:37,566 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=BaseTen fallback=1/1
+2026-12-09 09:02:41,809 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Pearl Research fallback=1/1
+2026-12-09 09:02:47,437 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Morph fallback=1/1
+2026-12-09 09:02:59,261 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Cohere fallback=1/1
+2026-12-09 09:03:03,886 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Nebius fallback=1/1
+2026-12-09 09:03:09,265 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=InferenceNet fallback=1/1
+2026-12-09 09:03:17,112 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Sail Research fallback=1/1
+2026-12-09 09:03:31,445 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Morph fallback=1/1
+2026-12-09 09:03:37,920 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=DeepInfra fallback=1/1
+2026-12-09 09:03:46,297 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Doubleword fallback=1/1
+2026-12-09 09:03:53,802 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Relace fallback=1/1
+2026-12-09 09:03:57,188 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=DeepInfra fallback=1/1
+2026-12-09 09:04:02,779 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Sail Research fallback=1/1
+2026-12-09 09:04:09,275 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=DeepInfra fallback=1/1
+2026-12-09 09:04:15,340 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Fireworks fallback=1/1
+2026-12-09 09:04:21,050 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=PrimeIntellect fallback=1/1
+2026-12-09 09:04:24,665 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Wafer fallback=1/1
+2026-12-09 09:04:28,808 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Pearl Research fallback=1/1
+2026-12-09 09:04:36,052 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=PrimeIntellect fallback=1/1
+2026-12-09 09:04:41,077 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=PrimeIntellect fallback=1/1
+2026-12-09 09:04:44,488 rag.generation.openrouter: OpenRouter generation succeeded model=deepseek/deepseek-v4.1-flash-1017 provider=Venice fallback=1/1

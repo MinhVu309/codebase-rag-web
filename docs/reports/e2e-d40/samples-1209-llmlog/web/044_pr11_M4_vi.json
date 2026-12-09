@@ -1,0 +1,132 @@
+{
+  "step": "pr11_M4_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25888-f775-786b-81b1-f9d1f244da00/messages",
+    "body": {
+      "question": "sha256:208719da99ca18fafa225d214129c9e574277414023a7209b07b9e8e7aa6b4f1"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 5560,
+  "response": {
+    "userMessage": {
+      "id": "01a2588b-2160-77b6-bca2-06d0e2140a4d",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "user",
+      "content": "sha256:208719da99ca18fafa225d214129c9e574277414023a7209b07b9e8e7aa6b4f1",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:03:57.2369435+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2588b-2160-751c-bfdb-4fa986482065",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "assistant",
+      "content": "sha256:243d4e40c2a8fd56f9508319314247ad66b57228d2206872219e5a6bbd7b05e2",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/services/user_service.py",
+          "symbol": "update_avatar",
+          "symbolKind": "function",
+          "startLine": 37,
+          "endLine": 62,
+          "snippet": "async def update_avatar(db: Session, user_id: int, file: UploadFile) -> str:\n    \"\"\"Save uploaded avatar, return the URL path.\"\"\"\n    content = await file.read()\n    if len(content) > settings.max_upload_size:\n        raise HTTPException(\n            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,\n            detail=f\"File quá lớn. Tối đa {settings.max_upload_size // (1024 * 1024)} MB.\",\n        )\n\n    ext = (file.filename or \"avatar\").rsplit(\".\", 1)[-1].lower()\n    if ext not in (\"jpg\", \"jpeg\", \"png\", \"webp\"):\n        raise HTTPException(status_code=400, detail=\"Chỉ hỗ trợ JPG, PNG, WEBP.\")\n\n    avatars_dir = os.path.join(settings.upload_dir, \"avatars\")\n    os.makedirs(avatars_dir, exist_ok=True)\n    filename = f\"{user_id}.{ext}\"\n    filepath = os.path.join(avatars_dir, filename)\n\n    with open(filepath, \"wb\") as f:\n        f.write(content)\n\n    url_path = f\"/uploads/avatars/{filename}\"\n    pref = get_or_create_preference(db, user_id)\n    pref.avatar_url = url_path\n    db.commit()\n    return url_path\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/config.py",
+          "symbol": "Settings",
+          "symbolKind": "class",
+          "startLine": 4,
+          "endLine": 13,
+          "snippet": "class Settings(BaseSettings):\n    database_url: str = \"sqlite:///./nhatki.db\"\n    secret_key: str = \"change-this-to-a-real-secret-key\"\n    algorithm: str = \"HS256\"\n    access_token_expire_minutes: int = 1440  # 24 giờ\n    module1_url: str = \"http://localhost:8001\"\n    upload_dir: str = \"uploads\"\n    max_upload_size: int = 5 * 1024 * 1024  # 5MB\n\n    model_config = {\"env_file\": \".env\"}\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "backend/app/main.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 40,
+          "snippet": "import os\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.staticfiles import StaticFiles\n\nfrom .config import settings\nfrom .database import engine, Base\nfrom .routers import auth, entries, categories, trends, users, admin\n\n# Tạo bảng tự động (dùng cho dev)\n# Khi Alembic ổn định thì bỏ dòng này\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(\n    title=\"NhatKi API\",\n    description=\"Backend cho ứng dụng nhật ký\",\n    version=\"1.0.0\",\n)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"http://localhost:3001\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Static files cho uploads\nos.makedirs(os.path.join(settings.upload_dir, \"avatars\"), exist_ok=True)\napp.mount(\"/uploads\", StaticFiles(directory=settings.upload_dir), name=\"uploads\")\n\napp.include_router(auth.router)\napp.include_router(entries.router)\napp.include_router(categories.router)\napp.include_router(trends.router)\napp.include_router(users.router)\napp.include_router(admin.router)\n\n\n",
+          "score": 0.015625,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 5,
+          "filePath": "backend/app/models/user_preference.py",
+          "symbol": "UserPreference",
+          "symbolKind": "class",
+          "startLine": 9,
+          "endLine": 23,
+          "snippet": "class UserPreference(Base):\n    __tablename__ = \"user_preferences\"\n\n    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)\n    user_id = Column(Integer, ForeignKey(\"users.id\", ondelete=\"CASCADE\"), nullable=False, unique=True, index=True)\n    display_name = Column(String(100), nullable=True)\n    birth_date = Column(Date, nullable=True)\n    timezone = Column(String(50), nullable=False, default=\"Asia/Ho_Chi_Minh\")\n    avatar_url = Column(String(255), nullable=True)\n    theme = Column(String(20), nullable=False, default=\"light\")\n    reminder_enabled = Column(Boolean, nullable=False, default=False)\n    reminder_time = Column(Time, nullable=True)\n    reminder_days = Column(JSON, nullable=False, default=list)\n    created_at = Column(DateTime(timezone=True), server_default=func.now())\n    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())\n",
+          "score": 0.015384615384615385,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 6,
+          "filePath": "backend/app/services/user_service.py",
+          "symbol": "delete_avatar",
+          "symbolKind": "function",
+          "startLine": 65,
+          "endLine": 72,
+          "snippet": "def delete_avatar(db: Session, user_id: int) -> None:\n    pref = get_or_create_preference(db, user_id)\n    if pref.avatar_url:\n        filepath = pref.avatar_url.lstrip(\"/\")\n        if os.path.exists(filepath):\n            os.remove(filepath)\n        pref.avatar_url = None\n        db.commit()\n",
+          "score": 0.015151515151515152,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 5541,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:04:02.7849321+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 1583
+        }
+      ]
+    }
+  }
+}

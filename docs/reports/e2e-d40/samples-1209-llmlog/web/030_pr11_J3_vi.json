@@ -1,0 +1,20 @@
+{
+  "step": "pr11_J3_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25888-f775-786b-81b1-f9d1f244da00/messages",
+    "body": {
+      "question": "sha256:0d84e0af946fbc51e09a6cf27496afb5b92da62bb1021d6bd1d942179430033e"
+    }
+  },
+  "status": 502,
+  "elapsedMs": 11475,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.6.3",
+    "title": "Hệ thống AI gặp lỗi",
+    "status": 502,
+    "detail": "Hệ thống AI tạm thời gặp lỗi. Vui lòng thử lại.",
+    "code": "LLM_ERROR",
+    "traceId": "00-39979bbf2f9d68d50b7cd8a57f81c514-2e6f578c3ec05d74-00"
+  }
+}

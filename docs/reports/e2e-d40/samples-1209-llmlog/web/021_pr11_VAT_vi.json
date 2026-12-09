@@ -1,0 +1,82 @@
+{
+  "step": "pr11_VAT_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25887-cbff-766b-8e1a-d10f96b90333/messages",
+    "body": {
+      "question": "sha256:85395abb6ac3e6e4b8d8675560dfc83184b628c09525103a4b5fc32cd2f9c026"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 3492,
+  "response": {
+    "userMessage": {
+      "id": "01a25888-a0b3-7ff5-ad61-a22d29951cae",
+      "conversationId": "01a25887-cbff-766b-8e1a-d10f96b90333",
+      "role": "user",
+      "content": "sha256:85395abb6ac3e6e4b8d8675560dfc83184b628c09525103a4b5fc32cd2f9c026",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:01:15.2920478+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a25888-a0b3-7564-a1cb-507f2cf88812",
+      "conversationId": "01a25887-cbff-766b-8e1a-d10f96b90333",
+      "role": "assistant",
+      "content": "sha256:c081250effb52605a0ffaa462e361b32aa749ba2a511bfd14b3dd6e44bd1ca13",
+      "citations": [],
+      "latencyMs": 3475,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:01:18.7716931+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25887-2d07-7af4-b81c-36ad29523a89",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        },
+        {
+          "repositoryId": "01a25887-3d4f-797f-86de-8c1d3d42a8c4",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25887-2d07-7af4-b81c-36ad29523a89",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 2121
+        },
+        {
+          "repositoryId": "01a25887-3d4f-797f-86de-8c1d3d42a8c4",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 2,
+          "latencyMs": 1681
+        }
+      ]
+    }
+  }
+}

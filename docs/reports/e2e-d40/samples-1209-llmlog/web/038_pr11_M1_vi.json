@@ -1,0 +1,158 @@
+{
+  "step": "pr11_M1_vi",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25888-f775-786b-81b1-f9d1f244da00/messages",
+    "body": {
+      "question": "sha256:59d723251950e340d3eba5f602eb5d208249e507dc89a23b760bb673c7dc1d76"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 7844,
+  "response": {
+    "userMessage": {
+      "id": "01a2588a-6efb-729c-a2aa-d4bb90070bd2",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "user",
+      "content": "sha256:59d723251950e340d3eba5f602eb5d208249e507dc89a23b760bb673c7dc1d76",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:03:09.2864281+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2588a-6efb-7213-9fea-6091b5e1daee",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "assistant",
+      "content": "sha256:753ac06bcf6744cbea259eaaa25932798a93e300ea0bd8505ae8760feaebadc2",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 34,
+          "snippet": "from fastapi import APIRouter, Depends, Query\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..routers.auth import get_current_user\nfrom ..schemas.trends import (\n    MoodChartResponse, StreakResponse,\n    MentalIndexResponse, TopEmotionsResponse,\n    MentalHealthSummaryResponse, WarningDisclaimer,\n)\nfrom ..services import trends_service\nfrom ..services.condition_service import (\n    get_user_conditions,\n    CONDITION_WINDOW_DAYS,\n)\n\nrouter = APIRouter(prefix=\"/api/trends\", tags=[\"Trends\"])\n\n# Mandatory disclaimer per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024).\n# Must accompany every response that carries warning_level fields.\n_WARNING_DISCLAIMER = WarningDisclaimer(\n    vi=(\n        \"Kết quả này được tạo bởi AI dựa trên tín hiệu từ nhật ký của bạn. \"\n        \"Đây KHÔNG phải chẩn đoán lâm sàng. Chẩn đoán chính thức yêu cầu \"\n        \"đánh giá bởi chuyên gia tâm lý hoặc bác sĩ tâm thần có chuyên môn.\"\n    ),\n    source=(\n        \"Per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024): \"\n        \"diagnosis requires clinician evaluation, not AI screening alone.\"\n    ),\n)\n\n\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 2,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": "streak",
+          "symbolKind": "function",
+          "startLine": 44,
+          "endLine": 49,
+          "snippet": "@router.get(\"/streak\", response_model=StreakResponse)\ndef streak(\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_streak(db, current_user.id)\n",
+          "score": 0.016129032258064516,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 8,
+          "filePath": "backend/app/schemas/trends.py",
+          "symbol": "StreakResponse",
+          "symbolKind": "class",
+          "startLine": 17,
+          "endLine": 21,
+          "snippet": "class StreakResponse(BaseModel):\n    current_streak: int\n    longest_streak: int\n    total_entries: int\n    last_entry_date: Optional[date] = None\n",
+          "score": 0.014705882352941176,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": "mental_index",
+          "symbolKind": "function",
+          "startLine": 52,
+          "endLine": 58,
+          "snippet": "@router.get(\"/mental-index\", response_model=MentalIndexResponse)\ndef mental_index(\n    period: str = Query(\"month\", pattern=\"^(week|month)$\"),\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_mental_index(db, current_user.id, period)\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 7,
+          "filePath": "backend/app/services/trends_service.py",
+          "symbol": "get_mental_index",
+          "symbolKind": "function",
+          "startLine": 115,
+          "endLine": 143,
+          "snippet": "def get_mental_index(db: Session, user_id: int, period: str = \"month\") -> MentalIndexResponse:\n    start = _period_start(period)\n\n    def avg_score(*labels):\n        rows = (\n            db.query(func.avg(AnalysisResult.emotion_score))\n            .join(Entry, Entry.id == AnalysisResult.entry_id)\n            .filter(\n                Entry.user_id == user_id,\n                func.date(Entry.created_at) >= start,\n                AnalysisResult.emotion_label.in_(labels),\n            )\n            .scalar()\n        )\n        return float(rows) if rows else 0.0\n\n    stress_score = avg_score(\"anger\", \"fear\", \"annoyance\", \"nervousness\")\n    anxiety_score = avg_score(\"fear\", \"nervousness\")\n    depression_score = avg_score(\"sadness\", \"grief\", \"disappointment\")\n\n    return MentalIndexResponse(\n        stress_level=_score_to_level(stress_score),\n        stress_score=round(stress_score, 3),\n        anxiety_level=_score_to_level(anxiety_score),\n        anxiety_score=round(anxiety_score, 3),\n        depression_level=_score_to_level(depression_score),\n        depression_score=round(depression_score, 3),\n        note=\"Các chỉ số này mang tính chất tham khảo, không thay thế đánh giá y tế chuyên nghiệp.\",\n    )\n",
+          "score": 0.014925373134328358,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 4,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": "top_emotions",
+          "symbolKind": "function",
+          "startLine": 61,
+          "endLine": 67,
+          "snippet": "@router.get(\"/top-emotions\", response_model=TopEmotionsResponse)\ndef top_emotions(\n    period: str = Query(\"week\", pattern=\"^(week|month)$\"),\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_top_emotions(db, current_user.id, period)\n",
+          "score": 0.015625,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 5,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": "mood_chart",
+          "symbolKind": "function",
+          "startLine": 35,
+          "endLine": 41,
+          "snippet": "@router.get(\"/mood-chart\", response_model=MoodChartResponse)\ndef mood_chart(\n    period: str = Query(\"week\", pattern=\"^(week|month)$\"),\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_mood_chart(db, current_user.id, period)\n",
+          "score": 0.015384615384615385,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 7823,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:03:17.1158542+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 1798
+        }
+      ]
+    }
+  }
+}

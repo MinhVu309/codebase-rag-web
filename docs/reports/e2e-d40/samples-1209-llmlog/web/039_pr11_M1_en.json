@@ -1,0 +1,106 @@
+{
+  "step": "pr11_M1_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25888-f775-786b-81b1-f9d1f244da00/messages",
+    "body": {
+      "question": "sha256:16beb70f4a527b6a105b0e6773bca5813856ceab4f7e389b4cee6526c1c787cd"
+    }
+  },
+  "status": 201,
+  "elapsedMs": 14330,
+  "response": {
+    "userMessage": {
+      "id": "01a2588a-a6f8-789e-b387-0391c8e65993",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "user",
+      "content": "sha256:16beb70f4a527b6a105b0e6773bca5813856ceab4f7e389b4cee6526c1c787cd",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:03:17.1318848+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a2588a-a6f8-7f38-b946-d04f5ed22cb8",
+      "conversationId": "01a25888-f775-786b-81b1-f9d1f244da00",
+      "role": "assistant",
+      "content": "sha256:82ac8e04dcac7dc3ec570d9a57e1dcf96220b7b57aa20840c4314320d3650bdd",
+      "citations": [
+        {
+          "refId": 1,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": null,
+          "symbolKind": "module",
+          "startLine": 1,
+          "endLine": 34,
+          "snippet": "from fastapi import APIRouter, Depends, Query\nfrom sqlalchemy.orm import Session\n\nfrom ..database import get_db\nfrom ..models.user import User\nfrom ..routers.auth import get_current_user\nfrom ..schemas.trends import (\n    MoodChartResponse, StreakResponse,\n    MentalIndexResponse, TopEmotionsResponse,\n    MentalHealthSummaryResponse, WarningDisclaimer,\n)\nfrom ..services import trends_service\nfrom ..services.condition_service import (\n    get_user_conditions,\n    CONDITION_WINDOW_DAYS,\n)\n\nrouter = APIRouter(prefix=\"/api/trends\", tags=[\"Trends\"])\n\n# Mandatory disclaimer per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024).\n# Must accompany every response that carries warning_level fields.\n_WARNING_DISCLAIMER = WarningDisclaimer(\n    vi=(\n        \"Kết quả này được tạo bởi AI dựa trên tín hiệu từ nhật ký của bạn. \"\n        \"Đây KHÔNG phải chẩn đoán lâm sàng. Chẩn đoán chính thức yêu cầu \"\n        \"đánh giá bởi chuyên gia tâm lý hoặc bác sĩ tâm thần có chuyên môn.\"\n    ),\n    source=(\n        \"Per [1] APA DSM-5-TR (2022) and [2] WHO ICD-11 CDDR (2024): \"\n        \"diagnosis requires clinician evaluation, not AI screening alone.\"\n    ),\n)\n\n\n",
+          "score": 0.01639344262295082,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 3,
+          "filePath": "backend/app/routers/trends.py",
+          "symbol": "mood_chart",
+          "symbolKind": "function",
+          "startLine": 35,
+          "endLine": 41,
+          "snippet": "@router.get(\"/mood-chart\", response_model=MoodChartResponse)\ndef mood_chart(\n    period: str = Query(\"week\", pattern=\"^(week|month)$\"),\n    current_user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n):\n    return trends_service.get_mood_chart(db, current_user.id, period)\n",
+          "score": 0.015873015873015872,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        },
+        {
+          "refId": 8,
+          "filePath": "backend/app/services/trends_service.py",
+          "symbol": "get_mood_chart",
+          "symbolKind": "function",
+          "startLine": 26,
+          "endLine": 46,
+          "snippet": "def get_mood_chart(db: Session, user_id: int, period: str = \"week\") -> MoodChartResponse:\n    start = _period_start(period)\n\n    rows = (\n        db.query(Entry.created_at, AnalysisResult.emotion_label, AnalysisResult.emotion_score)\n        .join(AnalysisResult, AnalysisResult.entry_id == Entry.id)\n        .filter(Entry.user_id == user_id, func.date(Entry.created_at) >= start)\n        .order_by(Entry.created_at)\n        .all()\n    )\n\n    data_points = []\n    for created_at, emotion_label, _ in rows:\n        mapping = EMOTION_MAPPING.get(emotion_label, EMOTION_MAPPING[\"Other\"])\n        data_points.append(MoodChartPoint(\n            date=created_at.date() if hasattr(created_at, \"date\") else created_at,\n            mood_score=mapping[\"mood_score\"],\n            emotion_label=emotion_label,\n        ))\n\n    return MoodChartResponse(period=period, data_points=data_points)\n",
+          "score": 0.014705882352941176,
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "displayName": "MinhVu309/Smart-Journaling-System"
+        }
+      ],
+      "latencyMs": 14310,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:03:31.4485448+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "answered",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae"
+        }
+      ],
+      "focusRepositoryIds": [],
+      "sources": [
+        {
+          "repositoryId": "01a25887-4d46-7379-9f10-bdf2cc09bf59",
+          "displayName": "MinhVu309/Smart-Journaling-System",
+          "commitSha": "fda682bf30376a38fcfbb916bbc04fae8c87e5ae",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 8,
+          "latencyMs": 3483
+        }
+      ]
+    }
+  }
+}

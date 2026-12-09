@@ -1,0 +1,89 @@
+{
+  "step": "pr11_F05_en",
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/01a25887-cbff-766b-8e1a-d10f96b90333/messages",
+    "body": {
+      "question": "sha256:ed92d0baa91088ae0ed874a0fcfcc08c2ad148f1fe51d9de354aff9b742b0d28",
+      "focusRepositoryIds": [
+        "01a25887-2d07-7af4-b81c-36ad29523a89"
+      ]
+    }
+  },
+  "status": 201,
+  "elapsedMs": 6958,
+  "response": {
+    "userMessage": {
+      "id": "01a25888-2e3a-7e55-b365-a5ea61747849",
+      "conversationId": "01a25887-cbff-766b-8e1a-d10f96b90333",
+      "role": "user",
+      "content": "sha256:ed92d0baa91088ae0ed874a0fcfcc08c2ad148f1fe51d9de354aff9b742b0d28",
+      "citations": [],
+      "latencyMs": null,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:00:42.5246183+00:00",
+      "executionStatus": null,
+      "answerStatus": null,
+      "fallbackTriggered": null,
+      "fallbackReason": null,
+      "scopeSnapshot": null,
+      "focusRepositoryIds": [
+        "01a25887-2d07-7af4-b81c-36ad29523a89"
+      ],
+      "sources": null
+    },
+    "assistantMessage": {
+      "id": "01a25888-2e3b-79a1-9584-8ebcfceca34a",
+      "conversationId": "01a25887-cbff-766b-8e1a-d10f96b90333",
+      "role": "assistant",
+      "content": "sha256:6a4ae13ca311424eb4b363f8d8da068cba34bb2a04196e240674db09b69f9687",
+      "citations": [],
+      "latencyMs": 6934,
+      "errorCode": null,
+      "createdAt": "2026-12-09T02:00:49.4674469+00:00",
+      "executionStatus": "completed",
+      "answerStatus": "no_evidence",
+      "fallbackTriggered": false,
+      "fallbackReason": null,
+      "scopeSnapshot": [
+        {
+          "repositoryId": "01a25887-2d07-7af4-b81c-36ad29523a89",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+        },
+        {
+          "repositoryId": "01a25887-3d4f-797f-86de-8c1d3d42a8c4",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+        }
+      ],
+      "focusRepositoryIds": [
+        "01a25887-2d07-7af4-b81c-36ad29523a89"
+      ],
+      "sources": [
+        {
+          "repositoryId": "01a25887-2d07-7af4-b81c-36ad29523a89",
+          "displayName": "MinhVu309/d40-orders-api",
+          "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "focused": true,
+          "usedAsFallback": false,
+          "outcome": "searched_with_evidence",
+          "reason": null,
+          "evidenceCount": 4,
+          "latencyMs": 4958
+        },
+        {
+          "repositoryId": "01a25887-3d4f-797f-86de-8c1d3d42a8c4",
+          "displayName": "MinhVu309/d40-orders-client",
+          "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "focused": false,
+          "usedAsFallback": false,
+          "outcome": "not_searched",
+          "reason": "focus_evidence_sufficient",
+          "evidenceCount": 0,
+          "latencyMs": null
+        }
+      ]
+    }
+  }
+}
