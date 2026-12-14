@@ -7,10 +7,10 @@ mirrors it. **Do not edit it here.** If the contract has to change, tell Giang f
 | | |
 |---|---|
 | Source | https://github.com/CALLMEKANEKI/codebase-rag-service (public), path `contracts/openapi.yaml` |
-| Commit | `195e2a967509a2a2b6682604522cd071b7151ca1` (`195e2a9`), branch `work/wp6-retrieval-reranking`; the yaml itself last changed in `beb879c` |
-| Version (`info.version`) | `0.3.0` |
-| sha256 | `5f397fa87fb1fe2444f17d6fb4d7f033c2b1584a6ff7fed44d6e344daaadc606` |
-| Status | **Pinned from an unmerged branch** (Contract v2 / D40, approved 25/11): pin again when RAG merges it into `main`. |
+| Commit | `7533b897690fc5f7bf7e0c32384ea7bee379b6b0` (`7533b89`), branch `main` |
+| Version (`info.version`) | `0.4.0` |
+| sha256 | `10170608824042a51f8b82c1bea33f73c28baa39f7bd50659ee0f017c385f234` |
+| Status | **Pinned from RAG main** |
 
 Verify the pin:
 

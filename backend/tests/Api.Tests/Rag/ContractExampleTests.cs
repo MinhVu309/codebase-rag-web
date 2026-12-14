@@ -22,8 +22,8 @@ namespace Api.Tests.Rag;
 public class ContractExampleTests
 {
     // Keep in sync with contracts/README.md and BACKEND_PLAN.md section 0.
-    private const string PinnedSha256 = "5f397fa87fb1fe2444f17d6fb4d7f033c2b1584a6ff7fed44d6e344daaadc606";
-    private const string PinnedCommit = "195e2a967509a2a2b6682604522cd071b7151ca1";
+    private const string PinnedSha256 = "10170608824042a51f8b82c1bea33f73c28baa39f7bd50659ee0f017c385f234";
+    private const string PinnedCommit = "7533b897690fc5f7bf7e0c32384ea7bee379b6b0";
 
     private static HttpRagClient CreateClient(StubHandler handler)
     {
@@ -59,7 +59,7 @@ public class ContractExampleTests
 
         Assert.Contains(PinnedSha256, readme);
         Assert.Contains(PinnedCommit, readme);
-        Assert.Contains("0.3.0", readme);
+        Assert.Contains("0.4.0", readme);
     }
 
     [Fact]

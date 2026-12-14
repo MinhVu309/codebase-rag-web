@@ -33,6 +33,8 @@ public static class RagErrorCodes
     public const string InvalidRequest = "INVALID_REQUEST";
     /// <summary>503 from POST /v1/query/multi: none of the supplied indexes can be queried (Contract v0.3).</summary>
     public const string AllIndexesUnavailable = "ALL_INDEXES_UNAVAILABLE";
+    /// <summary>Every supported file failed to parse. Reported as <c>error.code</c> of a failed index, never as an HTTP error (Contract v0.4).</summary>
+    public const string ParserError = "PARSER_ERROR";
     public const string IndexNotReady = "INDEX_NOT_READY";
     public const string IndexNotFound = "INDEX_NOT_FOUND";
     public const string FileNotFound = "FILE_NOT_FOUND";
