@@ -299,7 +299,8 @@ public class RepositoryEndpointTests(ApiFactory factory)
                 ParseFailures: 1,
                 FailureSamples:
                 [
-                    new RagIndexFileFailure(@"/src\Broken.cs", "c_sharp", "PARSER_ERROR"),
+                    new RagIndexFileFailure(@"src\Broken.cs", "c_sharp", "PARSER_ERROR"),
+                    new RagIndexFileFailure("/home/rag/snapshot/Server.cs", "c_sharp", "PARSER_ERROR"),
                     new RagIndexFileFailure("../../etc/passwd", "c_sharp", "PARSER_ERROR"),
                 ]),
         };
@@ -322,6 +323,7 @@ public class RepositoryEndpointTests(ApiFactory factory)
         }
         Assert.Contains("\"chunkedFiles\":2", body);
         Assert.DoesNotContain("passwd", body);
+        Assert.DoesNotContain("snapshot", body);
         Assert.DoesNotContain("indexId", body, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("index_id", body, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("idx-", body);

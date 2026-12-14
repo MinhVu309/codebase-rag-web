@@ -8,9 +8,6 @@ public class FailureSampleSanitizerTests
     [Theory]
     [InlineData("src/app.py", "src/app.py")]
     [InlineData(@"src\pkg\Broken.cs", "src/pkg/Broken.cs")]
-    [InlineData("/etc/passwd", "etc/passwd")]
-    [InlineData("//server/share/a.py", "server/share/a.py")]
-    [InlineData(@"\\server\share\a.py", "server/share/a.py")]
     [InlineData("src/\u0000a\r\n\tb\u007f.py", "src/ab.py")]
     [InlineData("src/\u202Egnp.exe", "src/gnp.exe")]   // bidi override would reverse what the user reads
     [InlineData("v1..2.md", "v1..2.md")]                // ".." inside a name is not a segment
@@ -28,6 +25,12 @@ public class FailureSampleSanitizerTests
     [InlineData("\u0001\u0002")]
     [InlineData("..")]
     [InlineData("../secret")]
+    [InlineData("/home/x/a.py")]                        // absolute: a server path must not show up as "home/x/a.py"
+    [InlineData("/etc/passwd")]
+    [InlineData("//server/share/a.py")]
+    [InlineData(@"\\server\share\a.py")]
+    [InlineData(@"\abs\a.py")]
+    [InlineData("\u0001/home/x/a.py")]
     [InlineData("src/../../secret")]
     [InlineData(@"src\..\secret")]
     [InlineData("src/.\u0000./secret")]                 // removing the control character must not create ".."

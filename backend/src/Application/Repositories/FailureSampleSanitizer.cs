@@ -8,8 +8,8 @@ namespace Application.Repositories;
 public record FailureSampleDto(string Path, string? Language, string? Code);
 
 /// <summary>
-/// Cleans RAG's <c>failure_samples</c>, which the contract declares untrusted display data. A sample whose path cannot be
-/// made a plain relative path is dropped, not repaired. Language and code are RAG vocabulary and are kept as sent, so a
+/// Cleans RAG's <c>failure_samples</c>, which the contract declares untrusted display data. A sample whose path is absolute
+/// or can leave the repository is dropped, not repaired. Language and code are RAG vocabulary and are kept as sent, so a
 /// value added later is passed through; only control characters go (PostgreSQL's jsonb cannot store U+0000).
 /// </summary>
 public static class FailureSampleSanitizer
@@ -35,8 +35,9 @@ public static class FailureSampleSanitizer
         if (path is null) return null;
 
         // Invisible characters go first: removed afterwards they could turn ".\0." into "..".
-        var normalized = Clean(path)!.Replace('\\', '/').TrimStart('/');
-        if (!IsRelative(normalized)) return null;
+        var normalized = Clean(path)!.Replace('\\', '/');
+        // An absolute path describes the server's disk: without its "/" it would still be shown, so it is dropped.
+        if (normalized.StartsWith('/') || !IsRelative(normalized)) return null;
         if (normalized.Length <= MaxPathLength) return normalized;
 
         var length = char.IsHighSurrogate(normalized[MaxPathLength - 1]) ? MaxPathLength - 1 : MaxPathLength;
