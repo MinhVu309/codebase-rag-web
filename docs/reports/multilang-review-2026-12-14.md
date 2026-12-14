@@ -84,7 +84,7 @@ Môi trường local đã chạy E2E được ở mức API; chưa chạy đư�
 | --- | --- | --- |
 | Web Backend + Frontend | Sẵn sàng (local) | `main` `083c6ab`, Docker Compose trên máy Vũ: API cổng 8080, frontend chạy Vite. Không có staging. Chế độ nhiều repo bật bằng `RAG_QUERY_API=multi` |
 | UI cho D40 | Thiếu | FE chưa có Scope manager, Focus selector, sources/badge trạng thái → D40 chỉ kiểm được qua API (script `docs/reports/e2e-d40/run_e2e_d40.py`) |
-| RAG | Cần Giang chốt | Chạy local trên máy Vũ (cổng 8001). Cần Giang báo commit SHA sẽ pin. Secret chỉ ở `.env` hai bên; OpenRouter key từng lộ qua chat, nên đổi trước đợt E2E |
+| RAG | Cần Giang chốt | Chạy local trên máy Vũ (cổng 8001). Cần Giang báo commit SHA sẽ pin. Secret chỉ ở `.env` hai bên, không đưa vào Notion/chat/browser |
 | Fixture D40 Repo A/B | Sẵn sàng | Hai repo GitHub độc lập: `MinhVu309/d40-orders-api` (`187686f`), `MinhVu309/d40-orders-client` (`8f4c812`). Repo thật: `MinhVu309/Smart-Journaling-System` (`fda682b`) |
 | Fixture Repo C | Tùy chọn | Đang dùng repo thuộc project khác; tạo repo C riêng nếu RAG yêu cầu |
 | Fixture lỗi parse / encoding | Có script | `nonpy_probe.py` (nhánh `docs/e2e-nonpy-1209`) tự sinh các ca: file .py hỏng, latin-1, repo không có file hỗ trợ. Có thể đưa thành repo GitHub riêng nếu cần SHA cố định |
@@ -102,7 +102,7 @@ Môi trường local đã chạy E2E được ở mức API; chưa chạy đư�
 
 | Blocker | Ảnh hưởng | Owner |
 | --- | --- | --- |
-| Contract đa ngôn ngữ chưa được duyệt: field stats mới chưa nâng version (vẫn ghi 0.3.0), chưa chốt đa ngôn ngữ là chính thức | Web chưa được sửa DTO/UI | Giang (+ Vũ duyệt phía Web) |
+| Web còn pin contract 0.3.0; RAG đã lên 0.4.0 ở `7533b89` | Phải pin lại 0.4.0 và thêm field mới trước khi Frontend dùng được | Vũ (Giang xác nhận commit pin) |
 | Không fallback khi LLM từ chối trên Focus | D40-02 vẫn Fail | Giang |
 | FE chưa có UI nhiều repository; tạo hội thoại ở chế độ multi bị 400 | D40 chỉ kiểm được qua API | Phi Anh |
 | Chưa có fixture JS/TS-only, mixed và bộ câu hỏi có đáp án | Chặn ML-02, ML-03 | Cần thống nhất (đề xuất: Giang cung cấp nội dung, Vũ tạo repo) |
