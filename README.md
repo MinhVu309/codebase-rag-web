@@ -14,7 +14,7 @@ Repo này gồm **Web Backend** (đã có) và **Frontend** (do Phi Anh phụ tr
 
 Frontend chỉ nói chuyện với Web Backend qua `/api`. Frontend **không** gọi RAG và không giữ `RAG_API_KEY`.
 
-## Trạng thái (cập nhật 2026-12-02)
+## Trạng thái (cập nhật 2026-12-14)
 
 **Backend:** đã xong cho MVP và chạy được với RAG thật (RAG chạy local của Giang).
 
@@ -22,8 +22,9 @@ Frontend chỉ nói chuyện với Web Backend qua `/api`. Frontend **không** g
 - Project, import repository GitHub công khai, theo dõi tiến độ index.
 - Chat có citation, lưu lịch sử kèm bản chụp citation; xem, đổi tên, xoá hội thoại; code viewer mở citation.
 - **Chat nhiều repository (D40):** mỗi hội thoại có một Conversation Scope (tập repository được tìm), hỏi có thể kèm Focus (repository ưu tiên, có fallback), lịch sử lưu bản chụp bất biến. **Bật bằng `RAG_QUERY_API=multi`; mặc định là `single`** (một repository đang active của project, như trước D40). Xem "D40" bên dưới.
+- **Đa ngôn ngữ (contract v0.4):** trả thống kê theo ngôn ngữ, đánh dấu index thiếu một phần, có `GET /api/config`. Xem "Index nhiều ngôn ngữ" bên dưới.
 - Bảo mật: giới hạn tốc độ, giới hạn import đồng thời, giới hạn kích thước body, security header, kiểm quyền sở hữu mọi endpoint có id ([báo cáo bảo mật](docs/reports/security-review-2026-11.md)).
-- 769 test tự động (xUnit, Testcontainers): 169 ở `Application.Tests`, 600 ở `Api.Tests`.
+- 828 test tự động (xUnit, Testcontainers): 215 ở `Application.Tests`, 613 ở `Api.Tests`.
 - Kiểm thử E2E với RAG thật: [báo cáo E2E D40](docs/reports/e2e-d40-2026-11-29.md).
 
 **Frontend:** đã có trong `frontend/` (Phi Anh). **Chưa có giao diện cho chat nhiều repository** (chọn Scope, chọn Focus, hiển thị nguồn và fallback); giao diện hiện tại hỏi theo repository đang active.
@@ -109,12 +110,12 @@ RAG_QUERY_RERANK=false                           # true chỉ hợp lệ khi mod
 
 ### D40: nhiều repository trong một hội thoại (đang làm)
 
-**D40: hỏi nhiều repository chỉ bật khi `RAG_QUERY_API=multi`; mặc định (`single`) mọi thứ chạy như cũ.** Đã có: phía gọi RAG (`IRagClient.QueryMultiAsync` gọi `POST /v1/query/multi`, hợp đồng v0.3 trong [contracts/](contracts/README.md)), bảng Scope (repository của một hội thoại) cùng ba endpoint quản lý Scope, và luồng hỏi theo Scope kèm Focus và bản chụp lịch sử bất biến (snapshot). Ở `single`, việc hỏi đáp vẫn dùng `POST /v1/query` trên repository đang active của project, `focusRepositoryIds` bị bỏ qua và các trường D40 của tin nhắn đều `null`. Xem "Hỏi nhiều repository (D40)" ở phần dành cho frontend. Đã chạy thử đầu cuối với RAG thật, xem [báo cáo E2E D40](docs/reports/e2e-d40-2026-11-29.md).
+**D40: hỏi nhiều repository chỉ bật khi `RAG_QUERY_API=multi`; mặc định (`single`) mọi thứ chạy như cũ.** Đã có: phía gọi RAG (`IRagClient.QueryMultiAsync` gọi `POST /v1/query/multi`, có từ hợp đồng v0.3, bản pin hiện là v0.4 trong [contracts/](contracts/README.md)), bảng Scope (repository của một hội thoại) cùng ba endpoint quản lý Scope, và luồng hỏi theo Scope kèm Focus và bản chụp lịch sử bất biến (snapshot). Ở `single`, việc hỏi đáp vẫn dùng `POST /v1/query` trên repository đang active của project, `focusRepositoryIds` bị bỏ qua và các trường D40 của tin nhắn đều `null`. Xem "Hỏi nhiều repository (D40)" ở phần dành cho frontend. Đã chạy thử đầu cuối với RAG thật, xem [báo cáo E2E D40](docs/reports/e2e-d40-2026-11-29.md).
 
 | Biến | Mặc định | Ý nghĩa |
 | --- | --- | --- |
 | `RAG_QUERY_API` | `single` | `single` = `POST /v1/query` (như hiện nay, cũng là đường lùi). `multi` = `POST /v1/query/multi`. Giá trị khác làm API không khởi động. Ở `multi`: tạo hội thoại **bắt buộc** có `initialRepositoryId`, và hỏi đáp đi qua Scope của hội thoại (`POST /v1/query/multi`) thay vì repository active. |
-| `CONVERSATION_SCOPE_MAX` | `5` | Số repository tối đa trong một hội thoại, từ 1 đến 5 (yaml v0.3 giới hạn `scope` tối đa 5 phần tử, nên lớn hơn 5 bị từ chối lúc khởi động). Dùng khi thêm repository vào hội thoại (409 `SCOPE_LIMIT_REACHED` khi đủ). |
+| `CONVERSATION_SCOPE_MAX` | `5` | Số repository tối đa trong một hội thoại, từ 1 đến 5 (yaml giới hạn `scope` tối đa 5 phần tử, nên lớn hơn 5 bị từ chối lúc khởi động). Dùng khi thêm repository vào hội thoại (409 `SCOPE_LIMIT_REACHED` khi đủ). |
 
 `/v1/query/multi` dùng chung `RAG_QUERY_MODE`, `RAG_QUERY_RERANK` và `RAG_QUERY_TIMEOUT_SECONDS` (65s) với `/v1/query`, không tự retry, luôn gửi `debug=false`, và không gửi `focus_repository_ids` khi Focus rỗng.
 
@@ -130,7 +131,7 @@ RAG_QUERY_RERANK=false                           # true chỉ hợp lệ khi mod
 
 Fake kiểm tra Scope như RAG thật (rỗng, quá 5, trùng id, Focus ngoài Scope đều ra 422 `INVALID_REQUEST`). Index do fake tạo mà chưa `ready` thì là `unavailable/index_not_ready`; index fake chưa từng thấy (ví dụ tạo trước khi khởi động lại API) được coi là sẵn sàng.
 
-Thử mock Prism với yaml v0.3 (đã pin):
+Thử mock Prism với yaml đã pin (v0.4):
 
 ```
 curl -X POST localhost:4010/v1/query/multi -H 'X-API-Key: test-key' -H 'Content-Type: application/json' \
@@ -171,6 +172,7 @@ Tất cả cần đăng nhập, trừ `health`, `register`, `login`, `refresh`, 
 | POST | `/api/auth/refresh` | Cấp lại token |
 | POST | `/api/auth/logout` | Đăng xuất |
 | GET | `/api/auth/me` | User hiện tại |
+| GET | `/api/config` | Cấu hình để dựng UI (xem "Cấu hình cho frontend") |
 | GET, POST | `/api/projects` | Danh sách, tạo project (body: `name`, tối đa 100 ký tự) |
 | GET, PUT, DELETE | `/api/projects/{id}` | Chi tiết (kèm repository), đổi tên, xoá |
 | POST | `/api/projects/{id}/repositories` | Import repo GitHub (body: `repoUrl`, `ref` tuỳ chọn; bỏ `ref` thì index nhánh mặc định của repo). Trả 202 |
@@ -199,9 +201,54 @@ Cần gì thêm thì báo để thống nhất trước khi backend làm.
 1. `POST /api/projects/{id}/repositories` trả 202 với `status: "pending"`.
 2. Poll `GET /api/repositories/{id}` khoảng 2 giây một lần cho tới khi `status` là `ready` hoặc `failed`. Các trạng thái: `pending`, `cloning`, `parsing`, `embedding`, `ready`, `failed`. Có `filesDone` và `totalFiles` để vẽ thanh tiến độ.
 3. Nếu response có `stale: true` thì backend tạm thời chưa hỏi được RAG và đang trả trạng thái cũ. Cứ tiếp tục poll, đừng coi là lỗi.
-4. Khi `failed`, `errorCode` cho biết lý do (ví dụ `REPO_TOO_LARGE`). Người dùng có thể xoá repository rồi import lại.
+4. Khi `failed`, `errorCode` cho biết lý do (ví dụ `REPO_TOO_LARGE`, `PARSER_ERROR`). Người dùng có thể xoá repository rồi import lại.
 
-Chỉ hỏi được khi repository `ready`.
+Chỉ hỏi được khi repository `ready`. Repository `ready` nhưng `partial: true` vẫn hỏi được (xem "Index nhiều ngôn ngữ").
+
+### Cấu hình cho frontend
+
+`GET /api/config` (cần đăng nhập):
+
+```json
+{ "multiRepository": false, "scopeMax": 5, "supportedLanguages": ["python", "javascript", "typescript", "tsx", "java", "c_sharp"] }
+```
+
+| Trường | Ý nghĩa |
+| --- | --- |
+| `multiRepository` | `true` khi `RAG_QUERY_API=multi`: chỉ khi đó mới bật UI chọn Scope và Focus |
+| `scopeMax` | Số repository tối đa trong một hội thoại (`CONVERSATION_SCOPE_MAX`) |
+| `supportedLanguages` | Các giá trị `language` RAG index được |
+
+### Index nhiều ngôn ngữ (contract v0.4)
+
+Response của repository (`POST`, `GET /api/repositories/{id}` và `repositories[]` trong `GET /api/projects/{id}`) có thêm các trường sau. `files`, `chunks` và các trường cũ giữ nguyên.
+
+```json
+{
+  "status": "ready", "files": 4, "chunks": 30,
+  "languages": [
+    { "language": "c_sharp", "files": 3, "chunkedFiles": 2, "chunks": 20, "failed": 1 },
+    { "language": "java", "files": 1, "chunkedFiles": 1, "chunks": 10, "failed": 0 }
+  ],
+  "parseFailures": 1,
+  "failureSamples": [ { "path": "src/Broken.cs", "language": "c_sharp", "code": "PARSER_ERROR" } ],
+  "partial": true
+}
+```
+
+| Trường | Ý nghĩa |
+| --- | --- |
+| `languages` | Thống kê theo ngôn ngữ, sắp theo `files` giảm dần. `null` nếu RAG không gửi |
+| `parseFailures` | Số file bị loại khỏi index vì parse lỗi. `null` nếu RAG không gửi |
+| `failureSamples` | Tối đa 20 file parse lỗi để hiển thị; đường dẫn tương đối, đã làm sạch (mẫu không an toàn bị bỏ, nên có thể ít hơn `parseFailures`). `null` nếu RAG không gửi |
+| `partial` | `true` khi `status` là `ready` và `parseFailures > 0`: index dùng được nhưng thiếu file. Không có giá trị `status` riêng cho trường hợp này |
+
+- `path` là dữ liệu lấy từ repository của người khác: escape khi render.
+- `language` và `code` có thể có giá trị mới sau này: hiển thị nguyên chuỗi, đừng coi là lỗi.
+- Khi mọi file được hỗ trợ đều parse lỗi: `status: "failed"`, `errorCode: "PARSER_ERROR"` (không phải lỗi HTTP). Repository không có file nào thuộc ngôn ngữ được hỗ trợ: `INVALID_REPO`.
+- Citation **không có** `language`. Cần tô màu cú pháp thì lấy `language` từ response của `GET /api/repositories/{id}/files`.
+- Repository đã `ready` hoặc `failed` từ trước bản này không được hỏi lại RAG, nên các trường trên là `null` và `partial: false`. Muốn có thì xoá rồi import lại.
+- `RAG_MODE=fake` chưa giả lập thống kê theo ngôn ngữ: các trường trên luôn là `null`.
 
 ### Định dạng lỗi
 
@@ -219,6 +266,7 @@ Mọi lỗi là ProblemDetails (JSON). Lỗi validate (400) có thêm `errors` t
 | `NO_REPOSITORY_IN_SCOPE` | 409 | (`multi`) Không có repository nào hỏi được: Scope rỗng (không lưu gì), hoặc mọi repository trong Scope chưa `ready` (lượt hỏi vẫn được lưu, xem lịch sử). Gợi ý thêm một repository đã sẵn sàng |
 | `ALL_SOURCES_UNAVAILABLE` | 503 | (`multi`) Không nguồn nào trong Scope truy vấn được. Body không có chi tiết từng nguồn: tải lại lịch sử để xem `sources` của lượt đó |
 | `INVALID_REPO`, `REPO_TOO_LARGE` | 422 | URL không hỗ trợ hoặc repository quá lớn |
+| `PARSER_ERROR` | (không có) | Chỉ xuất hiện ở `errorCode` của repository `failed`: mọi file được hỗ trợ đều parse lỗi |
 | `INVALID_REQUEST` | 422 | RAG từ chối request không hợp lệ (validation). Thông báo chung "Yêu cầu không hợp lệ" |
 | `INVALID_REQUEST` | 400 | (`multi`) `focusRepositoryIds` có id trùng hoặc nhiều hơn `CONVERSATION_SCOPE_MAX` phần tử; chi tiết ở `errors.FocusRepositoryIds`. Các lỗi validate khác của body không có `code` |
 | `LLM_ERROR` | 502 | Hệ thống AI lỗi tạm thời, cho thử lại |
@@ -268,7 +316,7 @@ Response (camelCase):
 { "path": "src/flask/app.py", "start": 34, "end": 36, "content": "def verify_token(...)\n...", "language": "python", "commitSha": "d086db856be1..." }
 ```
 
-`language` có thể là `null` (RAG không nhận ra ngôn ngữ), `commitSha` là commit repository đã được index (có thể `null`). `content` là **nguyên văn** (kể cả `<script>` hay markdown): frontend phải escape khi render. Mốc dòng trong citation (`startLine`, `endLine`) dùng được trực tiếp làm `start`, `end`.
+`language` là một trong `supportedLanguages` của `GET /api/config`, hoặc `null` (RAG không nhận ra ngôn ngữ); `commitSha` là commit repository đã được index (có thể `null`). `content` là **nguyên văn** (kể cả `<script>` hay markdown): frontend phải escape khi render. Mốc dòng trong citation (`startLine`, `endLine`) dùng được trực tiếp làm `start`, `end`.
 
 ### Quản lý hội thoại
 
