@@ -102,6 +102,12 @@ public record RagMultiAnswer(
     JsonElement? Usage,
     int? LatencyMs);
 
+/// <summary>The <c>language</c> values of openapi.yaml v0.4: the source languages RAG can index.</summary>
+public static class RagLanguages
+{
+    public static readonly IReadOnlyList<string> All = ["python", "javascript", "typescript", "tsx", "java", "c_sharp"];
+}
+
 /// <summary>Values defined by openapi.yaml v0.3. Anything else is kept as-is and only logged as a warning.</summary>
 public static class RagMultiValues
 {
