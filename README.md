@@ -14,7 +14,7 @@ Repo này gồm **Web Backend** (đã có) và **Frontend** (do Phi Anh phụ tr
 
 Frontend chỉ nói chuyện với Web Backend qua `/api`. Frontend **không** gọi RAG và không giữ `RAG_API_KEY`.
 
-## Trạng thái (cập nhật 2026-12-14)
+## Trạng thái (cập nhật 2026-12-15)
 
 **Backend:** đã xong cho MVP và chạy được với RAG thật (RAG chạy local của Giang).
 
@@ -24,7 +24,7 @@ Frontend chỉ nói chuyện với Web Backend qua `/api`. Frontend **không** g
 - **Chat nhiều repository (D40):** mỗi hội thoại có một Conversation Scope (tập repository được tìm), hỏi có thể kèm Focus (repository ưu tiên, có fallback), lịch sử lưu bản chụp bất biến. **Bật bằng `RAG_QUERY_API=multi`; mặc định là `single`** (một repository đang active của project, như trước D40). Xem "D40" bên dưới.
 - **Đa ngôn ngữ (contract v0.4):** trả thống kê theo ngôn ngữ, đánh dấu index thiếu một phần, có `GET /api/config`. Xem "Index nhiều ngôn ngữ" bên dưới.
 - Bảo mật: giới hạn tốc độ, giới hạn import đồng thời, giới hạn kích thước body, security header, kiểm quyền sở hữu mọi endpoint có id ([báo cáo bảo mật](docs/reports/security-review-2026-11.md)).
-- 828 test tự động (xUnit, Testcontainers): 215 ở `Application.Tests`, 613 ở `Api.Tests`.
+- 849 test tự động (xUnit, Testcontainers): 218 ở `Application.Tests`, 631 ở `Api.Tests`.
 - Kiểm thử E2E với RAG thật: [báo cáo E2E D40](docs/reports/e2e-d40-2026-11-29.md).
 
 **Frontend:** đã có trong `frontend/` (Phi Anh). **Chưa có giao diện cho chat nhiều repository** (chọn Scope, chọn Focus, hiển thị nguồn và fallback); giao diện hiện tại hỏi theo repository đang active.
@@ -240,7 +240,7 @@ Response của repository (`POST`, `GET /api/repositories/{id}` và `repositorie
 | --- | --- |
 | `languages` | Thống kê theo ngôn ngữ, sắp theo `files` giảm dần. `null` nếu RAG không gửi |
 | `parseFailures` | Số file bị loại khỏi index vì parse lỗi. `null` nếu RAG không gửi |
-| `failureSamples` | Tối đa 20 file parse lỗi để hiển thị; đường dẫn tương đối, đã làm sạch (mẫu không an toàn bị bỏ, nên có thể ít hơn `parseFailures`). `null` nếu RAG không gửi |
+| `failureSamples` | Tối đa 20 file parse lỗi để hiển thị; đường dẫn tương đối, đã làm sạch (mẫu không an toàn, gồm cả đường dẫn tuyệt đối, bị bỏ, nên có thể ít hơn `parseFailures`). `null` nếu RAG không gửi |
 | `partial` | `true` khi `status` là `ready` và `parseFailures > 0`: index dùng được nhưng thiếu file. Không có giá trị `status` riêng cho trường hợp này |
 
 - `path` là dữ liệu lấy từ repository của người khác: escape khi render.
@@ -248,7 +248,7 @@ Response của repository (`POST`, `GET /api/repositories/{id}` và `repositorie
 - Khi mọi file được hỗ trợ đều parse lỗi: `status: "failed"`, `errorCode: "PARSER_ERROR"` (không phải lỗi HTTP). Repository không có file nào thuộc ngôn ngữ được hỗ trợ: `INVALID_REPO`.
 - Citation **không có** `language`. Cần tô màu cú pháp thì lấy `language` từ response của `GET /api/repositories/{id}/files`.
 - Repository đã `ready` hoặc `failed` từ trước bản này không được hỏi lại RAG, nên các trường trên là `null` và `partial: false`. Muốn có thì xoá rồi import lại.
-- `RAG_MODE=fake` chưa giả lập thống kê theo ngôn ngữ: các trường trên luôn là `null`.
+- Làm UI badge "index một phần" mà không cần RAG thật: với `RAG_MODE=fake`, import URL có chứa `partial` (xem "Thử luồng mà không cần RAG thật").
 
 ### Định dạng lỗi
 
@@ -468,6 +468,17 @@ Một nguồn tìm xong mà không có bằng chứng là `searched_no_evidence`
 ### Thử luồng mà không cần RAG thật
 
 Với `RAG_MODE=fake`: index tự chuyển `cloning`, `parsing`, `embedding`, `ready` qua 4 lần poll. Câu trả lời là văn bản mẫu kèm một citation vào `src/Program.cs`. Dùng URL chứa `too-large` để thấy trường hợp `failed` (`REPO_TOO_LARGE`), và URL chứa `invalid` để thấy lỗi 422.
+
+Khi `ready`, fake trả thống kê theo ngôn ngữ với số liệu cố định (12 file, đủ sáu ngôn ngữ):
+
+| URL import | `partial` | `parseFailures` | `chunks` | `failureSamples` |
+| --- | --- | --- | --- | --- |
+| thường, ví dụ `https://github.com/octo/hello` | `false` | 0 | 48 | `[]` |
+| chứa `partial`, ví dụ `https://github.com/octo/partial-demo` | `true` | 2 | 40 | `src/broken.py`, `src/Broken.cs` |
+
+(`partial` trong URL import khác với `fake:partial` trong câu hỏi của chế độ `multi`.)
+
+Code viewer của fake mở được `src/Program.cs`, `src/app.py`, `src/index.js`, `src/service.ts`, `src/App.tsx` và `src/Main.java`, mỗi file trả đúng `language` theo contract. Đường dẫn khác trả 404 `FILE_NOT_FOUND`, gồm cả hai file trong `failureSamples` (chúng không có trong index).
 
 ## Quy trình làm việc chung
 
