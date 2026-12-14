@@ -8,6 +8,7 @@ using Application.Rag;
 using Domain.Enums;
 using Infrastructure.Options;
 using Infrastructure.Rag;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -25,11 +26,14 @@ public class ContractExampleTests
     private const string PinnedSha256 = "10170608824042a51f8b82c1bea33f73c28baa39f7bd50659ee0f017c385f234";
     private const string PinnedCommit = "7533b897690fc5f7bf7e0c32384ea7bee379b6b0";
 
-    private static HttpRagClient CreateClient(StubHandler handler)
+    private static HttpRagClient CreateClient(StubHandler handler, CapturingLoggerProvider? logs = null)
     {
         var options = new RagOptions { BaseUrl = "http://rag.test:4010", ApiKey = "test-key", StatusRetryDelay = TimeSpan.Zero };
         var http = new HttpClient(handler) { BaseAddress = new Uri("http://rag.test:4010/"), Timeout = Timeout.InfiniteTimeSpan };
-        return new HttpRagClient(http, Options.Create(options), NullLogger<HttpRagClient>.Instance);
+        var logger = logs is null
+            ? NullLogger<HttpRagClient>.Instance
+            : (ILogger<HttpRagClient>)new Logger<HttpRagClient>(new LoggerFactory([logs]));
+        return new HttpRagClient(http, Options.Create(options), logger);
     }
 
     private static string ContractsDir()
@@ -192,6 +196,21 @@ public class ContractExampleTests
             new RagIndexFileFailure("src/Broken.cs", "c_sharp", "PARSER_ERROR"),
             new RagIndexFileFailure("x.cbl", "cobol", "NEW_CODE"),
         ], s.FailureSamples);
+    }
+
+    [Fact]
+    public async Task GetIndex_Never_Logs_A_Failure_Sample_Path()
+    {
+        var logs = new CapturingLoggerProvider();
+        var json = """
+        {"index_id":"idx_1","status":"ready","stats":{"files":1,"chunks":0,"parse_failures":1,
+          "failure_samples":[{"path":"SECRET-FAILED-PATH.py","language":"python","code":"PARSER_ERROR"}]}}
+        """;
+
+        await CreateClient(new StubHandler().Respond(HttpStatusCode.OK, json), logs).GetIndexAsync("idx_1");
+
+        Assert.NotEmpty(logs.Entries);
+        Assert.DoesNotContain(logs.Entries, l => l.Contains("SECRET-FAILED-PATH"));
     }
 
     [Fact]

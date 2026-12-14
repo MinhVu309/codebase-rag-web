@@ -28,6 +28,8 @@ public class LogHygieneTests(ApiFactory factory)
         var path = $"src/path-{tag}.cs";
         var fileContent = $"file-content-{tag}";
         var snippet = $"snippet-{tag}";
+        var failedPath = $"src/failed-{tag}.cs";
+        var rejectedPath = $"../rejected-{tag}.cs";
         var badTitle = $"bad-title-{tag}\nsecond line";
         var malformed = $"{{\"question\":\"malformed-{tag}";
 
@@ -50,7 +52,12 @@ public class LogHygieneTests(ApiFactory factory)
 
         var project = (await (await client.PostAsync("/api/projects", new { name = projectName })).Content.ReadFromJsonAsync<Application.Projects.ProjectDetailDto>())!;
         var repo = (await (await client.PostAsync($"/api/projects/{project.Id}/repositories", new { repoUrl = "https://github.com/octo/hello" })).Content.ReadFromJsonAsync<Application.Repositories.RepositoryDto>())!;
-        rag.OnGet = RecordingRagClient.Ready;
+        rag.OnGet = id => RecordingRagClient.Ready(id) with
+        {
+            ParseFailures = 2,
+            FailureSamples =
+                [new RagIndexFileFailure(failedPath, "c_sharp", "PARSER_ERROR"), new RagIndexFileFailure(rejectedPath, "c_sharp", "PARSER_ERROR")],
+        };
         await client.GetAsync($"/api/repositories/{repo.Id}");
 
         var conversation = (await (await client.PostAsync($"/api/projects/{project.Id}/conversations", new { title })).Content.ReadFromJsonAsync<Application.Chat.ConversationDto>())!;
@@ -79,6 +86,7 @@ public class LogHygieneTests(ApiFactory factory)
             ["email"] = email, ["email local part"] = $"leak.{tag}", ["password"] = password, ["wrong password"] = wrongPassword,
             ["project name"] = projectName, ["title"] = title, ["question"] = question, ["failing question"] = failingQuestion,
             ["file path"] = $"path-{tag}", ["file content"] = fileContent, ["citation snippet"] = snippet, ["answer"] = $"answer-{tag}",
+            ["parse failure path"] = $"failed-{tag}", ["rejected failure path"] = $"rejected-{tag}",
             ["rejected title"] = $"bad-title-{tag}", ["malformed body"] = $"malformed-{tag}",
         };
         for (var i = 0; i < secrets.Count; i++) sensitive[$"token/cookie #{i}"] = secrets[i];

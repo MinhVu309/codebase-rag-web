@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Application.Abstractions;
 using Application.Common;
 using Application.Rag;
@@ -166,9 +165,7 @@ public class RepositoryService(
             repo.FilesDone = s.FilesDone;
             repo.TotalFiles = s.TotalFiles;
             repo.CommitSha = s.CommitSha;
-            repo.Stats = s.Files is null && s.Chunks is null
-                ? null
-                : JsonSerializer.Serialize(new { files = s.Files, chunks = s.Chunks });
+            repo.Stats = IndexStats.ToJson(s);
             repo.ErrorCode = s.Error?.Code;
             repo.UpdatedAt = clock.GetUtcNow();
             await db.SaveChangesAsync(ct);

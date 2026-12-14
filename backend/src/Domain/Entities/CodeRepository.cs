@@ -21,7 +21,10 @@ public class CodeRepository
     public int TotalFiles { get; set; }
     public string? CommitSha { get; set; }
 
-    /// <summary>Raw JSON (<c>{files, chunks}</c>) stored as jsonb.</summary>
+    /// <summary>
+    /// JSON stored as jsonb: <c>{files, chunks}</c>, plus <c>{languages, parseFailures, failureSamples}</c> when RAG
+    /// reports them (Contract v0.4).
+    /// </summary>
     public string? Stats { get; set; }
 
     public string? ErrorCode { get; set; }

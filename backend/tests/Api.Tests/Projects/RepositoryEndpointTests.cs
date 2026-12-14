@@ -287,6 +287,92 @@ public class RepositoryEndpointTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task A_Partial_Multi_Language_Index_Is_Stored_And_Returned_With_Sanitized_Samples()
+    {
+        var rag = new RecordingRagClient
+        {
+            OnGet = id => new RagIndexStatus(id, IndexStatus.Ready, null, 4, 4, "abc123", 4, 30, null,
+                FilesByLanguage: new Dictionary<string, int> { ["java"] = 1, ["c_sharp"] = 3 },
+                ChunkedFilesByLanguage: new Dictionary<string, int> { ["c_sharp"] = 2, ["java"] = 1 },
+                ChunksByLanguage: new Dictionary<string, int> { ["c_sharp"] = 20, ["java"] = 10 },
+                FailedByLanguage: new Dictionary<string, int> { ["c_sharp"] = 1 },
+                ParseFailures: 1,
+                FailureSamples:
+                [
+                    new RagIndexFileFailure(@"/src\Broken.cs", "c_sharp", "PARSER_ERROR"),
+                    new RagIndexFileFailure("../../etc/passwd", "c_sharp", "PARSER_ERROR"),
+                ]),
+        };
+        using var app = WithRag(rag);
+        var client = await AuthTestClient.NewUserAsync(app);
+        var project = await CreateProjectAsync(client);
+        var repo = await ImportAsync(client, project.Id);
+
+        var polled = await GetRepoAsync(client, repo.Id);
+        var response = await client.GetAsync($"/api/repositories/{repo.Id}"); // served from the database
+        var body = await response.Content.ReadAsStringAsync();
+        var stored = (await response.Content.ReadFromJsonAsync<RepositoryDto>())!;
+
+        foreach (var dto in new[] { polled, stored, (await GetProjectAsync(client, project.Id)).Repositories.Single() })
+        {
+            Assert.True(dto.Partial);
+            Assert.Equal((4, 30, 1), (dto.Files, dto.Chunks, dto.ParseFailures));
+            Assert.Equal([new LanguageStatsDto("c_sharp", 3, 2, 20, 1), new LanguageStatsDto("java", 1, 1, 10, 0)], dto.Languages);
+            Assert.Equal([new FailureSampleDto("src/Broken.cs", "c_sharp", "PARSER_ERROR")], dto.FailureSamples);
+        }
+        Assert.Contains("\"chunkedFiles\":2", body);
+        Assert.DoesNotContain("passwd", body);
+        Assert.DoesNotContain("indexId", body, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("index_id", body, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("idx-", body);
+
+        using var scope = app.Services.CreateScope();
+        var row = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Repositories.AsNoTracking().SingleAsync(r => r.Id == repo.Id);
+        Assert.DoesNotContain("passwd", row.Stats); // the raw sample is never persisted
+    }
+
+    [Fact]
+    public async Task A_Status_With_Only_Files_And_Chunks_Has_No_Language_Stats_And_Is_Not_Partial()
+    {
+        var rag = new RecordingRagClient { OnGet = RecordingRagClient.Ready };
+        using var app = WithRag(rag);
+        var client = await AuthTestClient.NewUserAsync(app);
+        var project = await CreateProjectAsync(client);
+        var repo = await ImportAsync(client, project.Id);
+
+        var ready = await GetRepoAsync(client, repo.Id);
+
+        Assert.Equal((10, 42), (ready.Files, ready.Chunks));
+        Assert.Null(ready.Languages);
+        Assert.Null(ready.ParseFailures);
+        Assert.Null(ready.FailureSamples);
+        Assert.False(ready.Partial);
+    }
+
+    [Fact]
+    public async Task A_Repository_Whose_Files_All_Fail_To_Parse_Reports_PARSER_ERROR()
+    {
+        var rag = new RecordingRagClient
+        {
+            OnGet = id => new RagIndexStatus(id, IndexStatus.Failed, "parsing", 0, 0, null, null, null,
+                new RagIndexError(RagErrorCodes.ParserError, "No supported file could be parsed")),
+        };
+        using var app = WithRag(rag);
+        var client = await AuthTestClient.NewUserAsync(app);
+        var project = await CreateProjectAsync(client);
+        var repo = await ImportAsync(client, project.Id);
+
+        var response = await client.GetAsync($"/api/repositories/{repo.Id}");
+        var failed = (await response.Content.ReadFromJsonAsync<RepositoryDto>())!;
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode); // reported through the status, not as an HTTP error
+        Assert.Equal("failed", failed.Status);
+        Assert.Equal("PARSER_ERROR", failed.ErrorCode);
+        Assert.False(failed.Partial);
+        Assert.Equal("PARSER_ERROR", (await GetRepoAsync(client, repo.Id)).ErrorCode);
+    }
+
+    [Fact]
     public async Task A_Transient_RAG_Failure_While_Polling_Returns_The_Last_Known_State_Marked_Stale()
     {
         var rag = new RecordingRagClient();
