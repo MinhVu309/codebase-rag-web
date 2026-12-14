@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace Infrastructure.Rag;
 
-/// <summary>Wire format of RAG Contract v0.3 (snake_case JSON).</summary>
+/// <summary>Wire format of RAG Contract v0.4 (snake_case JSON).</summary>
 internal static class RagJson
 {
     public static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
@@ -19,7 +19,19 @@ internal record CreateIndexResponse(string? IndexId, string? Status);
 
 internal record ProgressDto(int FilesDone, int TotalFiles);
 
-internal record StatsDto(int Files, int Chunks);
+/// <summary>Only <c>files</c> and <c>chunks</c> are required; the per-language fields arrived in v0.4 and may be absent.</summary>
+internal record StatsDto(
+    int Files,
+    int Chunks,
+    Dictionary<string, int>? FilesByLanguage = null,
+    Dictionary<string, int>? ChunkedFilesByLanguage = null,
+    Dictionary<string, int>? ChunksByLanguage = null,
+    int? ParseFailures = null,
+    Dictionary<string, int>? FailedByLanguage = null,
+    List<IndexFileFailureDto?>? FailureSamples = null);
+
+/// <summary>A source file left out of the index. <c>Path</c> is untrusted: sanitize it before it is stored or shown.</summary>
+internal record IndexFileFailureDto(string? Path, string? Language, string? Code);
 
 internal record ErrorDto(string? Code, string? Message, JsonElement? Details = null);
 

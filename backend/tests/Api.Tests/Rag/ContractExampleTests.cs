@@ -151,6 +151,80 @@ public class ContractExampleTests
     }
 
     [Fact]
+    public async Task GetIndex_Ready_Example_V04_With_Per_Language_Stats()
+    {
+        var json = """
+        {"index_id":"idx_3f9a1c","status":"ready","stage":null,
+         "progress":{"files_done":24,"total_files":24},
+         "commit_sha":"d086db856be187255b8ec61ef409357393020f32",
+         "stats":{"files":24,"chunks":412,"files_by_language":{"python":24},"chunked_files_by_language":{"python":24},
+                  "chunks_by_language":{"python":412},"parse_failures":0,"failed_by_language":{},"failure_samples":[]},
+         "error":null}
+        """;
+
+        var s = await CreateClient(new StubHandler().Respond(HttpStatusCode.OK, json)).GetIndexAsync("idx_3f9a1c");
+
+        Assert.Equal((24, 412, 0), (s.Files, s.Chunks, s.ParseFailures));
+        Assert.Equal(new Dictionary<string, int> { ["python"] = 24 }, s.FilesByLanguage);
+        Assert.Equal(new Dictionary<string, int> { ["python"] = 24 }, s.ChunkedFilesByLanguage);
+        Assert.Equal(new Dictionary<string, int> { ["python"] = 412 }, s.ChunksByLanguage);
+        Assert.Empty(s.FailedByLanguage!);
+        Assert.Empty(s.FailureSamples!);
+    }
+
+    [Fact]
+    public async Task GetIndex_Partial_Index_Keeps_Language_Keys_And_Failure_Samples_As_Sent()
+    {
+        var json = """
+        {"index_id":"idx_1","status":"ready","stats":{"files":3,"chunks":5,
+          "files_by_language":{"c_sharp":2,"cobol":1},"parse_failures":1,"failed_by_language":{"c_sharp":1},
+          "failure_samples":[{"path":"src/Broken.cs","language":"c_sharp","code":"PARSER_ERROR"},null,
+                             {"path":"x.cbl","language":"cobol","code":"NEW_CODE"}]}}
+        """;
+
+        var s = await CreateClient(new StubHandler().Respond(HttpStatusCode.OK, json)).GetIndexAsync("idx_1");
+
+        Assert.Equal(new Dictionary<string, int> { ["c_sharp"] = 2, ["cobol"] = 1 }, s.FilesByLanguage); // keys are not renamed
+        Assert.Null(s.ChunkedFilesByLanguage);
+        Assert.Null(s.ChunksByLanguage);
+        Assert.Equal(
+        [
+            new RagIndexFileFailure("src/Broken.cs", "c_sharp", "PARSER_ERROR"),
+            new RagIndexFileFailure("x.cbl", "cobol", "NEW_CODE"),
+        ], s.FailureSamples);
+    }
+
+    [Fact]
+    public async Task GetIndex_With_Only_Files_And_Chunks_Leaves_The_New_Fields_Null()
+    {
+        var json = """{"index_id":"idx_1","status":"ready","stats":{"files":24,"chunks":412}}""";
+
+        var s = await CreateClient(new StubHandler().Respond(HttpStatusCode.OK, json)).GetIndexAsync("idx_1");
+
+        Assert.Equal((24, 412), (s.Files, s.Chunks));
+        Assert.Null(s.FilesByLanguage);
+        Assert.Null(s.ChunkedFilesByLanguage);
+        Assert.Null(s.ChunksByLanguage);
+        Assert.Null(s.FailedByLanguage);
+        Assert.Null(s.ParseFailures);
+        Assert.Null(s.FailureSamples);
+    }
+
+    [Fact]
+    public async Task GetIndex_All_Files_Failed_To_Parse_Is_A_Failed_Status_With_PARSER_ERROR()
+    {
+        var json = """
+        {"index_id":"idx_1","status":"failed","stage":"parsing","progress":null,"commit_sha":null,"stats":null,
+         "error":{"code":"PARSER_ERROR","message":"No supported file could be parsed"}}
+        """;
+
+        var s = await CreateClient(new StubHandler().Respond(HttpStatusCode.OK, json)).GetIndexAsync("idx_1");
+
+        Assert.Equal(IndexStatus.Failed, s.Status);
+        Assert.Equal(RagErrorCodes.ParserError, s.Error?.Code);
+    }
+
+    [Fact]
     public async Task GetIndex_Embedding_Example_Has_Null_Stats()
     {
         var json = """

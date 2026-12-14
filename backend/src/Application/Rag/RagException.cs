@@ -62,8 +62,8 @@ public class RagException(RagFailureKind kind, string code, int? upstreamStatus 
 /// POST /v1/query/multi answered 503 <c>ALL_INDEXES_UNAVAILABLE</c>: no repository in the Scope could be queried.
 /// It is still a <see cref="RagException"/> (kind <see cref="RagFailureKind.Unavailable"/>, so existing handlers treat it
 /// as "RAG unavailable"), but carries the per-repository outcomes from <c>error.details.repository_outcomes</c> so the
-/// caller can store them in the message snapshot (E2). Outcomes may be sparse: the yaml example has only
-/// repository_id, outcome and reason.
+/// caller can store them in the message snapshot (E2). Outcomes may be sparse: only repository_id and outcome
+/// are relied on.
 /// </summary>
 public sealed class RagAllIndexesUnavailableException(
     IReadOnlyList<RagRepositoryOutcome> outcomes, int? upstreamStatus = 503, string? upstreamMessage = null)

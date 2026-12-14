@@ -14,7 +14,7 @@ using Microsoft.Extensions.Options;
 namespace Infrastructure.Rag;
 
 /// <summary>
-/// Hand-written client for RAG Contract v0.3 (v0.2 endpoints + POST /v1/query/multi). Sends <c>X-API-Key</c> (except on /v1/health) and
+/// Hand-written client for RAG Contract v0.4 (v0.2 endpoints + POST /v1/query/multi). Sends <c>X-API-Key</c> (except on /v1/health) and
 /// <c>X-Request-ID</c>. Logs method, path, status, duration and request id only: never the question,
 /// file content, API key or response bodies.
 /// </summary>
@@ -66,7 +66,16 @@ public class HttpRagClient(
                     dto.CommitSha,
                     dto.Stats?.Files,
                     dto.Stats?.Chunks,
-                    dto.Error is { Code: { } code } ? new RagIndexError(code, dto.Error.Message) : null);
+                    dto.Error is { Code: { } code } ? new RagIndexError(code, dto.Error.Message) : null,
+                    dto.Stats?.FilesByLanguage,
+                    dto.Stats?.ChunkedFilesByLanguage,
+                    dto.Stats?.ChunksByLanguage,
+                    dto.Stats?.FailedByLanguage,
+                    dto.Stats?.ParseFailures,
+                    dto.Stats?.FailureSamples?
+                        .OfType<IndexFileFailureDto>()
+                        .Select(f => new RagIndexFileFailure(f.Path, f.Language, f.Code))
+                        .ToList());
             }
             catch (RagException ex) when (attempt < _options.StatusRetries && IsTransient(ex))
             {
@@ -308,8 +317,9 @@ public class HttpRagClient(
     }
 
     /// <summary>
-    /// Reads <c>error.details.repository_outcomes</c> of a 503. Best effort: the yaml example has only
-    /// repository_id/outcome/reason, and a body that does not fit simply yields fewer (or no) outcomes.
+    /// Reads <c>error.details.repository_outcomes</c> of a 503. The v0.4 yaml example carries every outcome field, but the
+    /// contract does not promise them in an error body, so this stays best effort: absent fields are null/0 and an entry
+    /// that does not fit simply yields fewer (or no) outcomes.
     /// </summary>
     private static List<RagRepositoryOutcome> ParseErrorOutcomes(JsonElement? details)
     {
@@ -353,7 +363,7 @@ public class HttpRagClient(
     }
 
     /// <summary>
-    /// A status/outcome/reason RAG added after v0.3 is kept as the raw string (callers must cope with it); this only
+    /// A status/outcome/reason RAG added after v0.4 is kept as the raw string (callers must cope with it); this only
     /// leaves a trace. The values are RAG vocabulary, not user data, and are truncated.
     /// </summary>
     private void WarnIfUnknown(string field, string? value, IReadOnlyList<string> known)

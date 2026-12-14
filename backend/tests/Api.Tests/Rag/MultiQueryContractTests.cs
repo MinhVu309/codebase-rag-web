@@ -52,11 +52,12 @@ public class MultiQueryContractTests
     }
     """;
 
-    // --- yaml: 503 example (note: outcomes carry only repository_id, outcome, reason) ---
+    // --- yaml: 503 example (v0.4) ---
     private const string Example503 = """
     {"error": {"code": "ALL_INDEXES_UNAVAILABLE", "message": "No supplied index is available for querying",
       "details": {"repository_outcomes": [
-        {"repository_id": "web-repository-guid-a", "outcome": "unavailable", "reason": "index_not_ready"}]}}}
+        {"repository_id": "web-repository-guid-a", "index_id": "idx_orders_api", "commit_sha": null,
+         "outcome": "unavailable", "reason": "index_not_found", "evidence_count": 0, "latency_ms": 0}]}}}
     """;
 
     // --- yaml: shared responses / 502 / 504 ---
@@ -288,9 +289,23 @@ public class MultiQueryContractTests
         Assert.Equal(RagErrorCodes.AllIndexesUnavailable, ex.Code);
         Assert.Equal(503, ex.UpstreamStatus);
         Assert.IsAssignableFrom<RagException>(ex); // existing catch (RagException) blocks still see it
-        // The yaml example has no index_id/commit_sha/evidence_count/latency_ms: those stay null/0.
-        Assert.Equal([new RagRepositoryOutcome("web-repository-guid-a", null, null, "unavailable", "index_not_ready", 0, null)],
+        Assert.Equal([new RagRepositoryOutcome("web-repository-guid-a", "idx_orders_api", null, "unavailable", "index_not_found", 0, 0)],
             ex.RepositoryOutcomes);
+    }
+
+    [Fact]
+    public async Task A_503_With_Sparse_Outcomes_Is_Still_Read()
+    {
+        // The v0.3 example shape: an error body is not required to carry index_id/commit_sha/evidence_count/latency_ms.
+        var body = """
+        {"error":{"code":"ALL_INDEXES_UNAVAILABLE","message":"none","details":{"repository_outcomes":[
+          {"repository_id":"r1","outcome":"unavailable","reason":"index_not_ready"}]}}}
+        """;
+        var handler = new StubHandler().Respond(HttpStatusCode.ServiceUnavailable, body);
+
+        var ex = await Assert.ThrowsAsync<RagAllIndexesUnavailableException>(() => CreateClient(handler).QueryMultiAsync(Question, Scope, null, 8));
+
+        Assert.Equal([new RagRepositoryOutcome("r1", null, null, "unavailable", "index_not_ready", 0, null)], ex.RepositoryOutcomes);
     }
 
     [Fact]

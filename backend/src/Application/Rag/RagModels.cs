@@ -3,7 +3,7 @@ using Domain.Enums;
 
 namespace Application.Rag;
 
-// Shapes follow RAG Contract v0.3 (v0.2 endpoints unchanged) as pinned in contracts/openapi.yaml (see contracts/README.md). The client is
+// Shapes follow RAG Contract v0.4 (additive over v0.3) as pinned in contracts/openapi.yaml (see contracts/README.md). The client is
 // hand-written (HttpRagClient) and checked against the yaml examples by ContractExampleTests; IRagClient keeps the
 // rest of the app insulated if it is ever swapped for a generated one.
 
@@ -20,7 +20,19 @@ public record RagIndexStatus(
     string? CommitSha,
     int? Files,
     int? Chunks,
-    RagIndexError? Error);
+    RagIndexError? Error,
+    IReadOnlyDictionary<string, int>? FilesByLanguage = null,
+    IReadOnlyDictionary<string, int>? ChunkedFilesByLanguage = null,
+    IReadOnlyDictionary<string, int>? ChunksByLanguage = null,
+    IReadOnlyDictionary<string, int>? FailedByLanguage = null,
+    int? ParseFailures = null,
+    IReadOnlyList<RagIndexFileFailure>? FailureSamples = null);
+
+/// <summary>
+/// A source file RAG could not parse (Contract v0.4). Exactly as RAG sent it: <c>Path</c> is untrusted and must go through
+/// <c>FailureSampleSanitizer</c> before it is stored or shown, and is never logged.
+/// </summary>
+public record RagIndexFileFailure(string? Path, string? Language, string? Code);
 
 public record RagCitation(
     int RefId,
