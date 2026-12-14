@@ -7,7 +7,9 @@ namespace Infrastructure.Rag;
 /// <summary>
 /// In-memory stand-in for the RAG service (RAG_MODE=fake) so Web work is not blocked on R04/Prism.
 /// Deterministic: each status poll advances the index one stage. Magic repo URLs: containing
-/// "too-large" ends as failed/REPO_TOO_LARGE; containing "invalid" is rejected with INVALID_REPO.
+/// "too-large" ends as failed/REPO_TOO_LARGE; containing "invalid" is rejected with INVALID_REPO; containing "partial"
+/// becomes ready as a partial index (two files failed to parse). Ready carries the v0.4 per-language stats.
+/// <see cref="GetFileAsync"/> serves one small sample file per language.
 ///
 /// <para><b>QueryMultiAsync</b> (POST /v1/query/multi) is deterministic and chosen by a marker inside the question
 /// (case-insensitive; if several appear the first of this list wins):
@@ -30,11 +32,35 @@ public class FakeRagClient : IRagClient
     private static readonly string[] SampleLines =
         ["using System;", "", "Console.WriteLine(\"Hello from the fake repository\");"];
 
+    /// <summary>What the code viewer can open. Citations only ever point at <c>src/Program.cs</c>.</summary>
+    private static readonly Dictionary<string, string[]> Files = new(StringComparer.Ordinal)
+    {
+        [SampleFile] = SampleLines,
+        ["src/app.py"] = ["def main():", "    print(\"Hello from the fake repository\")"],
+        ["src/index.js"] = ["export function main() {", "  console.log(\"Hello from the fake repository\");", "}"],
+        ["src/service.ts"] = ["export function greet(name: string): string {", "  return `Hello ${name}`;", "}"],
+        ["src/App.tsx"] = ["export function App() {", "  return <h1>Hello from the fake repository</h1>;", "}"],
+        ["src/Main.java"] = ["class Main {", "    public static void main(String[] args) {}", "}"],
+    };
+
+    /// <summary>The contract's <c>language</c> for a file name, or null for one RAG does not index.</summary>
+    public static string? LanguageFor(string path) => Path.GetExtension(path).ToLowerInvariant() switch
+    {
+        ".py" or ".pyw" => "python",
+        ".js" or ".jsx" or ".mjs" or ".cjs" => "javascript",
+        ".ts" or ".mts" or ".cts" => "typescript",
+        ".tsx" => "tsx",
+        ".java" => "java",
+        ".cs" => "c_sharp",
+        _ => null,
+    };
+
     private sealed class FakeIndex(string repoUrl)
     {
         public string RepoUrl { get; } = repoUrl;
         public int Polls;
         public bool TooLarge => RepoUrl.Contains("too-large", StringComparison.OrdinalIgnoreCase);
+        public bool Partial => RepoUrl.Contains("partial", StringComparison.OrdinalIgnoreCase);
     }
 
     private readonly ConcurrentDictionary<string, FakeIndex> _indexes = new();
@@ -62,12 +88,50 @@ public class FakeRagClient : IRagClient
 
         var status = Stages[Math.Min(polls, Stages.Length - 1)];
         var ready = status == IndexStatus.Ready;
-        return Task.FromResult(new RagIndexStatus(
+        var result = new RagIndexStatus(
             indexId, status, status.ToString().ToLowerInvariant(),
             FilesDone: ready ? 12 : polls * 3, TotalFiles: 12,
-            CommitSha: ready ? "0123456789abcdef0123456789abcdef01234567" : null,
-            Files: ready ? 12 : null, Chunks: ready ? 48 : null, Error: null));
+            CommitSha: ready ? FakeCommitSha : null,
+            Files: ready ? 12 : null, Chunks: null, Error: null);
+        return Task.FromResult(ready ? WithStats(result, index.Partial) : result);
     }
+
+    /// <summary>
+    /// Fixed numbers that add up the way the real RAG's do: <c>files</c> counts every source file including the failed
+    /// ones, <c>chunked_files</c> and <c>chunks</c> do not. A partial index loses one Python and one C# file.
+    /// </summary>
+    private static RagIndexStatus WithStats(RagIndexStatus status, bool partial)
+    {
+        var files = Counts(python: 4, cSharp: 3, java: 2, typescript: 1, tsx: 1, javascript: 1);
+        var chunked = partial ? Counts(3, 2, 2, 1, 1, 1) : files;
+        var chunks = partial ? Counts(14, 8, 8, 4, 4, 2) : Counts(18, 12, 8, 4, 4, 2);
+        Dictionary<string, int> failed = partial ? new() { ["python"] = 1, ["c_sharp"] = 1 } : [];
+        RagIndexFileFailure[] samples = partial
+            ?
+            [
+                new("src/broken.py", "python", RagErrorCodes.ParserError),
+                new("src/Broken.cs", "c_sharp", RagErrorCodes.ParserError),
+            ]
+            : [];
+
+        return status with
+        {
+            Chunks = chunks.Values.Sum(),
+            FilesByLanguage = files,
+            ChunkedFilesByLanguage = chunked,
+            ChunksByLanguage = chunks,
+            ParseFailures = failed.Values.Sum(),
+            FailedByLanguage = failed,
+            FailureSamples = samples,
+        };
+    }
+
+    private static Dictionary<string, int> Counts(int python, int cSharp, int java, int typescript, int tsx, int javascript) =>
+        new()
+        {
+            ["python"] = python, ["c_sharp"] = cSharp, ["java"] = java,
+            ["typescript"] = typescript, ["tsx"] = tsx, ["javascript"] = javascript,
+        };
 
     public Task<RagAnswer> QueryAsync(string indexId, string question, int topK, RagQueryOptions? options = null, CancellationToken ct = default)
     {
@@ -208,13 +272,13 @@ public class FakeRagClient : IRagClient
         Find(indexId);
         if (start < 1 || end < start || end - start + 1 > 2000)
             throw new RagException(RagFailureKind.Invalid, RagErrorCodes.InvalidRange, 400);
-        if (!string.Equals(path, SampleFile, StringComparison.Ordinal))
+        if (!Files.TryGetValue(path, out var lines))
             throw new RagException(RagFailureKind.NotFound, RagErrorCodes.FileNotFound, 404);
 
-        var from = Math.Min(start, SampleLines.Length);
-        var to = Math.Min(end, SampleLines.Length);
-        var content = string.Join('\n', SampleLines.Skip(from - 1).Take(to - from + 1));
-        return Task.FromResult(new RagFile(path, from, to, content, "csharp"));
+        var from = Math.Min(start, lines.Length);
+        var to = Math.Min(end, lines.Length);
+        var content = string.Join('\n', lines.Skip(from - 1).Take(to - from + 1));
+        return Task.FromResult(new RagFile(path, from, to, content, LanguageFor(path)));
     }
 
     public Task DeleteIndexAsync(string indexId, CancellationToken ct = default)

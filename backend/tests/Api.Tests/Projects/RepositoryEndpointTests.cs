@@ -6,6 +6,7 @@ using Application.Repositories;
 using Domain.Entities;
 using Domain.Enums;
 using Infrastructure.Persistence;
+using Infrastructure.Rag;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -331,6 +332,24 @@ public class RepositoryEndpointTests(ApiFactory factory)
         using var scope = app.Services.CreateScope();
         var row = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Repositories.AsNoTracking().SingleAsync(r => r.Id == repo.Id);
         Assert.DoesNotContain("passwd", row.Stats); // the raw sample is never persisted
+    }
+
+    [Fact]
+    public async Task The_Fake_RAG_Gives_The_Frontend_A_Partial_Index_To_Build_Against()
+    {
+        using var app = WithRag(new FakeRagClient());
+        var client = await AuthTestClient.NewUserAsync(app);
+        var project = await CreateProjectAsync(client);
+        var repo = await ImportAsync(client, project.Id, "https://github.com/octo/partial-demo");
+
+        RepositoryDto dto;
+        var polls = 0;
+        do { dto = await GetRepoAsync(client, repo.Id); } while (dto.Status != "ready" && ++polls < 10);
+
+        Assert.True(dto.Partial);
+        Assert.Equal(2, dto.ParseFailures);
+        Assert.Equal(["src/broken.py", "src/Broken.cs"], dto.FailureSamples!.Select(s => s.Path));
+        Assert.Equal(["python", "c_sharp", "java", "javascript", "tsx", "typescript"], dto.Languages!.Select(l => l.Language));
     }
 
     [Fact]
