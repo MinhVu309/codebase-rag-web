@@ -1,0 +1,192 @@
+{
+  "request": {
+    "question": "How does the JavaScript client obtain the order total from the API?",
+    "scope": [
+      "<mixed>"
+    ]
+  },
+  "status": 201,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 3036,
+    "errorCode": null,
+    "sources": {
+      "rag-fixture-multilang-mixed": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 6,
+        "ms": 1553
+      }
+    },
+    "citations": [
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "javascript/order_client.js",
+        "start": 1,
+        "end": 6,
+        "score": 0.01639344262295082
+      },
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "typescript/order_response.ts",
+        "start": 1,
+        "end": 4,
+        "score": 0.016129032258064516
+      }
+    ],
+    "answer": "The JavaScript client's `fetchOrderTotal(baseUrl, orderId)` sends a `fetch` request to `${baseUrl}/orders/${orderId}/total`; if the response is not OK it throws an error containing the status, otherwise it parses the JSON body and returns `payload.total_after_discount` [1]. That field matches the `total_after_discount: number` property of `OrderTotalResponse` [2]."
+  },
+  "expected_answer": "It sends GET {baseUrl}/orders/{orderId}/total, checks response.ok, parses JSON, and returns payload.total_after_discount.",
+  "retrieval_log": [
+    {
+      "chunks": [
+        {
+          "path": "javascript/order_client.js",
+          "language": null,
+          "start": 1,
+          "end": 6,
+          "score": 0.03252247488101534,
+          "relevance": 0.7917513663515702,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 1,
+          "end": 4,
+          "score": 0.0315136476426799,
+          "relevance": 0.745103352733334,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "python/order_api.py",
+          "language": null,
+          "start": 16,
+          "end": 17,
+          "score": 0.03149801587301587,
+          "relevance": 0.6987117400597705,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 1,
+          "end": 7,
+          "score": 0.030798389007344232,
+          "relevance": 0.7124137813606621,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 5,
+          "end": 7,
+          "score": 0.030303030303030304,
+          "relevance": 0.6648730887296167,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 3,
+          "end": 3,
+          "score": 0.030090497737556562,
+          "relevance": 0.6684624873590841,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "python/order_api.py",
+          "language": null,
+          "start": 1,
+          "end": 2,
+          "score": 0.01639344262295082,
+          "relevance": 0.26324945619653634,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "python/order_api.py",
+          "language": null,
+          "start": 13,
+          "end": 15,
+          "score": 0.015625,
+          "relevance": 0.2275189698495683,
+          "hybrid": null,
+          "rerank": null
+        }
+      ],
+      "rerank": false,
+      "ms": 1552
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 1480,
+      "input_tokens": 769,
+      "output_tokens": 161
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "javascript/order_client.js",
+      "range": "1-6",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "typescript/order_response.ts",
+      "range": "1-4",
+      "http": 200,
+      "lines": 4,
+      "ok": true
+    }
+  ],
+  "check": {
+    "config": "rerank_off",
+    "repo": "mixed",
+    "id": "MIX-02",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "javascript/order_client.js:1-5"
+    ],
+    "cited": [
+      "javascript/order_client.js:1-6",
+      "typescript/order_response.ts:1-4"
+    ],
+    "expected_hit": 1,
+    "other_paths": [
+      "typescript/order_response.ts:1-4"
+    ],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 3036,
+    "elapsedMs": 3063,
+    "usage": [
+      {
+        "error": null,
+        "ms": 1480,
+        "input_tokens": 769,
+        "output_tokens": 161
+      }
+    ]
+  }
+}

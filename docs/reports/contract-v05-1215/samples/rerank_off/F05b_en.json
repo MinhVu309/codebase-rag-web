@@ -1,0 +1,153 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/<conv>/messages",
+    "body": {
+      "question": "Which HTTP library does the Python client use and how does it handle HTTP errors?",
+      "focusRepositoryIds": [
+        "<A>"
+      ]
+    }
+  },
+  "status": 201,
+  "elapsedMs": 1491,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": true,
+    "fallbackReason": "focused_evidence_insufficient",
+    "latencyMs": 1465,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 6
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": true,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 5
+      }
+    },
+    "citations": [
+      {
+        "repo": "d40-orders-client",
+        "repositoryId": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "file": "client/orders.py",
+        "start": 1,
+        "end": 3,
+        "score": 0.016129032258064516
+      },
+      {
+        "repo": "d40-orders-client",
+        "repositoryId": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "file": "client/orders.py",
+        "start": 4,
+        "end": 9,
+        "score": 0.01639344262295082
+      }
+    ],
+    "answer": "The selected Focus did not provide enough evidence; this answer also uses in-Scope fallback source(s): MinhVu309/d40-orders-client.\n\nEvidence comes from the fallback repository `MinhVu309/d40-orders-client` (the focused `d40-orders-api` repository was not available in the excerpts).\n\n- The client uses **httpx**, imported at the top of `client/orders.py` [2].\n- HTTP errors are handled by calling `response.raise_for_status()` after the GET request, which raises an exception for error responses before the payload is parsed [1]."
+  },
+  "retrieval_log": [
+    {
+      "repo": "A",
+      "rerank": false,
+      "ms": 5,
+      "error": null,
+      "chunks": [
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 23,
+          "end": 25,
+          "score": 0.01639344262295082,
+          "relevance": 0.3339837558129521,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 13,
+          "end": 20,
+          "score": 0.016129032258064516,
+          "relevance": 0.33083587036240586,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 1,
+          "end": 4,
+          "score": 0.015873015873015872,
+          "relevance": 0.3170780486663061,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 5,
+          "end": 7,
+          "score": 0.015625,
+          "relevance": 0.30189670738735014,
+          "rerank": null
+        }
+      ]
+    },
+    {
+      "repo": "B",
+      "rerank": false,
+      "ms": 4,
+      "error": null,
+      "chunks": [
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 4,
+          "end": 9,
+          "score": 0.03252247488101534,
+          "relevance": 0.5760425760046345,
+          "rerank": null
+        },
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 1,
+          "end": 3,
+          "score": 0.03252247488101534,
+          "relevance": 0.549234375713085,
+          "rerank": null
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 1452,
+      "input_tokens": 432,
+      "output_tokens": 169
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "d40-orders-client",
+      "file": "client/orders.py",
+      "range": "1-3",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    },
+    {
+      "repo": "d40-orders-client",
+      "file": "client/orders.py",
+      "range": "4-9",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    }
+  ],
+  "verdict": "PASS",
+  "note": "fallback 1 lần, lý do v0.4/v0.5, citation B, câu báo fallback"
+}

@@ -1,0 +1,228 @@
+{
+  "request": {
+    "question": "What values should the GOLD test case produce for subtotal, discount, and total_after_discount?",
+    "scope": [
+      "<js-ts>"
+    ]
+  },
+  "status": 201,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 6550,
+    "errorCode": null,
+    "sources": {
+      "rag-fixture-multilang-js-ts": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 8,
+        "ms": 5423
+      }
+    },
+    "citations": [
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "tests/orderService.test.ts",
+        "start": 1,
+        "end": 12,
+        "score": 0.01639344262295082
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/pricing.ts",
+        "start": 1,
+        "end": 12,
+        "score": 0.015873015873015872
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/pricing.ts",
+        "start": 5,
+        "end": 9,
+        "score": 0.015151515151515152
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/pricing.ts",
+        "start": 10,
+        "end": 12,
+        "score": 0.014925373134328358
+      }
+    ],
+    "answer": "The GOLD test case expects `subtotal` = 125, `discount` = 12.5, and `total_after_discount` = 112.5 [1]. This matches the implementation, where the subtotal is computed first (50×2 + 25×1 = 125), the GOLD discount is 10% of the subtotal (12.5), and the total after discount is the subtotal minus the discount (112.5) [3][6][7]."
+  },
+  "expected_answer": "Subtotal 125, discount 12.5, total_after_discount 112.5.",
+  "retrieval_log": [
+    {
+      "chunks": [
+        {
+          "path": "tests/orderService.test.ts",
+          "language": null,
+          "start": 1,
+          "end": 12,
+          "score": 0.03278688524590164,
+          "relevance": 0.8397156524378737,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 1,
+          "end": 8,
+          "score": 0.031746031746031744,
+          "relevance": 0.7430510473670169,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/services/pricing.ts",
+          "language": null,
+          "start": 1,
+          "end": 12,
+          "score": 0.03128054740957967,
+          "relevance": 0.7654604203277225,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 3,
+          "end": 3,
+          "score": 0.03128054740957967,
+          "relevance": 0.7044797734927561,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 4,
+          "end": 8,
+          "score": 0.031009615384615385,
+          "relevance": 0.7018517192181601,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/services/pricing.ts",
+          "language": null,
+          "start": 5,
+          "end": 9,
+          "score": 0.03055037313432836,
+          "relevance": 0.7076398237439856,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/services/pricing.ts",
+          "language": null,
+          "start": 10,
+          "end": 12,
+          "score": 0.030090497737556562,
+          "relevance": 0.6740745278106242,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/components/OrderSummary.tsx",
+          "language": null,
+          "start": 2,
+          "end": 2,
+          "score": 0.029631255487269532,
+          "relevance": 0.665362559748885,
+          "hybrid": null,
+          "rerank": null
+        }
+      ],
+      "rerank": false,
+      "ms": 5422
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 1125,
+      "input_tokens": 1277,
+      "output_tokens": 133
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "tests/orderService.test.ts",
+      "range": "1-12",
+      "http": 200,
+      "lines": 12,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/pricing.ts",
+      "range": "1-12",
+      "http": 200,
+      "lines": 12,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/pricing.ts",
+      "range": "5-9",
+      "http": 200,
+      "lines": 5,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/pricing.ts",
+      "range": "10-12",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    }
+  ],
+  "check": {
+    "config": "rerank_off",
+    "repo": "js-ts",
+    "id": "JS-04",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "tests/orderService.test.ts:8-10"
+    ],
+    "cited": [
+      "tests/orderService.test.ts:1-12",
+      "src/services/pricing.ts:1-12",
+      "src/services/pricing.ts:5-9",
+      "src/services/pricing.ts:10-12"
+    ],
+    "expected_hit": 1,
+    "other_paths": [
+      "src/services/pricing.ts:1-12",
+      "src/services/pricing.ts:5-9",
+      "src/services/pricing.ts:10-12"
+    ],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 6550,
+    "elapsedMs": 6569,
+    "usage": [
+      {
+        "error": null,
+        "ms": 1125,
+        "input_tokens": 1277,
+        "output_tokens": 133
+      }
+    ]
+  }
+}

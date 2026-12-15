@@ -1,0 +1,89 @@
+V01 ['idx_focus', 'idx_scope'] {'requested_repository_ids': ['repo-focus'], 'searched_focus_repository_ids': ['repo-focus'], 'fallback_repository_ids': ['repo-scope'], 'fallback_triggered': True, 'fallback_reason': 'focused_generation_no_evidence'} answered completed [('repo-focus', 'searched_with_evidence', None), ('repo-scope', 'searched_with_evidence', None)]
+V01 answer: The selected Focus did not provide enough evidence; this answer also uses in-Scope fallback source(s): Scope Repo.
+
+Found it [2].
+V01 citations: [('repo-scope', 'idx_scope', 'bbbbbbb')]
+.V02 no_evidence partial {'input_tokens': 100, 'output_tokens': 50} {'requested_repository_ids': ['repo-focus'], 'searched_focus_repository_ids': ['repo-focus'], 'fallback_repository_ids': ['repo-scope'], 'fallback_triggered': True, 'fallback_reason': 'focused_generation_no_evidence'} [('repo-focus', 'searched_with_evidence', None), ('repo-scope', 'searched_with_evidence', None)]
+V02 answer: The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories.
+.V03 no_evidence partial {'input_tokens': 100, 'output_tokens': 50} [('repo-focus', 'searched_with_evidence', None), ('repo-scope', 'searched_with_evidence', None)]
+.V04 no_evidence partial
+.V05 budgets [1.0, 0.3] no_evidence partial [('repo-focus', 'searched_with_evidence', None), ('repo-scope', 'searched_with_evidence', None)]
+.V06 ['idx_focus'] {'requested_repository_ids': ['repo-focus'], 'searched_focus_repository_ids': ['repo-focus'], 'fallback_repository_ids': [], 'fallback_triggered': False, 'fallback_reason': None} [('repo-focus', 'searched_with_evidence', None), ('repo-scope', 'not_searched', 'focus_evidence_sufficient')]
+.V07 1 {'requested_repository_ids': ['repo-focus'], 'searched_focus_repository_ids': ['repo-focus'], 'fallback_repository_ids': ['repo-scope'], 'fallback_triggered': True, 'fallback_reason': 'focused_generation_no_evidence'} no_evidence completed [('repo-focus', 'searched_with_evidence', None), ('repo-scope', 'searched_no_evidence', None)]
+.V08 (baseline, chưa sửa) {'requested_repository_ids': ['repo-focus'], 'searched_focus_repository_ids': ['repo-focus'], 'fallback_repository_ids': [], 'fallback_triggered': False, 'fallback_reason': None} answered [('repo-focus', 'searched_with_evidence', None), ('repo-scope', 'not_searched', 'focus_evidence_sufficient')]
+..V10 Q2: Repository được chọn làm Focus: Focused Repo. Câu trả lời trước từ Focus chưa đủ bằng chứng. Các repository fallback đã được thử: Scope Repo. Chỉ sử dụng các đoạn mã được cung cấp. Nếu bằng chứng đến từ repository fallback, hãy nói rõ điều đó trong câu trả lời.
+
+Question: Hành vi này được cài đặt ở 
+V10 answer: Repository trong Focus chưa cung cấp đủ bằng chứng; câu trả lời này có sử dụng thêm nguồn trong Scope: Scope Repo.
+
+Nằm ở đây [2].
+.V11 usage {'input_tokens': None, 'output_tokens': 55}
+.V12 keys ['answer', 'answer_status', 'citations', 'debug', 'execution_status', 'focus', 'latency_ms', 'repository_outcomes', 'usage'] allowed ['answer', 'answer_status', 'citations', 'debug', 'execution_status', 'focus', 'latency_ms', 'repository_outcomes', 'usage']
+.
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/phamminhvu/specialized project/codebase-rag-service/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_______________________ test_v02_f05b_fallback_llm_error _______________________
+------------------------------ Captured log call -------------------------------
+WARNING  rag.generation.multi_query:multi_query.py:682 Focus fallback generation failed; preserving the initial no-evidence result
+Traceback (most recent call last):
+  File "/Users/phamminhvu/specialized project/codebase-rag-service/rag/generation/multi_query.py", line 670, in run_multi_query
+    fallback_generated = model.generate(
+                         ^^^^^^^^^^^^^^^
+  File "/Users/phamminhvu/specialized project/contract-v05-1215/test_probe_v05.py", line 31, in generate
+    return s() if callable(s) else s
+           ^^^
+  File "/Users/phamminhvu/specialized project/contract-v05-1215/test_probe_v05.py", line 103, in boom
+    raise LLMError("provider down")
+rag.generation.base.LLMError: provider down
+______________________ test_v03_f05b_fallback_llm_timeout ______________________
+------------------------------ Captured log call -------------------------------
+WARNING  rag.generation.multi_query:multi_query.py:682 Focus fallback generation failed; preserving the initial no-evidence result
+Traceback (most recent call last):
+  File "/Users/phamminhvu/specialized project/codebase-rag-service/rag/generation/multi_query.py", line 664, in run_multi_query
+    fallback_generated = model.generate_with_timeout(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phamminhvu/specialized project/contract-v05-1215/test_probe_v05.py", line 122, in generate_with_timeout
+    raise TimeoutError("provider read timeout")
+TimeoutError: provider read timeout
+______________________ test_v04_f05b_unexpected_exception ______________________
+------------------------------ Captured log call -------------------------------
+ERROR    rag.generation.multi_query:multi_query.py:689 Unexpected Focus fallback generation error; preserving the initial no-evidence result: ValueError
+Traceback (most recent call last):
+  File "/Users/phamminhvu/specialized project/codebase-rag-service/rag/generation/multi_query.py", line 670, in run_multi_query
+    fallback_generated = model.generate(
+                         ^^^^^^^^^^^^^^^
+  File "/Users/phamminhvu/specialized project/contract-v05-1215/test_probe_v05.py", line 31, in generate
+    return s() if callable(s) else s
+           ^^^
+  File "/Users/phamminhvu/specialized project/contract-v05-1215/test_probe_v05.py", line 132, in boom
+    raise ValueError("bad payload")
+ValueError: bad payload
+______________________ test_v05_short_budget_second_call _______________________
+------------------------------ Captured log call -------------------------------
+WARNING  rag.generation.multi_query:multi_query.py:682 Focus fallback generation failed; preserving the initial no-evidence result
+Traceback (most recent call last):
+  File "/Users/phamminhvu/specialized project/codebase-rag-service/rag/generation/multi_query.py", line 664, in run_multi_query
+    fallback_generated = model.generate_with_timeout(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phamminhvu/specialized project/contract-v05-1215/test_probe_v05.py", line 151, in generate_with_timeout
+    raise TimeoutError("provider read timeout")
+TimeoutError: provider read timeout
+=========================== short test summary info ============================
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v01_f05_fallback_once_scope_only
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v02_f05b_fallback_llm_error
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v03_f05b_fallback_llm_timeout
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v04_f05b_unexpected_exception
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v05_short_budget_second_call
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v06_focus_answered_no_fallback
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v07_fallback_scope_weak
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v08_rerank_focus_wrong_answer_baseline
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v09_rerank_focus_noevidence_falls_back
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v10_vietnamese_prompt_and_disclosure
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v11_usage_partial_none
+PASSED ../contract-v05-1215/test_probe_v05.py::test_v12_response_fields_match_contract
+12 passed, 1 warning in 1.52s

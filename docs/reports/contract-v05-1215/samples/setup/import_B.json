@@ -1,0 +1,34 @@
+{
+  "repoUrl": "https://github.com/MinhVu309/d40-orders-client",
+  "seconds": 6,
+  "repository": {
+    "id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+    "projectId": "01a27a62-7b13-7120-b0df-a6b26efcee46",
+    "repoUrl": "https://github.com/MinhVu309/d40-orders-client",
+    "ref": null,
+    "status": "ready",
+    "stage": null,
+    "filesDone": 1,
+    "totalFiles": 1,
+    "commitSha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+    "files": 1,
+    "chunks": 2,
+    "languages": [
+      {
+        "language": "python",
+        "files": 1,
+        "chunkedFiles": 1,
+        "chunks": 2,
+        "failed": 0
+      }
+    ],
+    "parseFailures": 0,
+    "failureSamples": [],
+    "partial": false,
+    "errorCode": null,
+    "isActive": true,
+    "stale": false,
+    "createdAt": "2026-12-15T15:46:50.387713+00:00",
+    "updatedAt": "2026-12-15T15:46:56.4521342+00:00"
+  }
+}

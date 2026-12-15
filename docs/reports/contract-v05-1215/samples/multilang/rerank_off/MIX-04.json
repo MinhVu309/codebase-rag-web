@@ -1,0 +1,190 @@
+{
+  "request": {
+    "question": "How does the Java inventory service handle insufficient stock?",
+    "scope": [
+      "<mixed>"
+    ]
+  },
+  "status": 201,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2881,
+    "errorCode": null,
+    "sources": {
+      "rag-fixture-multilang-mixed": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 5,
+        "ms": 825
+      }
+    },
+    "citations": [
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "java/InventoryService.java",
+        "start": 7,
+        "end": 10,
+        "score": 0.015873015873015872
+      },
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "java/InventoryService.java",
+        "start": 3,
+        "end": 6,
+        "score": 0.015384615384615385
+      }
+    ],
+    "answer": "Insufficient stock is handled in `remainingUnits`: it calls `canFulfill(availableUnits, requestedUnits)` and, if that returns false, throws `IllegalStateException(\"Insufficient inventory\")`; otherwise it returns `availableUnits - requestedUnits` [3]. The `canFulfill` check itself returns `availableUnits >= requestedUnits`, and throws `IllegalArgumentException(\"Units cannot be negative\")` when either argument is negative [5]."
+  },
+  "expected_answer": "canFulfill rejects negative counts and returns whether availableUnits >= requestedUnits; remainingUnits throws IllegalStateException if false.",
+  "retrieval_log": [
+    {
+      "chunks": [
+        {
+          "path": "java/InventoryService.java",
+          "language": null,
+          "start": 1,
+          "end": 11,
+          "score": 0.032266458495966696,
+          "relevance": 0.7526145819676626,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "java/InventoryService.java",
+          "language": null,
+          "start": 2,
+          "end": 11,
+          "score": 0.03225806451612903,
+          "relevance": 0.7313702637609419,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "java/InventoryService.java",
+          "language": null,
+          "start": 7,
+          "end": 10,
+          "score": 0.032018442622950824,
+          "relevance": 0.665082531462521,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "java/InventoryService.java",
+          "language": null,
+          "start": 1,
+          "end": 1,
+          "score": 0.03149801587301587,
+          "relevance": 0.7221339253036582,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "java/InventoryService.java",
+          "language": null,
+          "start": 3,
+          "end": 6,
+          "score": 0.030090497737556562,
+          "relevance": 0.5820768043776698,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 2,
+          "end": 2,
+          "score": 0.015384615384615385,
+          "relevance": 0.34089767720549624,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "csharp/ShippingFeeCalculator.cs",
+          "language": null,
+          "start": 1,
+          "end": 1,
+          "score": 0.015151515151515152,
+          "relevance": 0.32807870854956067,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 3,
+          "end": 3,
+          "score": 0.014925373134328358,
+          "relevance": 0.32564531368109967,
+          "hybrid": null,
+          "rerank": null
+        }
+      ],
+      "rerank": false,
+      "ms": 824
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 2055,
+      "input_tokens": 808,
+      "output_tokens": 156
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "java/InventoryService.java",
+      "range": "7-10",
+      "http": 200,
+      "lines": 4,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "java/InventoryService.java",
+      "range": "3-6",
+      "http": 200,
+      "lines": 4,
+      "ok": true
+    }
+  ],
+  "check": {
+    "config": "rerank_off",
+    "repo": "mixed",
+    "id": "MIX-04",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "java/InventoryService.java:3-9"
+    ],
+    "cited": [
+      "java/InventoryService.java:7-10",
+      "java/InventoryService.java:3-6"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 2881,
+    "elapsedMs": 2899,
+    "usage": [
+      {
+        "error": null,
+        "ms": 2055,
+        "input_tokens": 808,
+        "output_tokens": 156
+      }
+    ]
+  }
+}

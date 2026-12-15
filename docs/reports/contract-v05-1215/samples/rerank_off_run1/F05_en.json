@@ -1,0 +1,161 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/<conv>/messages",
+    "body": {
+      "question": "How does the Python client get total_after_discount from the API?",
+      "focusRepositoryIds": [
+        "<A>"
+      ]
+    }
+  },
+  "status": 201,
+  "elapsedMs": 4591,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": true,
+    "fallbackReason": "focused_generation_no_evidence",
+    "latencyMs": 4569,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 1176
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": true,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 6
+      }
+    },
+    "citations": [
+      {
+        "repo": "d40-orders-client",
+        "repositoryId": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "file": "client/orders.py",
+        "start": 4,
+        "end": 9,
+        "score": 0.01639344262295082
+      },
+      {
+        "repo": "d40-orders-api",
+        "repositoryId": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "file": "api/main.py",
+        "start": 13,
+        "end": 20,
+        "score": 0.01639344262295082
+      },
+      {
+        "repo": "d40-orders-api",
+        "repositoryId": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "file": "api/main.py",
+        "start": 5,
+        "end": 7,
+        "score": 0.016129032258064516
+      }
+    ],
+    "answer": "The selected Focus did not provide enough evidence; this answer also uses in-Scope fallback source(s): MinhVu309/d40-orders-client.\n\nThe client-side evidence comes from the fallback repository `MinhVu309/d40-orders-client`: its `get_order` function sends `GET /api/orders/{order_id}`, calls `raise_for_status()`, parses the JSON response, and returns `float(payload[\"total_after_discount\"])` [2]. The API excerpt confirms that endpoint returns an `OrderResponse` containing `total_after_discount` [1][3]."
+  },
+  "retrieval_log": [
+    {
+      "repo": "A",
+      "rerank": false,
+      "ms": 1175,
+      "error": null,
+      "chunks": [
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 13,
+          "end": 20,
+          "score": 0.03278688524590164,
+          "relevance": 0.7554620387584221,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 5,
+          "end": 7,
+          "score": 0.03225806451612903,
+          "relevance": 0.727200532896489,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 23,
+          "end": 25,
+          "score": 0.03149801587301587,
+          "relevance": 0.3794501826957178,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 1,
+          "end": 4,
+          "score": 0.03149801587301587,
+          "relevance": 0.524292872959292,
+          "rerank": null
+        }
+      ]
+    },
+    {
+      "repo": "B",
+      "rerank": false,
+      "ms": 5,
+      "error": null,
+      "chunks": [
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 4,
+          "end": 9,
+          "score": 0.03278688524590164,
+          "relevance": 0.7881852470586158,
+          "rerank": null
+        },
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 1,
+          "end": 3,
+          "score": 0.03225806451612903,
+          "relevance": 0.40419921347699006,
+          "rerank": null
+        }
+      ]
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "d40-orders-client",
+      "file": "client/orders.py",
+      "range": "4-9",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    },
+    {
+      "repo": "d40-orders-api",
+      "file": "api/main.py",
+      "range": "13-20",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    },
+    {
+      "repo": "d40-orders-api",
+      "file": "api/main.py",
+      "range": "5-7",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    }
+  ],
+  "verdict": "PASS",
+  "note": "fallback 1 lần, lý do v0.4/v0.5, citation B, câu báo fallback"
+}

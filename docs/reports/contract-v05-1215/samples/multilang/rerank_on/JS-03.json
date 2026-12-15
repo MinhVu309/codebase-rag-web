@@ -1,0 +1,173 @@
+{
+  "request": {
+    "question": "Which route function returns the order total, and what HTTP status does it set?",
+    "scope": [
+      "<js-ts>"
+    ]
+  },
+  "status": 201,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1575,
+    "errorCode": null,
+    "sources": {
+      "rag-fixture-multilang-js-ts": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 8,
+        "ms": 670
+      }
+    },
+    "citations": [
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/routes/orderRoutes.ts",
+        "start": 3,
+        "end": 6,
+        "score": 0.01639344262295082
+      }
+    ],
+    "answer": "`getOrderTotalRoute` returns the order total by calling `getOrderTotal(order)` and sets `statusCode: 200` [1]."
+  },
+  "expected_answer": "getOrderTotalRoute calls getOrderTotal and returns statusCode 200 with the result in body.",
+  "retrieval_log": [
+    {
+      "chunks": [
+        {
+          "path": "src/routes/orderRoutes.ts",
+          "language": null,
+          "start": 3,
+          "end": 6,
+          "score": 0.9327024221420288,
+          "relevance": null,
+          "hybrid": 0.03252247488101534,
+          "rerank": 0.9327024221420288
+        },
+        {
+          "path": "src/routes/orderRoutes.ts",
+          "language": null,
+          "start": 1,
+          "end": 6,
+          "score": 0.927804172039032,
+          "relevance": null,
+          "hybrid": 0.032266458495966696,
+          "rerank": 0.927804172039032
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 4,
+          "end": 8,
+          "score": 0.5781902074813843,
+          "relevance": null,
+          "hybrid": 0.03055037313432836,
+          "rerank": 0.5781902074813843
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 1,
+          "end": 8,
+          "score": 0.5472787618637085,
+          "relevance": null,
+          "hybrid": 0.030536130536130537,
+          "rerank": 0.5472787618637085
+        },
+        {
+          "path": "tests/orderService.test.ts",
+          "language": null,
+          "start": 1,
+          "end": 12,
+          "score": 0.5046331882476807,
+          "relevance": null,
+          "hybrid": 0.030621785881252923,
+          "rerank": 0.5046331882476807
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 3,
+          "end": 3,
+          "score": 0.46622908115386963,
+          "relevance": null,
+          "hybrid": 0.030117753623188408,
+          "rerank": 0.46622908115386963
+        },
+        {
+          "path": "src/components/OrderSummary.tsx",
+          "language": null,
+          "start": 3,
+          "end": 5,
+          "score": 0.452528715133667,
+          "relevance": null,
+          "hybrid": 0.030090497737556562,
+          "rerank": 0.452528715133667
+        },
+        {
+          "path": "src/services/pricing.ts",
+          "language": null,
+          "start": 2,
+          "end": 4,
+          "score": 0.4375111162662506,
+          "relevance": null,
+          "hybrid": 0.02797339593114241,
+          "rerank": 0.4375111162662506
+        }
+      ],
+      "rerank": true,
+      "ms": 669
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 903,
+      "input_tokens": 1210,
+      "output_tokens": 141
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/routes/orderRoutes.ts",
+      "range": "3-6",
+      "http": 200,
+      "lines": 4,
+      "ok": true
+    }
+  ],
+  "check": {
+    "config": "rerank_on",
+    "repo": "js-ts",
+    "id": "JS-03",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "src/routes/orderRoutes.ts:3-5"
+    ],
+    "cited": [
+      "src/routes/orderRoutes.ts:3-6"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 1575,
+    "elapsedMs": 1596,
+    "usage": [
+      {
+        "error": null,
+        "ms": 903,
+        "input_tokens": 1210,
+        "output_tokens": 141
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "request": {
+    "focusRepositoryIds": [
+      "<SJS>"
+    ]
+  },
+  "status": 400,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Bad request",
+    "status": 400,
+    "detail": "Một hoặc nhiều repository trong focus không thuộc phạm vi của hội thoại.",
+    "code": "FOCUS_NOT_IN_SCOPE",
+    "traceId": "00-b77071037f4a5a6a396574c9ffbac5f2-3138dc354cadb2b2-00"
+  }
+}

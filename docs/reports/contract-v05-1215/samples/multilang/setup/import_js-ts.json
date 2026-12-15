@@ -1,0 +1,51 @@
+{
+  "request": {
+    "repoUrl": "https://github.com/MinhVu309/rag-fixture-multilang-js-ts",
+    "ref": "6e95a37b317187fc8cf5eecc796e6878bd4160f5"
+  },
+  "seconds": 12,
+  "repository": {
+    "id": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+    "projectId": "01a27a6c-1ced-7dee-8600-d121f33c810c",
+    "repoUrl": "https://github.com/MinhVu309/rag-fixture-multilang-js-ts",
+    "ref": "6e95a37b317187fc8cf5eecc796e6878bd4160f5",
+    "status": "ready",
+    "stage": null,
+    "filesDone": 7,
+    "totalFiles": 7,
+    "commitSha": "6e95a37b317187fc8cf5eecc796e6878bd4160f5",
+    "files": 7,
+    "chunks": 31,
+    "languages": [
+      {
+        "language": "typescript",
+        "files": 5,
+        "chunkedFiles": 5,
+        "chunks": 24,
+        "failed": 0
+      },
+      {
+        "language": "javascript",
+        "files": 1,
+        "chunkedFiles": 1,
+        "chunks": 2,
+        "failed": 0
+      },
+      {
+        "language": "tsx",
+        "files": 1,
+        "chunkedFiles": 1,
+        "chunks": 5,
+        "failed": 0
+      }
+    ],
+    "parseFailures": 0,
+    "failureSamples": [],
+    "partial": false,
+    "errorCode": null,
+    "isActive": true,
+    "stale": false,
+    "createdAt": "2026-12-15T15:57:15.483906+00:00",
+    "updatedAt": "2026-12-15T15:57:27.7203147+00:00"
+  }
+}

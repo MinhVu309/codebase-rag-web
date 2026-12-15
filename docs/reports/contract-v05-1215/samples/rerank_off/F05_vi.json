@@ -1,0 +1,129 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/<conv>/messages",
+    "body": {
+      "question": "Client Python lấy total_after_discount từ API như thế nào?",
+      "focusRepositoryIds": [
+        "<A>"
+      ]
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2935,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2571,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 2
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "not_searched",
+        "reason": "focus_evidence_sufficient",
+        "evidence": 0,
+        "ms": null
+      }
+    },
+    "citations": [
+      {
+        "repo": "d40-orders-api",
+        "repositoryId": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "file": "api/main.py",
+        "start": 13,
+        "end": 20,
+        "score": 0.01639344262295082
+      },
+      {
+        "repo": "d40-orders-api",
+        "repositoryId": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "file": "api/main.py",
+        "start": 5,
+        "end": 7,
+        "score": 0.016129032258064516
+      }
+    ],
+    "answer": "Các đoạn mã được cung cấp chỉ mô tả phía server, không có mã client Python nào.\n\nBằng chứng phía server: endpoint `GET /api/orders/{order_id}` trả về `OrderResponse` [1], và `OrderResponse` có hai trường `order_id: int` và `total_after_discount: float` [2]. Do đó, client sẽ nhận `total_after_discount` như một trường số thực trong dữ liệu phản hồi của endpoint này [1][2].\n\nKhông có đủ bằng chứng trong các đoạn mã để mô tả cách client Python thực hiện việc gọi API hay đọc trường này. Không có bằng chứng nào đến từ repository fallback."
+  },
+  "retrieval_log": [
+    {
+      "repo": "A",
+      "rerank": false,
+      "ms": 2,
+      "error": null,
+      "chunks": [
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 13,
+          "end": 20,
+          "score": 0.03252247488101534,
+          "relevance": 0.7475055757343887,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 5,
+          "end": 7,
+          "score": 0.03252247488101534,
+          "relevance": 0.7092515559181107,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 23,
+          "end": 25,
+          "score": 0.03149801587301587,
+          "relevance": 0.4033115429323498,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 1,
+          "end": 4,
+          "score": 0.03149801587301587,
+          "relevance": 0.40983830740215715,
+          "rerank": null
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 2567,
+      "input_tokens": 473,
+      "output_tokens": 373
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "d40-orders-api",
+      "file": "api/main.py",
+      "range": "13-20",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    },
+    {
+      "repo": "d40-orders-api",
+      "file": "api/main.py",
+      "range": "5-7",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    }
+  ],
+  "verdict": "FAIL",
+  "note": "fallback 1 lần, lý do v0.4/v0.5, citation B, câu báo fallback"
+}

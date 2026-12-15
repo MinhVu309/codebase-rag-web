@@ -1,0 +1,143 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/<conv>/messages",
+    "body": {
+      "question": "How does the Python client get total_after_discount from the API?",
+      "focusRepositoryIds": [
+        "<A>"
+      ]
+    }
+  },
+  "status": 201,
+  "elapsedMs": 3447,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": true,
+    "fallbackReason": "focused_generation_no_evidence",
+    "latencyMs": 3434,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 6
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": true,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 4
+      }
+    },
+    "citations": [
+      {
+        "repo": "d40-orders-client",
+        "repositoryId": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "file": "client/orders.py",
+        "start": 4,
+        "end": 9,
+        "score": 0.01639344262295082
+      }
+    ],
+    "answer": "The selected Focus did not provide enough evidence; this answer also uses in-Scope fallback source(s): MinhVu309/d40-orders-client.\n\nEvidence comes from the fallback repository `MinhVu309/d40-orders-client`: the client calls `client.get(f\"/api/orders/{order_id}\")`, calls `response.raise_for_status()`, parses the JSON payload, and returns `float(payload[\"total_after_discount\"])` [2]."
+  },
+  "retrieval_log": [
+    {
+      "repo": "A",
+      "rerank": false,
+      "ms": 5,
+      "error": null,
+      "chunks": [
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 13,
+          "end": 20,
+          "score": 0.03278688524590164,
+          "relevance": 0.7554620420919619,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 5,
+          "end": 7,
+          "score": 0.03225806451612903,
+          "relevance": 0.7272005199181746,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 23,
+          "end": 25,
+          "score": 0.03149801587301587,
+          "relevance": 0.37945017748801185,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 1,
+          "end": 4,
+          "score": 0.03149801587301587,
+          "relevance": 0.5242928689221342,
+          "rerank": null
+        }
+      ]
+    },
+    {
+      "repo": "B",
+      "rerank": false,
+      "ms": 4,
+      "error": null,
+      "chunks": [
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 4,
+          "end": 9,
+          "score": 0.03278688524590164,
+          "relevance": 0.7881852027337521,
+          "rerank": null
+        },
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 1,
+          "end": 3,
+          "score": 0.03225806451612903,
+          "relevance": 0.4041992129084806,
+          "rerank": null
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 1443,
+      "input_tokens": 484,
+      "output_tokens": 94
+    },
+    {
+      "error": null,
+      "ms": 1975,
+      "input_tokens": 619,
+      "output_tokens": 191
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "d40-orders-client",
+      "file": "client/orders.py",
+      "range": "4-9",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    }
+  ],
+  "verdict": "PASS",
+  "note": "fallback 1 lần, lý do v0.4/v0.5, citation B, câu báo fallback"
+}

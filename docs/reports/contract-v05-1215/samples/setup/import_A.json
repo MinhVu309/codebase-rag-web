@@ -1,0 +1,34 @@
+{
+  "repoUrl": "https://github.com/MinhVu309/d40-orders-api",
+  "seconds": 6,
+  "repository": {
+    "id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+    "projectId": "01a27a62-7b13-7120-b0df-a6b26efcee46",
+    "repoUrl": "https://github.com/MinhVu309/d40-orders-api",
+    "ref": null,
+    "status": "ready",
+    "stage": null,
+    "filesDone": 1,
+    "totalFiles": 1,
+    "commitSha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+    "files": 1,
+    "chunks": 4,
+    "languages": [
+      {
+        "language": "python",
+        "files": 1,
+        "chunkedFiles": 1,
+        "chunks": 4,
+        "failed": 0
+      }
+    ],
+    "parseFailures": 0,
+    "failureSamples": [],
+    "partial": false,
+    "errorCode": null,
+    "isActive": true,
+    "stale": false,
+    "createdAt": "2026-12-15T15:46:44.171291+00:00",
+    "updatedAt": "2026-12-15T15:46:50.3726193+00:00"
+  }
+}

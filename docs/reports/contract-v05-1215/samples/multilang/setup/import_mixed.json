@@ -1,0 +1,65 @@
+{
+  "request": {
+    "repoUrl": "https://github.com/MinhVu309/rag-fixture-multilang-mixed",
+    "ref": "24ed4d7880bdf0a86f3591dae9d09c6105caa07b"
+  },
+  "seconds": 6,
+  "repository": {
+    "id": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+    "projectId": "01a27a6c-1ced-7dee-8600-d121f33c810c",
+    "repoUrl": "https://github.com/MinhVu309/rag-fixture-multilang-mixed",
+    "ref": "24ed4d7880bdf0a86f3591dae9d09c6105caa07b",
+    "status": "ready",
+    "stage": null,
+    "filesDone": 5,
+    "totalFiles": 5,
+    "commitSha": "24ed4d7880bdf0a86f3591dae9d09c6105caa07b",
+    "files": 5,
+    "chunks": 22,
+    "languages": [
+      {
+        "language": "c_sharp",
+        "files": 1,
+        "chunkedFiles": 1,
+        "chunks": 4,
+        "failed": 0
+      },
+      {
+        "language": "java",
+        "files": 1,
+        "chunkedFiles": 1,
+        "chunks": 5,
+        "failed": 0
+      },
+      {
+        "language": "javascript",
+        "files": 1,
+        "chunkedFiles": 1,
+        "chunks": 2,
+        "failed": 0
+      },
+      {
+        "language": "python",
+        "files": 1,
+        "chunkedFiles": 1,
+        "chunks": 6,
+        "failed": 0
+      },
+      {
+        "language": "typescript",
+        "files": 1,
+        "chunkedFiles": 1,
+        "chunks": 5,
+        "failed": 0
+      }
+    ],
+    "parseFailures": 0,
+    "failureSamples": [],
+    "partial": false,
+    "errorCode": null,
+    "isActive": true,
+    "stale": false,
+    "createdAt": "2026-12-15T15:57:27.841836+00:00",
+    "updatedAt": "2026-12-15T15:57:33.9048313+00:00"
+  }
+}

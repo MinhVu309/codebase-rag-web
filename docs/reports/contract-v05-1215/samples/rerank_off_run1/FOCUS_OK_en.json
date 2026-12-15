@@ -1,0 +1,121 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/<conv>/messages",
+    "body": {
+      "question": "Which fields does the OrderResponse model in the API define and what does load_order do?",
+      "focusRepositoryIds": [
+        "<A>"
+      ]
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2656,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2628,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 823
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "not_searched",
+        "reason": "focus_evidence_sufficient",
+        "evidence": 0,
+        "ms": null
+      }
+    },
+    "citations": [
+      {
+        "repo": "d40-orders-api",
+        "repositoryId": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "file": "api/main.py",
+        "start": 5,
+        "end": 7,
+        "score": 0.015873015873015872
+      },
+      {
+        "repo": "d40-orders-api",
+        "repositoryId": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "file": "api/main.py",
+        "start": 23,
+        "end": 25,
+        "score": 0.016129032258064516
+      }
+    ],
+    "answer": "`OrderResponse` defines two fields: `order_id: int` and `total_after_discount: float` [3]. `load_order(order_id: int)` is a fixture implementation that raises `NotImplementedError` [2]."
+  },
+  "retrieval_log": [
+    {
+      "repo": "A",
+      "rerank": false,
+      "ms": 822,
+      "error": null,
+      "chunks": [
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 13,
+          "end": 20,
+          "score": 0.03252247488101534,
+          "relevance": 0.7163422434382097,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 23,
+          "end": 25,
+          "score": 0.032266458495966696,
+          "relevance": 0.7094354168839325,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 5,
+          "end": 7,
+          "score": 0.03200204813108039,
+          "relevance": 0.7015672895800398,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 1,
+          "end": 4,
+          "score": 0.03125,
+          "relevance": 0.413774187230518,
+          "rerank": null
+        }
+      ]
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "d40-orders-api",
+      "file": "api/main.py",
+      "range": "5-7",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    },
+    {
+      "repo": "d40-orders-api",
+      "file": "api/main.py",
+      "range": "23-25",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    }
+  ],
+  "verdict": "PASS",
+  "note": "Focus=A trả lời được: không fallback, B not_searched, B không bị search"
+}

@@ -1,0 +1,244 @@
+{
+  "request": {
+    "question": "How is total_after_discount calculated for an order?",
+    "scope": [
+      "<js-ts>"
+    ]
+  },
+  "status": 201,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 3382,
+    "errorCode": null,
+    "sources": {
+      "rag-fixture-multilang-js-ts": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 8,
+        "ms": 1247
+      }
+    },
+    "citations": [
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/orderService.ts",
+        "start": 1,
+        "end": 8,
+        "score": 0.01639344262295082
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/orderService.ts",
+        "start": 4,
+        "end": 8,
+        "score": 0.016129032258064516
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/pricing.ts",
+        "start": 1,
+        "end": 12,
+        "score": 0.015873015873015872
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/pricing.ts",
+        "start": 10,
+        "end": 12,
+        "score": 0.015625
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "tests/orderService.test.ts",
+        "start": 1,
+        "end": 12,
+        "score": 0.015384615384615385
+      }
+    ],
+    "answer": "`total_after_discount` is computed in `getOrderTotal`: it first calculates the subtotal from order items, then calculates the discount from the customer tier, and finally returns `calculateTotalAfterDiscount(subtotal, discount)` [1][2].\n\n- Subtotal: `calculateSubtotal` sums `unitPrice * quantity` for each item [3].\n- Discount: `GOLD` gets 10% of subtotal, `SILVER` gets 5%, otherwise 0 [3].\n- Final total: `calculateTotalAfterDiscount` returns `Math.max(0, subtotal - discount)` [3][4].\n\nThe test confirms a GOLD order with subtotal `125` gets discount `12.5` and `total_after_discount` `112.5` [5]."
+  },
+  "expected_answer": "The service calculates the item subtotal, calculates a tier-based discount, then subtracts the discount from the subtotal, with a floor of zero.",
+  "retrieval_log": [
+    {
+      "chunks": [
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 1,
+          "end": 8,
+          "score": 0.89633709192276,
+          "relevance": null,
+          "hybrid": 0.03252247488101534,
+          "rerank": 0.89633709192276
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 4,
+          "end": 8,
+          "score": 0.8841758966445923,
+          "relevance": null,
+          "hybrid": 0.03125763125763126,
+          "rerank": 0.8841758966445923
+        },
+        {
+          "path": "src/services/pricing.ts",
+          "language": null,
+          "start": 1,
+          "end": 12,
+          "score": 0.8776900768280029,
+          "relevance": null,
+          "hybrid": 0.030117753623188408,
+          "rerank": 0.8776900768280029
+        },
+        {
+          "path": "src/services/pricing.ts",
+          "language": null,
+          "start": 10,
+          "end": 12,
+          "score": 0.87496018409729,
+          "relevance": null,
+          "hybrid": 0.02964426877470356,
+          "rerank": 0.87496018409729
+        },
+        {
+          "path": "tests/orderService.test.ts",
+          "language": null,
+          "start": 1,
+          "end": 12,
+          "score": 0.8745886087417603,
+          "relevance": null,
+          "hybrid": 0.030536130536130537,
+          "rerank": 0.8745886087417603
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 3,
+          "end": 3,
+          "score": 0.805324137210846,
+          "relevance": null,
+          "hybrid": 0.032266458495966696,
+          "rerank": 0.805324137210846
+        },
+        {
+          "path": "src/components/OrderSummary.tsx",
+          "language": null,
+          "start": 1,
+          "end": 5,
+          "score": 0.7255403995513916,
+          "relevance": null,
+          "hybrid": 0.029211087420042643,
+          "rerank": 0.7255403995513916
+        },
+        {
+          "path": "src/components/OrderSummary.tsx",
+          "language": null,
+          "start": 3,
+          "end": 5,
+          "score": 0.7088494896888733,
+          "relevance": null,
+          "hybrid": 0.029411764705882353,
+          "rerank": 0.7088494896888733
+        }
+      ],
+      "rerank": true,
+      "ms": 1245
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 2132,
+      "input_tokens": 1315,
+      "output_tokens": 278
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/orderService.ts",
+      "range": "1-8",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/orderService.ts",
+      "range": "4-8",
+      "http": 200,
+      "lines": 5,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/pricing.ts",
+      "range": "1-12",
+      "http": 200,
+      "lines": 12,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/pricing.ts",
+      "range": "10-12",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "tests/orderService.test.ts",
+      "range": "1-12",
+      "http": 200,
+      "lines": 12,
+      "ok": true
+    }
+  ],
+  "check": {
+    "config": "rerank_on",
+    "repo": "js-ts",
+    "id": "JS-01",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "src/services/orderService.ts:5-7",
+      "src/services/pricing.ts:10-11"
+    ],
+    "cited": [
+      "src/services/orderService.ts:1-8",
+      "src/services/orderService.ts:4-8",
+      "src/services/pricing.ts:1-12",
+      "src/services/pricing.ts:10-12",
+      "tests/orderService.test.ts:1-12"
+    ],
+    "expected_hit": 2,
+    "other_paths": [
+      "tests/orderService.test.ts:1-12"
+    ],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 3382,
+    "elapsedMs": 3634,
+    "usage": [
+      {
+        "error": null,
+        "ms": 2132,
+        "input_tokens": 1315,
+        "output_tokens": 278
+      }
+    ]
+  }
+}

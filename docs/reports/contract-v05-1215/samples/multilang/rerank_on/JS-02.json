@@ -1,0 +1,190 @@
+{
+  "request": {
+    "question": "What discount rates are applied to GOLD and SILVER customers?",
+    "scope": [
+      "<js-ts>"
+    ]
+  },
+  "status": 201,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1650,
+    "errorCode": null,
+    "sources": {
+      "rag-fixture-multilang-js-ts": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 8,
+        "ms": 696
+      }
+    },
+    "citations": [
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/pricing.ts",
+        "start": 5,
+        "end": 9,
+        "score": 0.01639344262295082
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/pricing.ts",
+        "start": 1,
+        "end": 12,
+        "score": 0.016129032258064516
+      }
+    ],
+    "answer": "GOLD customers receive a 10% discount (`subtotal * 0.10`), and SILVER customers receive a 5% discount (`subtotal * 0.05`) [1][2]. Any other tier returns 0 [1][2]."
+  },
+  "expected_answer": "GOLD receives 10%; SILVER receives 5%; all other tiers receive no discount.",
+  "retrieval_log": [
+    {
+      "chunks": [
+        {
+          "path": "src/services/pricing.ts",
+          "language": null,
+          "start": 5,
+          "end": 9,
+          "score": 0.9081040024757385,
+          "relevance": null,
+          "hybrid": 0.03252247488101534,
+          "rerank": 0.9081040024757385
+        },
+        {
+          "path": "src/services/pricing.ts",
+          "language": null,
+          "start": 1,
+          "end": 12,
+          "score": 0.8877980709075928,
+          "relevance": null,
+          "hybrid": 0.031754032258064516,
+          "rerank": 0.8877980709075928
+        },
+        {
+          "path": "tests/orderService.test.ts",
+          "language": null,
+          "start": 1,
+          "end": 12,
+          "score": 0.7390428781509399,
+          "relevance": null,
+          "hybrid": 0.032018442622950824,
+          "rerank": 0.7390428781509399
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 1,
+          "end": 8,
+          "score": 0.6086003184318542,
+          "relevance": null,
+          "hybrid": 0.029877369007803793,
+          "rerank": 0.6086003184318542
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 4,
+          "end": 8,
+          "score": 0.5815569162368774,
+          "relevance": null,
+          "hybrid": 0.02857142857142857,
+          "rerank": 0.5815569162368774
+        },
+        {
+          "path": "src/domain/order.ts",
+          "language": null,
+          "start": 1,
+          "end": 1,
+          "score": 0.5429773926734924,
+          "relevance": null,
+          "hybrid": 0.031746031746031744,
+          "rerank": 0.5429773926734924
+        },
+        {
+          "path": "src/domain/order.ts",
+          "language": null,
+          "start": 1,
+          "end": 3,
+          "score": 0.5280724763870239,
+          "relevance": null,
+          "hybrid": 0.030536130536130537,
+          "rerank": 0.5280724763870239
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 3,
+          "end": 3,
+          "score": 0.45677125453948975,
+          "relevance": null,
+          "hybrid": 0.02900988017658188,
+          "rerank": 0.45677125453948975
+        }
+      ],
+      "rerank": true,
+      "ms": 695
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 952,
+      "input_tokens": 1304,
+      "output_tokens": 87
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/pricing.ts",
+      "range": "5-9",
+      "http": 200,
+      "lines": 5,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/pricing.ts",
+      "range": "1-12",
+      "http": 200,
+      "lines": 12,
+      "ok": true
+    }
+  ],
+  "check": {
+    "config": "rerank_on",
+    "repo": "js-ts",
+    "id": "JS-02",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "src/services/pricing.ts:5-9"
+    ],
+    "cited": [
+      "src/services/pricing.ts:5-9",
+      "src/services/pricing.ts:1-12"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 1650,
+    "elapsedMs": 1667,
+    "usage": [
+      {
+        "error": null,
+        "ms": 952,
+        "input_tokens": 1304,
+        "output_tokens": 87
+      }
+    ]
+  }
+}

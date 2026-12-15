@@ -1,0 +1,687 @@
+[
+  {
+    "config": "rerank_off",
+    "case": "F05",
+    "lang": "vi",
+    "http": 201,
+    "elapsedMs": 2935,
+    "verdict": "FAIL",
+    "note": "fallback 1 lần, lý do v0.4/v0.5, citation B, câu báo fallback",
+    "disclosure": false,
+    "searched": [
+      "A"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2571,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 2
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "not_searched",
+        "reason": "focus_evidence_sufficient",
+        "evidence": 0,
+        "ms": null
+      }
+    },
+    "citations": [
+      "d40-orders-api:api/main.py:13-20",
+      "d40-orders-api:api/main.py:5-7"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "error": null,
+        "ms": 2567,
+        "input_tokens": 473,
+        "output_tokens": 373
+      }
+    ],
+    "direct": {
+      "http": 200,
+      "usage": {
+        "input_tokens": 473,
+        "output_tokens": 557
+      },
+      "fallback_reason": null,
+      "answer_status": "answered",
+      "execution_status": "completed",
+      "generations": [
+        {
+          "error": null,
+          "input_tokens": 473,
+          "output_tokens": 557
+        }
+      ]
+    }
+  },
+  {
+    "config": "rerank_off",
+    "case": "F05b",
+    "lang": "vi",
+    "http": 201,
+    "elapsedMs": 2472,
+    "verdict": "PASS",
+    "note": "fallback 1 lần, lý do v0.4/v0.5, citation B, câu báo fallback",
+    "disclosure": true,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": true,
+    "fallbackReason": "focused_evidence_insufficient",
+    "latencyMs": 2452,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 6
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": true,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 5
+      }
+    },
+    "citations": [
+      "d40-orders-client:client/orders.py:1-3"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "error": null,
+        "ms": 2439,
+        "input_tokens": 352,
+        "output_tokens": 361
+      }
+    ],
+    "direct": {
+      "http": 200,
+      "usage": {
+        "input_tokens": 352,
+        "output_tokens": 166
+      },
+      "fallback_reason": "focused_evidence_insufficient",
+      "answer_status": "no_evidence",
+      "execution_status": "completed",
+      "generations": [
+        {
+          "error": null,
+          "input_tokens": 352,
+          "output_tokens": 166
+        }
+      ]
+    }
+  },
+  {
+    "config": "rerank_off",
+    "case": "FOCUS_OK",
+    "lang": "vi",
+    "http": 201,
+    "elapsedMs": 1835,
+    "verdict": "PASS",
+    "note": "Focus=A trả lời được: không fallback, B not_searched, B không bị search",
+    "disclosure": false,
+    "searched": [
+      "A"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1814,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 6
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "not_searched",
+        "reason": "focus_evidence_sufficient",
+        "evidence": 0,
+        "ms": null
+      }
+    },
+    "citations": [
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:23-25",
+      "d40-orders-api:api/main.py:13-20"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "error": null,
+        "ms": 1807,
+        "input_tokens": 541,
+        "output_tokens": 207
+      }
+    ]
+  },
+  {
+    "config": "rerank_off",
+    "case": "R03",
+    "lang": "vi",
+    "http": 201,
+    "elapsedMs": 1888,
+    "verdict": "FAIL",
+    "note": "không Focus, câu chỉ của A: B searched_no_evidence, không cite B",
+    "disclosure": false,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1870,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 9
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 10
+      }
+    },
+    "citations": [
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:23-25"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "error": null,
+        "ms": 1859,
+        "input_tokens": 663,
+        "output_tokens": 100
+      }
+    ]
+  },
+  {
+    "config": "rerank_off",
+    "case": "VAT",
+    "lang": "vi",
+    "http": 201,
+    "elapsedMs": 27,
+    "verdict": "PASS",
+    "note": "ngoài phạm vi: no_evidence, không citation",
+    "disclosure": false,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 10,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 9
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 9
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "generations": []
+  },
+  {
+    "config": "rerank_off",
+    "case": "BOTH",
+    "lang": "vi",
+    "http": 201,
+    "elapsedMs": 3655,
+    "verdict": "PASS",
+    "note": "citation có cả A và B",
+    "disclosure": false,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 3637,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 9
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 9
+      }
+    },
+    "citations": [
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:13-20",
+      "d40-orders-client:client/orders.py:4-9",
+      "d40-orders-api:api/main.py:23-25"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "error": null,
+        "ms": 3627,
+        "input_tokens": 675,
+        "output_tokens": 537
+      }
+    ]
+  },
+  {
+    "config": "rerank_off",
+    "case": "F05",
+    "lang": "en",
+    "http": 201,
+    "elapsedMs": 3447,
+    "verdict": "PASS",
+    "note": "fallback 1 lần, lý do v0.4/v0.5, citation B, câu báo fallback",
+    "disclosure": true,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": true,
+    "fallbackReason": "focused_generation_no_evidence",
+    "latencyMs": 3434,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 6
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": true,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 4
+      }
+    },
+    "citations": [
+      "d40-orders-client:client/orders.py:4-9"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "error": null,
+        "ms": 1443,
+        "input_tokens": 484,
+        "output_tokens": 94
+      },
+      {
+        "error": null,
+        "ms": 1975,
+        "input_tokens": 619,
+        "output_tokens": 191
+      }
+    ],
+    "direct": {
+      "http": 200,
+      "usage": {
+        "input_tokens": 1103,
+        "output_tokens": 429
+      },
+      "fallback_reason": "focused_generation_no_evidence",
+      "answer_status": "answered",
+      "execution_status": "completed",
+      "generations": [
+        {
+          "error": null,
+          "input_tokens": 484,
+          "output_tokens": 191
+        },
+        {
+          "error": null,
+          "input_tokens": 619,
+          "output_tokens": 238
+        }
+      ]
+    }
+  },
+  {
+    "config": "rerank_off",
+    "case": "F05b",
+    "lang": "en",
+    "http": 201,
+    "elapsedMs": 1491,
+    "verdict": "PASS",
+    "note": "fallback 1 lần, lý do v0.4/v0.5, citation B, câu báo fallback",
+    "disclosure": true,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": true,
+    "fallbackReason": "focused_evidence_insufficient",
+    "latencyMs": 1465,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 6
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": true,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 5
+      }
+    },
+    "citations": [
+      "d40-orders-client:client/orders.py:1-3",
+      "d40-orders-client:client/orders.py:4-9"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "error": null,
+        "ms": 1452,
+        "input_tokens": 432,
+        "output_tokens": 169
+      }
+    ],
+    "direct": {
+      "http": 200,
+      "usage": {
+        "input_tokens": 432,
+        "output_tokens": 148
+      },
+      "fallback_reason": "focused_evidence_insufficient",
+      "answer_status": "answered",
+      "execution_status": "completed",
+      "generations": [
+        {
+          "error": null,
+          "input_tokens": 432,
+          "output_tokens": 148
+        }
+      ]
+    }
+  },
+  {
+    "config": "rerank_off",
+    "case": "FOCUS_OK",
+    "lang": "en",
+    "http": 201,
+    "elapsedMs": 1031,
+    "verdict": "PASS",
+    "note": "Focus=A trả lời được: không fallback, B not_searched, B không bị search",
+    "disclosure": false,
+    "searched": [
+      "A"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1010,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 5
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "not_searched",
+        "reason": "focus_evidence_sufficient",
+        "evidence": 0,
+        "ms": null
+      }
+    },
+    "citations": [
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:23-25"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "error": null,
+        "ms": 1003,
+        "input_tokens": 506,
+        "output_tokens": 108
+      }
+    ]
+  },
+  {
+    "config": "rerank_off",
+    "case": "R03",
+    "lang": "en",
+    "http": 201,
+    "elapsedMs": 1164,
+    "verdict": "FAIL",
+    "note": "không Focus, câu chỉ của A: B searched_no_evidence, không cite B",
+    "disclosure": false,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1148,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 12
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 12
+      }
+    },
+    "citations": [
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:23-25"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "error": null,
+        "ms": 1134,
+        "input_tokens": 623,
+        "output_tokens": 110
+      }
+    ]
+  },
+  {
+    "config": "rerank_off",
+    "case": "VAT",
+    "lang": "en",
+    "http": 201,
+    "elapsedMs": 1030,
+    "verdict": "PASS",
+    "note": "ngoài phạm vi: no_evidence, không citation",
+    "disclosure": false,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1013,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 10
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 10
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "generations": [
+      {
+        "error": null,
+        "ms": 1001,
+        "input_tokens": 378,
+        "output_tokens": 28
+      }
+    ]
+  },
+  {
+    "config": "rerank_off",
+    "case": "BOTH",
+    "lang": "en",
+    "http": 201,
+    "elapsedMs": 1798,
+    "verdict": "PASS",
+    "note": "citation có cả A và B",
+    "disclosure": false,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1772,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 4,
+        "ms": 9
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 10
+      }
+    },
+    "citations": [
+      "d40-orders-api:api/main.py:13-20",
+      "d40-orders-api:api/main.py:5-7",
+      "d40-orders-api:api/main.py:23-25",
+      "d40-orders-client:client/orders.py:4-9"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "error": null,
+        "ms": 1760,
+        "input_tokens": 674,
+        "output_tokens": 352
+      }
+    ]
+  },
+  {
+    "config": "rerank_off",
+    "case": "SCOPE_BOUNDARY",
+    "lang": "-",
+    "verdict": "PASS",
+    "note": "SJS cùng project, ngoài Scope: 0 dòng log truy xuất, 0 lượt có SJS trong sources/citation"
+  }
+]

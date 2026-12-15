@@ -1,0 +1,171 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/query/multi",
+    "body": {
+      "question": "How does the Python client get total_after_discount from the API?",
+      "scope": [
+        {
+          "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+          "index_id": "idx_<masked>",
+          "display_name": "MinhVu309/d40-orders-api"
+        },
+        {
+          "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+          "index_id": "idx_<masked>",
+          "display_name": "MinhVu309/d40-orders-client"
+        }
+      ],
+      "top_k": 8,
+      "focus_repository_ids": [
+        "01a27a62-7b4b-76f0-a351-a745a5ad4a7d"
+      ],
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": true
+    }
+  },
+  "status": 200,
+  "elapsedMs": 3164,
+  "response": {
+    "execution_status": "completed",
+    "answer_status": "answered",
+    "answer": "The selected Focus did not provide enough evidence; this answer also uses in-Scope fallback source(s): MinhVu309/d40-orders-client.\n\nEvidence for the client behavior comes from the fallback repository `MinhVu309/d40-orders-client`.\n\nThe client's `get_order` sends `GET /api/orders/{order_id}`, calls `raise_for_status()`, parses the JSON payload, and returns `float(payload[\"total_after_discount\"])` [2]. On the API side, the endpoint returns an `OrderResponse` containing `total_after_discount` [1], which is defined as a `float` field [3].",
+    "focus": {
+      "requested_repository_ids": [
+        "01a27a62-7b4b-76f0-a351-a745a5ad4a7d"
+      ],
+      "searched_focus_repository_ids": [
+        "01a27a62-7b4b-76f0-a351-a745a5ad4a7d"
+      ],
+      "fallback_repository_ids": [
+        "01a27a62-9393-75df-85a7-7aba25ce4909"
+      ],
+      "fallback_triggered": true,
+      "fallback_reason": "focused_generation_no_evidence"
+    },
+    "repository_outcomes": [
+      {
+        "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "index_id": "idx_<masked>",
+        "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence_count": 3,
+        "latency_ms": 5
+      },
+      {
+        "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "index_id": "idx_<masked>",
+        "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence_count": 1,
+        "latency_ms": 6
+      }
+    ],
+    "citations": [
+      {
+        "ref_id": 2,
+        "file_path": "client/orders.py",
+        "symbol": "get_order",
+        "symbol_kind": "function",
+        "start_line": 4,
+        "end_line": 9,
+        "snippet": "def get_order(client: httpx.Client, order_id: int) -> float:\n    \"\"\"Fetch an order and return the discounted total from the API.\"\"\"\n    response = client.get(f\"/api/orders/{order_id}\")\n    response.raise_for_status()\n    payload = response.json()\n    return float(payload[\"total_after_discount\"])\n",
+        "score": 0.01639344262295082,
+        "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "index_id": "idx_<masked>",
+        "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+      },
+      {
+        "ref_id": 1,
+        "file_path": "api/main.py",
+        "symbol": "get_order",
+        "symbol_kind": "function",
+        "start_line": 13,
+        "end_line": 20,
+        "snippet": "@app.get(\"/api/orders/{order_id}\", response_model=OrderResponse)\ndef get_order(order_id: int) -> OrderResponse:\n    \"\"\"Return an order including its discounted total.\"\"\"\n    order = load_order(order_id)\n    return OrderResponse(\n        order_id=order.id,\n        total_after_discount=order.total_after_discount,\n    )\n",
+        "score": 0.01639344262295082,
+        "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "index_id": "idx_<masked>",
+        "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+      },
+      {
+        "ref_id": 3,
+        "file_path": "api/main.py",
+        "symbol": "OrderResponse",
+        "symbol_kind": "class",
+        "start_line": 5,
+        "end_line": 7,
+        "snippet": "class OrderResponse(BaseModel):\n    order_id: int\n    total_after_discount: float\n",
+        "score": 0.016129032258064516,
+        "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "index_id": "idx_<masked>",
+        "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb"
+      }
+    ],
+    "usage": {
+      "input_tokens": 1103,
+      "output_tokens": 345
+    },
+    "debug": {
+      "candidate_count": 4,
+      "fused_chunk_count": 4,
+      "context_source_count": 4,
+      "selected_evidence": [
+        {
+          "ref_id": 1,
+          "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+          "index_id": "idx_<masked>",
+          "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "chunk_id": "19148d65e146adf801952a47250435089a3c49356b8cc486c296a0038eccb6ec",
+          "file_path": "api/main.py",
+          "start_line": 13,
+          "end_line": 20,
+          "fused_rank": 1,
+          "score": 0.01639344262295082
+        },
+        {
+          "ref_id": 2,
+          "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+          "index_id": "idx_<masked>",
+          "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "chunk_id": "008c795192c65ebbf4df4b64dff4d72ed53ae608e915499bb9cf052c2fe6f354",
+          "file_path": "client/orders.py",
+          "start_line": 4,
+          "end_line": 9,
+          "fused_rank": 2,
+          "score": 0.01639344262295082
+        },
+        {
+          "ref_id": 3,
+          "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+          "index_id": "idx_<masked>",
+          "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "chunk_id": "2a1e5b6ccb18cdfa630e316da6e25ad296c617a926720da890548a2787682804",
+          "file_path": "api/main.py",
+          "start_line": 5,
+          "end_line": 7,
+          "fused_rank": 3,
+          "score": 0.016129032258064516
+        },
+        {
+          "ref_id": 4,
+          "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+          "index_id": "idx_<masked>",
+          "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "chunk_id": "beb13f7e5314405d4aa70d5f6b5dc1e4d99475196bcfb507b2f6b1bf6afea398",
+          "file_path": "api/main.py",
+          "start_line": 1,
+          "end_line": 4,
+          "fused_rank": 4,
+          "score": 0.015625
+        }
+      ]
+    },
+    "latency_ms": 3161
+  }
+}

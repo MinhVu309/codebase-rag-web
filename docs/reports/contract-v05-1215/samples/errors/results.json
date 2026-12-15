@@ -1,0 +1,21 @@
+[
+  {
+    "case": "FOCUS_NOT_IN_SCOPE",
+    "http": 400,
+    "code": "FOCUS_NOT_IN_SCOPE",
+    "verdict": "PASS"
+  },
+  {
+    "case": "SCOPE_LIMIT_REACHED",
+    "http": 409,
+    "code": "SCOPE_LIMIT_REACHED",
+    "verdict": "PASS"
+  },
+  {
+    "case": "ALL_SOURCES_UNAVAILABLE",
+    "http": 503,
+    "code": "ALL_SOURCES_UNAVAILABLE",
+    "verdict": "PASS",
+    "index_id_leak": false
+  }
+]

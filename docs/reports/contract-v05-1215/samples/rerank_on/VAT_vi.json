@@ -1,0 +1,118 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/<conv>/messages",
+    "body": {
+      "question": "Hàm tính thuế VAT nằm ở đâu?",
+      "focusRepositoryIds": null
+    }
+  },
+  "status": 201,
+  "elapsedMs": 2313,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2296,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 4,
+        "ms": 619
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 798
+      }
+    },
+    "citations": [],
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục."
+  },
+  "retrieval_log": [
+    {
+      "repo": "A",
+      "rerank": true,
+      "ms": 618,
+      "error": null,
+      "chunks": [
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 5,
+          "end": 7,
+          "score": 0.2878530025482178,
+          "relevance": null,
+          "rerank": 0.2878530025482178
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 13,
+          "end": 20,
+          "score": 0.2835022807121277,
+          "relevance": null,
+          "rerank": 0.2835022807121277
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 23,
+          "end": 25,
+          "score": 0.25451967120170593,
+          "relevance": null,
+          "rerank": 0.25451967120170593
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 1,
+          "end": 4,
+          "score": 0.25125420093536377,
+          "relevance": null,
+          "rerank": 0.25125420093536377
+        }
+      ]
+    },
+    {
+      "repo": "B",
+      "rerank": true,
+      "ms": 796,
+      "error": null,
+      "chunks": [
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 4,
+          "end": 9,
+          "score": 0.29259195923805237,
+          "relevance": null,
+          "rerank": 0.29259195923805237
+        },
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 1,
+          "end": 3,
+          "score": 0.24530351161956787,
+          "relevance": null,
+          "rerank": 0.24530351161956787
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1495,
+      "input_tokens": 738,
+      "output_tokens": 36
+    }
+  ],
+  "code_viewer": [],
+  "verdict": "PASS",
+  "note": "ngoài phạm vi: no_evidence, không citation"
+}

@@ -1,0 +1,227 @@
+{
+  "request": {
+    "question": "How is total_after_discount calculated for an order?",
+    "scope": [
+      "<js-ts>"
+    ]
+  },
+  "status": 201,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 3570,
+    "errorCode": null,
+    "sources": {
+      "rag-fixture-multilang-js-ts": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 7,
+        "ms": 1734
+      }
+    },
+    "citations": [
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/orderService.ts",
+        "start": 1,
+        "end": 8,
+        "score": 0.01639344262295082
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/orderService.ts",
+        "start": 4,
+        "end": 8,
+        "score": 0.015625
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "src/services/pricing.ts",
+        "start": 1,
+        "end": 12,
+        "score": 0.014925373134328358
+      },
+      {
+        "repo": "rag-fixture-multilang-js-ts",
+        "repositoryId": "01a27a6c-1d5b-77f5-8cbc-ca58eb554821",
+        "file": "tests/orderService.test.ts",
+        "start": 1,
+        "end": 12,
+        "score": 0.015384615384615385
+      }
+    ],
+    "answer": "`total_after_discount` is computed in `getOrderTotal` as `calculateTotalAfterDiscount(subtotal, discount)` [1][4], where:\n\n- `subtotal` is the sum of `unitPrice * quantity` across all order items [7].\n- `discount` is 10% of the subtotal for `GOLD`, 5% for `SILVER`, and 0 otherwise [7].\n- `calculateTotalAfterDiscount` returns `Math.max(0, subtotal - discount)`, so the result never goes below zero [7].\n\nExample from the tests: a `GOLD` order with subtotal `125` gets a discount of `12.5` and `total_after_discount` of `112.5` [5]."
+  },
+  "expected_answer": "The service calculates the item subtotal, calculates a tier-based discount, then subtracts the discount from the subtotal, with a floor of zero.",
+  "retrieval_log": [
+    {
+      "chunks": [
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 1,
+          "end": 8,
+          "score": 0.03252247488101534,
+          "relevance": 0.8337220792081279,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 3,
+          "end": 3,
+          "score": 0.032266458495966696,
+          "relevance": 0.8238255931521399,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/components/OrderSummary.tsx",
+          "language": null,
+          "start": 2,
+          "end": 2,
+          "score": 0.031754032258064516,
+          "relevance": 0.8035089135844226,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/services/orderService.ts",
+          "language": null,
+          "start": 4,
+          "end": 8,
+          "score": 0.03125763125763126,
+          "relevance": 0.78060895019197,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "tests/orderService.test.ts",
+          "language": null,
+          "start": 1,
+          "end": 12,
+          "score": 0.030536130536130537,
+          "relevance": 0.7242366822676993,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/components/OrderSummary.tsx",
+          "language": null,
+          "start": 3,
+          "end": 5,
+          "score": 0.029411764705882353,
+          "relevance": 0.6960588210106775,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/services/pricing.ts",
+          "language": null,
+          "start": 1,
+          "end": 12,
+          "score": 0.015625,
+          "relevance": 0.5593519757159959,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "src/services/pricing.ts",
+          "language": null,
+          "start": 10,
+          "end": 12,
+          "score": 0.015151515151515152,
+          "relevance": 0.23074660970485555,
+          "hybrid": null,
+          "rerank": null
+        }
+      ],
+      "rerank": false,
+      "ms": 1733
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 1834,
+      "input_tokens": 1184,
+      "output_tokens": 291
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/orderService.ts",
+      "range": "1-8",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/orderService.ts",
+      "range": "4-8",
+      "http": 200,
+      "lines": 5,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "src/services/pricing.ts",
+      "range": "1-12",
+      "http": 200,
+      "lines": 12,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-js-ts",
+      "file": "tests/orderService.test.ts",
+      "range": "1-12",
+      "http": 200,
+      "lines": 12,
+      "ok": true
+    }
+  ],
+  "check": {
+    "config": "rerank_off",
+    "repo": "js-ts",
+    "id": "JS-01",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "src/services/orderService.ts:5-7",
+      "src/services/pricing.ts:10-11"
+    ],
+    "cited": [
+      "src/services/orderService.ts:1-8",
+      "src/services/orderService.ts:4-8",
+      "src/services/pricing.ts:1-12",
+      "tests/orderService.test.ts:1-12"
+    ],
+    "expected_hit": 2,
+    "other_paths": [
+      "tests/orderService.test.ts:1-12"
+    ],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 3570,
+    "elapsedMs": 3673,
+    "usage": [
+      {
+        "error": null,
+        "ms": 1834,
+        "input_tokens": 1184,
+        "output_tokens": 291
+      }
+    ]
+  }
+}

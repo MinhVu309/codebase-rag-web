@@ -1,0 +1,190 @@
+{
+  "request": {
+    "question": "Which Python function calculates total_after_discount, and how does it determine the discount?",
+    "scope": [
+      "<mixed>"
+    ]
+  },
+  "status": 201,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2524,
+    "errorCode": null,
+    "sources": {
+      "rag-fixture-multilang-mixed": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 7,
+        "ms": 1125
+      }
+    },
+    "citations": [
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "python/order_api.py",
+        "start": 13,
+        "end": 15,
+        "score": 0.016129032258064516
+      },
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "python/order_api.py",
+        "start": 9,
+        "end": 12,
+        "score": 0.015384615384615385
+      }
+    ],
+    "answer": "The Python function is `calculate_total_after_discount(items, customer_tier)` [2]. It computes `subtotal = calculate_subtotal(items)` and returns `subtotal * (1.0 - discount_rate(customer_tier))` [2].\n\nThe discount comes from `discount_rate(customer_tier)`: `\"GOLD\"` → `0.10`, `\"SILVER\"` → `0.05`, and any other tier → `0.0` [5]."
+  },
+  "expected_answer": "calculate_total_after_discount calculates subtotal and multiplies it by one minus discount_rate; GOLD is 10%, SILVER is 5%, other tiers are 0%.",
+  "retrieval_log": [
+    {
+      "chunks": [
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 3,
+          "end": 3,
+          "score": 0.03252247488101534,
+          "relevance": 0.7688315486674733,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "python/order_api.py",
+          "language": null,
+          "start": 13,
+          "end": 15,
+          "score": 0.032266458495966696,
+          "relevance": 0.7936465762315288,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "python/order_api.py",
+          "language": null,
+          "start": 16,
+          "end": 17,
+          "score": 0.03200204813108039,
+          "relevance": 0.7483450901616784,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 1,
+          "end": 7,
+          "score": 0.03055037313432836,
+          "relevance": 0.6533072825185093,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "python/order_api.py",
+          "language": null,
+          "start": 9,
+          "end": 12,
+          "score": 0.030330882352941176,
+          "relevance": 0.7185445399760821,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 1,
+          "end": 4,
+          "score": 0.030309988518943745,
+          "relevance": 0.6590260985924205,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "javascript/order_client.js",
+          "language": null,
+          "start": 1,
+          "end": 6,
+          "score": 0.029857397504456328,
+          "relevance": 0.6413791624756544,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 5,
+          "end": 7,
+          "score": 0.015384615384615385,
+          "relevance": 0.26103930597508007,
+          "hybrid": null,
+          "rerank": null
+        }
+      ],
+      "rerank": false,
+      "ms": 1123
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 1397,
+      "input_tokens": 883,
+      "output_tokens": 190
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "python/order_api.py",
+      "range": "13-15",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "python/order_api.py",
+      "range": "9-12",
+      "http": 200,
+      "lines": 4,
+      "ok": true
+    }
+  ],
+  "check": {
+    "config": "rerank_off",
+    "repo": "mixed",
+    "id": "MIX-01",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "python/order_api.py:9-15"
+    ],
+    "cited": [
+      "python/order_api.py:13-15",
+      "python/order_api.py:9-12"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 2524,
+    "elapsedMs": 2537,
+    "usage": [
+      {
+        "error": null,
+        "ms": 1397,
+        "input_tokens": 883,
+        "output_tokens": 190
+      }
+    ]
+  }
+}

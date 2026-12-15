@@ -1,0 +1,145 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/<conv>/messages",
+    "body": {
+      "question": "Which HTTP library does the Python client use and how does it handle HTTP errors?",
+      "focusRepositoryIds": [
+        "<A>"
+      ]
+    }
+  },
+  "status": 201,
+  "elapsedMs": 8060,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": true,
+    "fallbackReason": "focused_evidence_insufficient",
+    "latencyMs": 7992,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 5609
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": true,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 4
+      }
+    },
+    "citations": [
+      {
+        "repo": "d40-orders-client",
+        "repositoryId": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "file": "client/orders.py",
+        "start": 1,
+        "end": 3,
+        "score": 0.016129032258064516
+      },
+      {
+        "repo": "d40-orders-client",
+        "repositoryId": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "file": "client/orders.py",
+        "start": 4,
+        "end": 9,
+        "score": 0.01639344262295082
+      }
+    ],
+    "answer": "The selected Focus did not provide enough evidence; this answer also uses in-Scope fallback source(s): MinhVu309/d40-orders-client.\n\nEvidence comes from the fallback repository `MinhVu309/d40-orders-client` (the focused repo `MinhVu309/d40-orders-api` was not supplied).\n\n- The client uses **httpx**: it imports `httpx` [2] and accepts an `httpx.Client` argument [1].\n- HTTP errors are handled by calling `response.raise_for_status()` after the GET request to `/api/orders/{order_id}` [1]."
+  },
+  "retrieval_log": [
+    {
+      "repo": "A",
+      "rerank": false,
+      "ms": 5607,
+      "error": null,
+      "chunks": [
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 23,
+          "end": 25,
+          "score": 0.01639344262295082,
+          "relevance": 0.33398376109748623,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 13,
+          "end": 20,
+          "score": 0.016129032258064516,
+          "relevance": 0.33083586817686716,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 1,
+          "end": 4,
+          "score": 0.015873015873015872,
+          "relevance": 0.31707805325878224,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 5,
+          "end": 7,
+          "score": 0.015625,
+          "relevance": 0.3018967150505754,
+          "rerank": null
+        }
+      ]
+    },
+    {
+      "repo": "B",
+      "rerank": false,
+      "ms": 3,
+      "error": null,
+      "chunks": [
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 4,
+          "end": 9,
+          "score": 0.03252247488101534,
+          "relevance": 0.5760426085485679,
+          "rerank": null
+        },
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 1,
+          "end": 3,
+          "score": 0.03252247488101534,
+          "relevance": 0.5492343764603717,
+          "rerank": null
+        }
+      ]
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "d40-orders-client",
+      "file": "client/orders.py",
+      "range": "1-3",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    },
+    {
+      "repo": "d40-orders-client",
+      "file": "client/orders.py",
+      "range": "4-9",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    }
+  ],
+  "verdict": "PASS",
+  "note": "fallback 1 lần, lý do v0.4/v0.5, citation B, câu báo fallback"
+}

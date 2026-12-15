@@ -1,0 +1,14 @@
+{
+  "request": {
+    "repositoryId": "<SJS>"
+  },
+  "status": 409,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Conflict",
+    "status": 409,
+    "detail": "Hội thoại đã có đủ 2 repository. Hãy bỏ bớt một repository rồi thêm lại.",
+    "code": "SCOPE_LIMIT_REACHED",
+    "traceId": "00-009a82a2ef7ca88a4fd5a05c0825088e-336198b64329fce9-00"
+  }
+}

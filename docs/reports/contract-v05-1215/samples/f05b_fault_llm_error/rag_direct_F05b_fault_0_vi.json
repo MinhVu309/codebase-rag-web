@@ -1,0 +1,119 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/query/multi",
+    "body": {
+      "question": "Client Python lấy total_after_discount từ API như thế nào?",
+      "scope": [
+        {
+          "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+          "index_id": "idx_<masked>",
+          "display_name": "MinhVu309/d40-orders-api"
+        },
+        {
+          "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+          "index_id": "idx_<masked>",
+          "display_name": "MinhVu309/d40-orders-client"
+        }
+      ],
+      "top_k": 8,
+      "focus_repository_ids": [
+        "01a27a62-7b4b-76f0-a351-a745a5ad4a7d"
+      ],
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": true
+    }
+  },
+  "status": 200,
+  "elapsedMs": 8069,
+  "response": {
+    "execution_status": "partial",
+    "answer_status": "no_evidence",
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+    "focus": {
+      "requested_repository_ids": [
+        "01a27a62-7b4b-76f0-a351-a745a5ad4a7d"
+      ],
+      "searched_focus_repository_ids": [
+        "01a27a62-7b4b-76f0-a351-a745a5ad4a7d"
+      ],
+      "fallback_repository_ids": [
+        "01a27a62-9393-75df-85a7-7aba25ce4909"
+      ],
+      "fallback_triggered": true,
+      "fallback_reason": "focused_generation_no_evidence"
+    },
+    "repository_outcomes": [
+      {
+        "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "index_id": "idx_<masked>",
+        "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence_count": 2,
+        "latency_ms": 5
+      },
+      {
+        "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "index_id": "idx_<masked>",
+        "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence_count": 1,
+        "latency_ms": 7
+      }
+    ],
+    "citations": [],
+    "usage": {
+      "input_tokens": 473,
+      "output_tokens": 1035
+    },
+    "debug": {
+      "candidate_count": 3,
+      "fused_chunk_count": 3,
+      "context_source_count": 3,
+      "selected_evidence": [
+        {
+          "ref_id": 1,
+          "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+          "index_id": "idx_<masked>",
+          "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "chunk_id": "19148d65e146adf801952a47250435089a3c49356b8cc486c296a0038eccb6ec",
+          "file_path": "api/main.py",
+          "start_line": 13,
+          "end_line": 20,
+          "fused_rank": 1,
+          "score": 0.01639344262295082
+        },
+        {
+          "ref_id": 2,
+          "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+          "index_id": "idx_<masked>",
+          "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "chunk_id": "008c795192c65ebbf4df4b64dff4d72ed53ae608e915499bb9cf052c2fe6f354",
+          "file_path": "client/orders.py",
+          "start_line": 4,
+          "end_line": 9,
+          "fused_rank": 2,
+          "score": 0.01639344262295082
+        },
+        {
+          "ref_id": 3,
+          "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+          "index_id": "idx_<masked>",
+          "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+          "chunk_id": "2a1e5b6ccb18cdfa630e316da6e25ad296c617a926720da890548a2787682804",
+          "file_path": "api/main.py",
+          "start_line": 5,
+          "end_line": 7,
+          "fused_rank": 3,
+          "score": 0.016129032258064516
+        }
+      ]
+    },
+    "latency_ms": 8053
+  }
+}

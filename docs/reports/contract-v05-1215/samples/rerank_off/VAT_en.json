@@ -1,0 +1,117 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/<conv>/messages",
+    "body": {
+      "question": "Where is the VAT calculation function?",
+      "focusRepositoryIds": null
+    }
+  },
+  "status": 201,
+  "elapsedMs": 1030,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1013,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 10
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 10
+      }
+    },
+    "citations": [],
+    "answer": "The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories."
+  },
+  "retrieval_log": [
+    {
+      "repo": "A",
+      "rerank": false,
+      "ms": 8,
+      "error": null,
+      "chunks": [
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 23,
+          "end": 25,
+          "score": 0.032266458495966696,
+          "relevance": 0.401528672247922,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 13,
+          "end": 20,
+          "score": 0.03225806451612903,
+          "relevance": 0.4110353792903389,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 5,
+          "end": 7,
+          "score": 0.01639344262295082,
+          "relevance": 0.3199194053108027,
+          "rerank": null
+        },
+        {
+          "path": "api/main.py (suy ra)",
+          "start": 1,
+          "end": 4,
+          "score": 0.015625,
+          "relevance": 0.2618352247062599,
+          "rerank": null
+        }
+      ]
+    },
+    {
+      "repo": "B",
+      "rerank": false,
+      "ms": 4,
+      "error": null,
+      "chunks": [
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 4,
+          "end": 9,
+          "score": 0.03278688524590164,
+          "relevance": 0.48753461769049805,
+          "rerank": null
+        },
+        {
+          "path": "client/orders.py (suy ra)",
+          "start": 1,
+          "end": 3,
+          "score": 0.016129032258064516,
+          "relevance": 0.25580252507363194,
+          "rerank": null
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 1001,
+      "input_tokens": 378,
+      "output_tokens": 28
+    }
+  ],
+  "code_viewer": [],
+  "verdict": "PASS",
+  "note": "ngoài phạm vi: no_evidence, không citation"
+}

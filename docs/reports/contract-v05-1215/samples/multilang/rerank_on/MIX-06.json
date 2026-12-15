@@ -1,0 +1,226 @@
+{
+  "request": {
+    "question": "Across the Python API, JavaScript client, and TypeScript contract, what exact field carries the discounted order total?",
+    "scope": [
+      "<mixed>"
+    ]
+  },
+  "status": 201,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1531,
+    "errorCode": null,
+    "sources": {
+      "rag-fixture-multilang-mixed": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 8,
+        "ms": 631
+      }
+    },
+    "citations": [
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "typescript/order_response.ts",
+        "start": 1,
+        "end": 4,
+        "score": 0.016129032258064516
+      },
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "typescript/order_response.ts",
+        "start": 3,
+        "end": 3,
+        "score": 0.01639344262295082
+      },
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "python/order_api.py",
+        "start": 16,
+        "end": 17,
+        "score": 0.015873015873015872
+      },
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "javascript/order_client.js",
+        "start": 1,
+        "end": 6,
+        "score": 0.015384615384615385
+      }
+    ],
+    "answer": "The exact field is `total_after_discount`.\n\n- TypeScript contract: `OrderTotalResponse` declares `total_after_discount: number` [2], with the field typed as a number [1].\n- Python API: `get_order_total_response` returns a dict with the key `\"total_after_discount\"` [3].\n- JavaScript client: `fetchOrderTotal` returns `payload.total_after_discount` [5]."
+  },
+  "expected_answer": "The field is total_after_discount in all three files.",
+  "retrieval_log": [
+    {
+      "chunks": [
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 3,
+          "end": 3,
+          "score": 0.7533243298530579,
+          "relevance": null,
+          "hybrid": 0.03021353930031804,
+          "rerank": 0.7533243298530579
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 1,
+          "end": 4,
+          "score": 0.752163290977478,
+          "relevance": null,
+          "hybrid": 0.03131881575727918,
+          "rerank": 0.752163290977478
+        },
+        {
+          "path": "python/order_api.py",
+          "language": null,
+          "start": 16,
+          "end": 17,
+          "score": 0.690148115158081,
+          "relevance": null,
+          "hybrid": 0.0315136476426799,
+          "rerank": 0.690148115158081
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 1,
+          "end": 7,
+          "score": 0.6768969297409058,
+          "relevance": null,
+          "hybrid": 0.03036576949620428,
+          "rerank": 0.6768969297409058
+        },
+        {
+          "path": "javascript/order_client.js",
+          "language": null,
+          "start": 1,
+          "end": 6,
+          "score": 0.649109423160553,
+          "relevance": null,
+          "hybrid": 0.032018442622950824,
+          "rerank": 0.649109423160553
+        },
+        {
+          "path": "python/order_api.py",
+          "language": null,
+          "start": 13,
+          "end": 15,
+          "score": 0.5863500833511353,
+          "relevance": null,
+          "hybrid": 0.03036576949620428,
+          "rerank": 0.5863500833511353
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 5,
+          "end": 7,
+          "score": 0.5241828560829163,
+          "relevance": null,
+          "hybrid": 0.029631255487269532,
+          "rerank": 0.5241828560829163
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 2,
+          "end": 2,
+          "score": 0.4728556275367737,
+          "relevance": null,
+          "hybrid": 0.028850145288501453,
+          "rerank": 0.4728556275367737
+        }
+      ],
+      "rerank": true,
+      "ms": 630
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 898,
+      "input_tokens": 921,
+      "output_tokens": 118
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "typescript/order_response.ts",
+      "range": "1-4",
+      "http": 200,
+      "lines": 4,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "typescript/order_response.ts",
+      "range": "3-3",
+      "http": 200,
+      "lines": 1,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "python/order_api.py",
+      "range": "16-17",
+      "http": 200,
+      "lines": 2,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "javascript/order_client.js",
+      "range": "1-6",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    }
+  ],
+  "check": {
+    "config": "rerank_on",
+    "repo": "mixed",
+    "id": "MIX-06",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "python/order_api.py:16-17",
+      "javascript/order_client.js:4-5",
+      "typescript/order_response.ts:1-4"
+    ],
+    "cited": [
+      "typescript/order_response.ts:1-4",
+      "typescript/order_response.ts:3-3",
+      "python/order_api.py:16-17",
+      "javascript/order_client.js:1-6"
+    ],
+    "expected_hit": 3,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 1531,
+    "elapsedMs": 1563,
+    "usage": [
+      {
+        "error": null,
+        "ms": 898,
+        "input_tokens": 921,
+        "output_tokens": 118
+      }
+    ]
+  }
+}

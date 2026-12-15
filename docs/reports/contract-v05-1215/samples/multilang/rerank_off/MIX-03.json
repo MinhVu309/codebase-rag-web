@@ -1,0 +1,241 @@
+{
+  "request": {
+    "question": "What is the TypeScript response contract for the order total?",
+    "scope": [
+      "<mixed>"
+    ]
+  },
+  "status": 201,
+  "digest": {
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 6808,
+    "errorCode": null,
+    "sources": {
+      "rag-fixture-multilang-mixed": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 7,
+        "ms": 5413
+      }
+    },
+    "citations": [
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "typescript/order_response.ts",
+        "start": 1,
+        "end": 4,
+        "score": 0.01639344262295082
+      },
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "typescript/order_response.ts",
+        "start": 2,
+        "end": 2,
+        "score": 0.014925373134328358
+      },
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "typescript/order_response.ts",
+        "start": 3,
+        "end": 3,
+        "score": 0.015151515151515152
+      },
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "typescript/order_response.ts",
+        "start": 1,
+        "end": 7,
+        "score": 0.016129032258064516
+      },
+      {
+        "repo": "rag-fixture-multilang-mixed",
+        "repositoryId": "01a27a6c-4da1-7915-877f-fd8be1070e74",
+        "file": "typescript/order_response.ts",
+        "start": 5,
+        "end": 7,
+        "score": 0.015873015873015872
+      }
+    ],
+    "answer": "The TypeScript contract is the `OrderTotalResponse` interface, with two fields:\n\n- `order_id: string` [1][7]\n- `total_after_discount: number` [1][6]\n\nA validator, `isValidOrderTotal(payload: OrderTotalResponse): boolean`, returns true only when `payload.order_id.length > 0` and `payload.total_after_discount >= 0` [2][3]."
+  },
+  "expected_answer": "OrderTotalResponse has order_id:string and total_after_discount:number; validation requires non-empty order_id and non-negative total.",
+  "retrieval_log": [
+    {
+      "chunks": [
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 1,
+          "end": 4,
+          "score": 0.032266458495966696,
+          "relevance": 0.8019529583735772,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 1,
+          "end": 7,
+          "score": 0.03225806451612903,
+          "relevance": 0.7785499029767718,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 5,
+          "end": 7,
+          "score": 0.03177805800756621,
+          "relevance": 0.7225626321938836,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "javascript/order_client.js",
+          "language": null,
+          "start": 1,
+          "end": 6,
+          "score": 0.03125763125763126,
+          "relevance": 0.7158381899554723,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "python/order_api.py",
+          "language": null,
+          "start": 16,
+          "end": 17,
+          "score": 0.030776515151515152,
+          "relevance": 0.7099935299677529,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 3,
+          "end": 3,
+          "score": 0.030776515151515152,
+          "relevance": 0.6883921956338797,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "typescript/order_response.ts",
+          "language": null,
+          "start": 2,
+          "end": 2,
+          "score": 0.029850746268656716,
+          "relevance": 0.6780442983181063,
+          "hybrid": null,
+          "rerank": null
+        },
+        {
+          "path": "python/order_api.py",
+          "language": null,
+          "start": 7,
+          "end": 8,
+          "score": 0.014705882352941176,
+          "relevance": 0.23385214936897644,
+          "hybrid": null,
+          "rerank": null
+        }
+      ],
+      "rerank": false,
+      "ms": 5412
+    }
+  ],
+  "generations": [
+    {
+      "error": null,
+      "ms": 1393,
+      "input_tokens": 818,
+      "output_tokens": 158
+    }
+  ],
+  "code_viewer": [
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "typescript/order_response.ts",
+      "range": "1-4",
+      "http": 200,
+      "lines": 4,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "typescript/order_response.ts",
+      "range": "2-2",
+      "http": 200,
+      "lines": 1,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "typescript/order_response.ts",
+      "range": "3-3",
+      "http": 200,
+      "lines": 1,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "typescript/order_response.ts",
+      "range": "1-7",
+      "http": 200,
+      "lines": 7,
+      "ok": true
+    },
+    {
+      "repo": "rag-fixture-multilang-mixed",
+      "file": "typescript/order_response.ts",
+      "range": "5-7",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    }
+  ],
+  "check": {
+    "config": "rerank_off",
+    "repo": "mixed",
+    "id": "MIX-03",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "typescript/order_response.ts:1-6"
+    ],
+    "cited": [
+      "typescript/order_response.ts:1-4",
+      "typescript/order_response.ts:2-2",
+      "typescript/order_response.ts:3-3",
+      "typescript/order_response.ts:1-7",
+      "typescript/order_response.ts:5-7"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 6808,
+    "elapsedMs": 6859,
+    "usage": [
+      {
+        "error": null,
+        "ms": 1393,
+        "input_tokens": 818,
+        "output_tokens": 158
+      }
+    ]
+  }
+}

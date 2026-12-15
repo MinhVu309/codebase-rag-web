@@ -1,0 +1,11 @@
+{
+  "status": 503,
+  "response": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.6.4",
+    "title": "Không có nguồn nào khả dụng",
+    "status": 503,
+    "detail": "Không repository nào trong phạm vi hội thoại truy vấn được lúc này. Xem trạng thái từng nguồn trong lịch sử hội thoại rồi thử lại sau.",
+    "code": "ALL_SOURCES_UNAVAILABLE",
+    "traceId": "00-4f988829761815326186f1a4987c0265-a85d4a34ace7ba9b-00"
+  }
+}

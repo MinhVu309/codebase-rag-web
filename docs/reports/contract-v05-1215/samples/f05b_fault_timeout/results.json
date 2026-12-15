@@ -1,0 +1,231 @@
+[
+  {
+    "config": "f05b_fault_timeout",
+    "case": "F05b_fault_0",
+    "lang": "vi",
+    "http": 201,
+    "elapsedMs": 3519,
+    "verdict": "N/A",
+    "note": "lượt này LLM không trả NO_EVIDENCE ở lượt 1 nên không vào nhánh fallback do generation",
+    "disclosure": false,
+    "searched": [
+      "A"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 3287,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 2
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "not_searched",
+        "reason": "focus_evidence_sufficient",
+        "evidence": 0,
+        "ms": null
+      }
+    },
+    "citations": [
+      "d40-orders-api:api/main.py:13-20",
+      "d40-orders-api:api/main.py:5-7"
+    ],
+    "viewer_ok": true,
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 3284,
+        "input_tokens": 473,
+        "output_tokens": 523
+      }
+    ],
+    "direct": {
+      "http": 200,
+      "usage": {
+        "input_tokens": 473,
+        "output_tokens": 510
+      },
+      "fallback_reason": null,
+      "answer_status": "answered",
+      "execution_status": "completed",
+      "generations": [
+        {
+          "fallback_prompt": false,
+          "error": null,
+          "input_tokens": 473,
+          "output_tokens": 510
+        }
+      ]
+    }
+  },
+  {
+    "config": "f05b_fault_timeout",
+    "case": "F05b_fault_1",
+    "lang": "vi",
+    "http": 201,
+    "elapsedMs": 1941,
+    "verdict": "PASS",
+    "note": "HTTP 201 (Web) / 200 (RAG), partial + no_evidence, không citation",
+    "disclosure": false,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "partial",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": true,
+    "fallbackReason": "focused_generation_no_evidence",
+    "latencyMs": 1917,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 7
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": true,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 10
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 1893,
+        "input_tokens": 473,
+        "output_tokens": 333
+      },
+      {
+        "fallback_prompt": true,
+        "error": "TimeoutError",
+        "ms": 0,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    ],
+    "direct": {
+      "http": 200,
+      "usage": {
+        "input_tokens": 473,
+        "output_tokens": 83
+      },
+      "fallback_reason": "focused_generation_no_evidence",
+      "answer_status": "no_evidence",
+      "execution_status": "partial",
+      "generations": [
+        {
+          "fallback_prompt": false,
+          "error": null,
+          "input_tokens": 473,
+          "output_tokens": 83
+        },
+        {
+          "fallback_prompt": true,
+          "error": "TimeoutError",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ]
+    }
+  },
+  {
+    "config": "f05b_fault_timeout",
+    "case": "F05b_fault_0",
+    "lang": "en",
+    "http": 201,
+    "elapsedMs": 750,
+    "verdict": "PASS",
+    "note": "HTTP 201 (Web) / 200 (RAG), partial + no_evidence, không citation",
+    "disclosure": false,
+    "searched": [
+      "A",
+      "B"
+    ],
+    "executionStatus": "partial",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": true,
+    "fallbackReason": "focused_generation_no_evidence",
+    "latencyMs": 729,
+    "errorCode": null,
+    "sources": {
+      "d40-orders-api": {
+        "focused": true,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 6
+      },
+      "d40-orders-client": {
+        "focused": false,
+        "fallback": true,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 6
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 713,
+        "input_tokens": 484,
+        "output_tokens": 35
+      },
+      {
+        "fallback_prompt": true,
+        "error": "TimeoutError",
+        "ms": 0,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    ],
+    "direct": {
+      "http": 200,
+      "usage": {
+        "input_tokens": 484,
+        "output_tokens": 147
+      },
+      "fallback_reason": "focused_generation_no_evidence",
+      "answer_status": "no_evidence",
+      "execution_status": "partial",
+      "generations": [
+        {
+          "fallback_prompt": false,
+          "error": null,
+          "input_tokens": 484,
+          "output_tokens": 147
+        },
+        {
+          "fallback_prompt": true,
+          "error": "TimeoutError",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ]
+    }
+  }
+]

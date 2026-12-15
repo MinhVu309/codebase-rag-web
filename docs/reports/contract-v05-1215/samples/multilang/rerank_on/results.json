@@ -1,0 +1,314 @@
+[
+  {
+    "config": "rerank_on",
+    "repo": "js-ts",
+    "id": "JS-01",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "src/services/orderService.ts:5-7",
+      "src/services/pricing.ts:10-11"
+    ],
+    "cited": [
+      "src/services/orderService.ts:1-8",
+      "src/services/orderService.ts:4-8",
+      "src/services/pricing.ts:1-12",
+      "src/services/pricing.ts:10-12",
+      "tests/orderService.test.ts:1-12"
+    ],
+    "expected_hit": 2,
+    "other_paths": [
+      "tests/orderService.test.ts:1-12"
+    ],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 3382,
+    "elapsedMs": 3634,
+    "usage": [
+      {
+        "error": null,
+        "ms": 2132,
+        "input_tokens": 1315,
+        "output_tokens": 278
+      }
+    ]
+  },
+  {
+    "config": "rerank_on",
+    "repo": "js-ts",
+    "id": "JS-02",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "src/services/pricing.ts:5-9"
+    ],
+    "cited": [
+      "src/services/pricing.ts:5-9",
+      "src/services/pricing.ts:1-12"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 1650,
+    "elapsedMs": 1667,
+    "usage": [
+      {
+        "error": null,
+        "ms": 952,
+        "input_tokens": 1304,
+        "output_tokens": 87
+      }
+    ]
+  },
+  {
+    "config": "rerank_on",
+    "repo": "js-ts",
+    "id": "JS-03",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "src/routes/orderRoutes.ts:3-5"
+    ],
+    "cited": [
+      "src/routes/orderRoutes.ts:3-6"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 1575,
+    "elapsedMs": 1596,
+    "usage": [
+      {
+        "error": null,
+        "ms": 903,
+        "input_tokens": 1210,
+        "output_tokens": 141
+      }
+    ]
+  },
+  {
+    "config": "rerank_on",
+    "repo": "js-ts",
+    "id": "JS-04",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "tests/orderService.test.ts:8-10"
+    ],
+    "cited": [
+      "tests/orderService.test.ts:1-12",
+      "src/services/pricing.ts:2-4",
+      "src/services/pricing.ts:5-9",
+      "src/services/pricing.ts:10-12"
+    ],
+    "expected_hit": 1,
+    "other_paths": [
+      "src/services/pricing.ts:2-4",
+      "src/services/pricing.ts:5-9",
+      "src/services/pricing.ts:10-12"
+    ],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 1695,
+    "elapsedMs": 1711,
+    "usage": [
+      {
+        "error": null,
+        "ms": 1075,
+        "input_tokens": 1297,
+        "output_tokens": 195
+      }
+    ]
+  },
+  {
+    "config": "rerank_on",
+    "repo": "mixed",
+    "id": "MIX-01",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "python/order_api.py:9-15"
+    ],
+    "cited": [
+      "python/order_api.py:13-15",
+      "python/order_api.py:7-8",
+      "python/order_api.py:9-12"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 3184,
+    "elapsedMs": 3199,
+    "usage": [
+      {
+        "error": null,
+        "ms": 2453,
+        "input_tokens": 954,
+        "output_tokens": 206
+      }
+    ]
+  },
+  {
+    "config": "rerank_on",
+    "repo": "mixed",
+    "id": "MIX-02",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "javascript/order_client.js:1-5"
+    ],
+    "cited": [
+      "javascript/order_client.js:1-6",
+      "python/order_api.py:16-17"
+    ],
+    "expected_hit": 1,
+    "other_paths": [
+      "python/order_api.py:16-17"
+    ],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 1891,
+    "elapsedMs": 1911,
+    "usage": [
+      {
+        "error": null,
+        "ms": 1284,
+        "input_tokens": 890,
+        "output_tokens": 160
+      }
+    ]
+  },
+  {
+    "config": "rerank_on",
+    "repo": "mixed",
+    "id": "MIX-03",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "typescript/order_response.ts:1-6"
+    ],
+    "cited": [
+      "typescript/order_response.ts:1-4",
+      "typescript/order_response.ts:2-2",
+      "typescript/order_response.ts:3-3",
+      "typescript/order_response.ts:1-7",
+      "typescript/order_response.ts:5-7"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 2886,
+    "elapsedMs": 2916,
+    "usage": [
+      {
+        "error": null,
+        "ms": 1090,
+        "input_tokens": 889,
+        "output_tokens": 113
+      }
+    ]
+  },
+  {
+    "config": "rerank_on",
+    "repo": "mixed",
+    "id": "MIX-04",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "java/InventoryService.java:3-9"
+    ],
+    "cited": [
+      "java/InventoryService.java:7-10",
+      "java/InventoryService.java:3-6"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 2153,
+    "elapsedMs": 2170,
+    "usage": [
+      {
+        "error": null,
+        "ms": 1549,
+        "input_tokens": 990,
+        "output_tokens": 189
+      }
+    ]
+  },
+  {
+    "config": "rerank_on",
+    "repo": "mixed",
+    "id": "MIX-05",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "csharp/ShippingFeeCalculator.cs:3-6"
+    ],
+    "cited": [
+      "csharp/ShippingFeeCalculator.cs:3-7",
+      "csharp/ShippingFeeCalculator.cs:2-8",
+      "csharp/ShippingFeeCalculator.cs:1-8"
+    ],
+    "expected_hit": 1,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 3869,
+    "elapsedMs": 3889,
+    "usage": [
+      {
+        "error": null,
+        "ms": 2994,
+        "input_tokens": 1097,
+        "output_tokens": 133
+      }
+    ]
+  },
+  {
+    "config": "rerank_on",
+    "repo": "mixed",
+    "id": "MIX-06",
+    "http": 201,
+    "verdict": "PASS",
+    "answerStatus": "answered",
+    "expected": [
+      "python/order_api.py:16-17",
+      "javascript/order_client.js:4-5",
+      "typescript/order_response.ts:1-4"
+    ],
+    "cited": [
+      "typescript/order_response.ts:1-4",
+      "typescript/order_response.ts:3-3",
+      "python/order_api.py:16-17",
+      "javascript/order_client.js:1-6"
+    ],
+    "expected_hit": 3,
+    "other_paths": [],
+    "missing_terms": [],
+    "viewer_ok": true,
+    "latencyMs": 1531,
+    "elapsedMs": 1563,
+    "usage": [
+      {
+        "error": null,
+        "ms": 898,
+        "input_tokens": 921,
+        "output_tokens": 118
+      }
+    ]
+  }
+]

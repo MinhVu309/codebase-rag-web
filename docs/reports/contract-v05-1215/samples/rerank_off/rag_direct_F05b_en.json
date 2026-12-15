@@ -1,0 +1,134 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/query/multi",
+    "body": {
+      "question": "Which HTTP library does the Python client use and how does it handle HTTP errors?",
+      "scope": [
+        {
+          "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+          "index_id": "idx_<masked>",
+          "display_name": "MinhVu309/d40-orders-api"
+        },
+        {
+          "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+          "index_id": "idx_<masked>",
+          "display_name": "MinhVu309/d40-orders-client"
+        }
+      ],
+      "top_k": 8,
+      "focus_repository_ids": [
+        "01a27a62-7b4b-76f0-a351-a745a5ad4a7d"
+      ],
+      "options": {
+        "mode": "hybrid",
+        "rerank": false
+      },
+      "debug": true
+    }
+  },
+  "status": 200,
+  "elapsedMs": 1552,
+  "response": {
+    "execution_status": "completed",
+    "answer_status": "answered",
+    "answer": "The selected Focus did not provide enough evidence; this answer also uses in-Scope fallback source(s): MinhVu309/d40-orders-client.\n\nEvidence comes from the fallback repository `MinhVu309/d40-orders-client` (the focused repository `MinhVu309/d40-orders-api` was not available in the excerpts).\n\n- The client uses `httpx`, imported at the top of `client/orders.py` [2].\n- HTTP errors are handled by calling `response.raise_for_status()` after the GET request, before parsing the JSON payload [1].",
+    "focus": {
+      "requested_repository_ids": [
+        "01a27a62-7b4b-76f0-a351-a745a5ad4a7d"
+      ],
+      "searched_focus_repository_ids": [
+        "01a27a62-7b4b-76f0-a351-a745a5ad4a7d"
+      ],
+      "fallback_repository_ids": [
+        "01a27a62-9393-75df-85a7-7aba25ce4909"
+      ],
+      "fallback_triggered": true,
+      "fallback_reason": "focused_evidence_insufficient"
+    },
+    "repository_outcomes": [
+      {
+        "repository_id": "01a27a62-7b4b-76f0-a351-a745a5ad4a7d",
+        "index_id": "idx_<masked>",
+        "commit_sha": "187686f6df4355f398c1747dae3c54e1e2c199eb",
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence_count": 0,
+        "latency_ms": 5
+      },
+      {
+        "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "index_id": "idx_<masked>",
+        "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence_count": 2,
+        "latency_ms": 4
+      }
+    ],
+    "citations": [
+      {
+        "ref_id": 2,
+        "file_path": "client/orders.py",
+        "symbol": null,
+        "symbol_kind": "module",
+        "start_line": 1,
+        "end_line": 3,
+        "snippet": "import httpx\n\n\n",
+        "score": 0.016129032258064516,
+        "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "index_id": "idx_<masked>",
+        "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+      },
+      {
+        "ref_id": 1,
+        "file_path": "client/orders.py",
+        "symbol": "get_order",
+        "symbol_kind": "function",
+        "start_line": 4,
+        "end_line": 9,
+        "snippet": "def get_order(client: httpx.Client, order_id: int) -> float:\n    \"\"\"Fetch an order and return the discounted total from the API.\"\"\"\n    response = client.get(f\"/api/orders/{order_id}\")\n    response.raise_for_status()\n    payload = response.json()\n    return float(payload[\"total_after_discount\"])\n",
+        "score": 0.01639344262295082,
+        "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+        "index_id": "idx_<masked>",
+        "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc"
+      }
+    ],
+    "usage": {
+      "input_tokens": 432,
+      "output_tokens": 148
+    },
+    "debug": {
+      "candidate_count": 2,
+      "fused_chunk_count": 2,
+      "context_source_count": 2,
+      "selected_evidence": [
+        {
+          "ref_id": 1,
+          "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+          "index_id": "idx_<masked>",
+          "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "chunk_id": "008c795192c65ebbf4df4b64dff4d72ed53ae608e915499bb9cf052c2fe6f354",
+          "file_path": "client/orders.py",
+          "start_line": 4,
+          "end_line": 9,
+          "fused_rank": 1,
+          "score": 0.01639344262295082
+        },
+        {
+          "ref_id": 2,
+          "repository_id": "01a27a62-9393-75df-85a7-7aba25ce4909",
+          "index_id": "idx_<masked>",
+          "commit_sha": "8f4c812db646c91fddf73cde1daa2cf080a01efc",
+          "chunk_id": "d15d6447ae389b1e042ca24319d51a3fd265aa26b634706e0fa40155e5b3ffd8",
+          "file_path": "client/orders.py",
+          "start_line": 1,
+          "end_line": 3,
+          "fused_rank": 2,
+          "score": 0.016129032258064516
+        }
+      ]
+    },
+    "latency_ms": 1549
+  }
+}
