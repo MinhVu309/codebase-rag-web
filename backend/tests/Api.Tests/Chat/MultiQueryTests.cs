@@ -334,6 +334,28 @@ public class MultiQueryTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task Fake_Fallback_Generation_Failed_Is_Forwarded_As_Partial_No_Evidence_With_The_V05_Reason()
+    {
+        var env = await NewEnvAsync(fake: true);
+        var chat = await NewChatAsync(env, 2);
+
+        var response = await AskAsync(env, chat.ConversationId, "fake:fallback_generation_failed please", focus: [chat.Repos[0]]);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var assistant = (await Json(response)).GetProperty("assistantMessage");
+        Assert.Equal("partial", assistant.GetProperty("executionStatus").GetString());
+        Assert.Equal("no_evidence", assistant.GetProperty("answerStatus").GetString());
+        Assert.True(assistant.GetProperty("fallbackTriggered").GetBoolean());
+        Assert.Equal("focused_generation_no_evidence", assistant.GetProperty("fallbackReason").GetString());
+        Assert.Equal(0, assistant.GetProperty("citations").GetArrayLength());
+        var sources = assistant.GetProperty("sources").EnumerateArray().ToList();
+        Assert.True(sources[0].GetProperty("focused").GetBoolean());
+        Assert.True(sources[1].GetProperty("usedAsFallback").GetBoolean());
+        var snapshot = await SnapshotInDb(env, chat.ConversationId);
+        Assert.Equal("focused_generation_no_evidence", snapshot.Focus!.FallbackReason);
+    }
+
+    [Fact]
     public async Task Fake_Partial_Reports_The_Failed_Source_And_Keeps_The_Answer()
     {
         var env = await NewEnvAsync(fake: true);

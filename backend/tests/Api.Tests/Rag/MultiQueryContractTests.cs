@@ -539,6 +539,7 @@ public class MultiQueryContractTests
     [Theory]
     [InlineData("focused_evidence_insufficient")]
     [InlineData("focused_sources_unavailable")]
+    [InlineData("focused_generation_no_evidence")]
     public async Task Every_Fallback_Reason_In_The_Yaml_Parses_Without_A_Warning(string reason)
     {
         var a = await CreateClient(Ok(With(n => n["focus"]!["fallback_reason"] = reason))).QueryMultiAsync(Question, Scope, null, 8);

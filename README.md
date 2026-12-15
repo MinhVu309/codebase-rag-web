@@ -125,6 +125,7 @@ RAG_QUERY_RERANK=false                           # true chỉ hợp lệ khi mod
 | --- | --- |
 | `fake:unavailable` | 503 `ALL_INDEXES_UNAVAILABLE`, mọi repository `unavailable/index_not_ready` |
 | `fake:no_evidence` | `completed` + `no_evidence`, không có citation (có Focus thì kèm fallback) |
+| `fake:fallback_generation_failed` | Focus có bằng chứng nhưng lượt sinh đầu không trích được, tìm thêm Scope một lần (`focused_generation_no_evidence`), lượt sinh thứ hai lỗi nên trả `partial` + `no_evidence` (cùng điều kiện như `fake:fallback`) |
 | `fake:fallback` | Focus chỉ có 1 chunk nên tìm tiếp các repository khác trong Scope (cần Focus khác rỗng và còn repository ngoài Focus, nếu không thì như mặc định) |
 | `fake:partial` | `partial` + `answered`, một repository đã tìm bị `failed/timeout` (cần ít nhất hai repository được tìm, nếu không thì như mặc định) |
 | không có dấu hiệu | `completed` + `answered`, citation từ repository Focus đầu tiên (hoặc repository đầu của Scope khi Focus rỗng); repository ngoài Focus là `not_searched/focus_evidence_sufficient` |
@@ -400,7 +401,7 @@ Chỉ có khi `RAG_QUERY_API=multi`. Ở `single` (mặc định): `focusReposit
 | `focusRepositoryIds` | user và assistant | Focus người dùng chọn đúng như đã gửi (`[]` = cả Scope). Assistant lấy từ snapshot |
 | `executionStatus` | assistant | `completed` hoặc `partial`; `null` khi lượt bị lỗi |
 | `answerStatus` | assistant | `answered` hoặc `no_evidence`; `null` khi lượt bị lỗi |
-| `fallbackTriggered`, `fallbackReason` | assistant | RAG (hoặc backend) đã tìm ngoài Focus; lý do `focused_evidence_insufficient` hoặc `focused_sources_unavailable`. `null` khi lỗi |
+| `fallbackTriggered`, `fallbackReason` | assistant | RAG (hoặc backend) đã tìm ngoài Focus; lý do `focused_evidence_insufficient`, `focused_sources_unavailable` hoặc (từ contract 0.5.0) `focused_generation_no_evidence` (Focus có bằng chứng nhưng LLM không trích được, RAG tìm thêm Scope một lần; nếu lượt sinh thứ hai lỗi thì `executionStatus: partial`, `answerStatus: no_evidence`). `null` khi lỗi |
 | `scopeSnapshot[]` | assistant | Scope lúc hỏi: `repositoryId`, `displayName`, `commitSha` (kể cả repository sau đó đã bị bỏ hoặc xoá) |
 | `sources[]` | assistant | Theo thứ tự Scope: `repositoryId`, `displayName`, `commitSha`, `focused` (người dùng chọn), `usedAsFallback` (chỉ được tìm vì ngoài Focus), `outcome`, `reason`, `evidenceCount`, `latencyMs` |
 | `citations[].displayName` | assistant | `owner/repo` của citation. `repositoryId` và `commitSha` của citation là của chính repository đó |
@@ -456,7 +457,7 @@ Ví dụ thật (rút gọn id và commit; `fake:fallback`, Focus là `orders-ap
 
 Một nguồn tìm xong mà không có bằng chứng là `searched_no_evidence`, không phải Failed hay Unavailable. Nguồn không cần tìm vì Focus đã đủ là `not_searched`.
 
-**Thử cục bộ:** `RAG_MODE=fake` + `RAG_QUERY_API=multi`; đặt `fake:fallback`, `fake:partial`, `fake:no_evidence` hoặc `fake:unavailable` trong câu hỏi để thấy từng trường hợp (bảng trong "D40: nhiều repository trong một hội thoại").
+**Thử cục bộ:** `RAG_MODE=fake` + `RAG_QUERY_API=multi`; đặt `fake:fallback`, `fake:fallback_generation_failed`, `fake:partial`, `fake:no_evidence` hoặc `fake:unavailable` trong câu hỏi để thấy từng trường hợp (bảng trong "D40: nhiều repository trong một hội thoại").
 
 ### Hiển thị câu trả lời
 

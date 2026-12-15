@@ -115,6 +115,30 @@ public class FakeRagClientMultiTests
         Assert.Equal(["repo-b"], a.Focus.FallbackRepositoryIds);
     }
 
+    // ---------- fake:fallback_generation_failed (v0.5) ----------
+
+    [Fact]
+    public async Task Fallback_Generation_Failed_Keeps_No_Evidence_As_Partial_With_The_New_Reason()
+    {
+        var a = await Ask("fake:fallback_generation_failed", [A, B, C], "repo-a");
+
+        Assert.Equal(("partial", "no_evidence"), (a.ExecutionStatus, a.AnswerStatus));
+        Assert.Equal(["repo-a:searched_with_evidence:", "repo-b:searched_with_evidence:", "repo-c:searched_no_evidence:"], Outcomes(a));
+        Assert.True(a.Focus.FallbackTriggered);
+        Assert.Equal("focused_generation_no_evidence", a.Focus.FallbackReason);
+        Assert.Equal(["repo-b", "repo-c"], a.Focus.FallbackRepositoryIds);
+        Assert.Empty(a.Citations);
+    }
+
+    [Fact]
+    public async Task Fallback_Generation_Failed_Without_Focus_Behaves_Like_The_Default()
+    {
+        var a = await Ask("fake:fallback_generation_failed", [A, B]);
+
+        Assert.Equal(("completed", "answered"), (a.ExecutionStatus, a.AnswerStatus));
+        Assert.False(a.Focus.FallbackTriggered);
+    }
+
     // ---------- fake:fallback ----------
 
     [Fact]

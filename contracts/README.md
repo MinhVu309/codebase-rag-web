@@ -7,9 +7,9 @@ mirrors it. **Do not edit it here.** If the contract has to change, tell Giang f
 | | |
 |---|---|
 | Source | https://github.com/CALLMEKANEKI/codebase-rag-service (public), path `contracts/openapi.yaml` |
-| Commit | `7533b897690fc5f7bf7e0c32384ea7bee379b6b0` (`7533b89`), branch `main` |
-| Version (`info.version`) | `0.4.0` |
-| sha256 | `10170608824042a51f8b82c1bea33f73c28baa39f7bd50659ee0f017c385f234` |
+| Commit | `14d43d304e7bed9e649a5231015e5e94ff187c38` (`14d43d3`, merge of RAG PR #31), branch `main` |
+| Version (`info.version`) | `0.5.0` |
+| sha256 | `931a180922dd10a27fa633f8c0a89c9cd2c1975af72dc7e131e22fa600a071ab` |
 | Status | **Pinned from RAG main** |
 
 Verify the pin:

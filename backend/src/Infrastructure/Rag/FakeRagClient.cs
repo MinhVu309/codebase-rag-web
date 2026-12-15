@@ -15,7 +15,10 @@ namespace Infrastructure.Rag;
 /// (case-insensitive; if several appear the first of this list wins):
 /// <c>fake:unavailable</c> = 503 ALL_INDEXES_UNAVAILABLE; <c>fake:no_evidence</c> = completed/no_evidence;
 /// <c>fake:fallback</c> = Focus was not enough, so the other Scope repositories were searched (needs a non-empty Focus and
-/// a repository outside it, else the default); <c>fake:partial</c> = one searched repository failed with
+/// a repository outside it, else the default); <c>fake:fallback_generation_failed</c> = Focus had evidence but its
+/// generation returned no evidence, the rest of the Scope was searched once (<c>focused_generation_no_evidence</c>) and the
+/// second generation failed, so the answer stays partial/no_evidence (same preconditions as <c>fake:fallback</c>);
+/// <c>fake:partial</c> = one searched repository failed with
 /// <c>failed/timeout</c> (needs two searched repositories, else the default). Without a marker: completed/answered with
 /// evidence from the first Focus repository (or the first Scope repository when Focus is empty); when Focus is given the
 /// rest of the Scope is <c>not_searched/focus_evidence_sufficient</c>.
@@ -151,6 +154,7 @@ public class FakeRagClient : IRagClient
     public const string ScenarioAllUnavailable = "fake:unavailable";
     public const string ScenarioNoEvidence = "fake:no_evidence";
     public const string ScenarioFallback = "fake:fallback";
+    public const string ScenarioFallbackGenerationFailed = "fake:fallback_generation_failed";
     public const string ScenarioPartial = "fake:partial";
 
     /// <summary>The yaml's maxItems for <c>scope</c>.</summary>
@@ -168,7 +172,7 @@ public class FakeRagClient : IRagClient
         var focus = focusRepositoryIds ?? [];
         ValidateMulti(scope, focus);
 
-        var scenario = new[] { ScenarioAllUnavailable, ScenarioNoEvidence, ScenarioFallback, ScenarioPartial }
+        var scenario = new[] { ScenarioAllUnavailable, ScenarioNoEvidence, ScenarioFallbackGenerationFailed, ScenarioFallback, ScenarioPartial }
             .FirstOrDefault(m => question.Contains(m, StringComparison.OrdinalIgnoreCase));
 
         // Per-repository availability: only an index this fake created and has not finished "indexing" is unavailable.
@@ -189,6 +193,7 @@ public class FakeRagClient : IRagClient
         string? fallbackReason = null;
         var fallbackIds = new List<string>();
         var searchedFocus = focusItems.Select(s => s.RepositoryId).ToList();
+        var generationFailed = false;
 
         void Found(RagMultiScopeItem s, int evidence, bool cite)
         {
@@ -209,6 +214,18 @@ public class FakeRagClient : IRagClient
             foreach (var s in available) Empty(s);
             if (focus.Count > 0 && otherItems.Count > 0)
                 Triggered(focusItems.Count == 0 ? RagMultiValues.FocusedSourcesUnavailable : RagMultiValues.FocusedEvidenceInsufficient, otherItems);
+            answerStatus = "no_evidence";
+            answer = "The fake RAG service found no evidence for this question in the searched repositories.";
+        }
+        else if (scenario == ScenarioFallbackGenerationFailed && focusItems.Count > 0 && otherItems.Count > 0)
+        {
+            // Focus had evidence, generation cited nothing -> one fallback search; the second generation failed.
+            Found(focusItems[0], 2, cite: false);
+            foreach (var s in focusItems.Skip(1)) Empty(s);
+            Found(otherItems[0], 2, cite: false);
+            foreach (var s in otherItems.Skip(1)) Empty(s);
+            Triggered(RagMultiValues.FocusedGenerationNoEvidence, otherItems);
+            generationFailed = true;
             answerStatus = "no_evidence";
             answer = "The fake RAG service found no evidence for this question in the searched repositories.";
         }
@@ -242,7 +259,7 @@ public class FakeRagClient : IRagClient
         }
 
         var ordered = scope.Select(s => outcomes[s.RepositoryId]).ToList();
-        var partial = ordered.Any(o => o.Outcome is RagMultiValues.Unavailable or RagMultiValues.Failed);
+        var partial = generationFailed || ordered.Any(o => o.Outcome is RagMultiValues.Unavailable or RagMultiValues.Failed);
         return Task.FromResult(new RagMultiAnswer(
             partial ? "partial" : "completed", answerStatus, answer,
             new RagMultiFocus([.. focus], searchedFocus, fallbackIds, fallbackTriggered, fallbackReason),

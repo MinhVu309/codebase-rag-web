@@ -134,5 +134,8 @@ public static class RagMultiValues
 
     public const string FocusedEvidenceInsufficient = "focused_evidence_insufficient";
     public const string FocusedSourcesUnavailable = "focused_sources_unavailable";
-    public static readonly IReadOnlyList<string> FallbackReasons = [FocusedEvidenceInsufficient, FocusedSourcesUnavailable];
+    /// <summary>v0.5: Focus had evidence but generation returned no valid citation; the rest of the Scope was searched once.</summary>
+    public const string FocusedGenerationNoEvidence = "focused_generation_no_evidence";
+    public static readonly IReadOnlyList<string> FallbackReasons =
+        [FocusedEvidenceInsufficient, FocusedSourcesUnavailable, FocusedGenerationNoEvidence];
 }
