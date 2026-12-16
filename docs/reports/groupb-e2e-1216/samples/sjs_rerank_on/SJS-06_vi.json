@@ -1,0 +1,185 @@
+{
+  "request": {
+    "question": "Admin vô hiệu hóa một người dùng như thế nào, có chặn tự vô hiệu hóa chính mình không?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-06",
+  "lang": "vi",
+  "question": "Admin vô hiệu hóa một người dùng như thế nào, có chặn tự vô hiệu hóa chính mình không?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 3871,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 3845,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 1666
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:client/src/pages/admin/AdminDashboard.jsx:64-71",
+    "Smart-Journaling-System:client/src/pages/admin/AdminDashboard.jsx:172-231",
+    "Smart-Journaling-System:backend/app/routers/admin.py:41-47",
+    "Smart-Journaling-System:backend/app/services/admin_service.py:93-114",
+    "Smart-Journaling-System:backend/app/routers/auth.py:22-39"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 1663,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "420fb65cd7e0e5b0d8fa7ac7bfb7b43340ee25d1d3f0cc7f33f3a8657a2f3c64",
+          "path": "backend/app/services/admin_service.py",
+          "lines": "93-114",
+          "relevance": 0.9125744700431824,
+          "rerank": 0.9125744700431824,
+          "hybrid": 0.03278688524590164,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "1c15f1da90fbdd2c9dbdce711a6b87a30749044b88750f5d2764fcf2164cc025",
+          "path": "backend/app/routers/admin.py",
+          "lines": "41-47",
+          "relevance": 0.6712328791618347,
+          "rerank": 0.6712328791618347,
+          "hybrid": 0.016129032258064516,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "dd3f6f1fd0b214adae639cfd8da22383c5d65511e74bdc11a28959dcabb1db16",
+          "path": "client/src/pages/admin/AdminDashboard.jsx",
+          "lines": "172-231",
+          "relevance": 0.6478936076164246,
+          "rerank": 0.6478936076164246,
+          "hybrid": 0.015873015873015872,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "0e1c18a458c32a792f9e9467052172b19ba9015302aede72d11f96d9677ba004",
+          "path": "client/src/pages/admin/AdminDashboard.jsx",
+          "lines": "64-71",
+          "relevance": 0.629981279373169,
+          "rerank": 0.629981279373169,
+          "hybrid": 0.015151515151515152,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "64e257e7d89b1ecf1417266dbac9268be4d7d056b8e74e4691b42f1ed21d6df6",
+          "path": "client/src/pages/admin/AdminDashboard.jsx",
+          "lines": "151-210",
+          "relevance": 0.5801398158073425,
+          "rerank": 0.5801398158073425,
+          "hybrid": 0.027730294396961064,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "890974efea21a8b5243c3e0cb7c5d991066c0c815c630d5692f06b4e94024b10",
+          "path": "client/src/pages/admin/AdminDashboard.jsx",
+          "lines": "22-81",
+          "relevance": 0.5155548453330994,
+          "rerank": 0.5155548453330994,
+          "hybrid": 0.0136986301369863,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "6dff2fa6881c9d7e7a7dacef922fee77d1226ab9985a8388457308bf6a9bad20",
+          "path": "backend/app/routers/auth.py",
+          "lines": "22-39",
+          "relevance": 0.48069778084754944,
+          "rerank": 0.48069778084754944,
+          "hybrid": 0.02632034632034632,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "737d48d42dc84b061eae52c51284f90f15fa49a0114637fd94f260c7923e279c",
+          "path": "backend/app/routers/admin.py",
+          "lines": "1-21",
+          "relevance": 0.4693225920200348,
+          "rerank": 0.4693225920200348,
+          "hybrid": 0.014705882352941176,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 2177,
+      "input_tokens": 3309,
+      "output_tokens": 562
+    }
+  ],
+  "answer": "**Cách admin vô hiệu hóa người dùng:**\n\n- Frontend gọi `handleToggle(userId)`, thực hiện `apiClient.patch('/api/admin/users/${userId}/toggle-active')` rồi cập nhật lại `is_active` của user trong danh sách [4]. Nút bấm hiển thị \"Vô hiệu hóa\" khi user đang active và \"Kích hoạt\" khi đang bị vô hiệu [3].\n- Route backend là `PATCH /users/{user_id}/toggle-active`, yêu cầu dependency `get_current_admin` [2], và gọi service `toggle_user_active(db, user_id=user_id, current_admin_id=current_admin.id)` [2].\n- Service đảo trạng thái: `user.is_active = not user.is_active`, sau đó `db.commit()` và `db.refresh(user)`, trả về `AdminToggleActiveResponse` với thông báo \"Đã kích hoạt/vô hiệu hóa tài khoản {username}\" [1].\n- Nếu không tìm thấy user, service trả `HTTPException` 404 với detail \"Không tìm thấy người dùng\" [1].\n- Sau khi bị vô hiệu hóa, user đó không thể xác thực: `get_current_user` trả 401 khi `user is None or not user.is_active` [7].\n\n**Có chặn tự vô hiệu hóa chính mình:**\n\nCó. Trong `toggle_user_active`, nếu `user_id == current_admin_id` thì raise `HTTPException(status_code=400, detail=\"Không thể vô hiệu hóa chính mình\")` [1].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/pages/admin/AdminDashboard.jsx",
+      "range": "64-71",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/pages/admin/AdminDashboard.jsx",
+      "range": "172-231",
+      "http": 200,
+      "lines": 60,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/admin.py",
+      "range": "41-47",
+      "http": 200,
+      "lines": 7,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/admin_service.py",
+      "range": "93-114",
+      "http": 200,
+      "lines": 22,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/auth.py",
+      "range": "22-39",
+      "http": 200,
+      "lines": 18,
+      "ok": true
+    }
+  ]
+}

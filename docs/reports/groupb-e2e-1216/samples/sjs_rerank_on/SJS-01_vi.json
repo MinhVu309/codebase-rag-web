@@ -1,0 +1,176 @@
+{
+  "request": {
+    "question": "Backend có những router nào và mỗi router phụ trách việc gì?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-01",
+  "lang": "vi",
+  "question": "Backend có những router nào và mỗi router phụ trách việc gì?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 3536,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 3513,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 7,
+      "ms": 754
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/main.py:1-40",
+    "Smart-Journaling-System:backend/app/routers/auth.py:70-80",
+    "Smart-Journaling-System:backend/app/routers/trends.py:1-34",
+    "Smart-Journaling-System:Module/api/main.py:1-31"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 751,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+          "path": "backend/app/main.py",
+          "lines": "1-40",
+          "relevance": 0.7110694050788879,
+          "rerank": 0.7110694050788879,
+          "hybrid": 0.016129032258064516,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "e946cfa1a40eca6806da4656ab1728a38c103d31797dd8688ff13166c5e01cec",
+          "path": "backend/app/routers/trends.py",
+          "lines": "1-34",
+          "relevance": 0.5610186457633972,
+          "rerank": 0.5610186457633972,
+          "hybrid": 0.013888888888888888,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+          "path": "backend/app/routers/auth.py",
+          "lines": "70-80",
+          "relevance": 0.5230093002319336,
+          "rerank": 0.5230093002319336,
+          "hybrid": 0.014285714285714285,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "fdbbbe48e91598838f04f2d796140612f55c7c6376213c84bf1890c41fd81a7b",
+          "path": "Module/api/main.py",
+          "lines": "1-31",
+          "relevance": 0.519036054611206,
+          "rerank": 0.519036054611206,
+          "hybrid": 0.014705882352941176,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "eda5bb6cf8a5d065a384241594abf3c0c1e7cef68a80d7895b662880fd71e1d8",
+          "path": "client/src/App.js",
+          "lines": "25-54",
+          "relevance": 0.49915018677711487,
+          "rerank": 0.49915018677711487,
+          "hybrid": 0.015151515151515152,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "4406d8b005f1431b09d9e8b240d080f57cff96cc1c2cfa0cd056a803bc4369e1",
+          "path": "Module/api/routes/analyze.py",
+          "lines": "1-14",
+          "relevance": 0.46494579315185547,
+          "rerank": 0.46494579315185547,
+          "hybrid": 0.015625,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "f253b6de334ed317e0050c93b58c0c737f9f42e082a5964e8926b9b599b08314",
+          "path": "Module/api/routes/assess.py",
+          "lines": "1-8",
+          "relevance": 0.4577917456626892,
+          "rerank": 0.4577917456626892,
+          "hybrid": 0.015384615384615385,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "6f1ad8dcabd386b12ceb540915277c67f76ff73e0125657bdc0800d3bf094884",
+          "path": "Module/api/routes/assess.py",
+          "lines": "27-38",
+          "relevance": 0.44825267791748047,
+          "rerank": 0.44825267791748047,
+          "hybrid": 0.024127906976744187,
+          "provider": "openrouter",
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 2758,
+      "input_tokens": 1841,
+      "output_tokens": 447
+    }
+  ],
+  "answer": "Backend (`backend/app/main.py`) đăng ký các router sau: `auth`, `entries`, `categories`, `trends`, `users`, `admin` [1].\n\n- `auth`: xử lý xác thực, ví dụ endpoint `/login` kiểm tra email/mật khẩu và trả access token [3].\n- `trends`: có prefix `/api/trends`, tag `Trends`, liên quan đến các phản hồi thống kê/xu hướng như mood chart, streak, mental index, top emotions, mental health summary và disclaimer cảnh báo [2].\n- `entries`, `categories`, `users`, `admin`: được include vào ứng dụng [1], nhưng các đoạn mã được cung cấp không mô tả chi tiết chức năng của từng router này.\n\nNgoài ra, dịch vụ AI riêng trong `Module/api/main.py` có các router `analyze` và `assess` [4], nhưng đây không phải các router thuộc backend chính.",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/main.py",
+      "range": "1-40",
+      "http": 200,
+      "lines": 40,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/auth.py",
+      "range": "70-80",
+      "http": 200,
+      "lines": 11,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/trends.py",
+      "range": "1-34",
+      "http": 200,
+      "lines": 34,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "Module/api/main.py",
+      "range": "1-31",
+      "http": 200,
+      "lines": 31,
+      "ok": true
+    }
+  ]
+}

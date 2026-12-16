@@ -1,0 +1,130 @@
+{
+  "request": {
+    "question": "Which fields does the OrderResponse model in the API define and what does load_order do?",
+    "focusRepositoryIds": [
+      "<A>"
+    ]
+  },
+  "config": "rerank_off",
+  "case": "FOCUS_OK",
+  "lang": "en",
+  "question": "Which fields does the OrderResponse model in the API define and what does load_order do?",
+  "focus": [
+    "A"
+  ],
+  "http": 201,
+  "elapsedMs": 1704,
+  "verdict": "PASS",
+  "note": "Focus A đủ bằng chứng: không fallback, B không bị search, chỉ cite A",
+  "disclosure": false,
+  "searched": [
+    "A"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 1683,
+  "errorCode": null,
+  "sources": {
+    "d40-orders-api": {
+      "focused": true,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 3,
+      "ms": 7
+    },
+    "d40-orders-client": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "not_searched",
+      "reason": "focus_evidence_sufficient",
+      "evidence": 0,
+      "ms": null
+    }
+  },
+  "citations": [
+    "d40-orders-api:api/main.py:5-7",
+    "d40-orders-api:api/main.py:23-25"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "A",
+      "rerank": false,
+      "ms": 5,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "19148d65e146adf801952a47250435089a3c49356b8cc486c296a0038eccb6ec",
+          "path": "api/main.py",
+          "lines": "13-20",
+          "relevance": 0.7163422466695131,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "0e711408c2fadb1622618e1edc731c6f441e0294e46755d494a5cbe8d6f28ac0",
+          "path": "api/main.py",
+          "lines": "23-25",
+          "relevance": 0.7094354106018679,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "2a1e5b6ccb18cdfa630e316da6e25ad296c617a926720da890548a2787682804",
+          "path": "api/main.py",
+          "lines": "5-7",
+          "relevance": 0.7015672769014981,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "beb13f7e5314405d4aa70d5f6b5dc1e4d99475196bcfb507b2f6b1bf6afea398",
+          "path": "api/main.py",
+          "lines": "1-4",
+          "relevance": 0.41377418307750113,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1674,
+      "input_tokens": 506,
+      "output_tokens": 108
+    }
+  ],
+  "answer": "The `OrderResponse` model defines two fields: `order_id: int` and `total_after_discount: float` [3].\n\n`load_order(order_id: int)` is a fixture implementation that raises `NotImplementedError` [2].",
+  "code_viewer": [
+    {
+      "repo": "d40-orders-api",
+      "file": "api/main.py",
+      "range": "5-7",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    },
+    {
+      "repo": "d40-orders-api",
+      "file": "api/main.py",
+      "range": "23-25",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    }
+  ]
+}

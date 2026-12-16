@@ -1,0 +1,167 @@
+{
+  "request": {
+    "question": "When is a user's mental health condition marked as confirmed?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-04",
+  "lang": "en",
+  "question": "When is a user's mental health condition marked as confirmed?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2875,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2802,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 1328
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/models/user_condition.py:9-51",
+    "Smart-Journaling-System:backend/app/services/condition_service.py:433-492",
+    "Smart-Journaling-System:backend/app/services/condition_service.py:483-527"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 1326,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "077a6c5fc4cb8ba74cf864daa7226eadbffe496ef328530ee882c01210077a95",
+          "path": "backend/app/models/user_condition.py",
+          "lines": "9-51",
+          "relevance": 0.7449274063110352,
+          "rerank": 0.7449274063110352,
+          "hybrid": 0.030309988518943745,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "dca30f71928ad8b6cf5df4de217b2f0399ec87df3e358f70f8046c5cff147ef8",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "310-369",
+          "relevance": 0.7303987145423889,
+          "rerank": 0.7303987145423889,
+          "hybrid": 0.02844551282051282,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "b691e456088e048a50ac25e78a00bea11f9fee03cdabc5f0eb597a133db2988d",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "49-108",
+          "relevance": 0.7261863946914673,
+          "rerank": 0.7261863946914673,
+          "hybrid": 0.02667140825035562,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "08fe10de1ea7fb395d181f73bf85738cd3a8500c7104a128af9000dd931fa7ab",
+          "path": "backend/app/schemas/trends.py",
+          "lines": "46-74",
+          "relevance": 0.7201935648918152,
+          "rerank": 0.7201935648918152,
+          "hybrid": 0.02886002886002886,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "ead742a83358b65269e2b21f1770e5c6f81908271461646c6c761e4445a53791",
+          "path": "backend/alembic/versions/a3f8b2e1d9c4_add_user_conditions_table.py",
+          "lines": "20-36",
+          "relevance": 0.7183893918991089,
+          "rerank": 0.7183893918991089,
+          "hybrid": 0.012658227848101266,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "880f37c10200ca7b0bc80a984721141e0a7c05b95ef3bdccc2de9bee46c0822d",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "483-527",
+          "relevance": 0.7168604731559753,
+          "rerank": 0.7168604731559753,
+          "hybrid": 0.012345679012345678,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "fc84f2383daaeaea7d63710ad3a9d12f341193220cde8cfc8a1657dd8cbd12fb",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "433-492",
+          "relevance": 0.696593701839447,
+          "rerank": 0.696593701839447,
+          "hybrid": 0.02819138376017471,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "178f531107e61da708e2ea057a1016f5580bb53172faaf4233939506d509d024",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "151-210",
+          "relevance": 0.6721826791763306,
+          "rerank": 0.6721826791763306,
+          "hybrid": 0.023690078037904124,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1471,
+      "input_tokens": 4887,
+      "output_tokens": 246
+    }
+  ],
+  "answer": "A condition is marked as confirmed when its `warning_level` is `'alert'` or `'urgent'` — the `confirmed` column is documented as \"True when warning_level in {'alert', 'urgent'}\" [1]. The aggregation logic writes that computed `confirmed` value onto each condition row [7].\n\nSeparately, the self-harm/crisis override always forces confirmation: it sets `confirmed=True` together with `warning_level=\"urgent\"` and `intensity_score=1.0` [6].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/models/user_condition.py",
+      "range": "9-51",
+      "http": 200,
+      "lines": 43,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/condition_service.py",
+      "range": "433-492",
+      "http": 200,
+      "lines": 60,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/condition_service.py",
+      "range": "483-527",
+      "http": 200,
+      "lines": 45,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "request": {
+    "question": "Admin vô hiệu hóa một người dùng như thế nào, có chặn tự vô hiệu hóa chính mình không?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-06",
+  "lang": "vi",
+  "question": "Admin vô hiệu hóa một người dùng như thế nào, có chặn tự vô hiệu hóa chính mình không?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2447,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2428,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 1,
+      "ms": 1014
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/services/admin_service.py:93-114"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 1013,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "420fb65cd7e0e5b0d8fa7ac7bfb7b43340ee25d1d3f0cc7f33f3a8657a2f3c64",
+          "path": "backend/app/services/admin_service.py",
+          "lines": "93-114",
+          "relevance": 0.7161208877472037,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "1c15f1da90fbdd2c9dbdce711a6b87a30749044b88750f5d2764fcf2164cc025",
+          "path": "backend/app/routers/admin.py",
+          "lines": "41-47",
+          "relevance": 0.36936546341032084,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+          "path": "backend/seed_demo.py",
+          "lines": "110-169",
+          "relevance": 0.2947184812177951,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+          "path": "backend/app/constants.py",
+          "lines": "1-78",
+          "relevance": 0.29429659170300215,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "dd3f6f1fd0b214adae639cfd8da22383c5d65511e74bdc11a28959dcabb1db16",
+          "path": "client/src/pages/admin/AdminDashboard.jsx",
+          "lines": "172-231",
+          "relevance": 0.3163189908653712,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "a080b28b4eb78fc192d6b452970fbe0b5e792e82ba63afe69d1fb99ce437eed7",
+          "path": "backend/app/routers/auth.py",
+          "lines": "42-48",
+          "relevance": 0.3158473183996301,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "b12593fe38cc42d8331cd13d305be54fb14bf1a975eac9600bb517af16f68760",
+          "path": "backend/seed_demo.py",
+          "lines": "60-119",
+          "relevance": 0.2935016995238285,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "64e257e7d89b1ecf1417266dbac9268be4d7d056b8e74e4691b42f1ed21d6df6",
+          "path": "client/src/pages/admin/AdminDashboard.jsx",
+          "lines": "151-210",
+          "relevance": 0.3096134484516849,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1413,
+      "input_tokens": 566,
+      "output_tokens": 336
+    }
+  ],
+  "answer": "Admin không có thao tác \"vô hiệu hóa\" riêng mà dùng hàm `toggle_user_active` để đảo trạng thái `is_active` của người dùng: tìm user theo `user_id`, nếu không thấy thì trả `HTTPException` 404 với chi tiết \"Không tìm thấy người dùng\", sau đó đảo `user.is_active = not user.is_active`, `commit` và `refresh`, rồi trả `AdminToggleActiveResponse` kèm thông báo \"Đã kích hoạt/vô hiệu hóa tài khoản {username}\" [1].\n\nCó chặn tự vô hiệu hóa chính mình: nếu `user_id == current_admin_id`, hàm ném `HTTPException` với status 400 và detail \"Không thể vô hiệu hóa chính mình\" [1].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/admin_service.py",
+      "range": "93-114",
+      "http": 200,
+      "lines": 22,
+      "ok": true
+    }
+  ]
+}

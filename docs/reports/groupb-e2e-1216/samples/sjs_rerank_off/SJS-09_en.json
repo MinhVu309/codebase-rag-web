@@ -1,0 +1,149 @@
+{
+  "request": {
+    "question": "What are the backend's default settings for the database, access token lifetime and the Module-1 address?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-09",
+  "lang": "en",
+  "question": "What are the backend's default settings for the database, access token lifetime and the Module-1 address?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2463,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2443,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 2,
+      "ms": 713
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/config.py:4-13"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 712,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "f35ef0beb213be3821ba618cc42175304e0c6c7f78179d2c6016119fa914644c",
+          "path": "backend/app/config.py",
+          "lines": "4-13",
+          "relevance": 0.7410714120007307,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "e641c0fbddc6280509f1c688a0f2b182c859c789f7c0d8d5c4167dd292a71ffc",
+          "path": "backend/app/schemas/user.py",
+          "lines": "41-43",
+          "relevance": 0.6324218652822851,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "4031d6325ea77609af7b604f0844b1f15279597c8cac5e1ba2351e545226ffa1",
+          "path": "backend/app/services/auth_service.py",
+          "lines": "21-26",
+          "relevance": 0.2844542155112695,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "077a6c5fc4cb8ba74cf864daa7226eadbffe496ef328530ee882c01210077a95",
+          "path": "backend/app/models/user_condition.py",
+          "lines": "9-51",
+          "relevance": 0.2838670371277366,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "121f6eec29add37e74efc61ada9a1565c38e03cc43893c8bf60ab54aac295372",
+          "path": "backend/app/config.py",
+          "lines": "1-3",
+          "relevance": 0.38083612518294846,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+          "path": "backend/app/main.py",
+          "lines": "1-40",
+          "relevance": 0.35511453899578815,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "1-182",
+          "relevance": 0.2827942853201293,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "59f26a446c9da29af9a5709b0af8443edce71d82408ee4285de43ce782083233",
+          "path": "backend/app/schemas/user.py",
+          "lines": "51-52",
+          "relevance": 0.3396553152850265,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1728,
+      "input_tokens": 493,
+      "output_tokens": 166
+    }
+  ],
+  "answer": "- Database default: `database_url = \"sqlite:///./nhatki.db\"` [1].\n- Access token lifetime default: `access_token_expire_minutes = 1440` (24 giờ) [1].\n- Module-1 address default: `module1_url = \"http://localhost:8001\"` [1].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/config.py",
+      "range": "4-13",
+      "http": 200,
+      "lines": 10,
+      "ok": true
+    }
+  ]
+}

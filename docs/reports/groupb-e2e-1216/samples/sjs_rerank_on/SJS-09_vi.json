@@ -1,0 +1,149 @@
+{
+  "request": {
+    "question": "Cấu hình mặc định của backend dùng cơ sở dữ liệu nào, access token hết hạn sau bao lâu và gọi Module-1 ở địa chỉ nào?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-09",
+  "lang": "vi",
+  "question": "Cấu hình mặc định của backend dùng cơ sở dữ liệu nào, access token hết hạn sau bao lâu và gọi Module-1 ở địa chỉ nào?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2180,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2164,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 2,
+      "ms": 869
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/config.py:4-13"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 867,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "f35ef0beb213be3821ba618cc42175304e0c6c7f78179d2c6016119fa914644c",
+          "path": "backend/app/config.py",
+          "lines": "4-13",
+          "relevance": 0.9108502268791199,
+          "rerank": 0.9108502268791199,
+          "hybrid": 0.01639344262295082,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "8916c61ca8c3db434f98b7fdca347fd68a4efd7f3792a2bd3e232294aebd418a",
+          "path": "Module/api/services/module1.py",
+          "lines": "1-32",
+          "relevance": 0.4513028562068939,
+          "rerank": 0.4513028562068939,
+          "hybrid": 0.013333333333333334,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "0e1b637182f74b8263933946005e75c3ad274f99ca3d95a7143bbcc217850dfa",
+          "path": "backend/app/database.py",
+          "lines": "1-10",
+          "relevance": 0.4399946630001068,
+          "rerank": 0.4399946630001068,
+          "hybrid": 0.0136986301369863,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+          "path": "backend/app/main.py",
+          "lines": "1-40",
+          "relevance": 0.43650949001312256,
+          "rerank": 0.43650949001312256,
+          "hybrid": 0.016129032258064516,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "6dff2fa6881c9d7e7a7dacef922fee77d1226ab9985a8388457308bf6a9bad20",
+          "path": "backend/app/routers/auth.py",
+          "lines": "22-39",
+          "relevance": 0.41705211997032166,
+          "rerank": 0.41705211997032166,
+          "hybrid": 0.025326537113730486,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+          "path": "backend/app/routers/auth.py",
+          "lines": "70-80",
+          "relevance": 0.39823421835899353,
+          "rerank": 0.39823421835899353,
+          "hybrid": 0.02606951871657754,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "de7650cc7c5b885f4aa9134b1ccc5fc5a3535e19d0a705dd588f4407215bba71",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "6-41",
+          "relevance": 0.3956582248210907,
+          "rerank": 0.3956582248210907,
+          "hybrid": 0.013333333333333334,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "88b8064d2b33f49aa19fa291629f009dcd6955298b0f73747c9dba956bf8eab5",
+          "path": "backend/app/services/auth_service.py",
+          "lines": "1-12",
+          "relevance": 0.3913227319717407,
+          "rerank": 0.3913227319717407,
+          "hybrid": 0.015151515151515152,
+          "provider": "openrouter",
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1293,
+      "input_tokens": 888,
+      "output_tokens": 216
+    }
+  ],
+  "answer": "Cấu hình mặc định của backend (lớp `Settings` trong `backend/app/config.py`) [1]:\n\n- **Cơ sở dữ liệu**: `sqlite:///./nhatki.db` [1]\n- **Access token hết hạn sau**: `1440` phút (24 giờ) — `access_token_expire_minutes: int = 1440` [1]\n- **Địa chỉ gọi Module-1**: `http://localhost:8001` — `module1_url: str = \"http://localhost:8001\"` [1]\n\nKhông có bằng chứng nào đến từ repository fallback (không có repository fallback nào được thử).",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/config.py",
+      "range": "4-13",
+      "http": 200,
+      "lines": 10,
+      "ok": true
+    }
+  ]
+}

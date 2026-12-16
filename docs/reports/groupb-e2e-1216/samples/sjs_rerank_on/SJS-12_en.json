@@ -1,0 +1,130 @@
+{
+  "request": {
+    "question": "Where is sending the password reset email implemented?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-12",
+  "lang": "en",
+  "question": "Where is sending the password reset email implemented?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 703,
+  "verdict": "PASS",
+  "note": "ngoài phạm vi: no_evidence, không citation",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "no_evidence",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 683,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_no_evidence",
+      "reason": null,
+      "evidence": 0,
+      "ms": 682
+    }
+  },
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 681,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "98cd3278cfde9c22291c0dd5f8bb620303b2c905c2ee28e16969033040ad4de8",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "1-45",
+          "relevance": 0.42326730489730835,
+          "rerank": 0.42326730489730835,
+          "hybrid": 0.027972027972027972,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "88b8064d2b33f49aa19fa291629f009dcd6955298b0f73747c9dba956bf8eab5",
+          "path": "backend/app/services/auth_service.py",
+          "lines": "1-12",
+          "relevance": 0.4217813313007355,
+          "rerank": 0.4217813313007355,
+          "hybrid": 0.012658227848101266,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "644af457ba24deeb5e9beaab49ae85322fdb5ab2b57f22d5fe3062806c1fb104",
+          "path": "backend/seed_demo.py",
+          "lines": "1-24",
+          "relevance": 0.41558030247688293,
+          "rerank": 0.41558030247688293,
+          "hybrid": 0.025561706284597852,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "4aaf2b028849231105af2a880ff9493d60570653a76d1e67f72a7ead1e655f2d",
+          "path": "client/src/pages/Login.jsx",
+          "lines": "5-64",
+          "relevance": 0.41196292638778687,
+          "rerank": 0.41196292638778687,
+          "hybrid": 0.025035205758097326,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "de7650cc7c5b885f4aa9134b1ccc5fc5a3535e19d0a705dd588f4407215bba71",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "6-41",
+          "relevance": 0.4109210968017578,
+          "rerank": 0.4109210968017578,
+          "hybrid": 0.02967032967032967,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "1979c6261f84c7a2be7a593467654c789cafcad6b3b73406365dee08aa74a976",
+          "path": "client/src/pages/Login.jsx",
+          "lines": "1-60",
+          "relevance": 0.4107075333595276,
+          "rerank": 0.4107075333595276,
+          "hybrid": 0.023735955056179776,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "05e4ce70a8d3a2fb21002edfbea6b01ec675351039e5ea23dda1dee6b4f14c90",
+          "path": "backend/app/routers/auth.py",
+          "lines": "51-67",
+          "relevance": 0.3981833755970001,
+          "rerank": 0.3981833755970001,
+          "hybrid": 0.014925373134328358,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+          "path": "backend/app/routers/auth.py",
+          "lines": "70-80",
+          "relevance": 0.3956681191921234,
+          "rerank": 0.3956681191921234,
+          "hybrid": 0.027346637102734665,
+          "provider": "openrouter",
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [],
+  "answer": "The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories.",
+  "code_viewer": []
+}

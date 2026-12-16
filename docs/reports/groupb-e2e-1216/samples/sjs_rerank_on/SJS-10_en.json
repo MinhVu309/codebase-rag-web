@@ -1,0 +1,176 @@
+{
+  "request": {
+    "question": "Where is an uploaded user avatar stored and what limits apply to it?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-10",
+  "lang": "en",
+  "question": "Where is an uploaded user avatar stored and what limits apply to it?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2075,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2050,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 757
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/services/user_service.py:37-62",
+    "Smart-Journaling-System:backend/app/config.py:4-13",
+    "Smart-Journaling-System:backend/app/routers/users.py:47-54",
+    "Smart-Journaling-System:client/src/pages/Settings.jsx:322-330"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 756,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "b05fce90e63b15cfc24dd58ffd88aecaad418372206b4e884bcaf27013422636",
+          "path": "backend/app/services/user_service.py",
+          "lines": "37-62",
+          "relevance": 0.7981731295585632,
+          "rerank": 0.7981731295585632,
+          "hybrid": 0.03252247488101534,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "f35ef0beb213be3821ba618cc42175304e0c6c7f78179d2c6016119fa914644c",
+          "path": "backend/app/config.py",
+          "lines": "4-13",
+          "relevance": 0.5643491744995117,
+          "rerank": 0.5643491744995117,
+          "hybrid": 0.013333333333333334,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "fbd7e5ba0a40290483601bbb0be1678fc856b3c654f38a483bbd8cae4797bed0",
+          "path": "backend/app/routers/users.py",
+          "lines": "47-54",
+          "relevance": 0.5333335995674133,
+          "rerank": 0.5333335995674133,
+          "hybrid": 0.031024531024531024,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "38608df0f65966f01c860bbaf4cb181d9bb4bd30f15533888b9c8caca9e91e30",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "280-339",
+          "relevance": 0.5185325145721436,
+          "rerank": 0.5185325145721436,
+          "hybrid": 0.026387470207694927,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "b6da15a9857f7afd28863968f17fc893cb1f274a020ad80f59c571ed6fc0a079",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "301-360",
+          "relevance": 0.5124021172523499,
+          "rerank": 0.5124021172523499,
+          "hybrid": 0.02591362126245847,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "f4b67ea7bc8c2542bb6552b443028562a2065c2df1555ed22f2194172e8b9e2a",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "17-76",
+          "relevance": 0.497518390417099,
+          "rerank": 0.497518390417099,
+          "hybrid": 0.02715098147128967,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "ce67e649a32c5f89a244179204e7e3ee4944db5bb37ea289d6fc084281a8c41b",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "1-60",
+          "relevance": 0.49002885818481445,
+          "rerank": 0.49002885818481445,
+          "hybrid": 0.0264301860545992,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "fd5e376dec2cf074a5302257b5bfb44074a3f8aefbb7ad73c8d3121e038ae61f",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "322-330",
+          "relevance": 0.4856886863708496,
+          "rerank": 0.4856886863708496,
+          "hybrid": 0.028629032258064516,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1291,
+      "input_tokens": 3713,
+      "output_tokens": 350
+    }
+  ],
+  "answer": "**Storage location**\n\n- The avatar file is written to the `avatars` subdirectory of `settings.upload_dir` (default `uploads`), i.e. `uploads/avatars/` [1][2].\n- The filename is `{user_id}.{ext}`, where `ext` is the lowercased extension of the uploaded filename [1].\n- The returned/stored URL path is `/uploads/avatars/{filename}`, which is also saved to `pref.avatar_url` [1].\n\n**Limits and validation**\n\n- Size limit: content larger than `settings.max_upload_size` is rejected with HTTP 413; the default is `5 * 1024 * 1024` (5 MB) [1][2].\n- Format limit: only `jpg`, `jpeg`, `png`, and `webp` are accepted; anything else returns HTTP 400 with \"Chỉ hỗ trợ JPG, PNG, WEBP.\" [1].\n- The upload endpoint is `POST /me/avatar` (client calls `/api/users/me/avatar`) and returns `{\"avatar_url\": url}` [3][8].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/user_service.py",
+      "range": "37-62",
+      "http": 200,
+      "lines": 26,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/config.py",
+      "range": "4-13",
+      "http": 200,
+      "lines": 10,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/users.py",
+      "range": "47-54",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/pages/Settings.jsx",
+      "range": "322-330",
+      "http": 200,
+      "lines": 9,
+      "ok": true
+    }
+  ]
+}

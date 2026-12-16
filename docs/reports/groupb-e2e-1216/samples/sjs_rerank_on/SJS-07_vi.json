@@ -1,0 +1,203 @@
+{
+  "request": {
+    "question": "Các endpoint thống kê xu hướng (trends) gồm những gì và mỗi endpoint trả về dữ liệu gì?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-07",
+  "lang": "vi",
+  "question": "Các endpoint thống kê xu hướng (trends) gồm những gì và mỗi endpoint trả về dữ liệu gì?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 4334,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 4314,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 835
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/routers/trends.py:1-34",
+    "Smart-Journaling-System:backend/app/routers/trends.py:44-49",
+    "Smart-Journaling-System:backend/app/schemas/trends.py:17-21",
+    "Smart-Journaling-System:backend/app/routers/trends.py:52-58",
+    "Smart-Journaling-System:backend/app/routers/trends.py:61-67",
+    "Smart-Journaling-System:client/src/pages/Trends.jsx:110-169",
+    "Smart-Journaling-System:client/src/pages/Trends.jsx:101-160"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 833,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "e38537725168daeeb42e0a4f936087472b4cc06f0233717ad555c3b9f0ec15fd",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "110-169",
+          "relevance": 0.6815990209579468,
+          "rerank": 0.6815990209579468,
+          "hybrid": 0.02724014336917563,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "b7410d83cb3a4323747f60adca1f46b227e4ac171ab1441c6cf41f4955ce43a0",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "101-160",
+          "relevance": 0.6657276749610901,
+          "rerank": 0.6657276749610901,
+          "hybrid": 0.015625,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "e946cfa1a40eca6806da4656ab1728a38c103d31797dd8688ff13166c5e01cec",
+          "path": "backend/app/routers/trends.py",
+          "lines": "1-34",
+          "relevance": 0.6402093172073364,
+          "rerank": 0.6402093172073364,
+          "hybrid": 0.03028233151183971,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "382cfad8e03567e8102db901ac37f1a4fb7c46084a9b4fda4b0b068262f79681",
+          "path": "backend/app/routers/trends.py",
+          "lines": "44-49",
+          "relevance": 0.6185719966888428,
+          "rerank": 0.6185719966888428,
+          "hybrid": 0.014084507042253521,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "d0059e0a62edf12bb22b5114ed4ec1f906e0dc9696cbe12048c00ec585bd67d8",
+          "path": "backend/app/routers/trends.py",
+          "lines": "52-58",
+          "relevance": 0.6026479005813599,
+          "rerank": 0.6026479005813599,
+          "hybrid": 0.014925373134328358,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "ff209e2482f55008a8c32a4ab6786d5c5dba7a88b646c7d1a666602c9bfaad63",
+          "path": "backend/app/routers/trends.py",
+          "lines": "61-67",
+          "relevance": 0.6016941666603088,
+          "rerank": 0.6016941666603088,
+          "hybrid": 0.014285714285714285,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "f02faf55be67a35c5788fcb914404a57b7e494f92ce482b29bd8071b61de8e23",
+          "path": "backend/app/services/trends_service.py",
+          "lines": "1-18",
+          "relevance": 0.5624682903289795,
+          "rerank": 0.5624682903289795,
+          "hybrid": 0.013333333333333334,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "1681f5554f9b9cb86fce6588c33d79686eb42025659e52d0ef01ca6f92a912e7",
+          "path": "backend/app/schemas/trends.py",
+          "lines": "17-21",
+          "relevance": 0.5204094648361206,
+          "rerank": 0.5204094648361206,
+          "hybrid": 0.012987012987012988,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 3477,
+      "input_tokens": 2870,
+      "output_tokens": 524
+    }
+  ],
+  "answer": "Các endpoint trends được định nghĩa trong router có prefix `/api/trends` [3]:\n\n- **`GET /streak`** — trả về `StreakResponse`, gồm các trường `current_streak`, `longest_streak`, `total_entries`, `last_entry_date` (kiểu `Optional[date]`, mặc định `None`) [4][8]. Endpoint này không nhận tham số `period` [4].\n- **`GET /mental-index`** — trả về `MentalIndexResponse`; nhận `period` với giá trị mặc định `\"month\"` và bị ràng buộc theo pattern `^(week|month)$` [5].\n- **`GET /top-emotions`** — trả về `TopEmotionsResponse`; nhận `period` với giá trị mặc định `\"week\"`, pattern `^(week|month)$` [6].\n\nNgoài ra, phía client còn gọi `/api/trends/mood-chart?period=...` và `/api/trends/mental-health` [1][2], nhưng các đoạn mã được cung cấp không bao gồm định nghĩa route backend cho hai endpoint này.\n\nLưu ý: mọi response có chứa trường `warning_level` phải đi kèm disclaimer cảnh báo rằng kết quả do AI tạo, không phải chẩn đoán lâm sàng [3].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/trends.py",
+      "range": "1-34",
+      "http": 200,
+      "lines": 34,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/trends.py",
+      "range": "44-49",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/schemas/trends.py",
+      "range": "17-21",
+      "http": 200,
+      "lines": 5,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/trends.py",
+      "range": "52-58",
+      "http": 200,
+      "lines": 7,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/trends.py",
+      "range": "61-67",
+      "http": 200,
+      "lines": 7,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/pages/Trends.jsx",
+      "range": "110-169",
+      "http": 200,
+      "lines": 60,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/pages/Trends.jsx",
+      "range": "101-160",
+      "http": 200,
+      "lines": 60,
+      "ok": true
+    }
+  ]
+}

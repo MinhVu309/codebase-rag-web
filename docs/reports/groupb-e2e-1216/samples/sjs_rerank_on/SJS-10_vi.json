@@ -1,0 +1,176 @@
+{
+  "request": {
+    "question": "Ảnh đại diện người dùng tải lên được lưu ở đâu và bị giới hạn những gì?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-10",
+  "lang": "vi",
+  "question": "Ảnh đại diện người dùng tải lên được lưu ở đâu và bị giới hạn những gì?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 3555,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 3535,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 780
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/services/user_service.py:37-62",
+    "Smart-Journaling-System:backend/app/config.py:4-13",
+    "Smart-Journaling-System:client/src/pages/Settings.jsx:17-76",
+    "Smart-Journaling-System:backend/app/routers/users.py:47-54"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 778,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "b05fce90e63b15cfc24dd58ffd88aecaad418372206b4e884bcaf27013422636",
+          "path": "backend/app/services/user_service.py",
+          "lines": "37-62",
+          "relevance": 0.8205037713050842,
+          "rerank": 0.8205037713050842,
+          "hybrid": 0.01639344262295082,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "38608df0f65966f01c860bbaf4cb181d9bb4bd30f15533888b9c8caca9e91e30",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "280-339",
+          "relevance": 0.6466657519340515,
+          "rerank": 0.6466657519340515,
+          "hybrid": 0.014925373134328358,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "b6da15a9857f7afd28863968f17fc893cb1f274a020ad80f59c571ed6fc0a079",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "301-360",
+          "relevance": 0.5987498164176941,
+          "rerank": 0.5987498164176941,
+          "hybrid": 0.015151515151515152,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "f35ef0beb213be3821ba618cc42175304e0c6c7f78179d2c6016119fa914644c",
+          "path": "backend/app/config.py",
+          "lines": "4-13",
+          "relevance": 0.5829915404319763,
+          "rerank": 0.5829915404319763,
+          "hybrid": 0.0136986301369863,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "f4b67ea7bc8c2542bb6552b443028562a2065c2df1555ed22f2194172e8b9e2a",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "17-76",
+          "relevance": 0.5753507614135742,
+          "rerank": 0.5753507614135742,
+          "hybrid": 0.028594771241830064,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "fd5e376dec2cf074a5302257b5bfb44074a3f8aefbb7ad73c8d3121e038ae61f",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "322-330",
+          "relevance": 0.5586245656013489,
+          "rerank": 0.5586245656013489,
+          "hybrid": 0.016129032258064516,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "ce67e649a32c5f89a244179204e7e3ee4944db5bb37ea289d6fc084281a8c41b",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "1-60",
+          "relevance": 0.5562183856964111,
+          "rerank": 0.5562183856964111,
+          "hybrid": 0.02857142857142857,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "fbd7e5ba0a40290483601bbb0be1678fc856b3c654f38a483bbd8cae4797bed0",
+          "path": "backend/app/routers/users.py",
+          "lines": "47-54",
+          "relevance": 0.521270215511322,
+          "rerank": 0.521270215511322,
+          "hybrid": 0.015384615384615385,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 2753,
+      "input_tokens": 3771,
+      "output_tokens": 478
+    }
+  ],
+  "answer": "**Nơi lưu ảnh:** ảnh được ghi vào thư mục con `avatars` bên trong `settings.upload_dir`, với tên file là `{user_id}.{ext}`; URL trả về có dạng `/uploads/avatars/{filename}` [1]. Cấu hình mặc định cho `upload_dir` là `\"uploads\"`, nên đường dẫn thực tế là `uploads/avatars/<user_id>.<ext>` [4]. Sau khi lưu, `avatar_url` của preference người dùng được cập nhật và commit [1].\n\n**Các giới hạn:**\n- Kích thước: nếu nội dung file vượt `settings.max_upload_size` thì trả lỗi `413` với thông báo \"File quá lớn...\" [1]; giá trị mặc định của `max_upload_size` là `5 * 1024 * 1024` (5MB) [4].\n- Định dạng: phần mở rộng file phải thuộc `jpg`, `jpeg`, `png`, `webp`, nếu không sẽ trả lỗi `400` với thông báo \"Chỉ hỗ trợ JPG, PNG, WEBP.\" [1].\n- Phía client, input chọn file dùng `accept=\"image/*\"` [5].\n\nEndpoint nhận upload là `POST /me/avatar`, gọi `user_service.update_avatar` và trả về `{\"avatar_url\": url}` [8].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/user_service.py",
+      "range": "37-62",
+      "http": 200,
+      "lines": 26,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/config.py",
+      "range": "4-13",
+      "http": 200,
+      "lines": 10,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/pages/Settings.jsx",
+      "range": "17-76",
+      "http": 200,
+      "lines": 60,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/users.py",
+      "range": "47-54",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    }
+  ]
+}

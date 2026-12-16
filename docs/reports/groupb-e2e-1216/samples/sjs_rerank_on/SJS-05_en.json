@@ -1,0 +1,158 @@
+{
+  "request": {
+    "question": "How is the triggered_emotions list computed and which emotion labels are excluded?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-05",
+  "lang": "en",
+  "question": "How is the triggered_emotions list computed and which emotion labels are excluded?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2712,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2693,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 846
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:Module/api/services/module1.py:43-55",
+    "Smart-Journaling-System:Module/api/services/module1.py:1-32"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 845,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "15c3f62acfb49190820d64bf7fdc9ddf036428d1509e68fe69cd71ffe80e9eb5",
+          "path": "Module/api/services/module1.py",
+          "lines": "43-55",
+          "relevance": 0.7545512318611145,
+          "rerank": 0.7545512318611145,
+          "hybrid": 0.032266458495966696,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "c36b56026d4a9d344d478ce699b279f780456e936631a4168ff55abe233bd87c",
+          "path": "Module/api/routes/analyze.py",
+          "lines": "36-51",
+          "relevance": 0.5945891737937927,
+          "rerank": 0.5945891737937927,
+          "hybrid": 0.030621785881252923,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "d7f5755f2c298a2ea7def012569542b86eb125ca051be55358930e62e4841cb2",
+          "path": "Module/inference.py",
+          "lines": "75-117",
+          "relevance": 0.5488383173942566,
+          "rerank": 0.5488383173942566,
+          "hybrid": 0.014705882352941176,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "8916c61ca8c3db434f98b7fdca347fd68a4efd7f3792a2bd3e232294aebd418a",
+          "path": "Module/api/services/module1.py",
+          "lines": "1-32",
+          "relevance": 0.5341978669166565,
+          "rerank": 0.5341978669166565,
+          "hybrid": 0.02661064425770308,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "1faa0a28f1df1034978a91e74b3ae42f023b7d9b3f2fcdcd4c91ddcec0254c30",
+          "path": "Module/inference.py",
+          "lines": "1-24",
+          "relevance": 0.5241183042526245,
+          "rerank": 0.5241183042526245,
+          "hybrid": 0.026547116736990152,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "fdbd9cc1a74ccac5383b5c48823d78bba3d4db1ed0bd4db8b21446cf245748d8",
+          "path": "Module/inference.py",
+          "lines": "25-84",
+          "relevance": 0.5160214900970459,
+          "rerank": 0.5160214900970459,
+          "hybrid": 0.03055037313432836,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "9feea797cde05306cc5db3a91635e77aad1916f1f5a94e9eeec13f4f13088ff8",
+          "path": "backend/app/services/trends_service.py",
+          "lines": "146-169",
+          "relevance": 0.5129625201225281,
+          "rerank": 0.5129625201225281,
+          "hybrid": 0.025657894736842105,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "593576d46bacae201f8b3ad5b7803113e4f6c205bf4b234bfaa8173d7e3cfbdb",
+          "path": "backend/app/services/ai_service.py",
+          "lines": "30-89",
+          "relevance": 0.5068788528442383,
+          "rerank": 0.5068788528442383,
+          "hybrid": 0.0264808362369338,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1844,
+      "input_tokens": 3316,
+      "output_tokens": 378
+    }
+  ],
+  "answer": "`triggered_emotions` is computed by taking the predicted `emotions` and keeping only labels that are **not** in `SAFE_EMOTIONS` [1]. These triggered emotions are the signal for Module-2 [1].\n\nThe excluded labels in `SAFE_EMOTIONS` are [4]:\n\n- Positive: `amusement`, `excitement`, `joy`, `love`, `desire`, `optimism`, `caring`, `pride`, `admiration`, `gratitude`, `relief`, `approval`\n- Cognitive: `realization`, `surprise`, `curiosity`, `confusion`\n- Neutral: `neutral`",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "Module/api/services/module1.py",
+      "range": "43-55",
+      "http": 200,
+      "lines": 13,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "Module/api/services/module1.py",
+      "range": "1-32",
+      "http": 200,
+      "lines": 32,
+      "ok": true
+    }
+  ]
+}

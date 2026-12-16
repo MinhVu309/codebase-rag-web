@@ -1,0 +1,130 @@
+{
+  "request": {
+    "question": "Hệ thống gửi email đặt lại mật khẩu được cài đặt ở đâu?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-12",
+  "lang": "vi",
+  "question": "Hệ thống gửi email đặt lại mật khẩu được cài đặt ở đâu?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 907,
+  "verdict": "PASS",
+  "note": "ngoài phạm vi: no_evidence, không citation",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "no_evidence",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 892,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_no_evidence",
+      "reason": null,
+      "evidence": 0,
+      "ms": 891
+    }
+  },
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 890,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "4aaf2b028849231105af2a880ff9493d60570653a76d1e67f72a7ead1e655f2d",
+          "path": "client/src/pages/Login.jsx",
+          "lines": "5-64",
+          "relevance": 0.39839157462120056,
+          "rerank": 0.39839157462120056,
+          "hybrid": 0.022347066167290888,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "131d00fdd6a87b5b3c495a1831ce17f09f4f18dcc4975bb712d73bf3d73a27c3",
+          "path": "client/src/pages/Login.jsx",
+          "lines": "55-114",
+          "relevance": 0.39556121826171875,
+          "rerank": 0.39556121826171875,
+          "hybrid": 0.025383141762452106,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+          "path": "backend/app/routers/auth.py",
+          "lines": "70-80",
+          "relevance": 0.39535632729530334,
+          "rerank": 0.39535632729530334,
+          "hybrid": 0.030017921146953404,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "a61f955ba3ec9bba47e46c9e6f3787a3fd13aafe7c52a3b3a4b7af2001ab2646",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "19-24",
+          "relevance": 0.393959641456604,
+          "rerank": 0.393959641456604,
+          "hybrid": 0.015873015873015872,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "e3dc82ce339cf3b2ccf3ca55f15bb38ac30bdf9d66f13804188963876a4d9763",
+          "path": "backend/app/services/auth_service.py",
+          "lines": "52-60",
+          "relevance": 0.3935229778289795,
+          "rerank": 0.3935229778289795,
+          "hybrid": 0.0136986301369863,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "7a54af2aec70221a28c6d758a127e195dfef96df2b223fd0903848899c24ea37",
+          "path": "client/src/pages/Login.jsx",
+          "lines": "51-110",
+          "relevance": 0.389024019241333,
+          "rerank": 0.389024019241333,
+          "hybrid": 0.026515151515151516,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "d5e18faf5e448399446e3723a058029fa316f9f79a36d4cbe71a198d60b35192",
+          "path": "client/src/pages/Login.jsx",
+          "lines": "18-36",
+          "relevance": 0.38647326827049255,
+          "rerank": 0.38647326827049255,
+          "hybrid": 0.02591362126245847,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "787e9b5eaa6e3bba445e4f0761f7c71eddf2c5a481bd29aa868a7e33f1ebdc80",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "146-176",
+          "relevance": 0.3698713183403015,
+          "rerank": 0.3698713183403015,
+          "hybrid": 0.027730294396961064,
+          "provider": "openrouter",
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [],
+  "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+  "code_viewer": []
+}

@@ -1,0 +1,129 @@
+{
+  "request": {
+    "question": "Khi gọi POST /api/entries/{id}/analyze thì backend xử lý những bước nào?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-03",
+  "lang": "vi",
+  "question": "Khi gọi POST /api/entries/{id}/analyze thì backend xử lý những bước nào?",
+  "focus": null,
+  "http": 504,
+  "elapsedMs": 60134,
+  "verdict": "FAIL",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": null,
+  "answerStatus": null,
+  "fallbackTriggered": null,
+  "fallbackReason": null,
+  "latencyMs": null,
+  "errorCode": null,
+  "sources": {},
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 773,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "50fe3e7326f29fa6925df5067d396f52015c049ebad8e83fd3692b1242ad30fc",
+          "path": "backend/app/routers/entries.py",
+          "lines": "87-96",
+          "relevance": 0.7986970543861389,
+          "rerank": 0.7986970543861389,
+          "hybrid": 0.02815814850530376,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "593576d46bacae201f8b3ad5b7803113e4f6c205bf4b234bfaa8173d7e3cfbdb",
+          "path": "backend/app/services/ai_service.py",
+          "lines": "30-89",
+          "relevance": 0.7722553014755249,
+          "rerank": 0.7722553014755249,
+          "hybrid": 0.015873015873015872,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "4fd255f94abc24577d060e629e9b0317a387f05a26eb8b7ed8a2f8dee602cb7e",
+          "path": "client/src/pages/Journaling.jsx",
+          "lines": "98-130",
+          "relevance": 0.7461388111114502,
+          "rerank": 0.7461388111114502,
+          "hybrid": 0.03252247488101534,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "c58d5d2d1ec60ff26ceb606a60fc0d13ba0af07e7abb15a433835db765346176",
+          "path": "client/src/pages/Journaling.jsx",
+          "lines": "71-130",
+          "relevance": 0.7424586415290833,
+          "rerank": 0.7424586415290833,
+          "hybrid": 0.02886002886002886,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "15955841d99e73ab207114a562774d09adceff776829c397e5383533868bb95c",
+          "path": "client/src/pages/Journaling.jsx",
+          "lines": "101-160",
+          "relevance": 0.7255743741989136,
+          "rerank": 0.7255743741989136,
+          "hybrid": 0.02819138376017471,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "6058df3ae0276b7662bdb9a2b664452fbfc074203fe615d4911915dd7fa13d2d",
+          "path": "Module/api/routes/analyze.py",
+          "lines": "54-74",
+          "relevance": 0.5562063455581665,
+          "rerank": 0.5562063455581665,
+          "hybrid": 0.014705882352941176,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "80e96ddcb8484586ae4f516f4cabc7bbb867a27339c3e2bc9a270bf78d4f4c3e",
+          "path": "backend/app/routers/entries.py",
+          "lines": "99-106",
+          "relevance": 0.5525898933410645,
+          "rerank": 0.5525898933410645,
+          "hybrid": 0.015625,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "956ff49cf4bed69bc398110f0fc7be86b407074e3893ceb3bb58c6fae6cee271",
+          "path": "backend/app/routers/entries.py",
+          "lines": "1-17",
+          "relevance": 0.5196695923805237,
+          "rerank": 0.5196695923805237,
+          "hybrid": 0.014285714285714285,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": "ReadTimeout",
+      "ms": 59264,
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  ],
+  "answer": "",
+  "code_viewer": []
+}

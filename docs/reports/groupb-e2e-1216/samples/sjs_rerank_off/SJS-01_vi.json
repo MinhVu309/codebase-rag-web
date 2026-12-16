@@ -1,0 +1,130 @@
+{
+  "request": {
+    "question": "Backend có những router nào và mỗi router phụ trách việc gì?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-01",
+  "lang": "vi",
+  "question": "Backend có những router nào và mỗi router phụ trách việc gì?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 7131,
+  "verdict": "FAIL",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "no_evidence",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 7105,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_no_evidence",
+      "reason": null,
+      "evidence": 0,
+      "ms": 7104
+    }
+  },
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 7103,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "7e8540f82d21accc56702e37b7950a1b94a3bd1959d28182bdb3977c9bf17074",
+          "path": "backend/app/seed.py",
+          "lines": "1-57",
+          "relevance": 0.2928655662048787,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "f750e4f8295292bbdce755396f40832bb91c2807eb20a4500c4c67ccf881db3d",
+          "path": "backend/app/main.py",
+          "lines": "41-43",
+          "relevance": 0.30915950883758875,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+          "path": "backend/app/constants.py",
+          "lines": "1-78",
+          "relevance": 0.29221233888121906,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+          "path": "backend/app/main.py",
+          "lines": "1-40",
+          "relevance": 0.3074164723959219,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "3db1e72f8b5216485c9dd1aefccb690276cb1d740bcfa5ed64da885630afa376",
+          "path": "Module/src/preprocess.py",
+          "lines": "5-33",
+          "relevance": 0.291897073227773,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "8435a773da865ee1e3998c3be265585eba11afeded029aa96bbf46d70eb4ed1f",
+          "path": "Module/api/main.py",
+          "lines": "39-41",
+          "relevance": 0.29801357238101345,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "4406d8b005f1431b09d9e8b240d080f57cff96cc1c2cfa0cd056a803bc4369e1",
+          "path": "Module/api/routes/analyze.py",
+          "lines": "1-14",
+          "relevance": 0.29169375517886087,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+          "path": "backend/seed_demo.py",
+          "lines": "110-169",
+          "relevance": 0.2912562085547392,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [],
+  "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+  "code_viewer": []
+}

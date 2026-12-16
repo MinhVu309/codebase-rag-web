@@ -1,0 +1,158 @@
+{
+  "request": {
+    "question": "Khi nào một tình trạng sức khỏe tâm thần của người dùng được đánh dấu confirmed?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on_retry",
+  "case": "SJS-04",
+  "lang": "vi",
+  "question": "Khi nào một tình trạng sức khỏe tâm thần của người dùng được đánh dấu confirmed?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2429,
+  "verdict": "FAIL",
+  "note": "retry",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2411,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 1292
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/models/user_condition.py:9-51",
+    "Smart-Journaling-System:backend/app/services/condition_service.py:483-527"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 1291,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "dca30f71928ad8b6cf5df4de217b2f0399ec87df3e358f70f8046c5cff147ef8",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "310-369",
+          "relevance": 0.745668888092041,
+          "rerank": 0.745668888092041,
+          "hybrid": 0.030090497737556562,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "b691e456088e048a50ac25e78a00bea11f9fee03cdabc5f0eb597a133db2988d",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "49-108",
+          "relevance": 0.6815916895866394,
+          "rerank": 0.6815916895866394,
+          "hybrid": 0.014285714285714285,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "077a6c5fc4cb8ba74cf864daa7226eadbffe496ef328530ee882c01210077a95",
+          "path": "backend/app/models/user_condition.py",
+          "lines": "9-51",
+          "relevance": 0.6810034513473511,
+          "rerank": 0.6810034513473511,
+          "hybrid": 0.016129032258064516,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "178f531107e61da708e2ea057a1016f5580bb53172faaf4233939506d509d024",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "151-210",
+          "relevance": 0.6755632162094116,
+          "rerank": 0.6755632162094116,
+          "hybrid": 0.027242401779095628,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "2a7e7a31be3b11a77fc5d0ab35bf5037ea1d0d9891ea5fa49983a2c57d624598",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "351-410",
+          "relevance": 0.664498507976532,
+          "rerank": 0.664498507976532,
+          "hybrid": 0.029910714285714284,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "880f37c10200ca7b0bc80a984721141e0a7c05b95ef3bdccc2de9bee46c0822d",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "483-527",
+          "relevance": 0.6598607897758484,
+          "rerank": 0.6598607897758484,
+          "hybrid": 0.0125,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "cf0c46f308f72f41cf0071ec7b76f82313d193a1bb973109c793641b12c54bee",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "360-412",
+          "relevance": 0.653954803943634,
+          "rerank": 0.653954803943634,
+          "hybrid": 0.027598020555767037,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "fc84f2383daaeaea7d63710ad3a9d12f341193220cde8cfc8a1657dd8cbd12fb",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "433-492",
+          "relevance": 0.6305267810821533,
+          "rerank": 0.6305267810821533,
+          "hybrid": 0.014705882352941176,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1117,
+      "input_tokens": 5546,
+      "output_tokens": 192
+    }
+  ],
+  "answer": "Một tình trạng được đánh dấu `confirmed` khi `warning_level` thuộc `{'alert', 'urgent'}` — trường `confirmed` trong model `UserCondition` được ghi chú: \"True khi warning_level in {'alert', 'urgent'}\" [3].\n\nNgoài ra, nhánh override khủng hoảng/tự hại luôn đặt `confirmed=True` cùng `warning_level=\"urgent\"` (cả khi cập nhật bản ghi đã có lẫn khi tạo mới) [6].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/models/user_condition.py",
+      "range": "9-51",
+      "http": 200,
+      "lines": 43,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/condition_service.py",
+      "range": "483-527",
+      "http": 200,
+      "lines": 45,
+      "ok": true
+    }
+  ]
+}

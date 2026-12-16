@@ -1,0 +1,2 @@
+FAILED tests/test_reranker_factory.py::test_reranker_provider_defaults_to_local
+2 failed, 337 passed, 4 skipped, 1 warning in 5.17s

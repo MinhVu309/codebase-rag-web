@@ -1,0 +1,149 @@
+{
+  "request": {
+    "question": "When is a user's mental health condition marked as confirmed?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-04",
+  "lang": "en",
+  "question": "When is a user's mental health condition marked as confirmed?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 3750,
+  "verdict": "FAIL",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 3731,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 6,
+      "ms": 953
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/models/user_condition.py:9-51"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 949,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "d9b2220bb61b29e59594a20bb2ef02736c3a490cf8b8d81adf2315e8b7ec383a",
+          "path": "backend/app/routers/trends.py",
+          "lines": "70-92",
+          "relevance": 0.7711241993115416,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "44416a238d1ef45178f3b52bec54182163f0b5c131028a7490c237151e2a21bc",
+          "path": "backend/app/schemas/trends.py",
+          "lines": "86-89",
+          "relevance": 0.7579728824688357,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "2a7e7a31be3b11a77fc5d0ab35bf5037ea1d0d9891ea5fa49983a2c57d624598",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "351-410",
+          "relevance": 0.7227163537179062,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "077a6c5fc4cb8ba74cf864daa7226eadbffe496ef328530ee882c01210077a95",
+          "path": "backend/app/models/user_condition.py",
+          "lines": "9-51",
+          "relevance": 0.724786353295183,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "1-182",
+          "relevance": 0.722066755072323,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "cf0c46f308f72f41cf0071ec7b76f82313d193a1bb973109c793641b12c54bee",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "360-412",
+          "relevance": 0.28326642098145866,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "08fe10de1ea7fb395d181f73bf85738cd3a8500c7104a128af9000dd931fa7ab",
+          "path": "backend/app/schemas/trends.py",
+          "lines": "46-74",
+          "relevance": 0.45549497353038676,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "242-263",
+          "relevance": 0.2827190539440276,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 2776,
+      "input_tokens": 4703,
+      "output_tokens": 222
+    }
+  ],
+  "answer": "A user’s mental health condition is marked as confirmed when its `warning_level` is `'alert'` or `'urgent'` [4].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/models/user_condition.py",
+      "range": "9-51",
+      "http": 200,
+      "lines": 43,
+      "ok": true
+    }
+  ]
+}

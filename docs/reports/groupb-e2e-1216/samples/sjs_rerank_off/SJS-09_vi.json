@@ -1,0 +1,130 @@
+{
+  "request": {
+    "question": "Cấu hình mặc định của backend dùng cơ sở dữ liệu nào, access token hết hạn sau bao lâu và gọi Module-1 ở địa chỉ nào?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-09",
+  "lang": "vi",
+  "question": "Cấu hình mặc định của backend dùng cơ sở dữ liệu nào, access token hết hạn sau bao lâu và gọi Module-1 ở địa chỉ nào?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2221,
+  "verdict": "FAIL",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "no_evidence",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2202,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_no_evidence",
+      "reason": null,
+      "evidence": 0,
+      "ms": 2202
+    }
+  },
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 2201,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+          "path": "backend/seed_demo.py",
+          "lines": "110-169",
+          "relevance": 0.29391794987867254,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "f35ef0beb213be3821ba618cc42175304e0c6c7f78179d2c6016119fa914644c",
+          "path": "backend/app/config.py",
+          "lines": "4-13",
+          "relevance": 0.4165737849929988,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "3db1e72f8b5216485c9dd1aefccb690276cb1d740bcfa5ed64da885630afa376",
+          "path": "Module/src/preprocess.py",
+          "lines": "5-33",
+          "relevance": 0.29378862364990044,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+          "path": "backend/app/main.py",
+          "lines": "1-40",
+          "relevance": 0.361181496325972,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "b12593fe38cc42d8331cd13d305be54fb14bf1a975eac9600bb517af16f68760",
+          "path": "backend/seed_demo.py",
+          "lines": "60-119",
+          "relevance": 0.2933759844749414,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "e641c0fbddc6280509f1c688a0f2b182c859c789f7c0d8d5c4167dd292a71ffc",
+          "path": "backend/app/schemas/user.py",
+          "lines": "41-43",
+          "relevance": 0.3454267517684822,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+          "path": "backend/app/constants.py",
+          "lines": "1-78",
+          "relevance": 0.2932077034816676,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "a61f955ba3ec9bba47e46c9e6f3787a3fd13aafe7c52a3b3a4b7af2001ab2646",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "19-24",
+          "relevance": 0.3377162318313156,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [],
+  "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+  "code_viewer": []
+}

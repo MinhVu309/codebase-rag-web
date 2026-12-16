@@ -1,0 +1,167 @@
+{
+  "request": {
+    "question": "How does an admin deactivate a user, and is self-deactivation prevented?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-06",
+  "lang": "en",
+  "question": "How does an admin deactivate a user, and is self-deactivation prevented?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2155,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2134,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 3,
+      "ms": 809
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:client/src/pages/admin/AdminDashboard.jsx:64-71",
+    "Smart-Journaling-System:backend/app/routers/admin.py:41-47",
+    "Smart-Journaling-System:backend/app/services/admin_service.py:93-114"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 807,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "420fb65cd7e0e5b0d8fa7ac7bfb7b43340ee25d1d3f0cc7f33f3a8657a2f3c64",
+          "path": "backend/app/services/admin_service.py",
+          "lines": "93-114",
+          "relevance": 0.6588724851608276,
+          "rerank": 0.6588724851608276,
+          "hybrid": 0.031099324975891997,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "1c15f1da90fbdd2c9dbdce711a6b87a30749044b88750f5d2764fcf2164cc025",
+          "path": "backend/app/routers/admin.py",
+          "lines": "41-47",
+          "relevance": 0.4978630542755127,
+          "rerank": 0.4978630542755127,
+          "hybrid": 0.02878726010616578,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "0e1c18a458c32a792f9e9467052172b19ba9015302aede72d11f96d9677ba004",
+          "path": "client/src/pages/admin/AdminDashboard.jsx",
+          "lines": "64-71",
+          "relevance": 0.4581998884677887,
+          "rerank": 0.4581998884677887,
+          "hybrid": 0.030158730158730156,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "29555093e1fa1c8319f3a9d63c78330776a8c2c8c9ab83b8615715ebcc3f00e8",
+          "path": "client/src/pages/admin/AdminDashboard.jsx",
+          "lines": "51-110",
+          "relevance": 0.4301851987838745,
+          "rerank": 0.4301851987838745,
+          "hybrid": 0.02454819277108434,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "890974efea21a8b5243c3e0cb7c5d991066c0c815c630d5692f06b4e94024b10",
+          "path": "client/src/pages/admin/AdminDashboard.jsx",
+          "lines": "22-81",
+          "relevance": 0.4237026870250702,
+          "rerank": 0.4237026870250702,
+          "hybrid": 0.027417840375586856,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "737d48d42dc84b061eae52c51284f90f15fa49a0114637fd94f260c7923e279c",
+          "path": "backend/app/routers/admin.py",
+          "lines": "1-21",
+          "relevance": 0.42250028252601624,
+          "rerank": 0.42250028252601624,
+          "hybrid": 0.02661064425770308,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "dd3f6f1fd0b214adae639cfd8da22383c5d65511e74bdc11a28959dcabb1db16",
+          "path": "client/src/pages/admin/AdminDashboard.jsx",
+          "lines": "172-231",
+          "relevance": 0.4145126938819885,
+          "rerank": 0.4145126938819885,
+          "hybrid": 0.028125,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "7f7265e548651f2fad12cf5540396b6c1cc0c488e2c8690898ee1aa341fdd2bf",
+          "path": "backend/app/services/admin_service.py",
+          "lines": "1-16",
+          "relevance": 0.3923119604587555,
+          "rerank": 0.3923119604587555,
+          "hybrid": 0.025326537113730486,
+          "provider": "openrouter",
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1323,
+      "input_tokens": 754,
+      "output_tokens": 313
+    }
+  ],
+  "answer": "An admin deactivates a user through the toggle endpoint: the dashboard sends `PATCH /api/admin/users/${userId}/toggle-active` [3], which routes to `admin_toggle_user` and calls `toggle_user_active` with the current admin's id [2]. The service flips `user.is_active` (`user.is_active = not user.is_active`), commits, and returns a message stating the account was \"kích hoạt\" or \"vô hiệu hóa\" [1]. Because it is a toggle, deactivation occurs when the target user is currently active.\n\nSelf-deactivation is prevented: if `user_id == current_admin_id`, the service raises `HTTPException(status_code=400, detail=\"Không thể vô hiệu hóa chính mình\")` before any change [1]. It also returns 404 \"Không tìm thấy người dùng\" if the user does not exist [1].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/pages/admin/AdminDashboard.jsx",
+      "range": "64-71",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/admin.py",
+      "range": "41-47",
+      "http": 200,
+      "lines": 7,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/admin_service.py",
+      "range": "93-114",
+      "http": 200,
+      "lines": 22,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "request": {
+    "question": "What steps does the backend take when POST /api/entries/{id}/analyze is called?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-03",
+  "lang": "en",
+  "question": "What steps does the backend take when POST /api/entries/{id}/analyze is called?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 8638,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 8616,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 5,
+      "ms": 4144
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/routers/entries.py:87-96",
+    "Smart-Journaling-System:backend/app/services/ai_service.py:30-89",
+    "Smart-Journaling-System:Module/api/routes/analyze.py:54-74"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 4143,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "4fd255f94abc24577d060e629e9b0317a387f05a26eb8b7ed8a2f8dee602cb7e",
+          "path": "client/src/pages/Journaling.jsx",
+          "lines": "98-130",
+          "relevance": 0.7910167241554299,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "50fe3e7326f29fa6925df5067d396f52015c049ebad8e83fd3692b1242ad30fc",
+          "path": "backend/app/routers/entries.py",
+          "lines": "87-96",
+          "relevance": 0.8072998389645782,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "593576d46bacae201f8b3ad5b7803113e4f6c205bf4b234bfaa8173d7e3cfbdb",
+          "path": "backend/app/services/ai_service.py",
+          "lines": "30-89",
+          "relevance": 0.7788788872554252,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "6058df3ae0276b7662bdb9a2b664452fbfc074203fe615d4911915dd7fa13d2d",
+          "path": "Module/api/routes/analyze.py",
+          "lines": "54-74",
+          "relevance": 0.6989646381502531,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "333-392",
+          "relevance": 0.2808946493251067,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "242-263",
+          "relevance": 0.28067506993115676,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "80e96ddcb8484586ae4f516f4cabc7bbb867a27339c3e2bc9a270bf78d4f4c3e",
+          "path": "backend/app/routers/entries.py",
+          "lines": "99-106",
+          "relevance": 0.489858710385169,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "a27928b44f428bf98b2e91917324f2030f504d744afde6c77d1375dff054f1bd",
+          "path": "backend/seed_demo.py",
+          "lines": "42-57",
+          "relevance": 0.4483820461875172,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 4470,
+      "input_tokens": 1746,
+      "output_tokens": 1074
+    }
+  ],
+  "answer": "1. The router verifies ownership by calling `entry_service.get_entry_by_id(db, current_user.id, entry_id)`, then calls `await ai_service.analyze_entry(db, entry_id)` and returns the result [2].\n2. `analyze_entry` loads the `Entry` by `entry_id`; if it does not exist, it raises `ValueError` [3].\n3. It POSTs `{\"text\": entry.content}` to `{settings.module1_url}/api/analyze` with a 30-second timeout; if that call fails, it stores and returns an empty analysis via `_upsert_empty_analysis` [3].\n4. The Module-1 `/api/analyze` endpoint runs `module1.analyze` for multi-label emotion and hate-speech analysis, and if `needs_assessment` is true, calls `assess` for Module-2 and includes the `assessment` [4].\n5. On success, the backend parses `emotions` (first label or `neutral`), the primary emotion confidence from `emotion_scores`, and `hate`/`hate_score`; it forces `hate_label` to `Clean` when `hate_score < HATE_MIN_CONFIDENCE` [3].\n6. It reads `needs_assessment` and assessment fields such as `condition`, `confidence`, `severity`, and `conditions` [3].\n7. It maps the emotion to a summary group, mood label/color, generates an AI summary and tags, then upserts `AnalysisResult` by deleting any existing row for the entry, flushing, and inserting the new result [3].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/entries.py",
+      "range": "87-96",
+      "http": 200,
+      "lines": 10,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/ai_service.py",
+      "range": "30-89",
+      "http": 200,
+      "lines": 60,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "Module/api/routes/analyze.py",
+      "range": "54-74",
+      "http": 200,
+      "lines": 21,
+      "ok": true
+    }
+  ]
+}

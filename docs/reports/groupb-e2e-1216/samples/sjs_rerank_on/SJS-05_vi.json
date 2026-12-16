@@ -1,0 +1,158 @@
+{
+  "request": {
+    "question": "Danh sách triggered_emotions được tính như thế nào và những nhãn cảm xúc nào bị loại?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-05",
+  "lang": "vi",
+  "question": "Danh sách triggered_emotions được tính như thế nào và những nhãn cảm xúc nào bị loại?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2731,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2711,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 895
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:Module/api/services/module1.py:43-55",
+    "Smart-Journaling-System:Module/api/services/module1.py:1-32"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 893,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "15c3f62acfb49190820d64bf7fdc9ddf036428d1509e68fe69cd71ffe80e9eb5",
+          "path": "Module/api/services/module1.py",
+          "lines": "43-55",
+          "relevance": 0.8053375482559204,
+          "rerank": 0.8053375482559204,
+          "hybrid": 0.03131881575727918,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "c36b56026d4a9d344d478ce699b279f780456e936631a4168ff55abe233bd87c",
+          "path": "Module/api/routes/analyze.py",
+          "lines": "36-51",
+          "relevance": 0.6504257321357727,
+          "rerank": 0.6504257321357727,
+          "hybrid": 0.02507351803126451,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "8916c61ca8c3db434f98b7fdca347fd68a4efd7f3792a2bd3e232294aebd418a",
+          "path": "Module/api/services/module1.py",
+          "lines": "1-32",
+          "relevance": 0.564354658126831,
+          "rerank": 0.564354658126831,
+          "hybrid": 0.026838432635534086,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "381c56e9b46f66c213957096bca32b1770f6a6594799fba2c66441946d33c92b",
+          "path": "client/src/pages/Journaling.jsx",
+          "lines": "1-60",
+          "relevance": 0.5436474084854126,
+          "rerank": 0.5436474084854126,
+          "hybrid": 0.029236022193768675,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "1a823187c5a0bdbce24448d66f499b082471bd83ad5f0fef6e84bd572b5d030c",
+          "path": "backend/app/services/ai_service.py",
+          "lines": "1-29",
+          "relevance": 0.5379549264907837,
+          "rerank": 0.5379549264907837,
+          "hybrid": 0.015384615384615385,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "d7f5755f2c298a2ea7def012569542b86eb125ca051be55358930e62e4841cb2",
+          "path": "Module/inference.py",
+          "lines": "75-117",
+          "relevance": 0.5347060561180115,
+          "rerank": 0.5347060561180115,
+          "hybrid": 0.014492753623188406,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+          "path": "backend/app/constants.py",
+          "lines": "1-78",
+          "relevance": 0.5336177945137024,
+          "rerank": 0.5336177945137024,
+          "hybrid": 0.032018442622950824,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "1faa0a28f1df1034978a91e74b3ae42f023b7d9b3f2fcdcd4c91ddcec0254c30",
+          "path": "Module/inference.py",
+          "lines": "1-24",
+          "relevance": 0.5180383920669556,
+          "rerank": 0.5180383920669556,
+          "hybrid": 0.014705882352941176,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1814,
+      "input_tokens": 6052,
+      "output_tokens": 466
+    }
+  ],
+  "answer": "**Cách tính `triggered_emotions`:** Module-1 lấy danh sách cảm xúc dự đoán từ `predict()` rồi giữ lại những nhãn **không** thuộc tập `SAFE_EMOTIONS` [1]:\n\n```python\ntriggered = [e for e in result['emotions'] if e not in SAFE_EMOTIONS]\nresult['triggered_emotions'] = triggered\nresult['needs_assessment'] = bool(triggered) or result['hate'] != SAFE_HATE_LABEL\n```\n\n`needs_assessment` là `True` khi có ít nhất một triggered emotion **hoặc** nhãn hate speech khác `Clean` [1].\n\n**Các nhãn bị loại (nằm trong `SAFE_EMOTIONS`, không trigger Module-2)** [3]:\n- Tích cực: `amusement`, `excitement`, `joy`, `love`, `desire`, `optimism`, `caring`, `pride`, `admiration`, `gratitude`, `relief`, `approval`\n- Nhận thức: `realization`, `surprise`, `curiosity`, `confusion`\n- Trung lập: `neutral`\n\nTheo chú thích trong mã, chỉ nhóm **Tiêu cực** (fear, nervousness, remorse, embarrassment, disappointment, sadness, grief, disgust, anger, annoyance, disapproval) mới gọi Module-2 [3].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "Module/api/services/module1.py",
+      "range": "43-55",
+      "http": 200,
+      "lines": 13,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "Module/api/services/module1.py",
+      "range": "1-32",
+      "http": 200,
+      "lines": 32,
+      "ok": true
+    }
+  ]
+}

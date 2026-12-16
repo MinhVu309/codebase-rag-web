@@ -1,0 +1,130 @@
+{
+  "request": {
+    "question": "Client Python lấy total_after_discount từ API như thế nào?",
+    "focusRepositoryIds": [
+      "<A>"
+    ]
+  },
+  "config": "e09_off_llm_error",
+  "case": "E09_try1",
+  "lang": "vi",
+  "question": "Client Python lấy total_after_discount từ API như thế nào?",
+  "focus": [
+    "A"
+  ],
+  "http": 201,
+  "elapsedMs": 2675,
+  "verdict": "N/A",
+  "note": "lượt 1 LLM không trả NO_EVIDENCE nên không vào nhánh sinh lại sau fallback",
+  "disclosure": false,
+  "searched": [
+    "A"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2625,
+  "errorCode": null,
+  "sources": {
+    "d40-orders-api": {
+      "focused": true,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 2,
+      "ms": 6
+    },
+    "d40-orders-client": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "not_searched",
+      "reason": "focus_evidence_sufficient",
+      "evidence": 0,
+      "ms": null
+    }
+  },
+  "citations": [
+    "d40-orders-api:api/main.py:13-20",
+    "d40-orders-api:api/main.py:5-7"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "A",
+      "rerank": false,
+      "ms": 5,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "19148d65e146adf801952a47250435089a3c49356b8cc486c296a0038eccb6ec",
+          "path": "api/main.py",
+          "lines": "13-20",
+          "relevance": 0.7475055757343887,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "2a1e5b6ccb18cdfa630e316da6e25ad296c617a926720da890548a2787682804",
+          "path": "api/main.py",
+          "lines": "5-7",
+          "relevance": 0.7092515559181107,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "0e711408c2fadb1622618e1edc731c6f441e0294e46755d494a5cbe8d6f28ac0",
+          "path": "api/main.py",
+          "lines": "23-25",
+          "relevance": 0.4033115429323498,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "beb13f7e5314405d4aa70d5f6b5dc1e4d99475196bcfb507b2f6b1bf6afea398",
+          "path": "api/main.py",
+          "lines": "1-4",
+          "relevance": 0.40983830740215726,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 2616,
+      "input_tokens": 473,
+      "output_tokens": 523
+    }
+  ],
+  "answer": "Client Python gọi endpoint `GET /api/orders/{order_id}` [1]. Response được khai báo theo `OrderResponse`, gồm các trường `order_id` và `total_after_discount` [2], nên client lấy giá trị `total_after_discount` từ response trả về [1][2]. Các excerpts không bao gồm mã client Python cụ thể.",
+  "code_viewer": [
+    {
+      "repo": "d40-orders-api",
+      "file": "api/main.py",
+      "range": "13-20",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    },
+    {
+      "repo": "d40-orders-api",
+      "file": "api/main.py",
+      "range": "5-7",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    }
+  ]
+}

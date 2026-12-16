@@ -1,0 +1,127 @@
+{
+  "request": {
+    "question": "Hàm tính thuế VAT nằm ở đâu?",
+    "focusRepositoryIds": null
+  },
+  "config": "rerank_on",
+  "case": "VAT",
+  "lang": "vi",
+  "question": "Hàm tính thuế VAT nằm ở đâu?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2115,
+  "verdict": "PASS",
+  "note": "ngoài phạm vi: cả A và B searched_no_evidence (không chunk nào thành evidence), no_evidence, không citation",
+  "disclosure": false,
+  "searched": [
+    "A",
+    "B"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "no_evidence",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2097,
+  "errorCode": null,
+  "sources": {
+    "d40-orders-api": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_no_evidence",
+      "reason": null,
+      "evidence": 0,
+      "ms": 937
+    },
+    "d40-orders-client": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_no_evidence",
+      "reason": null,
+      "evidence": 0,
+      "ms": 2096
+    }
+  },
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "A",
+      "rerank": true,
+      "ms": 935,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "2a1e5b6ccb18cdfa630e316da6e25ad296c617a926720da890548a2787682804",
+          "path": "api/main.py",
+          "lines": "5-7",
+          "relevance": 0.2878530025482178,
+          "rerank": 0.2878530025482178,
+          "hybrid": 0.016129032258064516,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "19148d65e146adf801952a47250435089a3c49356b8cc486c296a0038eccb6ec",
+          "path": "api/main.py",
+          "lines": "13-20",
+          "relevance": 0.2835022807121277,
+          "rerank": 0.2835022807121277,
+          "hybrid": 0.01639344262295082,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "0e711408c2fadb1622618e1edc731c6f441e0294e46755d494a5cbe8d6f28ac0",
+          "path": "api/main.py",
+          "lines": "23-25",
+          "relevance": 0.25451967120170593,
+          "rerank": 0.25451967120170593,
+          "hybrid": 0.015873015873015872,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "beb13f7e5314405d4aa70d5f6b5dc1e4d99475196bcfb507b2f6b1bf6afea398",
+          "path": "api/main.py",
+          "lines": "1-4",
+          "relevance": 0.25125420093536377,
+          "rerank": 0.25125420093536377,
+          "hybrid": 0.015625,
+          "provider": "openrouter",
+          "kept": false
+        }
+      ]
+    },
+    {
+      "repo": "B",
+      "rerank": true,
+      "ms": 2089,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "008c795192c65ebbf4df4b64dff4d72ed53ae608e915499bb9cf052c2fe6f354",
+          "path": "client/orders.py",
+          "lines": "4-9",
+          "relevance": 0.29259195923805237,
+          "rerank": 0.29259195923805237,
+          "hybrid": 0.01639344262295082,
+          "provider": "openrouter",
+          "kept": false
+        },
+        {
+          "chunk_id": "d15d6447ae389b1e042ca24319d51a3fd265aa26b634706e0fa40155e5b3ffd8",
+          "path": "client/orders.py",
+          "lines": "1-3",
+          "relevance": 0.24530351161956787,
+          "rerank": 0.24530351161956787,
+          "hybrid": 0.016129032258064516,
+          "provider": "openrouter",
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [],
+  "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+  "code_viewer": []
+}

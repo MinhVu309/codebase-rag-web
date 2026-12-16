@@ -1,0 +1,138 @@
+{
+  "request": {
+    "question": "Khi nào một tình trạng sức khỏe tâm thần của người dùng được đánh dấu confirmed?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-04",
+  "lang": "vi",
+  "question": "Khi nào một tình trạng sức khỏe tâm thần của người dùng được đánh dấu confirmed?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2270,
+  "verdict": "FAIL",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "no_evidence",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2258,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 1,
+      "ms": 1149
+    }
+  },
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 1148,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "dca30f71928ad8b6cf5df4de217b2f0399ec87df3e358f70f8046c5cff147ef8",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "310-369",
+          "relevance": 0.6307727853259126,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+          "path": "backend/seed_demo.py",
+          "lines": "110-169",
+          "relevance": 0.2947661512256976,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "d9b2220bb61b29e59594a20bb2ef02736c3a490cf8b8d81adf2315e8b7ec383a",
+          "path": "backend/app/routers/trends.py",
+          "lines": "70-92",
+          "relevance": 0.36622782805964194,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "077a6c5fc4cb8ba74cf864daa7226eadbffe496ef328530ee882c01210077a95",
+          "path": "backend/app/models/user_condition.py",
+          "lines": "9-51",
+          "relevance": 0.35756863890422974,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+          "path": "backend/app/constants.py",
+          "lines": "1-78",
+          "relevance": 0.2945082036470407,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "08fe10de1ea7fb395d181f73bf85738cd3a8500c7104a128af9000dd931fa7ab",
+          "path": "backend/app/schemas/trends.py",
+          "lines": "46-74",
+          "relevance": 0.355777731905608,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "60eed57d0e619227e33a7b0e494b4bda24186bdce0926dd32e3ff69d3ee86b63",
+          "path": "Module/api/services/module2.py",
+          "lines": "74-87",
+          "relevance": 0.2934911917741038,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "2a7e7a31be3b11a77fc5d0ab35bf5037ea1d0d9891ea5fa49983a2c57d624598",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "351-410",
+          "relevance": 0.351149326973341,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1107,
+      "input_tokens": 1111,
+      "output_tokens": 96
+    }
+  ],
+  "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+  "code_viewer": []
+}

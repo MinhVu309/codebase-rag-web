@@ -1,0 +1,149 @@
+{
+  "request": {
+    "question": "How is the triggered_emotions list computed and which emotion labels are excluded?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-05",
+  "lang": "en",
+  "question": "How is the triggered_emotions list computed and which emotion labels are excluded?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2818,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2790,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 4,
+      "ms": 990
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:Module/api/services/module1.py:43-55"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 989,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "15c3f62acfb49190820d64bf7fdc9ddf036428d1509e68fe69cd71ffe80e9eb5",
+          "path": "Module/api/services/module1.py",
+          "lines": "43-55",
+          "relevance": 0.734396078603517,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "fdbd9cc1a74ccac5383b5c48823d78bba3d4db1ed0bd4db8b21446cf245748d8",
+          "path": "Module/inference.py",
+          "lines": "25-84",
+          "relevance": 0.7256725474731771,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+          "path": "backend/app/constants.py",
+          "lines": "1-78",
+          "relevance": 0.47927038258808075,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "0c37bc8edd8b05b6c72743815ee5892d699caf520cf1258e58bbf830f12d2df2",
+          "path": "backend/app/schemas/trends.py",
+          "lines": "41-43",
+          "relevance": 0.4527451396362316,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "c36b56026d4a9d344d478ce699b279f780456e936631a4168ff55abe233bd87c",
+          "path": "Module/api/routes/analyze.py",
+          "lines": "36-51",
+          "relevance": 0.28809909522869515,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "242-263",
+          "relevance": 0.28480126627757,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "333-392",
+          "relevance": 0.28383705692136996,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "1a823187c5a0bdbce24448d66f499b082471bd83ad5f0fef6e84bd572b5d030c",
+          "path": "backend/app/services/ai_service.py",
+          "lines": "1-29",
+          "relevance": 0.44337830383117144,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1798,
+      "input_tokens": 3921,
+      "output_tokens": 226
+    }
+  ],
+  "answer": "`triggered_emotions` is computed in `analyze()` by filtering the predicted emotions: it keeps only labels that are **not** in `SAFE_EMOTIONS` [1]. The same function then sets `needs_assessment` to `True` when `triggered_emotions` is non-empty or when the hate-speech label differs from `SAFE_HATE_LABEL` [1].\n\nThe excerpts do not show the contents of `SAFE_EMOTIONS`, so the specific excluded labels cannot be determined from the supplied evidence.",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "Module/api/services/module1.py",
+      "range": "43-55",
+      "http": 200,
+      "lines": 13,
+      "ok": true
+    }
+  ]
+}

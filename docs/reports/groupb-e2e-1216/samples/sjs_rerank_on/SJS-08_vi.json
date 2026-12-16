@@ -1,0 +1,194 @@
+{
+  "request": {
+    "question": "Backend xác thực người dùng từ token trong mỗi request như thế nào, khi nào trả lỗi 401 hoặc 403?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-08",
+  "lang": "vi",
+  "question": "Backend xác thực người dùng từ token trong mỗi request như thế nào, khi nào trả lỗi 401 hoặc 403?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 6053,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 6034,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 760
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/routers/auth.py:22-39",
+    "Smart-Journaling-System:backend/app/routers/auth.py:1-21",
+    "Smart-Journaling-System:client/src/api/client.js:1-24",
+    "Smart-Journaling-System:backend/app/services/auth_service.py:29-37",
+    "Smart-Journaling-System:backend/app/routers/auth.py:42-48",
+    "Smart-Journaling-System:backend/app/routers/auth.py:70-80"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 758,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "6dff2fa6881c9d7e7a7dacef922fee77d1226ab9985a8388457308bf6a9bad20",
+          "path": "backend/app/routers/auth.py",
+          "lines": "22-39",
+          "relevance": 0.7737928628921509,
+          "rerank": 0.7737928628921509,
+          "hybrid": 0.03028233151183971,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "d0ab6b0ccfe8057cbac542ea207241bae96d58cb3bfaa7d6b21873d9077107a0",
+          "path": "client/src/api/client.js",
+          "lines": "1-24",
+          "relevance": 0.6669369339942932,
+          "rerank": 0.6669369339942932,
+          "hybrid": 0.015625,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+          "path": "backend/app/routers/auth.py",
+          "lines": "70-80",
+          "relevance": 0.6129066348075867,
+          "rerank": 0.6129066348075867,
+          "hybrid": 0.029116045245077504,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "a02fcc9fb7916a07a811820bd289715fb1a14fcd598793ee466fbe1cac7e2528",
+          "path": "backend/app/services/auth_service.py",
+          "lines": "29-37",
+          "relevance": 0.5287963151931763,
+          "rerank": 0.5287963151931763,
+          "hybrid": 0.014084507042253521,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "a080b28b4eb78fc192d6b452970fbe0b5e792e82ba63afe69d1fb99ce437eed7",
+          "path": "backend/app/routers/auth.py",
+          "lines": "42-48",
+          "relevance": 0.49539652466773987,
+          "rerank": 0.49539652466773987,
+          "hybrid": 0.014492753623188406,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "e38382951855d67d984479aa1dfaba3784894bb1701156c1cf99f10dd7153694",
+          "path": "backend/app/routers/auth.py",
+          "lines": "1-21",
+          "relevance": 0.4730744957923889,
+          "rerank": 0.4730744957923889,
+          "hybrid": 0.013333333333333334,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "98cd3278cfde9c22291c0dd5f8bb620303b2c905c2ee28e16969033040ad4de8",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "1-45",
+          "relevance": 0.4685882031917572,
+          "rerank": 0.4685882031917572,
+          "hybrid": 0.014925373134328358,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "de7650cc7c5b885f4aa9134b1ccc5fc5a3535e19d0a705dd588f4407215bba71",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "6-41",
+          "relevance": 0.4521826207637787,
+          "rerank": 0.4521826207637787,
+          "hybrid": 0.015384615384615385,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 5272,
+      "input_tokens": 1942,
+      "output_tokens": 1355
+    }
+  ],
+  "answer": "- Mỗi request, backend lấy token qua `oauth2_scheme` (`OAuth2PasswordBearer(tokenUrl=\"/api/auth/login\")`) và gọi `get_current_user` [1][6]. Phía client gắn token từ `localStorage` vào header `Authorization: Bearer ...` [2].\n- `get_current_user` gọi `decode_token(token)`: token JWT được giải mã bằng `secret_key`/`algorithm`, lấy `sub`; nếu thiếu `sub` hoặc gặp `JWTError` thì trả `None` [4].\n- Nếu `decode_token` trả `None`, backend trả **401** với thông báo `\"Token không hợp lệ hoặc đã hết hạn\"` và header `WWW-Authenticate: Bearer` [1].\n- Nếu token hợp lệ, backend lấy user theo `token_data.user_id`; nếu user không tồn tại hoặc `not user.is_active`, backend trả **401** với thông báo `\"Tài khoản không tồn tại hoặc đã bị vô hiệu hóa\"` [1].\n- Nếu user tồn tại và đang active, `get_current_user` trả user [1].\n- **403** được trả bởi `get_current_admin`: sau khi `get_current_user` thành công, nếu `current_user.role != \"admin\"` thì trả 403 với thông báo `\"Không có quyền truy cập\"` [5].\n- Ngoài ra, endpoint `/login` trả **401** khi `authenticate_user` thất bại, tức email hoặc mật khẩu không đúng [3].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/auth.py",
+      "range": "22-39",
+      "http": 200,
+      "lines": 18,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/auth.py",
+      "range": "1-21",
+      "http": 200,
+      "lines": 21,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/api/client.js",
+      "range": "1-24",
+      "http": 200,
+      "lines": 24,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/auth_service.py",
+      "range": "29-37",
+      "http": 200,
+      "lines": 9,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/auth.py",
+      "range": "42-48",
+      "http": 200,
+      "lines": 7,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/auth.py",
+      "range": "70-80",
+      "http": 200,
+      "lines": 11,
+      "ok": true
+    }
+  ]
+}

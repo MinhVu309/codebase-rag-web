@@ -1,0 +1,130 @@
+{
+  "request": {
+    "question": "Which routers does the backend have and what is each router responsible for?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-01",
+  "lang": "en",
+  "question": "Which routers does the backend have and what is each router responsible for?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 1703,
+  "verdict": "FAIL",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "no_evidence",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 1678,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_no_evidence",
+      "reason": null,
+      "evidence": 0,
+      "ms": 1678
+    }
+  },
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 1676,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "1-182",
+          "relevance": 0.27996647522499246,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "f750e4f8295292bbdce755396f40832bb91c2807eb20a4500c4c67ccf881db3d",
+          "path": "backend/app/main.py",
+          "lines": "41-43",
+          "relevance": 0.3559513755247843,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "cd4621943ad4d9c3a3d82836cd589d8fa3f0eecd36522383a6f8fe3d46a7a6bb",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "218-234",
+          "relevance": 0.27976070524817853,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+          "path": "backend/app/main.py",
+          "lines": "1-40",
+          "relevance": 0.3499388020313794,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "333-392",
+          "relevance": 0.2747062056687146,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "f253b6de334ed317e0050c93b58c0c737f9f42e082a5964e8926b9b599b08314",
+          "path": "Module/api/routes/assess.py",
+          "lines": "1-8",
+          "relevance": 0.3469806050734943,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "8435a773da865ee1e3998c3be265585eba11afeded029aa96bbf46d70eb4ed1f",
+          "path": "Module/api/main.py",
+          "lines": "39-41",
+          "relevance": 0.3445402823285636,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "9f908ce45b402abe7d9752f9863b953c03eb91379d78ce20c5bef0620eb2c491",
+          "path": "client/src/setupTests.js",
+          "lines": "1-5",
+          "relevance": 0.2739579648132843,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [],
+  "answer": "The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories.",
+  "code_viewer": []
+}

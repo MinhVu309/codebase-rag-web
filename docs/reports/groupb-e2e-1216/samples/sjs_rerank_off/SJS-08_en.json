@@ -1,0 +1,167 @@
+{
+  "request": {
+    "question": "How does the backend authenticate a user from the token on each request, and when does it return 401 or 403?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-08",
+  "lang": "en",
+  "question": "How does the backend authenticate a user from the token on each request, and when does it return 401 or 403?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 3421,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 3392,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 3,
+      "ms": 1599
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/routers/auth.py:22-39",
+    "Smart-Journaling-System:backend/app/routers/auth.py:70-80",
+    "Smart-Journaling-System:client/src/api/client.js:1-24"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 1598,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "6dff2fa6881c9d7e7a7dacef922fee77d1226ab9985a8388457308bf6a9bad20",
+          "path": "backend/app/routers/auth.py",
+          "lines": "22-39",
+          "relevance": 0.6913080660116317,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+          "path": "backend/app/routers/auth.py",
+          "lines": "70-80",
+          "relevance": 0.6795247577681736,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "d0ab6b0ccfe8057cbac542ea207241bae96d58cb3bfaa7d6b21873d9077107a0",
+          "path": "client/src/api/client.js",
+          "lines": "1-24",
+          "relevance": 0.6783126186164536,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "de7650cc7c5b885f4aa9134b1ccc5fc5a3535e19d0a705dd588f4407215bba71",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "6-41",
+          "relevance": 0.39868084863280745,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "333-392",
+          "relevance": 0.28459441807325914,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "98cd3278cfde9c22291c0dd5f8bb620303b2c905c2ee28e16969033040ad4de8",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "1-45",
+          "relevance": 0.38790875014588844,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "1-182",
+          "relevance": 0.28408373189985636,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "e38382951855d67d984479aa1dfaba3784894bb1701156c1cf99f10dd7153694",
+          "path": "backend/app/routers/auth.py",
+          "lines": "1-21",
+          "relevance": 0.2835288148492794,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1792,
+      "input_tokens": 827,
+      "output_tokens": 494
+    }
+  ],
+  "answer": "The backend authenticates each request via the `get_current_user` dependency [1]:\n\n- It extracts the bearer token through `oauth2_scheme` and calls `decode_token(token)` [1].\n- If decoding returns `None`, it raises **401** with detail `\"Token không hợp lệ hoặc đã hết hạn\"` and `WWW-Authenticate: Bearer` [1].\n- Otherwise it loads the user with `get_user_by_id(db, token_data.user_id)`; if the user is missing or `not user.is_active`, it raises **401** with detail `\"Tài khoản không tồn tại hoặc đã bị vô hiệu hóa\"` [1].\n- On success it returns the `User` object [1].\n\nLogin also returns **401** when `authenticate_user` fails, with detail `\"Email hoặc mật khẩu không đúng\"`; on success it issues `create_access_token(user.id)` [2].\n\nThe client attaches the stored `nhatki_token` as `Authorization: Bearer <token>` and, on any **401** response outside `/login`, removes the token and redirects to `/login` [3].\n\nThe excerpts contain no code path returning **403**; only 401 responses are shown [1][2].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/auth.py",
+      "range": "22-39",
+      "http": 200,
+      "lines": 18,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/auth.py",
+      "range": "70-80",
+      "http": 200,
+      "lines": 11,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/api/client.js",
+      "range": "1-24",
+      "http": 200,
+      "lines": 24,
+      "ok": true
+    }
+  ]
+}

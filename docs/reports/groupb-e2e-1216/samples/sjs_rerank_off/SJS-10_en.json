@@ -1,0 +1,185 @@
+{
+  "request": {
+    "question": "Where is an uploaded user avatar stored and what limits apply to it?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-10",
+  "lang": "en",
+  "question": "Where is an uploaded user avatar stored and what limits apply to it?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2877,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2846,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 5,
+      "ms": 752
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/services/user_service.py:37-62",
+    "Smart-Journaling-System:backend/app/routers/users.py:47-54",
+    "Smart-Journaling-System:client/src/pages/Settings.jsx:322-330",
+    "Smart-Journaling-System:backend/app/routers/users.py:57-62",
+    "Smart-Journaling-System:backend/app/services/user_service.py:65-72"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 750,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "b05fce90e63b15cfc24dd58ffd88aecaad418372206b4e884bcaf27013422636",
+          "path": "backend/app/services/user_service.py",
+          "lines": "37-62",
+          "relevance": 0.7823756124373935,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "fbd7e5ba0a40290483601bbb0be1678fc856b3c654f38a483bbd8cae4797bed0",
+          "path": "backend/app/routers/users.py",
+          "lines": "47-54",
+          "relevance": 0.7060352284564745,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "081ddcbdf3799842bcfcdffc05b5c0e873e97be18e0ecfe6c2ffed70b7707355",
+          "path": "backend/app/routers/users.py",
+          "lines": "57-62",
+          "relevance": 0.6465440102076001,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "18b05a02252c9b96ef4bb7828a8dc01ea75d51389e875c6fc404acdd574dfdcc",
+          "path": "backend/app/services/user_service.py",
+          "lines": "65-72",
+          "relevance": 0.6470913302168466,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "242-263",
+          "relevance": 0.28567031026337647,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "fd5e376dec2cf074a5302257b5bfb44074a3f8aefbb7ad73c8d3121e038ae61f",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "322-330",
+          "relevance": 0.4607887545613871,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "333-392",
+          "relevance": 0.27431227075591563,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "10170d1de703fe45732568db283126f8da1292dd2029f1b5e02a2037dafe4b97",
+          "path": "backend/app/services/user_service.py",
+          "lines": "1-13",
+          "relevance": 0.39505666228696973,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 2092,
+      "input_tokens": 1093,
+      "output_tokens": 363
+    }
+  ],
+  "answer": "Uploaded avatars are saved by `user_service.update_avatar` under the `avatars` subdirectory of `settings.upload_dir` (created if missing), with the filename `{user_id}.{ext}`; the stored URL path is `/uploads/avatars/{filename}`, which is also written to `pref.avatar_url` [1]. The upload endpoint is `POST /me/avatar`, which returns `{\"avatar_url\": url}` [2]; the client posts the file to `/api/users/me/avatar` as multipart form data [5].\n\nLimits applied in `update_avatar` [1]:\n- File size must not exceed `settings.max_upload_size`; otherwise HTTP 413 is raised with a message stating the maximum in MB [1].\n- Only extensions `jpg`, `jpeg`, `png`, and `webp` are accepted; anything else raises HTTP 400 (\"Chỉ hỗ trợ JPG, PNG, WEBP.\") [1].\n\nDeletion (`DELETE /me/avatar`) removes the file at the stored path and clears `pref.avatar_url` [3][4].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/user_service.py",
+      "range": "37-62",
+      "http": 200,
+      "lines": 26,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/users.py",
+      "range": "47-54",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/pages/Settings.jsx",
+      "range": "322-330",
+      "http": 200,
+      "lines": 9,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/users.py",
+      "range": "57-62",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/user_service.py",
+      "range": "65-72",
+      "http": 200,
+      "lines": 8,
+      "ok": true
+    }
+  ]
+}

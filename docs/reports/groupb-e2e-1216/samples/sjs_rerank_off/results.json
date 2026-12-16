@@ -1,0 +1,3199 @@
+[
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-01",
+    "lang": "vi",
+    "question": "Backend có những router nào và mỗi router phụ trách việc gì?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 7131,
+    "verdict": "FAIL",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 7105,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 7104
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 7103,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "7e8540f82d21accc56702e37b7950a1b94a3bd1959d28182bdb3977c9bf17074",
+            "path": "backend/app/seed.py",
+            "lines": "1-57",
+            "relevance": 0.2928655662048787,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "f750e4f8295292bbdce755396f40832bb91c2807eb20a4500c4c67ccf881db3d",
+            "path": "backend/app/main.py",
+            "lines": "41-43",
+            "relevance": 0.30915950883758875,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+            "path": "backend/app/constants.py",
+            "lines": "1-78",
+            "relevance": 0.29221233888121906,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+            "path": "backend/app/main.py",
+            "lines": "1-40",
+            "relevance": 0.3074164723959219,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "3db1e72f8b5216485c9dd1aefccb690276cb1d740bcfa5ed64da885630afa376",
+            "path": "Module/src/preprocess.py",
+            "lines": "5-33",
+            "relevance": 0.291897073227773,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "8435a773da865ee1e3998c3be265585eba11afeded029aa96bbf46d70eb4ed1f",
+            "path": "Module/api/main.py",
+            "lines": "39-41",
+            "relevance": 0.29801357238101345,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "4406d8b005f1431b09d9e8b240d080f57cff96cc1c2cfa0cd056a803bc4369e1",
+            "path": "Module/api/routes/analyze.py",
+            "lines": "1-14",
+            "relevance": 0.29169375517886087,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+            "path": "backend/seed_demo.py",
+            "lines": "110-169",
+            "relevance": 0.2912562085547392,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [],
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-01",
+    "lang": "en",
+    "question": "Which routers does the backend have and what is each router responsible for?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 1703,
+    "verdict": "FAIL",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1678,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 1678
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 1676,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "1-182",
+            "relevance": 0.27996647522499246,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "f750e4f8295292bbdce755396f40832bb91c2807eb20a4500c4c67ccf881db3d",
+            "path": "backend/app/main.py",
+            "lines": "41-43",
+            "relevance": 0.3559513755247843,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "cd4621943ad4d9c3a3d82836cd589d8fa3f0eecd36522383a6f8fe3d46a7a6bb",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "218-234",
+            "relevance": 0.27976070524817853,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+            "path": "backend/app/main.py",
+            "lines": "1-40",
+            "relevance": 0.3499388020313794,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "333-392",
+            "relevance": 0.2747062056687146,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "f253b6de334ed317e0050c93b58c0c737f9f42e082a5964e8926b9b599b08314",
+            "path": "Module/api/routes/assess.py",
+            "lines": "1-8",
+            "relevance": 0.3469806050734943,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "8435a773da865ee1e3998c3be265585eba11afeded029aa96bbf46d70eb4ed1f",
+            "path": "Module/api/main.py",
+            "lines": "39-41",
+            "relevance": 0.3445402823285636,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "9f908ce45b402abe7d9752f9863b953c03eb91379d78ce20c5bef0620eb2c491",
+            "path": "client/src/setupTests.js",
+            "lines": "1-5",
+            "relevance": 0.2739579648132843,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [],
+    "answer": "The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-02",
+    "lang": "vi",
+    "question": "Hàm create_access_token tạo token như thế nào?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 7771,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 7730,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 5167
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/services/auth_service.py:21-26"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 5166,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "4031d6325ea77609af7b604f0844b1f15279597c8cac5e1ba2351e545226ffa1",
+            "path": "backend/app/services/auth_service.py",
+            "lines": "21-26",
+            "relevance": 0.7659887044294904,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+            "path": "backend/app/routers/auth.py",
+            "lines": "70-80",
+            "relevance": 0.6968838889926925,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "e641c0fbddc6280509f1c688a0f2b182c859c789f7c0d8d5c4167dd292a71ffc",
+            "path": "backend/app/schemas/user.py",
+            "lines": "41-43",
+            "relevance": 0.4327860706757353,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "e38382951855d67d984479aa1dfaba3784894bb1701156c1cf99f10dd7153694",
+            "path": "backend/app/routers/auth.py",
+            "lines": "1-21",
+            "relevance": 0.28533035394725625,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "88b8064d2b33f49aa19fa291629f009dcd6955298b0f73747c9dba956bf8eab5",
+            "path": "backend/app/services/auth_service.py",
+            "lines": "1-12",
+            "relevance": 0.4059340694359873,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+            "path": "backend/seed_demo.py",
+            "lines": "110-169",
+            "relevance": 0.2846456304694937,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "a61f955ba3ec9bba47e46c9e6f3787a3fd13aafe7c52a3b3a4b7af2001ab2646",
+            "path": "client/src/context/AuthContext.jsx",
+            "lines": "19-24",
+            "relevance": 0.3947874812458735,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "c83b0d0c756b29729d1a7a7fd17c236c81e1c959a084640641880d633b6e94ec",
+            "path": "client/src/pages/Journaling.jsx",
+            "lines": "321-380",
+            "relevance": 0.2829893386892107,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 2561,
+        "input_tokens": 586,
+        "output_tokens": 259
+      }
+    ],
+    "answer": "Hàm `create_access_token` tính thời điểm hết hạn bằng `datetime.now(timezone.utc)` cộng với `expires_delta` nếu có, hoặc mặc định là `timedelta(minutes=settings.access_token_expire_minutes)` [1]. Sau đó hàm tạo payload `{\"sub\": str(user_id), \"exp\": expire}` và mã hóa payload bằng `jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)` [1]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-02",
+    "lang": "en",
+    "question": "How does the create_access_token function create a token?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 5415,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 5384,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 4,
+        "ms": 3455
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/services/auth_service.py:21-26",
+      "Smart-Journaling-System:backend/app/routers/auth.py:70-80"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 3454,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "4031d6325ea77609af7b604f0844b1f15279597c8cac5e1ba2351e545226ffa1",
+            "path": "backend/app/services/auth_service.py",
+            "lines": "21-26",
+            "relevance": 0.7902330909982893,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+            "path": "backend/app/routers/auth.py",
+            "lines": "70-80",
+            "relevance": 0.6989428776455637,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "e641c0fbddc6280509f1c688a0f2b182c859c789f7c0d8d5c4167dd292a71ffc",
+            "path": "backend/app/schemas/user.py",
+            "lines": "41-43",
+            "relevance": 0.7375597467917747,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "a61f955ba3ec9bba47e46c9e6f3787a3fd13aafe7c52a3b3a4b7af2001ab2646",
+            "path": "client/src/context/AuthContext.jsx",
+            "lines": "19-24",
+            "relevance": 0.647087802071137,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "88b8064d2b33f49aa19fa291629f009dcd6955298b0f73747c9dba956bf8eab5",
+            "path": "backend/app/services/auth_service.py",
+            "lines": "1-12",
+            "relevance": 0.4355510253899729,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "e38382951855d67d984479aa1dfaba3784894bb1701156c1cf99f10dd7153694",
+            "path": "backend/app/routers/auth.py",
+            "lines": "1-21",
+            "relevance": 0.28533035394725625,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "f35ef0beb213be3821ba618cc42175304e0c6c7f78179d2c6016119fa914644c",
+            "path": "backend/app/config.py",
+            "lines": "4-13",
+            "relevance": 0.2793537506010284,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "59f26a446c9da29af9a5709b0af8443edce71d82408ee4285de43ce782083233",
+            "path": "backend/app/schemas/user.py",
+            "lines": "51-52",
+            "relevance": 0.4101179905304829,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 1927,
+        "input_tokens": 706,
+        "output_tokens": 277
+      }
+    ],
+    "answer": "`create_access_token` builds a JWT as follows [1]:\n\n1. It computes the expiration time as the current UTC time plus `expires_delta`, or, if that argument is not provided, plus `timedelta(minutes=settings.access_token_expire_minutes)` [1].\n2. It constructs the payload `{\"sub\": str(user_id), \"exp\": expire}`, storing the user ID as a string under `sub` and the expiration under `exp` [1].\n3. It returns `jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)`, signing the payload with the configured secret key and algorithm [1].\n\nThe login route calls it as `create_access_token(user.id)` and returns the resulting token as `Token(access_token=access_token)` [2]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-03",
+    "lang": "vi",
+    "question": "Khi gọi POST /api/entries/{id}/analyze thì backend xử lý những bước nào?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 5293,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 5266,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 4,
+        "ms": 2149
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/routers/entries.py:87-96",
+      "Smart-Journaling-System:backend/app/services/ai_service.py:30-89"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 2148,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "4fd255f94abc24577d060e629e9b0317a387f05a26eb8b7ed8a2f8dee602cb7e",
+            "path": "client/src/pages/Journaling.jsx",
+            "lines": "98-130",
+            "relevance": 0.8150748566785135,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "50fe3e7326f29fa6925df5067d396f52015c049ebad8e83fd3692b1242ad30fc",
+            "path": "backend/app/routers/entries.py",
+            "lines": "87-96",
+            "relevance": 0.533680134703147,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "3db1e72f8b5216485c9dd1aefccb690276cb1d740bcfa5ed64da885630afa376",
+            "path": "Module/src/preprocess.py",
+            "lines": "5-33",
+            "relevance": 0.2906196383651585,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "593576d46bacae201f8b3ad5b7803113e4f6c205bf4b234bfaa8173d7e3cfbdb",
+            "path": "backend/app/services/ai_service.py",
+            "lines": "30-89",
+            "relevance": 0.5148550788204305,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "c58d5d2d1ec60ff26ceb606a60fc0d13ba0af07e7abb15a433835db765346176",
+            "path": "client/src/pages/Journaling.jsx",
+            "lines": "71-130",
+            "relevance": 0.2906079666787495,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "80e96ddcb8484586ae4f516f4cabc7bbb867a27339c3e2bc9a270bf78d4f4c3e",
+            "path": "backend/app/routers/entries.py",
+            "lines": "99-106",
+            "relevance": 0.4920652410036337,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "8916c61ca8c3db434f98b7fdca347fd68a4efd7f3792a2bd3e232294aebd418a",
+            "path": "Module/api/services/module1.py",
+            "lines": "1-32",
+            "relevance": 0.2903608839559852,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "6f1ad8dcabd386b12ceb540915277c67f76ff73e0125657bdc0800d3bf094884",
+            "path": "Module/api/routes/assess.py",
+            "lines": "27-38",
+            "relevance": 0.28932640742914917,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 3115,
+        "input_tokens": 1523,
+        "output_tokens": 698
+      }
+    ],
+    "answer": "Khi gọi `POST /api/entries/{entry_id}/analyze`, backend xử lý các bước sau:\n\n1. **Router `analyze_entry`**: trước tiên xác minh quyền sở hữu entry bằng `entry_service.get_entry_by_id(db, current_user.id, entry_id)`, sau đó gọi `ai_service.analyze_entry(db, entry_id)` và trả về kết quả [2].\n\n2. **Service `analyze_entry`**:\n   - Truy vấn `Entry` theo `entry_id`; nếu không tìm thấy thì raise `ValueError` [3].\n   - Gọi Module-1 qua `httpx.AsyncClient` (timeout 30.0) tới `{settings.module1_url}/api/analyze` với body `{\"text\": entry.content}`, và `raise_for_status()` [3].\n   - Nếu gọi Module-1 gặp exception, trả về `_upsert_empty_analysis(db, entry_id)` để entry vẫn được lưu [3].\n   - Parse kết quả: `emotions` (list, lấy phần tử đầu làm `emotion_label`, mặc định `\"neutral\"`), `emotion_scores` để lấy `confidence` của emotion chính, `hate`/`hate_speech` và `hate_score`/`hate_confidence`; nếu `hate_score < HATE_MIN_CONFIDENCE` thì đặt `hate_label = \"Clean\"` [3].\n   - Lấy `needs_assessment` và `assessment` (gồm `condition`, `confidence`, `severity`, `conditions`) [3].\n   - Ánh xạ emotion sang `summary_group`, lấy `mood_label_vi`, `mood_color`, sinh `ai_summary` và `ai_tags` [3].\n   - **Upsert**: nếu đã có `AnalysisResult` cho entry thì xóa (và `flush`), sau đó tạo bản ghi `AnalysisResult` mới [3].\n\nLưu ý: không có repository fallback nào được sử dụng; toàn bộ bằng chứng đến từ các đoạn mã trong Scope được cung cấp."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-03",
+    "lang": "en",
+    "question": "What steps does the backend take when POST /api/entries/{id}/analyze is called?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 8638,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 8616,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 5,
+        "ms": 4144
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/routers/entries.py:87-96",
+      "Smart-Journaling-System:backend/app/services/ai_service.py:30-89",
+      "Smart-Journaling-System:Module/api/routes/analyze.py:54-74"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 4143,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "4fd255f94abc24577d060e629e9b0317a387f05a26eb8b7ed8a2f8dee602cb7e",
+            "path": "client/src/pages/Journaling.jsx",
+            "lines": "98-130",
+            "relevance": 0.7910167241554299,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "50fe3e7326f29fa6925df5067d396f52015c049ebad8e83fd3692b1242ad30fc",
+            "path": "backend/app/routers/entries.py",
+            "lines": "87-96",
+            "relevance": 0.8072998389645782,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "593576d46bacae201f8b3ad5b7803113e4f6c205bf4b234bfaa8173d7e3cfbdb",
+            "path": "backend/app/services/ai_service.py",
+            "lines": "30-89",
+            "relevance": 0.7788788872554252,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "6058df3ae0276b7662bdb9a2b664452fbfc074203fe615d4911915dd7fa13d2d",
+            "path": "Module/api/routes/analyze.py",
+            "lines": "54-74",
+            "relevance": 0.6989646381502531,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "333-392",
+            "relevance": 0.2808946493251067,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "242-263",
+            "relevance": 0.28067506993115676,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "80e96ddcb8484586ae4f516f4cabc7bbb867a27339c3e2bc9a270bf78d4f4c3e",
+            "path": "backend/app/routers/entries.py",
+            "lines": "99-106",
+            "relevance": 0.489858710385169,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "a27928b44f428bf98b2e91917324f2030f504d744afde6c77d1375dff054f1bd",
+            "path": "backend/seed_demo.py",
+            "lines": "42-57",
+            "relevance": 0.4483820461875172,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 4470,
+        "input_tokens": 1746,
+        "output_tokens": 1074
+      }
+    ],
+    "answer": "1. The router verifies ownership by calling `entry_service.get_entry_by_id(db, current_user.id, entry_id)`, then calls `await ai_service.analyze_entry(db, entry_id)` and returns the result [2].\n2. `analyze_entry` loads the `Entry` by `entry_id`; if it does not exist, it raises `ValueError` [3].\n3. It POSTs `{\"text\": entry.content}` to `{settings.module1_url}/api/analyze` with a 30-second timeout; if that call fails, it stores and returns an empty analysis via `_upsert_empty_analysis` [3].\n4. The Module-1 `/api/analyze` endpoint runs `module1.analyze` for multi-label emotion and hate-speech analysis, and if `needs_assessment` is true, calls `assess` for Module-2 and includes the `assessment` [4].\n5. On success, the backend parses `emotions` (first label or `neutral`), the primary emotion confidence from `emotion_scores`, and `hate`/`hate_score`; it forces `hate_label` to `Clean` when `hate_score < HATE_MIN_CONFIDENCE` [3].\n6. It reads `needs_assessment` and assessment fields such as `condition`, `confidence`, `severity`, and `conditions` [3].\n7. It maps the emotion to a summary group, mood label/color, generates an AI summary and tags, then upserts `AnalysisResult` by deleting any existing row for the entry, flushing, and inserting the new result [3]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-04",
+    "lang": "vi",
+    "question": "Khi nào một tình trạng sức khỏe tâm thần của người dùng được đánh dấu confirmed?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 2270,
+    "verdict": "FAIL",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2258,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 1149
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 1148,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "dca30f71928ad8b6cf5df4de217b2f0399ec87df3e358f70f8046c5cff147ef8",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "310-369",
+            "relevance": 0.6307727853259126,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+            "path": "backend/seed_demo.py",
+            "lines": "110-169",
+            "relevance": 0.2947661512256976,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "d9b2220bb61b29e59594a20bb2ef02736c3a490cf8b8d81adf2315e8b7ec383a",
+            "path": "backend/app/routers/trends.py",
+            "lines": "70-92",
+            "relevance": 0.36622782805964194,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "077a6c5fc4cb8ba74cf864daa7226eadbffe496ef328530ee882c01210077a95",
+            "path": "backend/app/models/user_condition.py",
+            "lines": "9-51",
+            "relevance": 0.35756863890422974,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+            "path": "backend/app/constants.py",
+            "lines": "1-78",
+            "relevance": 0.2945082036470407,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "08fe10de1ea7fb395d181f73bf85738cd3a8500c7104a128af9000dd931fa7ab",
+            "path": "backend/app/schemas/trends.py",
+            "lines": "46-74",
+            "relevance": 0.355777731905608,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "60eed57d0e619227e33a7b0e494b4bda24186bdce0926dd32e3ff69d3ee86b63",
+            "path": "Module/api/services/module2.py",
+            "lines": "74-87",
+            "relevance": 0.2934911917741038,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "2a7e7a31be3b11a77fc5d0ab35bf5037ea1d0d9891ea5fa49983a2c57d624598",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "351-410",
+            "relevance": 0.351149326973341,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 1107,
+        "input_tokens": 1111,
+        "output_tokens": 96
+      }
+    ],
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-04",
+    "lang": "en",
+    "question": "When is a user's mental health condition marked as confirmed?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 3750,
+    "verdict": "FAIL",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 3731,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 6,
+        "ms": 953
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/models/user_condition.py:9-51"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 949,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "d9b2220bb61b29e59594a20bb2ef02736c3a490cf8b8d81adf2315e8b7ec383a",
+            "path": "backend/app/routers/trends.py",
+            "lines": "70-92",
+            "relevance": 0.7711241993115416,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "44416a238d1ef45178f3b52bec54182163f0b5c131028a7490c237151e2a21bc",
+            "path": "backend/app/schemas/trends.py",
+            "lines": "86-89",
+            "relevance": 0.7579728824688357,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "2a7e7a31be3b11a77fc5d0ab35bf5037ea1d0d9891ea5fa49983a2c57d624598",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "351-410",
+            "relevance": 0.7227163537179062,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "077a6c5fc4cb8ba74cf864daa7226eadbffe496ef328530ee882c01210077a95",
+            "path": "backend/app/models/user_condition.py",
+            "lines": "9-51",
+            "relevance": 0.724786353295183,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "1-182",
+            "relevance": 0.722066755072323,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "cf0c46f308f72f41cf0071ec7b76f82313d193a1bb973109c793641b12c54bee",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "360-412",
+            "relevance": 0.28326642098145866,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "08fe10de1ea7fb395d181f73bf85738cd3a8500c7104a128af9000dd931fa7ab",
+            "path": "backend/app/schemas/trends.py",
+            "lines": "46-74",
+            "relevance": 0.45549497353038676,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "242-263",
+            "relevance": 0.2827190539440276,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 2776,
+        "input_tokens": 4703,
+        "output_tokens": 222
+      }
+    ],
+    "answer": "A user’s mental health condition is marked as confirmed when its `warning_level` is `'alert'` or `'urgent'` [4]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-05",
+    "lang": "vi",
+    "question": "Danh sách triggered_emotions được tính như thế nào và những nhãn cảm xúc nào bị loại?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 6207,
+    "verdict": "FAIL",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 6164,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 2913
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 2912,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+            "path": "backend/app/constants.py",
+            "lines": "1-78",
+            "relevance": 0.7119301194749532,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "15c3f62acfb49190820d64bf7fdc9ddf036428d1509e68fe69cd71ffe80e9eb5",
+            "path": "Module/api/services/module1.py",
+            "lines": "43-55",
+            "relevance": 0.6496615401404218,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "5722390bbb7c2049b2f7bb8d1ca3b818aa95a41d55d4dacd40333d2ddc979656",
+            "path": "backend/app/schemas/trends.py",
+            "lines": "34-38",
+            "relevance": 0.3787413837485994,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "60eed57d0e619227e33a7b0e494b4bda24186bdce0926dd32e3ff69d3ee86b63",
+            "path": "Module/api/services/module2.py",
+            "lines": "74-87",
+            "relevance": 0.29442990544400927,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "3db1e72f8b5216485c9dd1aefccb690276cb1d740bcfa5ed64da885630afa376",
+            "path": "Module/src/preprocess.py",
+            "lines": "5-33",
+            "relevance": 0.29380816643475455,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "fdbd9cc1a74ccac5383b5c48823d78bba3d4db1ed0bd4db8b21446cf245748d8",
+            "path": "Module/inference.py",
+            "lines": "25-84",
+            "relevance": 0.3616657055959913,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "0c37bc8edd8b05b6c72743815ee5892d699caf520cf1258e58bbf830f12d2df2",
+            "path": "backend/app/schemas/trends.py",
+            "lines": "41-43",
+            "relevance": 0.35984425910364454,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "1a823187c5a0bdbce24448d66f499b082471bd83ad5f0fef6e84bd572b5d030c",
+            "path": "backend/app/services/ai_service.py",
+            "lines": "1-29",
+            "relevance": 0.35860547683353694,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 3249,
+        "input_tokens": 3330,
+        "output_tokens": 441
+      }
+    ],
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-05",
+    "lang": "en",
+    "question": "How is the triggered_emotions list computed and which emotion labels are excluded?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 2818,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2790,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 4,
+        "ms": 990
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:Module/api/services/module1.py:43-55"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 989,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "15c3f62acfb49190820d64bf7fdc9ddf036428d1509e68fe69cd71ffe80e9eb5",
+            "path": "Module/api/services/module1.py",
+            "lines": "43-55",
+            "relevance": 0.734396078603517,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "fdbd9cc1a74ccac5383b5c48823d78bba3d4db1ed0bd4db8b21446cf245748d8",
+            "path": "Module/inference.py",
+            "lines": "25-84",
+            "relevance": 0.7256725474731771,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+            "path": "backend/app/constants.py",
+            "lines": "1-78",
+            "relevance": 0.47927038258808075,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "0c37bc8edd8b05b6c72743815ee5892d699caf520cf1258e58bbf830f12d2df2",
+            "path": "backend/app/schemas/trends.py",
+            "lines": "41-43",
+            "relevance": 0.4527451396362316,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "c36b56026d4a9d344d478ce699b279f780456e936631a4168ff55abe233bd87c",
+            "path": "Module/api/routes/analyze.py",
+            "lines": "36-51",
+            "relevance": 0.28809909522869515,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "242-263",
+            "relevance": 0.28480126627757,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "333-392",
+            "relevance": 0.28383705692136996,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "1a823187c5a0bdbce24448d66f499b082471bd83ad5f0fef6e84bd572b5d030c",
+            "path": "backend/app/services/ai_service.py",
+            "lines": "1-29",
+            "relevance": 0.44337830383117144,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 1798,
+        "input_tokens": 3921,
+        "output_tokens": 226
+      }
+    ],
+    "answer": "`triggered_emotions` is computed in `analyze()` by filtering the predicted emotions: it keeps only labels that are **not** in `SAFE_EMOTIONS` [1]. The same function then sets `needs_assessment` to `True` when `triggered_emotions` is non-empty or when the hate-speech label differs from `SAFE_HATE_LABEL` [1].\n\nThe excerpts do not show the contents of `SAFE_EMOTIONS`, so the specific excluded labels cannot be determined from the supplied evidence."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-06",
+    "lang": "vi",
+    "question": "Admin vô hiệu hóa một người dùng như thế nào, có chặn tự vô hiệu hóa chính mình không?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 2447,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2428,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 1014
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/services/admin_service.py:93-114"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 1013,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "420fb65cd7e0e5b0d8fa7ac7bfb7b43340ee25d1d3f0cc7f33f3a8657a2f3c64",
+            "path": "backend/app/services/admin_service.py",
+            "lines": "93-114",
+            "relevance": 0.7161208877472037,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "1c15f1da90fbdd2c9dbdce711a6b87a30749044b88750f5d2764fcf2164cc025",
+            "path": "backend/app/routers/admin.py",
+            "lines": "41-47",
+            "relevance": 0.36936546341032084,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+            "path": "backend/seed_demo.py",
+            "lines": "110-169",
+            "relevance": 0.2947184812177951,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+            "path": "backend/app/constants.py",
+            "lines": "1-78",
+            "relevance": 0.29429659170300215,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "dd3f6f1fd0b214adae639cfd8da22383c5d65511e74bdc11a28959dcabb1db16",
+            "path": "client/src/pages/admin/AdminDashboard.jsx",
+            "lines": "172-231",
+            "relevance": 0.3163189908653712,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "a080b28b4eb78fc192d6b452970fbe0b5e792e82ba63afe69d1fb99ce437eed7",
+            "path": "backend/app/routers/auth.py",
+            "lines": "42-48",
+            "relevance": 0.3158473183996301,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "b12593fe38cc42d8331cd13d305be54fb14bf1a975eac9600bb517af16f68760",
+            "path": "backend/seed_demo.py",
+            "lines": "60-119",
+            "relevance": 0.2935016995238285,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "64e257e7d89b1ecf1417266dbac9268be4d7d056b8e74e4691b42f1ed21d6df6",
+            "path": "client/src/pages/admin/AdminDashboard.jsx",
+            "lines": "151-210",
+            "relevance": 0.3096134484516849,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 1413,
+        "input_tokens": 566,
+        "output_tokens": 336
+      }
+    ],
+    "answer": "Admin không có thao tác \"vô hiệu hóa\" riêng mà dùng hàm `toggle_user_active` để đảo trạng thái `is_active` của người dùng: tìm user theo `user_id`, nếu không thấy thì trả `HTTPException` 404 với chi tiết \"Không tìm thấy người dùng\", sau đó đảo `user.is_active = not user.is_active`, `commit` và `refresh`, rồi trả `AdminToggleActiveResponse` kèm thông báo \"Đã kích hoạt/vô hiệu hóa tài khoản {username}\" [1].\n\nCó chặn tự vô hiệu hóa chính mình: nếu `user_id == current_admin_id`, hàm ném `HTTPException` với status 400 và detail \"Không thể vô hiệu hóa chính mình\" [1]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-06",
+    "lang": "en",
+    "question": "How does an admin deactivate a user, and is self-deactivation prevented?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 2912,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2825,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 1282
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/routers/admin.py:41-47",
+      "Smart-Journaling-System:backend/app/services/admin_service.py:93-114"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 1282,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "420fb65cd7e0e5b0d8fa7ac7bfb7b43340ee25d1d3f0cc7f33f3a8657a2f3c64",
+            "path": "backend/app/services/admin_service.py",
+            "lines": "93-114",
+            "relevance": 0.7581061774932532,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "333-392",
+            "relevance": 0.280932251890891,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "1c15f1da90fbdd2c9dbdce711a6b87a30749044b88750f5d2764fcf2164cc025",
+            "path": "backend/app/routers/admin.py",
+            "lines": "41-47",
+            "relevance": 0.46437473374304405,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "1-182",
+            "relevance": 0.27739074624775045,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "0e1c18a458c32a792f9e9467052172b19ba9015302aede72d11f96d9677ba004",
+            "path": "client/src/pages/admin/AdminDashboard.jsx",
+            "lines": "64-71",
+            "relevance": 0.4162708054670676,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "38c0ceea7682a0318593b33c827c45b2bc3f0f90568d558cca405baae5363f02",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "183-211",
+            "relevance": 0.27714161895317024,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "d9b2220bb61b29e59594a20bb2ef02736c3a490cf8b8d81adf2315e8b7ec383a",
+            "path": "backend/app/routers/trends.py",
+            "lines": "70-92",
+            "relevance": 0.2761499804197644,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "dd3f6f1fd0b214adae639cfd8da22383c5d65511e74bdc11a28959dcabb1db16",
+            "path": "client/src/pages/admin/AdminDashboard.jsx",
+            "lines": "172-231",
+            "relevance": 0.38769832447370967,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 1539,
+        "input_tokens": 627,
+        "output_tokens": 202
+      }
+    ],
+    "answer": "An admin deactivates a user by calling the `PATCH /users/{user_id}/toggle-active` endpoint, which requires admin authentication and delegates to `toggle_user_active` [2]. That service flips the target user's `is_active` flag (`user.is_active = not user.is_active`), commits, and returns a message indicating the account was \"kích hoạt\" (activated) or \"vô hiệu hóa\" (deactivated) [1].\n\nSelf-deactivation is prevented: if `user_id == current_admin_id`, the service raises HTTP 400 with detail \"Không thể vô hiệu hóa chính mình\" [1]. It also returns 404 \"Không tìm thấy người dùng\" if the user does not exist [1]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-07",
+    "lang": "vi",
+    "question": "Các endpoint thống kê xu hướng (trends) gồm những gì và mỗi endpoint trả về dữ liệu gì?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 2990,
+    "verdict": "FAIL",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2969,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 1,
+        "ms": 729
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 727,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "cde825d0fb443c8e9060f7a7c6e15e58814ef8022e2fa78629fa3be4fa734ba0",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "160-219",
+            "relevance": 0.6649028476610848,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "7e8540f82d21accc56702e37b7950a1b94a3bd1959d28182bdb3977c9bf17074",
+            "path": "backend/app/seed.py",
+            "lines": "1-57",
+            "relevance": 0.2934941522579777,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "e946cfa1a40eca6806da4656ab1728a38c103d31797dd8688ff13166c5e01cec",
+            "path": "backend/app/routers/trends.py",
+            "lines": "1-34",
+            "relevance": 0.44932220790799127,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "3db1e72f8b5216485c9dd1aefccb690276cb1d740bcfa5ed64da885630afa376",
+            "path": "Module/src/preprocess.py",
+            "lines": "5-33",
+            "relevance": 0.2926107054762484,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "e38537725168daeeb42e0a4f936087472b4cc06f0233717ad555c3b9f0ec15fd",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "110-169",
+            "relevance": 0.4369957210501138,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+            "path": "backend/app/constants.py",
+            "lines": "1-78",
+            "relevance": 0.2910924107905805,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "ac3fc4cdf58bc6f3df9cd8884734db3e1c9689f163ec24865efe1942decffc93",
+            "path": "backend/app/schemas/admin.py",
+            "lines": "6-12",
+            "relevance": 0.4021267421884857,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+            "path": "backend/seed_demo.py",
+            "lines": "110-169",
+            "relevance": 0.2910612883924649,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 2238,
+        "input_tokens": 1158,
+        "output_tokens": 94
+      }
+    ],
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-07",
+    "lang": "en",
+    "question": "What are the trends endpoints and what data does each one return?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 5645,
+    "verdict": "FAIL",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 5571,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 3182
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/routers/trends.py:1-34",
+      "Smart-Journaling-System:client/src/pages/Trends.jsx:101-160"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 3180,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "e946cfa1a40eca6806da4656ab1728a38c103d31797dd8688ff13166c5e01cec",
+            "path": "backend/app/routers/trends.py",
+            "lines": "1-34",
+            "relevance": 0.7434266166534127,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "b7410d83cb3a4323747f60adca1f46b227e4ac171ab1441c6cf41f4955ce43a0",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "101-160",
+            "relevance": 0.6902817032983414,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "1-182",
+            "relevance": 0.2760640184530142,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "242-263",
+            "relevance": 0.27375541830973366,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "e38537725168daeeb42e0a4f936087472b4cc06f0233717ad555c3b9f0ec15fd",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "110-169",
+            "relevance": 0.44397692100500225,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "333-392",
+            "relevance": 0.27127516304629573,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "0c37bc8edd8b05b6c72743815ee5892d699caf520cf1258e58bbf830f12d2df2",
+            "path": "backend/app/schemas/trends.py",
+            "lines": "41-43",
+            "relevance": 0.4221311663216592,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "87f3d92f9239fd2be5d08347ffd40a4f24eec13d7fc9b2c49fd06788edd57976",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "270-326",
+            "relevance": 0.2711005898311434,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 2387,
+        "input_tokens": 1428,
+        "output_tokens": 505
+      }
+    ],
+    "answer": "The trends router is mounted at prefix `/api/trends` [1]. The client calls five endpoints [2]:\n\n- `GET /api/trends/mood-chart?period={period}` — returns mood chart data; the response's `data_points` array contains entries with a `date` field [2].\n- `GET /api/trends/streak` — returns streak data (no further shape shown) [2].\n- `GET /api/trends/mental-index?period={period}` — returns `stress_level`, `stress_score`, `anxiety_level`, `anxiety_score`, `depression_level`, and `depression_score` [2].\n- `GET /api/trends/top-emotions?period={period}` — returns top emotions data (no further shape shown) [2].\n- `GET /api/trends/mental-health` — returns a `conditions` array whose entries have a `confirmed` flag, plus `dsm5_code` and `icd11_code` fields [2].\n\nThe router imports response schemas `MoodChartResponse`, `StreakResponse`, `MentalIndexResponse`, `TopEmotionsResponse`, and `MentalHealthSummaryResponse`, along with `WarningDisclaimer` [1]. The disclaimer is defined as mandatory for every response carrying `warning_level` fields [1]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-08",
+    "lang": "vi",
+    "question": "Backend xác thực người dùng từ token trong mỗi request như thế nào, khi nào trả lỗi 401 hoặc 403?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 1426,
+    "verdict": "FAIL",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1406,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 1406
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 1405,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "6dff2fa6881c9d7e7a7dacef922fee77d1226ab9985a8388457308bf6a9bad20",
+            "path": "backend/app/routers/auth.py",
+            "lines": "22-39",
+            "relevance": 0.44193883600086153,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+            "path": "backend/seed_demo.py",
+            "lines": "110-169",
+            "relevance": 0.2937816693456993,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+            "path": "backend/app/routers/auth.py",
+            "lines": "70-80",
+            "relevance": 0.42169232683353175,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "b12593fe38cc42d8331cd13d305be54fb14bf1a975eac9600bb517af16f68760",
+            "path": "backend/seed_demo.py",
+            "lines": "60-119",
+            "relevance": 0.29310360216025877,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+            "path": "backend/app/constants.py",
+            "lines": "1-78",
+            "relevance": 0.2928168761720825,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "a61f955ba3ec9bba47e46c9e6f3787a3fd13aafe7c52a3b3a4b7af2001ab2646",
+            "path": "client/src/context/AuthContext.jsx",
+            "lines": "19-24",
+            "relevance": 0.40159577321912066,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "6f1ad8dcabd386b12ceb540915277c67f76ff73e0125657bdc0800d3bf094884",
+            "path": "Module/api/routes/assess.py",
+            "lines": "27-38",
+            "relevance": 0.2924360715951714,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "d0ab6b0ccfe8057cbac542ea207241bae96d58cb3bfaa7d6b21873d9077107a0",
+            "path": "client/src/api/client.js",
+            "lines": "1-24",
+            "relevance": 0.3900863094049483,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [],
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-08",
+    "lang": "en",
+    "question": "How does the backend authenticate a user from the token on each request, and when does it return 401 or 403?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 3421,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 3392,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 3,
+        "ms": 1599
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/routers/auth.py:22-39",
+      "Smart-Journaling-System:backend/app/routers/auth.py:70-80",
+      "Smart-Journaling-System:client/src/api/client.js:1-24"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 1598,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "6dff2fa6881c9d7e7a7dacef922fee77d1226ab9985a8388457308bf6a9bad20",
+            "path": "backend/app/routers/auth.py",
+            "lines": "22-39",
+            "relevance": 0.6913080660116317,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+            "path": "backend/app/routers/auth.py",
+            "lines": "70-80",
+            "relevance": 0.6795247577681736,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "d0ab6b0ccfe8057cbac542ea207241bae96d58cb3bfaa7d6b21873d9077107a0",
+            "path": "client/src/api/client.js",
+            "lines": "1-24",
+            "relevance": 0.6783126186164536,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "de7650cc7c5b885f4aa9134b1ccc5fc5a3535e19d0a705dd588f4407215bba71",
+            "path": "client/src/context/AuthContext.jsx",
+            "lines": "6-41",
+            "relevance": 0.39868084863280745,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "333-392",
+            "relevance": 0.28459441807325914,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "98cd3278cfde9c22291c0dd5f8bb620303b2c905c2ee28e16969033040ad4de8",
+            "path": "client/src/context/AuthContext.jsx",
+            "lines": "1-45",
+            "relevance": 0.38790875014588844,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "1-182",
+            "relevance": 0.28408373189985636,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "e38382951855d67d984479aa1dfaba3784894bb1701156c1cf99f10dd7153694",
+            "path": "backend/app/routers/auth.py",
+            "lines": "1-21",
+            "relevance": 0.2835288148492794,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 1792,
+        "input_tokens": 827,
+        "output_tokens": 494
+      }
+    ],
+    "answer": "The backend authenticates each request via the `get_current_user` dependency [1]:\n\n- It extracts the bearer token through `oauth2_scheme` and calls `decode_token(token)` [1].\n- If decoding returns `None`, it raises **401** with detail `\"Token không hợp lệ hoặc đã hết hạn\"` and `WWW-Authenticate: Bearer` [1].\n- Otherwise it loads the user with `get_user_by_id(db, token_data.user_id)`; if the user is missing or `not user.is_active`, it raises **401** with detail `\"Tài khoản không tồn tại hoặc đã bị vô hiệu hóa\"` [1].\n- On success it returns the `User` object [1].\n\nLogin also returns **401** when `authenticate_user` fails, with detail `\"Email hoặc mật khẩu không đúng\"`; on success it issues `create_access_token(user.id)` [2].\n\nThe client attaches the stored `nhatki_token` as `Authorization: Bearer <token>` and, on any **401** response outside `/login`, removes the token and redirects to `/login` [3].\n\nThe excerpts contain no code path returning **403**; only 401 responses are shown [1][2]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-09",
+    "lang": "vi",
+    "question": "Cấu hình mặc định của backend dùng cơ sở dữ liệu nào, access token hết hạn sau bao lâu và gọi Module-1 ở địa chỉ nào?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 2221,
+    "verdict": "FAIL",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2202,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 2202
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 2201,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+            "path": "backend/seed_demo.py",
+            "lines": "110-169",
+            "relevance": 0.29391794987867254,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "f35ef0beb213be3821ba618cc42175304e0c6c7f78179d2c6016119fa914644c",
+            "path": "backend/app/config.py",
+            "lines": "4-13",
+            "relevance": 0.4165737849929988,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "3db1e72f8b5216485c9dd1aefccb690276cb1d740bcfa5ed64da885630afa376",
+            "path": "Module/src/preprocess.py",
+            "lines": "5-33",
+            "relevance": 0.29378862364990044,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+            "path": "backend/app/main.py",
+            "lines": "1-40",
+            "relevance": 0.361181496325972,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "b12593fe38cc42d8331cd13d305be54fb14bf1a975eac9600bb517af16f68760",
+            "path": "backend/seed_demo.py",
+            "lines": "60-119",
+            "relevance": 0.2933759844749414,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "e641c0fbddc6280509f1c688a0f2b182c859c789f7c0d8d5c4167dd292a71ffc",
+            "path": "backend/app/schemas/user.py",
+            "lines": "41-43",
+            "relevance": 0.3454267517684822,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+            "path": "backend/app/constants.py",
+            "lines": "1-78",
+            "relevance": 0.2932077034816676,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "a61f955ba3ec9bba47e46c9e6f3787a3fd13aafe7c52a3b3a4b7af2001ab2646",
+            "path": "client/src/context/AuthContext.jsx",
+            "lines": "19-24",
+            "relevance": 0.3377162318313156,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [],
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-09",
+    "lang": "en",
+    "question": "What are the backend's default settings for the database, access token lifetime and the Module-1 address?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 2463,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2443,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 713
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/config.py:4-13"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 712,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "f35ef0beb213be3821ba618cc42175304e0c6c7f78179d2c6016119fa914644c",
+            "path": "backend/app/config.py",
+            "lines": "4-13",
+            "relevance": 0.7410714120007307,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "e641c0fbddc6280509f1c688a0f2b182c859c789f7c0d8d5c4167dd292a71ffc",
+            "path": "backend/app/schemas/user.py",
+            "lines": "41-43",
+            "relevance": 0.6324218652822851,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "4031d6325ea77609af7b604f0844b1f15279597c8cac5e1ba2351e545226ffa1",
+            "path": "backend/app/services/auth_service.py",
+            "lines": "21-26",
+            "relevance": 0.2844542155112695,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "077a6c5fc4cb8ba74cf864daa7226eadbffe496ef328530ee882c01210077a95",
+            "path": "backend/app/models/user_condition.py",
+            "lines": "9-51",
+            "relevance": 0.2838670371277366,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "121f6eec29add37e74efc61ada9a1565c38e03cc43893c8bf60ab54aac295372",
+            "path": "backend/app/config.py",
+            "lines": "1-3",
+            "relevance": 0.38083612518294846,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+            "path": "backend/app/main.py",
+            "lines": "1-40",
+            "relevance": 0.35511453899578815,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "1-182",
+            "relevance": 0.2827942853201293,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "59f26a446c9da29af9a5709b0af8443edce71d82408ee4285de43ce782083233",
+            "path": "backend/app/schemas/user.py",
+            "lines": "51-52",
+            "relevance": 0.3396553152850265,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 1728,
+        "input_tokens": 493,
+        "output_tokens": 166
+      }
+    ],
+    "answer": "- Database default: `database_url = \"sqlite:///./nhatki.db\"` [1].\n- Access token lifetime default: `access_token_expire_minutes = 1440` (24 giờ) [1].\n- Module-1 address default: `module1_url = \"http://localhost:8001\"` [1]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-10",
+    "lang": "vi",
+    "question": "Ảnh đại diện người dùng tải lên được lưu ở đâu và bị giới hạn những gì?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 744,
+    "verdict": "FAIL",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 728,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_no_evidence",
+        "reason": null,
+        "evidence": 0,
+        "ms": 728
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 726,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+            "path": "backend/seed_demo.py",
+            "lines": "110-169",
+            "relevance": 0.2946575005800322,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "b05fce90e63b15cfc24dd58ffd88aecaad418372206b4e884bcaf27013422636",
+            "path": "backend/app/services/user_service.py",
+            "lines": "37-62",
+            "relevance": 0.37754264215700695,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "b12593fe38cc42d8331cd13d305be54fb14bf1a975eac9600bb517af16f68760",
+            "path": "backend/seed_demo.py",
+            "lines": "60-119",
+            "relevance": 0.29336627115187425,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "fd5e376dec2cf074a5302257b5bfb44074a3f8aefbb7ad73c8d3121e038ae61f",
+            "path": "client/src/pages/Settings.jsx",
+            "lines": "322-330",
+            "relevance": 0.3431317963587657,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "10170d1de703fe45732568db283126f8da1292dd2029f1b5e02a2037dafe4b97",
+            "path": "backend/app/services/user_service.py",
+            "lines": "1-13",
+            "relevance": 0.33240382213173364,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+            "path": "backend/app/constants.py",
+            "lines": "1-78",
+            "relevance": 0.29299609636697854,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "7e8540f82d21accc56702e37b7950a1b94a3bd1959d28182bdb3977c9bf17074",
+            "path": "backend/app/seed.py",
+            "lines": "1-57",
+            "relevance": 0.29231154026821593,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "cce76aed5cd7899a57bc2b595bdc7e14b8e2cd39f955a11a37220911555e982b",
+            "path": "backend/app/routers/users.py",
+            "lines": "1-15",
+            "relevance": 0.3129931865339182,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [],
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-10",
+    "lang": "en",
+    "question": "Where is an uploaded user avatar stored and what limits apply to it?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 2877,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 2846,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 5,
+        "ms": 752
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/services/user_service.py:37-62",
+      "Smart-Journaling-System:backend/app/routers/users.py:47-54",
+      "Smart-Journaling-System:client/src/pages/Settings.jsx:322-330",
+      "Smart-Journaling-System:backend/app/routers/users.py:57-62",
+      "Smart-Journaling-System:backend/app/services/user_service.py:65-72"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 750,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "b05fce90e63b15cfc24dd58ffd88aecaad418372206b4e884bcaf27013422636",
+            "path": "backend/app/services/user_service.py",
+            "lines": "37-62",
+            "relevance": 0.7823756124373935,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "fbd7e5ba0a40290483601bbb0be1678fc856b3c654f38a483bbd8cae4797bed0",
+            "path": "backend/app/routers/users.py",
+            "lines": "47-54",
+            "relevance": 0.7060352284564745,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "081ddcbdf3799842bcfcdffc05b5c0e873e97be18e0ecfe6c2ffed70b7707355",
+            "path": "backend/app/routers/users.py",
+            "lines": "57-62",
+            "relevance": 0.6465440102076001,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "18b05a02252c9b96ef4bb7828a8dc01ea75d51389e875c6fc404acdd574dfdcc",
+            "path": "backend/app/services/user_service.py",
+            "lines": "65-72",
+            "relevance": 0.6470913302168466,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "242-263",
+            "relevance": 0.28567031026337647,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "fd5e376dec2cf074a5302257b5bfb44074a3f8aefbb7ad73c8d3121e038ae61f",
+            "path": "client/src/pages/Settings.jsx",
+            "lines": "322-330",
+            "relevance": 0.4607887545613871,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "333-392",
+            "relevance": 0.27431227075591563,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "10170d1de703fe45732568db283126f8da1292dd2029f1b5e02a2037dafe4b97",
+            "path": "backend/app/services/user_service.py",
+            "lines": "1-13",
+            "relevance": 0.39505666228696973,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 2092,
+        "input_tokens": 1093,
+        "output_tokens": 363
+      }
+    ],
+    "answer": "Uploaded avatars are saved by `user_service.update_avatar` under the `avatars` subdirectory of `settings.upload_dir` (created if missing), with the filename `{user_id}.{ext}`; the stored URL path is `/uploads/avatars/{filename}`, which is also written to `pref.avatar_url` [1]. The upload endpoint is `POST /me/avatar`, which returns `{\"avatar_url\": url}` [2]; the client posts the file to `/api/users/me/avatar` as multipart form data [5].\n\nLimits applied in `update_avatar` [1]:\n- File size must not exceed `settings.max_upload_size`; otherwise HTTP 413 is raised with a message stating the maximum in MB [1].\n- Only extensions `jpg`, `jpeg`, `png`, and `webp` are accepted; anything else raises HTTP 400 (\"Chỉ hỗ trợ JPG, PNG, WEBP.\") [1].\n\nDeletion (`DELETE /me/avatar`) removes the file at the stored path and clears `pref.avatar_url` [3][4]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-11",
+    "lang": "vi",
+    "question": "Hàm get_streak tính chuỗi ngày viết nhật ký liên tiếp như thế nào?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 5369,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 5351,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 6,
+        "ms": 1492
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/services/trends_service.py:49-104",
+      "Smart-Journaling-System:backend/app/schemas/trends.py:17-21",
+      "Smart-Journaling-System:backend/app/routers/trends.py:44-49",
+      "Smart-Journaling-System:backend/app/services/condition_service.py:218-234"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 1491,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "ac18d1cdb0029ba03ea3abfdf90cc7d21d644a91e3c55b4efdb4a08c198cbec4",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "260-319",
+            "relevance": 0.7436782901694217,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "c424f54b0bc927bdca1b4780d4a86d0f829b80d6dba04f21264019b2cd167359",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "251-310",
+            "relevance": 0.727240202791166,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "1681f5554f9b9cb86fce6588c33d79686eb42025659e52d0ef01ca6f92a912e7",
+            "path": "backend/app/schemas/trends.py",
+            "lines": "17-21",
+            "relevance": 0.5050103264416312,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "382cfad8e03567e8102db901ac37f1a4fb7c46084a9b4fda4b0b068262f79681",
+            "path": "backend/app/routers/trends.py",
+            "lines": "44-49",
+            "relevance": 0.5033643493276766,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+            "path": "backend/app/constants.py",
+            "lines": "1-78",
+            "relevance": 0.2920459847511378,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "cd4621943ad4d9c3a3d82836cd589d8fa3f0eecd36522383a6f8fe3d46a7a6bb",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "218-234",
+            "relevance": 0.49302730675447254,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "ceeab1b0edcf52c41203969b425c1f6e427df728a3e507264ebdce4b4b71ea0a",
+            "path": "backend/app/services/trends_service.py",
+            "lines": "49-104",
+            "relevance": 0.46704050699690736,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "f2879328ff6ea498b0aa11d356cabd65407ab04ec03c278e9e414a3fe218f525",
+            "path": "client/src/pages/Settings.jsx",
+            "lines": "84-124",
+            "relevance": 0.2918755406876743,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 3857,
+        "input_tokens": 2864,
+        "output_tokens": 869
+      }
+    ],
+    "answer": "Hàm `get_streak` trong `backend/app/services/trends_service.py` tính chuỗi như sau [6]:\n\n**Lấy dữ liệu**\n- Truy vấn các **ngày distinct** từ `Entry.created_at` của người dùng, sắp xếp giảm dần, đồng thời đếm tổng số bài viết [6].\n- Nếu không có ngày nào, trả về `current_streak=0`, `longest_streak=0`, `total_entries=0` [6].\n- Các giá trị ngày được chuẩn hoá về `date` (xử lý cả `str` và `datetime`) rồi sắp xếp giảm dần [6].\n\n**Chuỗi hiện tại (`current_streak`)**\n- Bắt đầu với `check = today` và duyệt danh sách ngày [6].\n- Nếu ngày trùng `check`: tăng `current` lên 1 và lùi `check` đi một ngày [6].\n- Trường hợp đặc biệt: nếu ngày đó là `today - 1 ngày` và `current == 0`, chuỗi được phép bắt đầu từ hôm qua — tăng `current` và đặt `check = d - 1 ngày` [6].\n- Ngược lại thì dừng vòng lặp [6].\n\n**Chuỗi dài nhất (`longest_streak`)**\n- Khởi tạo `longest = 1`, `run = 1`, duyệt các ngày liên tiếp trong danh sách đã sắp xếp [6].\n- Nếu hai ngày kề nhau chênh đúng 1 ngày, tăng `run` và cập nhật `longest = max(longest, run)`; nếu có khoảng trống thì đặt lại `run = 1` [6].\n\n**Kết quả trả về**\n- `StreakResponse` gồm `current_streak`, `longest_streak = max(longest, current)`, `total_entries`, và `last_entry_date = dates` [6]; cấu trúc này được định nghĩa trong schema `StreakResponse` [3] và được endpoint `GET /streak` trả về qua `trends_service.get_streak` [4].\n\nLưu ý: có một hàm khác `_count_consecutive_days` trong `condition_service.py` cũng đếm chuỗi ngày liên tiếp nhưng chỉ tính chuỗi gần nhất và dừng khi gặp khoảng trống [5]; đây không phải hàm mà endpoint streak sử dụng [4][6]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-11",
+    "lang": "en",
+    "question": "How does the get_streak function compute the consecutive journaling day streak?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 4762,
+    "verdict": "PASS",
+    "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "answered",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 4745,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 5,
+        "ms": 2117
+      }
+    },
+    "citations": [
+      "Smart-Journaling-System:backend/app/services/trends_service.py:49-104",
+      "Smart-Journaling-System:backend/app/schemas/trends.py:17-21",
+      "Smart-Journaling-System:backend/app/routers/trends.py:44-49"
+    ],
+    "viewer_ok": true,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 2116,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "cd4621943ad4d9c3a3d82836cd589d8fa3f0eecd36522383a6f8fe3d46a7a6bb",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "218-234",
+            "relevance": 0.8293253518229908,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "382cfad8e03567e8102db901ac37f1a4fb7c46084a9b4fda4b0b068262f79681",
+            "path": "backend/app/routers/trends.py",
+            "lines": "44-49",
+            "relevance": 0.8111552991795381,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "ceeab1b0edcf52c41203969b425c1f6e427df728a3e507264ebdce4b4b71ea0a",
+            "path": "backend/app/services/trends_service.py",
+            "lines": "49-104",
+            "relevance": 0.8041335772100764,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "1681f5554f9b9cb86fce6588c33d79686eb42025659e52d0ef01ca6f92a912e7",
+            "path": "backend/app/schemas/trends.py",
+            "lines": "17-21",
+            "relevance": 0.5480454889483988,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "87f3d92f9239fd2be5d08347ffd40a4f24eec13d7fc9b2c49fd06788edd57976",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "270-326",
+            "relevance": 0.28377168506432754,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "333-392",
+            "relevance": 0.2734001841637483,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "ac18d1cdb0029ba03ea3abfdf90cc7d21d644a91e3c55b4efdb4a08c198cbec4",
+            "path": "client/src/pages/Trends.jsx",
+            "lines": "260-319",
+            "relevance": 0.4649867121489401,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "0d9cab430ea43c2df5122205f5179e589dfc28635f0aa1d24d8e7952d24a7e60",
+            "path": "Module/api/services/module2.py",
+            "lines": "61-71",
+            "relevance": 0.2733737530700422,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 2626,
+        "input_tokens": 2015,
+        "output_tokens": 625
+      }
+    ],
+    "answer": "`get_streak` computes the streak as follows:\n\n- It queries distinct entry dates for the user, ordered descending, and separately counts total entries [3].\n- If there are no dates, it returns `current_streak=0`, `longest_streak=0`, and `total_entries=0` [3].\n- It normalizes dates to `date` objects and sorts them descending [3].\n- For the current streak, it starts from `today` and increments while each date matches the expected consecutive day; if the first date is yesterday, it allows that to start the streak; otherwise it stops [3].\n- For the longest streak, it iterates through adjacent sorted dates and increments the run when the difference is exactly one day, resetting otherwise [3].\n- It returns `current_streak`, `longest_streak=max(longest, current)`, `total_entries`, and `last_entry_date=dates` [3], matching the `StreakResponse` fields [4].\n- The `/streak` endpoint delegates to `trends_service.get_streak(db, current_user.id)` [2]."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-12",
+    "lang": "vi",
+    "question": "Hệ thống gửi email đặt lại mật khẩu được cài đặt ở đâu?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 4958,
+    "verdict": "PASS",
+    "note": "ngoài phạm vi: no_evidence, không citation",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 4944,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 3576
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 3575,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "c4f69abfc08a6b229e0d49486c7f46f78ca5724f73f03d6b09e9a7f8f9acdd9a",
+            "path": "client/src/pages/Settings.jsx",
+            "lines": "101-160",
+            "relevance": 0.509019783746731,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "7dd4777cc08d56ecbe27479e0c7c604e1222325641e17666a7a4ae072a1ac779",
+            "path": "client/src/pages/Settings.jsx",
+            "lines": "151-210",
+            "relevance": 0.5124319450345729,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "07a5a51f01ff3185bca3701760621bf029f7f79c7a7124452d77ccabcc20a7b8",
+            "path": "backend/app/schemas/user.py",
+            "lines": "46-48",
+            "relevance": 0.25232537102844327,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "b12593fe38cc42d8331cd13d305be54fb14bf1a975eac9600bb517af16f68760",
+            "path": "backend/seed_demo.py",
+            "lines": "60-119",
+            "relevance": 0.2907663769968537,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+            "path": "backend/app/routers/auth.py",
+            "lines": "70-80",
+            "relevance": 0.24159452794674463,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+            "path": "backend/seed_demo.py",
+            "lines": "110-169",
+            "relevance": 0.2898714055173696,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "7e8540f82d21accc56702e37b7950a1b94a3bd1959d28182bdb3977c9bf17074",
+            "path": "backend/app/seed.py",
+            "lines": "1-57",
+            "relevance": 0.2877863560780093,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "a61f955ba3ec9bba47e46c9e6f3787a3fd13aafe7c52a3b3a4b7af2001ab2646",
+            "path": "client/src/context/AuthContext.jsx",
+            "lines": "19-24",
+            "relevance": 0.2409162151171892,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 1367,
+        "input_tokens": 2098,
+        "output_tokens": 33
+      }
+    ],
+    "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục."
+  },
+  {
+    "config": "sjs_rerank_off",
+    "case": "SJS-12",
+    "lang": "en",
+    "question": "Where is sending the password reset email implemented?",
+    "focus": null,
+    "http": 201,
+    "elapsedMs": 1574,
+    "verdict": "PASS",
+    "note": "ngoài phạm vi: no_evidence, không citation",
+    "disclosure": false,
+    "searched": [
+      "OTHER"
+    ],
+    "executionStatus": "completed",
+    "answerStatus": "no_evidence",
+    "fallbackTriggered": false,
+    "fallbackReason": null,
+    "latencyMs": 1554,
+    "errorCode": null,
+    "sources": {
+      "Smart-Journaling-System": {
+        "focused": false,
+        "fallback": false,
+        "outcome": "searched_with_evidence",
+        "reason": null,
+        "evidence": 2,
+        "ms": 1018
+      }
+    },
+    "citations": [],
+    "viewer_ok": null,
+    "retrieval": [
+      {
+        "repo": "OTHER",
+        "rerank": false,
+        "ms": 1017,
+        "error": null,
+        "chunks": [
+          {
+            "chunk_id": "d5e18faf5e448399446e3723a058029fa316f9f79a36d4cbe71a198d60b35192",
+            "path": "client/src/pages/Login.jsx",
+            "lines": "18-36",
+            "relevance": 0.5881846803985631,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "e3dc82ce339cf3b2ccf3ca55f15bb38ac30bdf9d66f13804188963876a4d9763",
+            "path": "backend/app/services/auth_service.py",
+            "lines": "52-60",
+            "relevance": 0.5928473744143736,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": true
+          },
+          {
+            "chunk_id": "07a5a51f01ff3185bca3701760621bf029f7f79c7a7124452d77ccabcc20a7b8",
+            "path": "backend/app/schemas/user.py",
+            "lines": "46-48",
+            "relevance": 0.3425380539815364,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+            "path": "backend/app/services/condition_service.py",
+            "lines": "242-263",
+            "relevance": 0.27717094898917943,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "48905fc60efc34e779318b78c9a9b9058e01a800a13d1b5e7bec82e996cb24bd",
+            "path": "client/src/pages/Login.jsx",
+            "lines": "101-147",
+            "relevance": 0.3367090047897198,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "ad011025e078fa5cfd77b2f16eec3cb08b07ac9c1541175cabe72dbc235f49fc",
+            "path": "client/src/context/AuthContext.jsx",
+            "lines": "26-29",
+            "relevance": 0.27296512828539143,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "a61f955ba3ec9bba47e46c9e6f3787a3fd13aafe7c52a3b3a4b7af2001ab2646",
+            "path": "client/src/context/AuthContext.jsx",
+            "lines": "19-24",
+            "relevance": 0.3295615304828167,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          },
+          {
+            "chunk_id": "de7650cc7c5b885f4aa9134b1ccc5fc5a3535e19d0a705dd588f4407215bba71",
+            "path": "client/src/context/AuthContext.jsx",
+            "lines": "6-41",
+            "relevance": 0.2710143667939827,
+            "rerank": null,
+            "hybrid": null,
+            "provider": null,
+            "kept": false
+          }
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "fallback_prompt": false,
+        "error": null,
+        "ms": 535,
+        "input_tokens": 608,
+        "output_tokens": 25
+      }
+    ],
+    "answer": "The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories."
+  }
+]

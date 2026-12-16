@@ -1,0 +1,159 @@
+{
+  "request": {
+    "question": "Which HTTP library does the Python client use and how does it handle HTTP errors?",
+    "focusRepositoryIds": [
+      "<A>"
+    ]
+  },
+  "config": "rerank_off",
+  "case": "F05b",
+  "lang": "en",
+  "question": "Which HTTP library does the Python client use and how does it handle HTTP errors?",
+  "focus": [
+    "A"
+  ],
+  "http": 201,
+  "elapsedMs": 1523,
+  "verdict": "PASS",
+  "note": "Focus A -> fallback Scope B, trả lời và chỉ cite B, có câu báo fallback",
+  "disclosure": true,
+  "searched": [
+    "A",
+    "B"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": true,
+  "fallbackReason": "focused_evidence_insufficient",
+  "latencyMs": 1501,
+  "errorCode": null,
+  "sources": {
+    "d40-orders-api": {
+      "focused": true,
+      "fallback": false,
+      "outcome": "searched_no_evidence",
+      "reason": null,
+      "evidence": 0,
+      "ms": 6
+    },
+    "d40-orders-client": {
+      "focused": false,
+      "fallback": true,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 2,
+      "ms": 4
+    }
+  },
+  "citations": [
+    "d40-orders-client:client/orders.py:1-3",
+    "d40-orders-client:client/orders.py:4-9"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "A",
+      "rerank": false,
+      "ms": 5,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "0e711408c2fadb1622618e1edc731c6f441e0294e46755d494a5cbe8d6f28ac0",
+          "path": "api/main.py",
+          "lines": "23-25",
+          "relevance": 0.3339837558129521,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "19148d65e146adf801952a47250435089a3c49356b8cc486c296a0038eccb6ec",
+          "path": "api/main.py",
+          "lines": "13-20",
+          "relevance": 0.33083587036240586,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "beb13f7e5314405d4aa70d5f6b5dc1e4d99475196bcfb507b2f6b1bf6afea398",
+          "path": "api/main.py",
+          "lines": "1-4",
+          "relevance": 0.3170780486663061,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "2a1e5b6ccb18cdfa630e316da6e25ad296c617a926720da890548a2787682804",
+          "path": "api/main.py",
+          "lines": "5-7",
+          "relevance": 0.30189670738735014,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    },
+    {
+      "repo": "B",
+      "rerank": false,
+      "ms": 3,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "008c795192c65ebbf4df4b64dff4d72ed53ae608e915499bb9cf052c2fe6f354",
+          "path": "client/orders.py",
+          "lines": "4-9",
+          "relevance": 0.5760425760046345,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "d15d6447ae389b1e042ca24319d51a3fd265aa26b634706e0fa40155e5b3ffd8",
+          "path": "client/orders.py",
+          "lines": "1-3",
+          "relevance": 0.549234375713085,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1489,
+      "input_tokens": 432,
+      "output_tokens": 129
+    }
+  ],
+  "answer": "The selected Focus did not provide enough evidence; this answer also uses in-Scope fallback source(s): MinhVu309/d40-orders-client.\n\nEvidence comes from the fallback repository `MinhVu309/d40-orders-client`, not from `MinhVu309/d40-orders-api`.\n\nThe client uses `httpx` [2]. For HTTP errors, `get_order` calls `response.raise_for_status()` after the GET request, which raises an exception for error responses before parsing the JSON [1].",
+  "code_viewer": [
+    {
+      "repo": "d40-orders-client",
+      "file": "client/orders.py",
+      "range": "1-3",
+      "http": 200,
+      "lines": 3,
+      "ok": true
+    },
+    {
+      "repo": "d40-orders-client",
+      "file": "client/orders.py",
+      "range": "4-9",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    }
+  ]
+}

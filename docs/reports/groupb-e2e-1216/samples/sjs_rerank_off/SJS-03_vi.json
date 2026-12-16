@@ -1,0 +1,158 @@
+{
+  "request": {
+    "question": "Khi gọi POST /api/entries/{id}/analyze thì backend xử lý những bước nào?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-03",
+  "lang": "vi",
+  "question": "Khi gọi POST /api/entries/{id}/analyze thì backend xử lý những bước nào?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 5293,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 5266,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 4,
+      "ms": 2149
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/routers/entries.py:87-96",
+    "Smart-Journaling-System:backend/app/services/ai_service.py:30-89"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 2148,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "4fd255f94abc24577d060e629e9b0317a387f05a26eb8b7ed8a2f8dee602cb7e",
+          "path": "client/src/pages/Journaling.jsx",
+          "lines": "98-130",
+          "relevance": 0.8150748566785135,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "50fe3e7326f29fa6925df5067d396f52015c049ebad8e83fd3692b1242ad30fc",
+          "path": "backend/app/routers/entries.py",
+          "lines": "87-96",
+          "relevance": 0.533680134703147,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "3db1e72f8b5216485c9dd1aefccb690276cb1d740bcfa5ed64da885630afa376",
+          "path": "Module/src/preprocess.py",
+          "lines": "5-33",
+          "relevance": 0.2906196383651585,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "593576d46bacae201f8b3ad5b7803113e4f6c205bf4b234bfaa8173d7e3cfbdb",
+          "path": "backend/app/services/ai_service.py",
+          "lines": "30-89",
+          "relevance": 0.5148550788204305,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "c58d5d2d1ec60ff26ceb606a60fc0d13ba0af07e7abb15a433835db765346176",
+          "path": "client/src/pages/Journaling.jsx",
+          "lines": "71-130",
+          "relevance": 0.2906079666787495,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "80e96ddcb8484586ae4f516f4cabc7bbb867a27339c3e2bc9a270bf78d4f4c3e",
+          "path": "backend/app/routers/entries.py",
+          "lines": "99-106",
+          "relevance": 0.4920652410036337,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "8916c61ca8c3db434f98b7fdca347fd68a4efd7f3792a2bd3e232294aebd418a",
+          "path": "Module/api/services/module1.py",
+          "lines": "1-32",
+          "relevance": 0.2903608839559852,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "6f1ad8dcabd386b12ceb540915277c67f76ff73e0125657bdc0800d3bf094884",
+          "path": "Module/api/routes/assess.py",
+          "lines": "27-38",
+          "relevance": 0.28932640742914917,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 3115,
+      "input_tokens": 1523,
+      "output_tokens": 698
+    }
+  ],
+  "answer": "Khi gọi `POST /api/entries/{entry_id}/analyze`, backend xử lý các bước sau:\n\n1. **Router `analyze_entry`**: trước tiên xác minh quyền sở hữu entry bằng `entry_service.get_entry_by_id(db, current_user.id, entry_id)`, sau đó gọi `ai_service.analyze_entry(db, entry_id)` và trả về kết quả [2].\n\n2. **Service `analyze_entry`**:\n   - Truy vấn `Entry` theo `entry_id`; nếu không tìm thấy thì raise `ValueError` [3].\n   - Gọi Module-1 qua `httpx.AsyncClient` (timeout 30.0) tới `{settings.module1_url}/api/analyze` với body `{\"text\": entry.content}`, và `raise_for_status()` [3].\n   - Nếu gọi Module-1 gặp exception, trả về `_upsert_empty_analysis(db, entry_id)` để entry vẫn được lưu [3].\n   - Parse kết quả: `emotions` (list, lấy phần tử đầu làm `emotion_label`, mặc định `\"neutral\"`), `emotion_scores` để lấy `confidence` của emotion chính, `hate`/`hate_speech` và `hate_score`/`hate_confidence`; nếu `hate_score < HATE_MIN_CONFIDENCE` thì đặt `hate_label = \"Clean\"` [3].\n   - Lấy `needs_assessment` và `assessment` (gồm `condition`, `confidence`, `severity`, `conditions`) [3].\n   - Ánh xạ emotion sang `summary_group`, lấy `mood_label_vi`, `mood_color`, sinh `ai_summary` và `ai_tags` [3].\n   - **Upsert**: nếu đã có `AnalysisResult` cho entry thì xóa (và `flush`), sau đó tạo bản ghi `AnalysisResult` mới [3].\n\nLưu ý: không có repository fallback nào được sử dụng; toàn bộ bằng chứng đến từ các đoạn mã trong Scope được cung cấp.",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/entries.py",
+      "range": "87-96",
+      "http": 200,
+      "lines": 10,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/ai_service.py",
+      "range": "30-89",
+      "http": 200,
+      "lines": 60,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "request": {
+    "question": "Các endpoint thống kê xu hướng (trends) gồm những gì và mỗi endpoint trả về dữ liệu gì?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-07",
+  "lang": "vi",
+  "question": "Các endpoint thống kê xu hướng (trends) gồm những gì và mỗi endpoint trả về dữ liệu gì?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2990,
+  "verdict": "FAIL",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "no_evidence",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2969,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 1,
+      "ms": 729
+    }
+  },
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 727,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "cde825d0fb443c8e9060f7a7c6e15e58814ef8022e2fa78629fa3be4fa734ba0",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "160-219",
+          "relevance": 0.6649028476610848,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "7e8540f82d21accc56702e37b7950a1b94a3bd1959d28182bdb3977c9bf17074",
+          "path": "backend/app/seed.py",
+          "lines": "1-57",
+          "relevance": 0.2934941522579777,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "e946cfa1a40eca6806da4656ab1728a38c103d31797dd8688ff13166c5e01cec",
+          "path": "backend/app/routers/trends.py",
+          "lines": "1-34",
+          "relevance": 0.44932220790799127,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "3db1e72f8b5216485c9dd1aefccb690276cb1d740bcfa5ed64da885630afa376",
+          "path": "Module/src/preprocess.py",
+          "lines": "5-33",
+          "relevance": 0.2926107054762484,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "e38537725168daeeb42e0a4f936087472b4cc06f0233717ad555c3b9f0ec15fd",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "110-169",
+          "relevance": 0.4369957210501138,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+          "path": "backend/app/constants.py",
+          "lines": "1-78",
+          "relevance": 0.2910924107905805,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "ac3fc4cdf58bc6f3df9cd8884734db3e1c9689f163ec24865efe1942decffc93",
+          "path": "backend/app/schemas/admin.py",
+          "lines": "6-12",
+          "relevance": 0.4021267421884857,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+          "path": "backend/seed_demo.py",
+          "lines": "110-169",
+          "relevance": 0.2910612883924649,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 2238,
+      "input_tokens": 1158,
+      "output_tokens": 94
+    }
+  ],
+  "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+  "code_viewer": []
+}

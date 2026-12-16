@@ -1,0 +1,138 @@
+{
+  "request": {
+    "question": "Where is sending the password reset email implemented?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-12",
+  "lang": "en",
+  "question": "Where is sending the password reset email implemented?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 1574,
+  "verdict": "PASS",
+  "note": "ngoài phạm vi: no_evidence, không citation",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "no_evidence",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 1554,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 2,
+      "ms": 1018
+    }
+  },
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 1017,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "d5e18faf5e448399446e3723a058029fa316f9f79a36d4cbe71a198d60b35192",
+          "path": "client/src/pages/Login.jsx",
+          "lines": "18-36",
+          "relevance": 0.5881846803985631,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "e3dc82ce339cf3b2ccf3ca55f15bb38ac30bdf9d66f13804188963876a4d9763",
+          "path": "backend/app/services/auth_service.py",
+          "lines": "52-60",
+          "relevance": 0.5928473744143736,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "07a5a51f01ff3185bca3701760621bf029f7f79c7a7124452d77ccabcc20a7b8",
+          "path": "backend/app/schemas/user.py",
+          "lines": "46-48",
+          "relevance": 0.3425380539815364,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "242-263",
+          "relevance": 0.27717094898917943,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "48905fc60efc34e779318b78c9a9b9058e01a800a13d1b5e7bec82e996cb24bd",
+          "path": "client/src/pages/Login.jsx",
+          "lines": "101-147",
+          "relevance": 0.3367090047897198,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "ad011025e078fa5cfd77b2f16eec3cb08b07ac9c1541175cabe72dbc235f49fc",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "26-29",
+          "relevance": 0.27296512828539143,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "a61f955ba3ec9bba47e46c9e6f3787a3fd13aafe7c52a3b3a4b7af2001ab2646",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "19-24",
+          "relevance": 0.3295615304828167,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "de7650cc7c5b885f4aa9134b1ccc5fc5a3535e19d0a705dd588f4407215bba71",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "6-41",
+          "relevance": 0.2710143667939827,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 535,
+      "input_tokens": 608,
+      "output_tokens": 25
+    }
+  ],
+  "answer": "The indexed repositories in this conversation Scope did not provide enough evidence. Check the Scope/Focus selection or clarify if the question is about code outside the indexed repositories.",
+  "code_viewer": []
+}

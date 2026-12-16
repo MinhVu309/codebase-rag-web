@@ -1,0 +1,176 @@
+{
+  "request": {
+    "question": "Hàm get_streak tính chuỗi ngày viết nhật ký liên tiếp như thế nào?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-11",
+  "lang": "vi",
+  "question": "Hàm get_streak tính chuỗi ngày viết nhật ký liên tiếp như thế nào?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 5369,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 5351,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 6,
+      "ms": 1492
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/services/trends_service.py:49-104",
+    "Smart-Journaling-System:backend/app/schemas/trends.py:17-21",
+    "Smart-Journaling-System:backend/app/routers/trends.py:44-49",
+    "Smart-Journaling-System:backend/app/services/condition_service.py:218-234"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 1491,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "ac18d1cdb0029ba03ea3abfdf90cc7d21d644a91e3c55b4efdb4a08c198cbec4",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "260-319",
+          "relevance": 0.7436782901694217,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "c424f54b0bc927bdca1b4780d4a86d0f829b80d6dba04f21264019b2cd167359",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "251-310",
+          "relevance": 0.727240202791166,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "1681f5554f9b9cb86fce6588c33d79686eb42025659e52d0ef01ca6f92a912e7",
+          "path": "backend/app/schemas/trends.py",
+          "lines": "17-21",
+          "relevance": 0.5050103264416312,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "382cfad8e03567e8102db901ac37f1a4fb7c46084a9b4fda4b0b068262f79681",
+          "path": "backend/app/routers/trends.py",
+          "lines": "44-49",
+          "relevance": 0.5033643493276766,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+          "path": "backend/app/constants.py",
+          "lines": "1-78",
+          "relevance": 0.2920459847511378,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "cd4621943ad4d9c3a3d82836cd589d8fa3f0eecd36522383a6f8fe3d46a7a6bb",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "218-234",
+          "relevance": 0.49302730675447254,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "ceeab1b0edcf52c41203969b425c1f6e427df728a3e507264ebdce4b4b71ea0a",
+          "path": "backend/app/services/trends_service.py",
+          "lines": "49-104",
+          "relevance": 0.46704050699690736,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "f2879328ff6ea498b0aa11d356cabd65407ab04ec03c278e9e414a3fe218f525",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "84-124",
+          "relevance": 0.2918755406876743,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 3857,
+      "input_tokens": 2864,
+      "output_tokens": 869
+    }
+  ],
+  "answer": "Hàm `get_streak` trong `backend/app/services/trends_service.py` tính chuỗi như sau [6]:\n\n**Lấy dữ liệu**\n- Truy vấn các **ngày distinct** từ `Entry.created_at` của người dùng, sắp xếp giảm dần, đồng thời đếm tổng số bài viết [6].\n- Nếu không có ngày nào, trả về `current_streak=0`, `longest_streak=0`, `total_entries=0` [6].\n- Các giá trị ngày được chuẩn hoá về `date` (xử lý cả `str` và `datetime`) rồi sắp xếp giảm dần [6].\n\n**Chuỗi hiện tại (`current_streak`)**\n- Bắt đầu với `check = today` và duyệt danh sách ngày [6].\n- Nếu ngày trùng `check`: tăng `current` lên 1 và lùi `check` đi một ngày [6].\n- Trường hợp đặc biệt: nếu ngày đó là `today - 1 ngày` và `current == 0`, chuỗi được phép bắt đầu từ hôm qua — tăng `current` và đặt `check = d - 1 ngày` [6].\n- Ngược lại thì dừng vòng lặp [6].\n\n**Chuỗi dài nhất (`longest_streak`)**\n- Khởi tạo `longest = 1`, `run = 1`, duyệt các ngày liên tiếp trong danh sách đã sắp xếp [6].\n- Nếu hai ngày kề nhau chênh đúng 1 ngày, tăng `run` và cập nhật `longest = max(longest, run)`; nếu có khoảng trống thì đặt lại `run = 1` [6].\n\n**Kết quả trả về**\n- `StreakResponse` gồm `current_streak`, `longest_streak = max(longest, current)`, `total_entries`, và `last_entry_date = dates` [6]; cấu trúc này được định nghĩa trong schema `StreakResponse` [3] và được endpoint `GET /streak` trả về qua `trends_service.get_streak` [4].\n\nLưu ý: có một hàm khác `_count_consecutive_days` trong `condition_service.py` cũng đếm chuỗi ngày liên tiếp nhưng chỉ tính chuỗi gần nhất và dừng khi gặp khoảng trống [5]; đây không phải hàm mà endpoint streak sử dụng [4][6].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/trends_service.py",
+      "range": "49-104",
+      "http": 200,
+      "lines": 56,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/schemas/trends.py",
+      "range": "17-21",
+      "http": 200,
+      "lines": 5,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/trends.py",
+      "range": "44-49",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/condition_service.py",
+      "range": "218-234",
+      "http": 200,
+      "lines": 17,
+      "ok": true
+    }
+  ]
+}

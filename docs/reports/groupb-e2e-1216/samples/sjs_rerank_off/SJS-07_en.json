@@ -1,0 +1,158 @@
+{
+  "request": {
+    "question": "What are the trends endpoints and what data does each one return?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-07",
+  "lang": "en",
+  "question": "What are the trends endpoints and what data does each one return?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 5645,
+  "verdict": "FAIL",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 5571,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 2,
+      "ms": 3182
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/routers/trends.py:1-34",
+    "Smart-Journaling-System:client/src/pages/Trends.jsx:101-160"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 3180,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "e946cfa1a40eca6806da4656ab1728a38c103d31797dd8688ff13166c5e01cec",
+          "path": "backend/app/routers/trends.py",
+          "lines": "1-34",
+          "relevance": 0.7434266166534127,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "b7410d83cb3a4323747f60adca1f46b227e4ac171ab1441c6cf41f4955ce43a0",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "101-160",
+          "relevance": 0.6902817032983414,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": true
+        },
+        {
+          "chunk_id": "c3ddd0eb416ae5be510c76a8ac297d403eb3dc4944d2b5009636b91ff0420d0c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "1-182",
+          "relevance": 0.2760640184530142,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "6e37f4adfc5a0b0fa0012781fcb3c5e4e076c618d1928e8e7cd1343018f05f8c",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "242-263",
+          "relevance": 0.27375541830973366,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "e38537725168daeeb42e0a4f936087472b4cc06f0233717ad555c3b9f0ec15fd",
+          "path": "client/src/pages/Trends.jsx",
+          "lines": "110-169",
+          "relevance": 0.44397692100500225,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "0f2170e7c9e4a57f520a6c3c34ea9a264da2120b4a1a7bf703b2eaa004aac2df",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "333-392",
+          "relevance": 0.27127516304629573,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "0c37bc8edd8b05b6c72743815ee5892d699caf520cf1258e58bbf830f12d2df2",
+          "path": "backend/app/schemas/trends.py",
+          "lines": "41-43",
+          "relevance": 0.4221311663216592,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "87f3d92f9239fd2be5d08347ffd40a4f24eec13d7fc9b2c49fd06788edd57976",
+          "path": "backend/app/services/condition_service.py",
+          "lines": "270-326",
+          "relevance": 0.2711005898311434,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 2387,
+      "input_tokens": 1428,
+      "output_tokens": 505
+    }
+  ],
+  "answer": "The trends router is mounted at prefix `/api/trends` [1]. The client calls five endpoints [2]:\n\n- `GET /api/trends/mood-chart?period={period}` — returns mood chart data; the response's `data_points` array contains entries with a `date` field [2].\n- `GET /api/trends/streak` — returns streak data (no further shape shown) [2].\n- `GET /api/trends/mental-index?period={period}` — returns `stress_level`, `stress_score`, `anxiety_level`, `anxiety_score`, `depression_level`, and `depression_score` [2].\n- `GET /api/trends/top-emotions?period={period}` — returns top emotions data (no further shape shown) [2].\n- `GET /api/trends/mental-health` — returns a `conditions` array whose entries have a `confirmed` flag, plus `dsm5_code` and `icd11_code` fields [2].\n\nThe router imports response schemas `MoodChartResponse`, `StreakResponse`, `MentalIndexResponse`, `TopEmotionsResponse`, and `MentalHealthSummaryResponse`, along with `WarningDisclaimer` [1]. The disclaimer is defined as mandatory for every response carrying `warning_level` fields [1].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/trends.py",
+      "range": "1-34",
+      "http": 200,
+      "lines": 34,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "client/src/pages/Trends.jsx",
+      "range": "101-160",
+      "http": 200,
+      "lines": 60,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "request": {
+    "question": "Which routers does the backend have and what is each router responsible for?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-01",
+  "lang": "en",
+  "question": "Which routers does the backend have and what is each router responsible for?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 4147,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 4105,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 653
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/main.py:1-40",
+    "Smart-Journaling-System:backend/app/routers/entries.py:1-17",
+    "Smart-Journaling-System:backend/app/routers/admin.py:1-21",
+    "Smart-Journaling-System:backend/app/routers/users.py:1-15",
+    "Smart-Journaling-System:backend/app/routers/categories.py:1-15",
+    "Smart-Journaling-System:backend/app/routers/trends.py:1-34",
+    "Smart-Journaling-System:backend/app/routers/entries.py:18-44",
+    "Smart-Journaling-System:backend/app/routers/categories.py:34-47"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 653,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "f094d4f2da454b42c2f008c40676f9d090734a48a4246bbbd725abda161a890e",
+          "path": "backend/app/main.py",
+          "lines": "1-40",
+          "relevance": 0.744738757610321,
+          "rerank": 0.744738757610321,
+          "hybrid": 0.02878726010616578,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "956ff49cf4bed69bc398110f0fc7be86b407074e3893ceb3bb58c6fae6cee271",
+          "path": "backend/app/routers/entries.py",
+          "lines": "1-17",
+          "relevance": 0.6437652707099915,
+          "rerank": 0.6437652707099915,
+          "hybrid": 0.0136986301369863,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "737d48d42dc84b061eae52c51284f90f15fa49a0114637fd94f260c7923e279c",
+          "path": "backend/app/routers/admin.py",
+          "lines": "1-21",
+          "relevance": 0.6391221284866333,
+          "rerank": 0.6391221284866333,
+          "hybrid": 0.013888888888888888,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "cce76aed5cd7899a57bc2b595bdc7e14b8e2cd39f955a11a37220911555e982b",
+          "path": "backend/app/routers/users.py",
+          "lines": "1-15",
+          "relevance": 0.6382898092269897,
+          "rerank": 0.6382898092269897,
+          "hybrid": 0.014084507042253521,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "24c2696fd19c16385707153fa1633f58e2c581a36650a876a4c42b5f4950ad63",
+          "path": "backend/app/routers/categories.py",
+          "lines": "1-15",
+          "relevance": 0.635400116443634,
+          "rerank": 0.635400116443634,
+          "hybrid": 0.014285714285714285,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "e946cfa1a40eca6806da4656ab1728a38c103d31797dd8688ff13166c5e01cec",
+          "path": "backend/app/routers/trends.py",
+          "lines": "1-34",
+          "relevance": 0.5993456840515137,
+          "rerank": 0.5993456840515137,
+          "hybrid": 0.027651515151515153,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "7fc08d55c95a7057fdddf15377f975cccb77548b51d5f3a409589d86974e460c",
+          "path": "backend/app/routers/categories.py",
+          "lines": "34-47",
+          "relevance": 0.5597400665283203,
+          "rerank": 0.5597400665283203,
+          "hybrid": 0.013333333333333334,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "55f38d3a8719537f38778e92429781ba6641cd9da9d489f73e475219564a80c7",
+          "path": "backend/app/routers/entries.py",
+          "lines": "18-44",
+          "relevance": 0.5594290494918823,
+          "rerank": 0.5594290494918823,
+          "hybrid": 0.013157894736842105,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 3450,
+      "input_tokens": 2083,
+      "output_tokens": 567
+    }
+  ],
+  "answer": "The backend registers six routers in `main.py`: `auth`, `entries`, `categories`, `trends`, `users`, and `admin` [1].\n\n- **auth** — imported and included in the app [1]; it also supplies the `get_current_user` and `get_current_admin` dependencies used by the other routers [2][3][4][5][6]. The excerpts do not show its prefix or route definitions.\n- **entries** — `APIRouter(prefix=\"/api/entries\", tags=[\"Entries\"])` [2]; handles listing entries with optional month grouping, pagination (`page`, `limit`), and filters (`date_from`, `date_to`, `category_id`, `tag`) [8].\n- **categories** — `APIRouter(prefix=\"/api/categories\", tags=[\"Categories\"])` [5]; includes category update logic that re-fetches categories to include entry counts [7].\n- **trends** — `APIRouter(prefix=\"/api/trends\", tags=[\"Trends\"])` [6]; deals with mood charts, streaks, mental index, top emotions, mental-health summaries, and the mandatory warning disclaimer [6].\n- **users** — `APIRouter(prefix=\"/api/users\", tags=[\"Users\"])` [4]; handles user profile updates, preferences, and file uploads [4].\n- **admin** — `APIRouter(prefix=\"/api/admin\", tags=[\"Admin\"])` [3]; handles platform stats, listing all users, and toggling user active status [3].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/main.py",
+      "range": "1-40",
+      "http": 200,
+      "lines": 40,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/entries.py",
+      "range": "1-17",
+      "http": 200,
+      "lines": 17,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/admin.py",
+      "range": "1-21",
+      "http": 200,
+      "lines": 21,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/users.py",
+      "range": "1-15",
+      "http": 200,
+      "lines": 15,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/categories.py",
+      "range": "1-15",
+      "http": 200,
+      "lines": 15,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/trends.py",
+      "range": "1-34",
+      "http": 200,
+      "lines": 34,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/entries.py",
+      "range": "18-44",
+      "http": 200,
+      "lines": 27,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/categories.py",
+      "range": "34-47",
+      "http": 200,
+      "lines": 14,
+      "ok": true
+    }
+  ]
+}

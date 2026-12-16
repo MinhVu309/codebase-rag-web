@@ -1,0 +1,176 @@
+{
+  "request": {
+    "question": "What steps does the backend take when POST /api/entries/{id}/analyze is called?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-03",
+  "lang": "en",
+  "question": "What steps does the backend take when POST /api/entries/{id}/analyze is called?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 4814,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 4745,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 1484
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/routers/entries.py:87-96",
+    "Smart-Journaling-System:backend/app/services/ai_service.py:30-89",
+    "Smart-Journaling-System:Module/api/routes/analyze.py:54-74",
+    "Smart-Journaling-System:backend/app/services/ai_service.py:121-142"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 1474,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "50fe3e7326f29fa6925df5067d396f52015c049ebad8e83fd3692b1242ad30fc",
+          "path": "backend/app/routers/entries.py",
+          "lines": "87-96",
+          "relevance": 0.8401041626930237,
+          "rerank": 0.8401041626930237,
+          "hybrid": 0.03252247488101534,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "593576d46bacae201f8b3ad5b7803113e4f6c205bf4b234bfaa8173d7e3cfbdb",
+          "path": "backend/app/services/ai_service.py",
+          "lines": "30-89",
+          "relevance": 0.8225484490394592,
+          "rerank": 0.8225484490394592,
+          "hybrid": 0.03057889822595705,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "4fd255f94abc24577d060e629e9b0317a387f05a26eb8b7ed8a2f8dee602cb7e",
+          "path": "client/src/pages/Journaling.jsx",
+          "lines": "98-130",
+          "relevance": 0.7515387535095215,
+          "rerank": 0.7515387535095215,
+          "hybrid": 0.03252247488101534,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "c58d5d2d1ec60ff26ceb606a60fc0d13ba0af07e7abb15a433835db765346176",
+          "path": "client/src/pages/Journaling.jsx",
+          "lines": "71-130",
+          "relevance": 0.7470821738243103,
+          "rerank": 0.7470821738243103,
+          "hybrid": 0.028371628371628373,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "15955841d99e73ab207114a562774d09adceff776829c397e5383533868bb95c",
+          "path": "client/src/pages/Journaling.jsx",
+          "lines": "101-160",
+          "relevance": 0.7343924641609192,
+          "rerank": 0.7343924641609192,
+          "hybrid": 0.028309409888357256,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "6058df3ae0276b7662bdb9a2b664452fbfc074203fe615d4911915dd7fa13d2d",
+          "path": "Module/api/routes/analyze.py",
+          "lines": "54-74",
+          "relevance": 0.5801185965538025,
+          "rerank": 0.5801185965538025,
+          "hybrid": 0.029850746268656716,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "80e96ddcb8484586ae4f516f4cabc7bbb867a27339c3e2bc9a270bf78d4f4c3e",
+          "path": "backend/app/routers/entries.py",
+          "lines": "99-106",
+          "relevance": 0.5230810642242432,
+          "rerank": 0.5230810642242432,
+          "hybrid": 0.015625,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "ec61356a83b802a3a62dd7c701147b0e4316948f3cc60c41c159d2d3eba69ed3",
+          "path": "backend/app/services/ai_service.py",
+          "lines": "121-142",
+          "relevance": 0.49954307079315186,
+          "rerank": 0.49954307079315186,
+          "hybrid": 0.01282051282051282,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 3258,
+      "input_tokens": 3137,
+      "output_tokens": 945
+    }
+  ],
+  "answer": "When `POST /api/entries/{entry_id}/analyze` is called, the backend:\n\n1. **Verifies ownership first** — the route calls `entry_service.get_entry_by_id(db, current_user.id, entry_id)` before doing anything else, then delegates to `ai_service.analyze_entry(db, entry_id)` and returns its result [1].\n\n2. **Loads the entry** — `analyze_entry` queries the `Entry` by id and raises `ValueError` if it doesn't exist [2].\n\n3. **Calls Module-1** — it POSTs `{\"text\": entry.content}` to `{settings.module1_url}/api/analyze` using an `httpx.AsyncClient` with a 30-second timeout, calls `raise_for_status()`, and parses the JSON response [2]. (On the Module side, that endpoint runs `module1.analyze` in an executor and, if `needs_assessment` is set, calls Module-2's `assess` before returning the response [6].)\n\n4. **Handles Module-1 failure** — if the call raises any exception, it returns `_upsert_empty_analysis(db, entry_id)`, which returns the existing `AnalysisResult` if one exists, otherwise inserts a default \"neutral\"/\"Clean\" result with a placeholder summary, commits, and returns it [2][8].\n\n5. **Parses the response** — it extracts:\n   - `emotions` (list); `emotion_label` is the first element or `\"neutral\"` if empty [2]\n   - `emotion_score` from the matching `label` in `emotion_scores`, defaulting to `0.0` [2]\n   - `hate_label` from `hate` or `hate_speech` (default `\"Clean\"`) and `hate_score` from `hate_score` or `hate_confidence` (default `0.0`); if `hate_score < HATE_MIN_CONFIDENCE`, the label is forced to `\"Clean\"` [2]\n   - `needs_assessment`, plus `assessment` fields: `condition`, `confidence`, `severity`, and `conditions` [2]\n\n6. **Derives display fields** — it maps the emotion to a summary group, then to `mood_label_vi` and `mood_color` via `EMOTION_MAPPING`, generates `ai_summary` via `generate_ai_summary(summary_group, hate_label)`, and picks `ai_tags` from `AI_TAGS_BY_EMOTION` [2].\n\n7. **Upserts the result** — it deletes any existing `AnalysisResult` for that `entry_id`, flushes, and inserts a new `AnalysisResult` row [2].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/routers/entries.py",
+      "range": "87-96",
+      "http": 200,
+      "lines": 10,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/ai_service.py",
+      "range": "30-89",
+      "http": 200,
+      "lines": 60,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "Module/api/routes/analyze.py",
+      "range": "54-74",
+      "http": 200,
+      "lines": 21,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/ai_service.py",
+      "range": "121-142",
+      "http": 200,
+      "lines": 22,
+      "ok": true
+    }
+  ]
+}

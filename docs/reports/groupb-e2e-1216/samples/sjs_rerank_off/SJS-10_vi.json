@@ -1,0 +1,130 @@
+{
+  "request": {
+    "question": "Ảnh đại diện người dùng tải lên được lưu ở đâu và bị giới hạn những gì?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_off",
+  "case": "SJS-10",
+  "lang": "vi",
+  "question": "Ảnh đại diện người dùng tải lên được lưu ở đâu và bị giới hạn những gì?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 744,
+  "verdict": "FAIL",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "no_evidence",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 728,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_no_evidence",
+      "reason": null,
+      "evidence": 0,
+      "ms": 728
+    }
+  },
+  "citations": [],
+  "viewer_ok": null,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": false,
+      "ms": 726,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "90db8a8f521c6aca8587791e976756b79affa733fe245585e8598c6ef2a16ffb",
+          "path": "backend/seed_demo.py",
+          "lines": "110-169",
+          "relevance": 0.2946575005800322,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "b05fce90e63b15cfc24dd58ffd88aecaad418372206b4e884bcaf27013422636",
+          "path": "backend/app/services/user_service.py",
+          "lines": "37-62",
+          "relevance": 0.37754264215700695,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "b12593fe38cc42d8331cd13d305be54fb14bf1a975eac9600bb517af16f68760",
+          "path": "backend/seed_demo.py",
+          "lines": "60-119",
+          "relevance": 0.29336627115187425,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "fd5e376dec2cf074a5302257b5bfb44074a3f8aefbb7ad73c8d3121e038ae61f",
+          "path": "client/src/pages/Settings.jsx",
+          "lines": "322-330",
+          "relevance": 0.3431317963587657,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "10170d1de703fe45732568db283126f8da1292dd2029f1b5e02a2037dafe4b97",
+          "path": "backend/app/services/user_service.py",
+          "lines": "1-13",
+          "relevance": 0.33240382213173364,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "7ffa63890128b746291eaecc1319ef955c9dbfab3051661b2aae27298d8aaeaf",
+          "path": "backend/app/constants.py",
+          "lines": "1-78",
+          "relevance": 0.29299609636697854,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "7e8540f82d21accc56702e37b7950a1b94a3bd1959d28182bdb3977c9bf17074",
+          "path": "backend/app/seed.py",
+          "lines": "1-57",
+          "relevance": 0.29231154026821593,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        },
+        {
+          "chunk_id": "cce76aed5cd7899a57bc2b595bdc7e14b8e2cd39f955a11a37220911555e982b",
+          "path": "backend/app/routers/users.py",
+          "lines": "1-15",
+          "relevance": 0.3129931865339182,
+          "rerank": null,
+          "hybrid": null,
+          "provider": null,
+          "kept": false
+        }
+      ]
+    }
+  ],
+  "generations": [],
+  "answer": "Các repository trong Conversation Scope chưa cung cấp đủ bằng chứng. Hãy kiểm tra lại Scope/Focus hoặc làm rõ nếu câu hỏi liên quan đến mã nguồn nằm ngoài các repository đã lập chỉ mục.",
+  "code_viewer": []
+}

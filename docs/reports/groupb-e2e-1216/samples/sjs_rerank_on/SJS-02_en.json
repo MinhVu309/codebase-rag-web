@@ -1,0 +1,158 @@
+{
+  "request": {
+    "question": "How does the create_access_token function create a token?",
+    "focusRepositoryIds": null
+  },
+  "config": "sjs_rerank_on",
+  "case": "SJS-02",
+  "lang": "en",
+  "question": "How does the create_access_token function create a token?",
+  "focus": null,
+  "http": 201,
+  "elapsedMs": 2775,
+  "verdict": "PASS",
+  "note": "answered + ít nhất một citation trùng khoảng đáp án ghi trước",
+  "disclosure": false,
+  "searched": [
+    "OTHER"
+  ],
+  "executionStatus": "completed",
+  "answerStatus": "answered",
+  "fallbackTriggered": false,
+  "fallbackReason": null,
+  "latencyMs": 2754,
+  "errorCode": null,
+  "sources": {
+    "Smart-Journaling-System": {
+      "focused": false,
+      "fallback": false,
+      "outcome": "searched_with_evidence",
+      "reason": null,
+      "evidence": 8,
+      "ms": 1020
+    }
+  },
+  "citations": [
+    "Smart-Journaling-System:backend/app/services/auth_service.py:21-26",
+    "Smart-Journaling-System:backend/app/services/auth_service.py:1-12"
+  ],
+  "viewer_ok": true,
+  "retrieval": [
+    {
+      "repo": "OTHER",
+      "rerank": true,
+      "ms": 1019,
+      "error": null,
+      "chunks": [
+        {
+          "chunk_id": "4031d6325ea77609af7b604f0844b1f15279597c8cac5e1ba2351e545226ffa1",
+          "path": "backend/app/services/auth_service.py",
+          "lines": "21-26",
+          "relevance": 0.8962236642837524,
+          "rerank": 0.8962236642837524,
+          "hybrid": 0.03278688524590164,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "03d516e43bf904212a23d9327b77cb352e19a6e29c0716d0abee62cecc600e21",
+          "path": "backend/app/routers/auth.py",
+          "lines": "70-80",
+          "relevance": 0.6878295540809631,
+          "rerank": 0.6878295540809631,
+          "hybrid": 0.031754032258064516,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "e38382951855d67d984479aa1dfaba3784894bb1701156c1cf99f10dd7153694",
+          "path": "backend/app/routers/auth.py",
+          "lines": "1-21",
+          "relevance": 0.5736335515975952,
+          "rerank": 0.5736335515975952,
+          "hybrid": 0.030158730158730156,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "98cd3278cfde9c22291c0dd5f8bb620303b2c905c2ee28e16969033040ad4de8",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "1-45",
+          "relevance": 0.48605671525001526,
+          "rerank": 0.48605671525001526,
+          "hybrid": 0.029273504273504274,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "88b8064d2b33f49aa19fa291629f009dcd6955298b0f73747c9dba956bf8eab5",
+          "path": "backend/app/services/auth_service.py",
+          "lines": "1-12",
+          "relevance": 0.4753783345222473,
+          "rerank": 0.4753783345222473,
+          "hybrid": 0.027108970929195647,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "de7650cc7c5b885f4aa9134b1ccc5fc5a3535e19d0a705dd588f4407215bba71",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "6-41",
+          "relevance": 0.4746400713920593,
+          "rerank": 0.4746400713920593,
+          "hybrid": 0.02919863597612958,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "e641c0fbddc6280509f1c688a0f2b182c859c789f7c0d8d5c4167dd292a71ffc",
+          "path": "backend/app/schemas/user.py",
+          "lines": "41-43",
+          "relevance": 0.4672720432281494,
+          "rerank": 0.4672720432281494,
+          "hybrid": 0.03128054740957967,
+          "provider": "openrouter",
+          "kept": true
+        },
+        {
+          "chunk_id": "a61f955ba3ec9bba47e46c9e6f3787a3fd13aafe7c52a3b3a4b7af2001ab2646",
+          "path": "client/src/context/AuthContext.jsx",
+          "lines": "19-24",
+          "relevance": 0.46491262316703796,
+          "rerank": 0.46491262316703796,
+          "hybrid": 0.029850746268656716,
+          "provider": "openrouter",
+          "kept": true
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "fallback_prompt": false,
+      "error": null,
+      "ms": 1732,
+      "input_tokens": 1647,
+      "output_tokens": 261
+    }
+  ],
+  "answer": "`create_access_token` builds a JWT as follows [1]:\n\n1. It computes the expiration time as the current UTC time plus either the supplied `expires_delta` or, if none is given, `timedelta(minutes=settings.access_token_expire_minutes)` [1].\n2. It constructs the payload `{\"sub\": str(user_id), \"exp\": expire}`, storing the user ID as a string under `sub` and the expiration under `exp` [1].\n3. It returns `jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)`, signing the payload with the configured secret key and algorithm [1].\n\nThe `jwt` used is imported from `jose` [5].",
+  "code_viewer": [
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/auth_service.py",
+      "range": "21-26",
+      "http": 200,
+      "lines": 6,
+      "ok": true
+    },
+    {
+      "repo": "Smart-Journaling-System",
+      "file": "backend/app/services/auth_service.py",
+      "range": "1-12",
+      "http": 200,
+      "lines": 12,
+      "ok": true
+    }
+  ]
+}
